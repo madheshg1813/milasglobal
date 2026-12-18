@@ -9,7 +9,10 @@ import sharp from "sharp";
 
 const LIMIT = 200 * 1024;
 const TARGET = 195 * 1024;
-const root = fileURLToPath(new URL("../dist/client/", import.meta.url));
+// Vercel builds write the served files to .vercel/output/static; Node builds to dist/client.
+const root = fileURLToPath(
+  new URL(process.env.VERCEL ? "../.vercel/output/static/" : "../dist/client/", import.meta.url),
+);
 
 async function* files(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
