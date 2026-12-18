@@ -1,0 +1,223 @@
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--forest-ink);
+  color: rgba(250, 250, 247, 0.72);
+  font-size: 0.95rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.2fr);
+  gap: 3rem;
+  padding-block: clamp(4rem, 8vw, 6rem) 3.5rem;
+}
+
+.footer-brand p {
+  margin-top: 1.5rem;
+  max-width: 22rem;
+}
+
+.footer-col h2 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 1.25rem;
+}
+
+.footer-col ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.footer-col a {
+  transition: color 0.3s var(--ease);
+}
+
+.footer-col a:hover {
+  color: var(--pearl);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line-light);
+  font-size: 0.85rem;
+  color: rgba(250, 250, 247, 0.5);
+}
+
+.footer-bottom a:hover {
+  color: var(--pearl);
+}
+
+/* ---------- Simple content pages ---------- */
+
+.page-hero {
+  padding: calc(var(--header-h) + clamp(4rem, 9vw, 7rem)) 0 clamp(3rem, 6vw, 4.5rem);
+  background: var(--forest);
+  color: var(--pearl);
+}
+
+.page-hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  margin-top: 1rem;
+}
+
+/* 404: one full-height screen with the message centred. */
+.page-hero--full {
+  display: flex;
+  align-items: center;
+  min-height: 80svh;
+}
+
+.page-hero-stack {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+.page-hero-stack h1 {
+  margin-top: 0;
+}
+
+.page-hero-stack p {
+  max-width: 36rem;
+  color: rgba(250, 250, 247, 0.78);
+}
+
+.prose {
+  max-width: 46rem;
+  display: grid;
+  gap: 1.15rem;
+  color: var(--charcoal);
+}
+
+.prose h2 {
+  font-size: 1.45rem;
+  color: var(--forest);
+  margin-top: 1.25rem;
+}
+
+.prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.prose a {
+  color: var(--emerald);
+  text-decoration: underline;
+}
+
+/* ---------- Scroll reveal ---------- */
+/* Only hide content when JS is running, so the page is never blank without it. */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+
+.js [data-reveal="fade"] {
+  transform: none;
+}
+
+.js [data-reveal="scale"] {
+  transform: scale(0.97);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Image settles from a slight zoom as it enters */
+.js [data-reveal-img] img {
+  transform: scale(1.08);
+}
+
+.js [data-reveal-img].is-visible img {
+  transform: scale(1);
+}
+
+/* Subtle parallax: pure CSS scroll-driven animation where supported,
+   no JS and no scroll listeners. Ignored by older browsers. */
+@supports (animation-timeline: view()) {
+  .parallax {
+    animation: parallax linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes line-reveal {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes parallax {
+  from {
+    transform: translateY(-6%) scale(1.12);
+  }
+  to {
+    transform: translateY(6%) scale(1.12);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

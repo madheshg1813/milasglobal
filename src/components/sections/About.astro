@@ -1,0 +1,95 @@
+---
+import { images } from "@/lib/images";
+import { site } from "@/lib/site";
+import { delay } from "@/lib/style";
+import Photo from "../Photo.astro";
+import { ArrowRight, Boxes, Factory, Globe, Layers, Quote, Search, Ship, Truck } from "../Icons";
+
+const pillars = [
+  {
+    icon: Search,
+    title: "Flexible product sourcing",
+    text: "No fixed catalogue. We start from your product, specification and quantity, and work to source it from India or anywhere in the world.",
+  },
+  {
+    icon: Layers,
+    title: "Supplier coordination",
+    text: "We work with manufacturers and producers in India and abroad, and manage the conversations on your behalf.",
+  },
+  {
+    icon: Ship,
+    title: "End-to-end export support",
+    text: "From quotation and samples to packing, paperwork and dispatch, the process is handled in one place.",
+  },
+];
+
+// The right-hand rail: the offer in four words each (facts from docs/BRAND.md).
+const highlights = [
+  { icon: Boxes, label: "Wide product range" },
+  { icon: Factory, label: "Suppliers in India and abroad" },
+  { icon: Globe, label: "Global sourcing support" },
+  { icon: Truck, label: "End-to-end export coordination" },
+];
+---
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <div class="about-media">
+      <div class="frame" data-reveal-img>
+        <div class="parallax">
+          <Photo image={images.about} sizes="(max-width: 960px) 92vw, 72vw" />
+        </div>
+      </div>
+      <figure class="about-quote" data-reveal style={delay(0.2)}>
+        <Quote />
+        <p>{site.tagline}</p>
+        <Globe className="about-quote-globe" />
+      </figure>
+    </div>
+
+    <div class="about-body">
+      <span class="eyebrow" data-reveal>About Milas Global</span>
+      <h2 id="about-title" class="h2" data-reveal>
+        A versatile global trade partner, built around <em>your requirements.</em>
+      </h2>
+      <p class="lead" data-reveal>
+        {site.legalName} helps businesses source products from India and around the world. We work both ways: we
+        source to your requirement, and we also sell and supply products directly.
+      </p>
+      <p data-reveal>
+        From food and agricultural goods to textiles, home décor, industrial products and beyond, we connect buyers with
+        producers and manufacturers worldwide, and coordinate the journey from first enquiry to delivery.
+      </p>
+      <ul class="pillars">
+        {
+          pillars.map(({ icon: Icon, title, text }, i) => (
+            <li class="pillar" data-reveal style={delay(i * 0.08)}>
+              <span class="icon-badge">
+                <Icon />
+              </span>
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/about" class="about-more" data-reveal>
+        More about Milas Global and our founders <ArrowRight />
+      </a>
+    </div>
+
+    <ul class="about-rail" aria-label="What Milas Global offers">
+      {
+        highlights.map(({ icon: Icon, label }, i) => (
+          <li data-reveal style={delay(0.1 + i * 0.08)}>
+            <Icon />
+            <span>{label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+</section>

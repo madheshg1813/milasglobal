@@ -1,0 +1,13 @@
+---
+/** After an enquiry from the site's own forms (homepage, contact, categories, services). Not indexed. */
+import ThankYou from "@/components/ThankYou.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Thank you for your enquiry"
+  description="Thank you for your enquiry to Milas Global Import & Export LLP. Our team will review your requirement and reply by email within 1 to 2 business days."
+  noindex
+>
+  <ThankYou source="website" />
+</BaseLayout>

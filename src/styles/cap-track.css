@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Capabilities: the category cards sit in a track that slides sideways, with
+   position dots below and an automatic advance (src/scripts/swipe-rows.ts).
+   The custom-request card stays fixed: beside the track on desktop, below it
+   on tablets and phones. Loaded last, so it settles the older grid rules.
+   ========================================================================== */
+
+/* A small label above the title of each import category. */
+.cap-tag {
+  display: inline-block;
+  justify-self: start;
+  align-self: flex-start;
+  margin-bottom: 0.4rem;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid rgba(159, 216, 185, 0.55);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+/* Cards waiting off to the side of the track are shown at once, not left to the scroll-in animation. */
+.js .cap-track > [data-reveal] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ---------- Tablets and desktops: a two-row track ---------- */
+
+@media (min-width: 641px) {
+  .cap-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 1.2fr);
+    grid-template-rows: auto auto;
+    grid-auto-rows: auto;
+    gap: 0 1rem;
+    align-items: stretch;
+  }
+
+  .cap-track {
+    --cap-cols: 4;
+    --cap-gap: 1rem;
+    --cap-row: clamp(17rem, 24vw, 21rem);
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, var(--cap-row));
+    grid-auto-columns: calc((100% - (var(--cap-cols) - 1) * var(--cap-gap)) / var(--cap-cols));
+    gap: var(--cap-gap);
+    min-width: 0;
+    /* Room for the cards' lift and shadow inside the scroll box. */
+    margin: -0.5rem -0.5rem -1rem;
+    padding: 0.5rem 0.5rem 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .cap-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Each card sizes its text to its own height (the track's rows are fixed). */
+  .cap-track > .cap-card {
+    container-type: size;
+    scroll-snap-align: start;
+  }
+
+  /* In the track a description keeps to three lines at most. */
+  .cap-track .cap-body p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  @container (max-width: 16rem) {
+    .cap-body h3 {
+      font-size: 1.25rem;
+    }
+  }
+
+  /* Narrow cards: smaller type, so long names such as "Industrial Chemicals & Materials" fit. */
+  @container (max-width: 14rem) {
+    .cap-body h3 {
+      font-size: 1.12rem;
+    }
+
+    .cap-body p {
+      font-size: 0.82rem;
+    }
+  }
+
+  /* Short cards: the description keeps to two lines, so the title is never pushed out. */
+  @container (max-height: 16rem) {
+    .cap-track .cap-body p {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+    }
+
+    .cap-tag {
+      margin-bottom: 0.25rem;
+    }
+
+    .cap-body h3 {
+      font-size: 1.05rem;
+    }
+  }
+
+  .cap-grid > .cap-custom {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+  }
+
+  .cap-grid > .swipe-dots {
+    display: flex;
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 0.35rem;
+  }
+}
+
+/* Small laptops below the one-screen layout: three columns in view, so the cards stay wide enough. */
+@media (min-width: 961px) and (max-width: 1099px) {
+  .cap-track {
+    --cap-cols: 3;
+  }
+}
+
+/* Laptops and desktops: the section still fits one screen. */
+@media (min-width: 1100px) and (min-height: 640px) {
+  .cap-grid {
+    gap: 0 0.85rem;
+  }
+
+  .cap-track {
+    --cap-gap: 0.85rem;
+    --cap-row: clamp(12rem, calc((var(--fit-h) - var(--section) * 2 - 13.5rem) / 2), 19rem);
+  }
+}
+
+/* Tablets: two columns in view, the custom card under the track. */
+@media (min-width: 641px) and (max-width: 960px) {
+  .cap-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cap-track {
+    --cap-cols: 2;
+    --cap-row: clamp(15rem, 36vw, 19rem);
+  }
+
+  .cap-grid > .cap-custom {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: 1rem;
+  }
+}
+
+/* ---------- Phones: one card at a time (the swipe row in mobile.css) ---------- */
+
+@media (max-width: 640px) {
+  .cap-grid {
+    display: block;
+  }
+
+  .cap-grid > .cap-custom {
+    min-height: 0;
+    margin-top: 0.75rem;
+  }
+
+  .cap-grid > .cap-custom .btn {
+    margin-top: 1rem;
+  }
+}
+
+/* ---------- The link to the full categories page ---------- */
+
+.cap-all {
+  justify-self: center;
+  align-self: center;
+  margin-top: 1rem;
+  color: var(--emerald);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 641px) {
+  .cap-grid > .cap-all {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0.35rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  .cap-grid > .cap-all {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .cap-grid > .cap-all {
+    display: flex;
+    justify-content: center;
+  }
+}

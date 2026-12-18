@@ -1,0 +1,65 @@
+---
+import { delay } from "@/lib/style";
+import { Chat, Document, Handshake, Layers, Search, Shield } from "../Icons";
+
+const reasons = [
+  {
+    icon: Layers,
+    title: "Flexible, multi-category sourcing",
+    text: "We are not tied to a fixed catalogue. Tell us the product, specification and quantity, and we work to source it.",
+  },
+  {
+    icon: Handshake,
+    title: "One accountable partner",
+    text: "A single point of contact manages suppliers, communication and follow-up, so you never juggle multiple vendors.",
+  },
+  {
+    icon: Search,
+    title: "Requirement-first approach",
+    text: "We begin with your specifications, grade, packaging and target price, not with stock we need to move.",
+  },
+  {
+    icon: Shield,
+    title: "Quality-focused coordination",
+    text: "Specifications, samples and pre-shipment checks are agreed with you before goods are shipped.",
+  },
+  {
+    icon: Document,
+    title: "Export documentation support",
+    text: "We coordinate the commercial and shipping paperwork your order needs, keeping each export orderly.",
+  },
+  {
+    icon: Chat,
+    title: "Clear, honest communication",
+    text: "Straight answers, realistic timelines and updates at each stage, from first enquiry to delivery.",
+  },
+];
+---
+
+<section id="why-milas" class="section" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow" data-reveal>Why Choose Milas Global</span>
+      <h2 id="why-title" class="h2" data-reveal>Global sourcing, <em>made straightforward.</em></h2>
+      <p class="lead" data-reveal>
+        Buying from a new country brings questions about suppliers, quality, paperwork and timelines. We exist to answer
+        them for you.
+      </p>
+    </div>
+
+    <ul class="why-grid">
+      {
+        reasons.map(({ icon: Icon, title, text }, i) => (
+          <li class="why-item" data-reveal style={delay((i % 3) * 0.08)}>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <span class="icon-badge">
+              <Icon />
+            </span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

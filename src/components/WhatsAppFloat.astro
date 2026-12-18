@@ -1,0 +1,16 @@
+---
+/**
+ * Phones only: a round WhatsApp button fixed at the lower right, opening a chat with the first named
+ * line in docs/BRAND.md. It rides above the homepage's sticky enquiry bar while that bar is shown.
+ */
+import { phones, digits } from "@/lib/site";
+import { WhatsApp } from "./Icons";
+
+const chat = phones[0];
+const text = encodeURIComponent("Hello Milas Global, I'd like to enquire about a product.");
+const href = `https://wa.me/${digits(chat.number).replace("+", "")}?text=${text}`;
+---
+
+<a class="wa-float" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Chat on WhatsApp with ${chat.name}, ${chat.number}`}>
+  <WhatsApp />
+</a>

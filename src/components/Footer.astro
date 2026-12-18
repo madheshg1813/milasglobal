@@ -1,0 +1,108 @@
+---
+import { categories } from "@/lib/categories";
+import { formatDate, type PageRecord } from "@/lib/seo";
+import { digits, phones, site } from "@/lib/site";
+import CopyButton from "./CopyButton.astro";
+import Logo from "./Logo.astro";
+
+interface Props {
+  /** The current page, for its visible "updated" date and publisher (rulebook 12, 36b). */
+  page?: PageRecord;
+}
+const { page } = Astro.props;
+
+/** Four links a column: the footer points the way, it does not repeat the page. */
+const company = [
+  { label: "About Us", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Global Reach", href: "/#markets" },
+  { label: "Contact Us", href: "/contact" },
+];
+
+/** Three categories, each linking to its card on the categories page. */
+const sourcing = ["agricultural-food", "dried-fruits-nuts", "metals-steel"].map((slug) => categories.find((c) => c.slug === slug)!);
+
+const { email, whatsapp } = site.contact;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <Logo />
+      <p>{site.tagline}</p>
+    </div>
+
+    <nav class="footer-col" aria-label="Footer">
+      <h2>Company</h2>
+      <ul>
+        {
+          company.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Sourcing</h2>
+      <ul>
+        {
+          sourcing.map((c) => (
+            <li>
+              <a href={`/categories#${c.slug}`}>{c.title}</a>
+            </li>
+          ))
+        }
+        <li><a href="/categories">All product categories</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2>Contact</h2>
+      <ul>
+        {
+          email && (
+            <li class="copyable">
+              <a href={`mailto:${email}`}>{email}</a>
+              <CopyButton value={email} label="email address" />
+            </li>
+          )
+        }
+        {
+          phones.map((p) => (
+            <li class="copyable">
+              <a href={`tel:${digits(p.number)}`}>
+                {p.name}: {p.number}
+              </a>
+              <CopyButton value={p.number} label={`${p.name}'s phone number`} />
+            </li>
+          ))
+        }
+        {
+          whatsapp && (
+            <li>
+              <a href={`https://wa.me/${digits(whatsapp).replace("+", "")}`} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© {year} {site.legalName}. All rights reserved.</span>
+    {
+      page && (
+        <span>
+          Page updated <time datetime={page.updated}>{formatDate(page.updated)}</time>
+        </span>
+      )
+    }
+    <span><a href="/privacy">Privacy notice</a></span>
+  </div>
+</footer>

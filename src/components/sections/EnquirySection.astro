@@ -1,0 +1,81 @@
+---
+import { images } from "@/lib/images";
+import { digits, phones, site } from "@/lib/site";
+import { delay } from "@/lib/style";
+import CopyButton from "../CopyButton.astro";
+import { EnquiryForm } from "../EnquiryForm";
+import Photo from "../Photo.astro";
+import { Chat, Mail, Phone } from "../Icons";
+
+const next = [
+  { title: "We review your requirement", text: "Our team studies your product, specifications, quantity and destination." },
+  { title: "We source and quote", text: "We approach suitable suppliers in India and worldwide and come back with options and pricing." },
+  { title: "You decide, with full clarity", text: "Samples, terms and timelines are agreed before any order is placed." },
+];
+
+const { email, whatsapp } = site.contact;
+---
+
+<section id="enquiry" class="section enquiry on-dark" aria-labelledby="enquiry-title">
+  <div class="enquiry-bg">
+    <Photo image={images.enquiry} alt="" sizes="100vw" />
+  </div>
+
+  <div class="container enquiry-grid">
+    <div class="enquiry-copy">
+      <span class="eyebrow" data-reveal>Start an Enquiry</span>
+      <h2 id="enquiry-title" class="h2" data-reveal>Tell us what you need. <em>We&rsquo;ll source it worldwide.</em></h2>
+      <p class="lead" data-reveal>
+        Share your requirement for any product. The more detail you give us, the faster and more accurately we can respond.
+      </p>
+
+      <ol class="next-steps">
+        {
+          next.map((s, i) => (
+            <li data-reveal style={delay(i * 0.08)}>
+              <span class="n">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <address class="contact-lines" style="font-style: normal" data-reveal>
+        <span class="copyable">
+          <a href={`mailto:${email}`}>
+            <Mail /> {email}
+          </a>
+          <CopyButton value={email} label="email address" />
+        </span>
+        {
+          phones.map((p) => (
+            <span class="copyable">
+              <a href={`tel:${digits(p.number)}`}>
+                <Phone /> {p.name}: {p.number}
+              </a>
+              <CopyButton value={p.number} label={`${p.name}'s phone number`} />
+            </span>
+          ))
+        }
+        {
+          whatsapp && (
+            <a href={`https://wa.me/${digits(whatsapp).replace("+", "")}`} target="_blank" rel="noopener noreferrer">
+              <Chat /> WhatsApp {whatsapp}
+            </a>
+          )
+        }
+      </address>
+    </div>
+
+    <div class="form-card" data-reveal="scale">
+      <div class="form-card-head">
+        <h3>Business Enquiry</h3>
+        <p>Fields marked * are required. You can enquire about any product.</p>
+      </div>
+      <EnquiryForm client:visible variant="full" idPrefix="full" listen contactEmail={email} />
+    </div>
+  </div>
+</section>

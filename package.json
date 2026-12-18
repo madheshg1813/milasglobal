@@ -1,0 +1,38 @@
+{
+  "name": "milas-global",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website for Milas Global Import & Export LLP: a global sourcing partner from India.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && node scripts/fit-images.mjs",
+    "preview": "astro preview",
+    "start": "node ./server.mjs",
+    "typecheck": "astro check"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.1.15",
+    "@astrojs/react": "^7.1.9",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.4.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/manrope": "^5.3.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}

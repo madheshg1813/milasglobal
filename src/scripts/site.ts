@@ -1,0 +1,88 @@
+/**
+ * Site-wide behaviour, loaded once by the base layout. Plain DOM code, no framework.
+ */
+import { ENQUIRE_EVENT, type EnquireDetail } from "@/lib/enquire-event";
+import { swipeRows } from "./swipe-rows";
+
+/**
+ * Scroll reveals: one IntersectionObserver. Elements marked data-reveal /
+ * data-reveal-img / data-reveal-once get `is-visible` once, then stop being
+ * observed. Without JS the `.js` class is never set, so nothing is hidden.
+ */
+function revealOnScroll() {
+  const targets = document.querySelectorAll<HTMLElement>("[data-reveal], [data-reveal-img], [data-reveal-once]");
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+  );
+  targets.forEach((el) => io.observe(el));
+}
+
+/**
+ * "Enquire" and "Request a Product" links: plain #enquiry links that work without JS.
+ * With JS they also prefill the main form's "Product Required" field.
+ */
+function enquireLinks() {
+  document.addEventListener("click", (e) => {
+    const link = (e.target as Element).closest<HTMLElement>("[data-enquire]");
+    if (!link) return;
+    const detail: EnquireDetail = { product: link.dataset.enquire || undefined };
+    window.milasPendingEnquiry = detail;
+    window.dispatchEvent(new CustomEvent<EnquireDetail>(ENQUIRE_EVENT, { detail }));
+  });
+  // The form clears the pending value when it applies it, so a click made before the form has loaded is kept.
+}
+
+/** Copy buttons (rulebook 131): copy the value, show a tick for 1.5 s. */
+function copyButtons() {
+  document.addEventListener("click", async (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>(".copy-btn[data-copy]");
+    if (!btn) return;
+    const label = btn.dataset.label ?? "value";
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+    } catch {
+      return; // Clipboard blocked: the value stays visible for manual selection.
+    }
+    btn.dataset.copied = "true";
+    btn.setAttribute("aria-label", `${label} copied`);
+    window.setTimeout(() => {
+      btn.dataset.copied = "false";
+      btn.setAttribute("aria-label", `Copy ${label}`);
+    }, 1500);
+  });
+}
+
+/**
+ * Marks a visit that started from an ad, so the enquiry form sends it to /thank-you-ads (counted by ad platforms).
+ * Click IDs the ad networks add (Google, Microsoft, TikTok, LinkedIn, X), or a paid utm_medium such as
+ * cpc or paid_social (tag Meta ads with one: Facebook adds fbclid to ordinary shares too). Kept for the tab's session.
+ */
+function rememberAdVisit() {
+  const q = new URLSearchParams(location.search);
+  const clickIds = ["gclid", "gbraid", "wbraid", "msclkid", "ttclid", "li_fat_id", "twclid"];
+  const paid = /^(cpc|ppc|cpm|paid|paid[-_ ]?social|paid[-_ ]?search|display|ads?)$/i.test(q.get("utm_medium") ?? "");
+  if (!paid && !clickIds.some((k) => q.has(k))) return;
+  try {
+    sessionStorage.setItem("milas:from-ad", "1");
+  } catch {
+    /* storage blocked: the visit counts as an ordinary one */
+  }
+}
+
+rememberAdVisit();
+revealOnScroll();
+enquireLinks();
+copyButtons();
+swipeRows();

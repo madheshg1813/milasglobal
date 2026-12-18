@@ -1,0 +1,96 @@
+---
+/**
+ * Contact Us: the owner's details from the current milasglobal.com/contact, beside the site's one enquiry form.
+ */
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import CopyButton from "@/components/CopyButton.astro";
+import { EnquiryForm } from "@/components/EnquiryForm";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import { Chat, Mail, Phone, Pin } from "@/components/Icons";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { breadcrumbNode, ids, pages, webPageNode } from "@/lib/seo";
+import { digits, phones, site } from "@/lib/site";
+import { delay } from "@/lib/style";
+
+const page = pages.contact;
+const trail = [pages.home, page];
+const { email, address } = site.contact;
+---
+
+<BaseLayout page={page}>
+  <section id="enquiry" class="enquiry contact-page on-dark" aria-labelledby="contact-title">
+    <div class="enquiry-bg">
+      <Photo image={images.enquiry} alt="" sizes="100vw" priority />
+    </div>
+
+    <div class="container enquiry-grid contact-grid">
+      <div class="contact-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Contact Us</span>
+        <h1 id="contact-title">Let&rsquo;s talk <em>trade.</em></h1>
+        <p class="contact-lead">
+          Have an import or export requirement, or want to explore a partnership with {site.name}? Write to us about imports,
+          exports, agency services, warehousing or logistics support, or send the form, and our team will respond promptly.
+        </p>
+
+        <h2 class="contact-sub">Reach us directly</h2>
+        <ul class="contact-cards">
+          <li data-reveal>
+            <span class="contact-icon"><Mail /></span>
+            <div>
+              <span class="contact-label">Email</span>
+              <span class="copyable">
+                <a href={`mailto:${email}`}>{email}</a>
+                <CopyButton value={email} label="email address" />
+              </span>
+            </div>
+          </li>
+          <li data-reveal style={delay(0.06)}>
+            <span class="contact-icon"><Phone /></span>
+            <div>
+              <span class="contact-label">Phone</span>
+              {
+                phones.map((p) => (
+                  <span class="copyable">
+                    <a href={`tel:${digits(p.number)}`}>
+                      {p.name}: {p.number}
+                    </a>
+                    <CopyButton value={p.number} label={`${p.name}'s phone number`} />
+                  </span>
+                ))
+              }
+            </div>
+          </li>
+          <li data-reveal style={delay(0.12)}>
+            <span class="contact-icon"><Pin /></span>
+            <div>
+              <span class="contact-label">Address</span>
+              <address>{address}</address>
+            </div>
+          </li>
+          <li data-reveal style={delay(0.18)}>
+            <span class="contact-icon"><Chat /></span>
+            <div>
+              <span class="contact-label">Response time</span>
+              <p>We typically reply within 1&ndash;2 business days.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-card" data-reveal="scale">
+        <div class="form-card-head">
+          <h2>Send us a message</h2>
+          <p>Fields marked * are required. You can enquire about any product.</p>
+        </div>
+        <EnquiryForm client:visible variant="full" idPrefix="contact" contactEmail={email} />
+      </div>
+    </div>
+  </section>
+
+  <JsonLd
+    graph={[webPageNode(page, { "@type": "ContactPage", about: { "@id": ids.organization }, breadcrumb: breadcrumbNode(trail) })]}
+  />
+</BaseLayout>

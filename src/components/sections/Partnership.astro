@@ -1,0 +1,72 @@
+---
+import { images } from "@/lib/images";
+import { delay } from "@/lib/style";
+import Photo from "../Photo.astro";
+import { ArrowRight, CheckCircle } from "../Icons";
+
+const buyers = [
+  "Importers",
+  "Distributors",
+  "Wholesalers",
+  "Retail chains",
+  "Private-label brands",
+  "Procurement teams",
+  "Hospitality & food service",
+];
+
+const commitments = [
+  { strong: "Transparent pricing and terms", rest: " with no surprises after you commit." },
+  { strong: "Specifications agreed in writing", rest: " before production or procurement begins." },
+  { strong: "Realistic timelines", rest: ", and early notice if anything changes." },
+  { strong: "Confidentiality", rest: " for your product, pricing and supplier details." },
+];
+---
+
+<section id="partnership" class="section partner" aria-labelledby="partner-title">
+  <div class="container partner-grid">
+    <div class="partner-media">
+      <div class="frame" data-reveal-img>
+        <div class="parallax">
+          <Photo image={images.partnership} sizes="(max-width: 960px) 92vw, 62vw" />
+        </div>
+      </div>
+
+      <div class="partner-who" data-reveal style={delay(0.15)}>
+        <span id="partner-who-label" class="partner-who-label">Who we work with</span>
+        <ul class="buyer-types" aria-labelledby="partner-who-label">
+          {buyers.map((b) => <li>{b}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="partner-body">
+      <span class="eyebrow" data-reveal>International Business Partnerships</span>
+      <h2 id="partner-title" class="h2" data-reveal>Partnerships built for <em>the long term.</em></h2>
+      <p class="lead" data-reveal>
+        Every partnership starts with a single enquiry. Our goal is to become the trade partner you rely on, order after
+        order.
+      </p>
+
+      <ul class="commitments">
+        {
+          commitments.map((c, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <CheckCircle />
+              <span>
+                <strong>{c.strong}</strong>
+                {c.rest}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div data-reveal>
+        <a href="/#enquiry" class="btn">
+          Discuss a Partnership
+          <ArrowRight className="arrow" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

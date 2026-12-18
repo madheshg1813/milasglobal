@@ -1,0 +1,285 @@
+---
+/**
+ * About Us. Every fact here is the owner's, from the About page of the current milasglobal.com
+ * (Who We Are, the two-way trade lane, the seven business objectives, the founders and the values).
+ */
+import { Image } from "astro:assets";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import { ArrowRight, Boxes, CheckCircle, Document, Factory, Globe, Handshake, Shield, Ship, Swap, Truck } from "@/components/Icons";
+import emblem from "@/assets/logo-mie.png";
+import faisalPhoto from "@/assets/founders/mohammed-faisal.jpg";
+import sameerPhoto from "@/assets/founders/sameer.jpg";
+import shahzadPhoto from "@/assets/founders/shahzad-ahmed.jpg";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { breadcrumbNode, ids, pages, webPageNode } from "@/lib/seo";
+import { site } from "@/lib/site";
+import { delay } from "@/lib/style";
+
+const page = pages.about;
+const trail = [pages.home, page];
+
+const lanes = [
+  {
+    image: images.shipping,
+    tag: "Into India",
+    title: "Imports & domestic distribution",
+    text: "World-class goods, products and commodities from international markets, placed with distributors and buyers across India.",
+  },
+  {
+    image: images.harvest,
+    tag: "From India",
+    title: "Exports to the world",
+    text: "The best of Indian sourcing and manufacturing, taken to clients across the world.",
+  },
+];
+
+const ribbon = [
+  { icon: Ship, title: "Exports from India", text: "To buyers worldwide" },
+  { icon: Truck, title: "Imports into India", text: "For distribution across India" },
+  { icon: Handshake, title: "Trade intermediary", text: "Between Indian and overseas partners" },
+];
+
+const support = ["Warehousing", "Customs coordination", "Documentation", "Quality inspection"];
+
+const objectives = [
+  {
+    icon: Truck,
+    title: "Import & Domestic Distribution",
+    text: "Importing goods, products and commodities from international markets into India, and selling and distributing them within the domestic market.",
+  },
+  {
+    icon: Ship,
+    title: "Exports from India",
+    text: "Exporting goods, products and commodities sourced or procured from India to international buyers, clients and markets across the world.",
+  },
+  {
+    icon: Handshake,
+    title: "Trade Intermediary Services",
+    text: "Acting as an import-export agent, commission agent and trade intermediary between Indian and overseas buyers and sellers.",
+  },
+  {
+    icon: Boxes,
+    title: "Trading in All Commodities",
+    text: "Trading, buying, selling and dealing in all types of goods, merchandise and commodities, imported or domestically sourced, as principal or agent.",
+  },
+  {
+    icon: Factory,
+    title: "Warehousing & Distribution",
+    text: "Warehousing, storage and distribution facilities for handling, packing and moving imported and export-bound goods.",
+  },
+  {
+    icon: Globe,
+    title: "Market Development & Partnerships",
+    text: "New product categories, international trade opportunities and strategic partnerships with suppliers, manufacturers, buyers and distributors.",
+  },
+  {
+    icon: Document,
+    title: "End-to-End Trade Support",
+    text: "Logistics management, customs clearance coordination, documentation, quality inspection and supply chain management.",
+  },
+];
+
+// The owner's portraits, saved from the previous milasglobal.com into src/assets/founders.
+const founders = [
+  { name: "Shahzad Ahmed", photo: shahzadPhoto },
+  { name: "Mohammed Faisal", photo: faisalPhoto },
+  { name: "Sameer Ahmed", photo: sameerPhoto },
+];
+
+const values = [
+  { icon: Handshake, title: "Integrity", text: "Transparent dealings and dependable commitments with every partner, in every market." },
+  { icon: Shield, title: "Quality", text: "Rigorous quality inspection and documentation standards across all shipments." },
+  { icon: Globe, title: "Global Outlook", text: "A network mindset, connecting Indian enterprise with opportunities worldwide." },
+];
+
+const graph = [
+  webPageNode(page, { "@type": "AboutPage", about: { "@id": ids.organization }, breadcrumb: breadcrumbNode(trail) }),
+  {
+    "@id": ids.organization,
+    founder: founders.map((f) => ({ "@type": "Person", name: f.name, jobTitle: "Co-Founder" })),
+  },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- Who we are -->
+  <section class="page-hero about-hero" aria-labelledby="about-page-title">
+    <div class="about-hero-bg">
+      <Photo image={images.markets} alt="" sizes="100vw" priority />
+    </div>
+    <div class="container about-hero-inner">
+      <div class="about-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">About Us</span>
+        <h1 id="about-page-title">Who We <em>Are</em></h1>
+        <p class="about-hero-lead">
+          {site.legalName} is an international trade company headquartered in India<span class="lead-more"
+            >, built to move goods, opportunities and partnerships across borders</span
+          >. We export from India to buyers worldwide, import quality goods into India, and manage each trade<span
+            class="lead-more"> from first enquiry to final delivery</span
+          >.
+        </p>
+        <div class="about-hero-actions">
+          <a href="/#enquiry" class="btn">Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="#founders" class="btn btn-outline">Meet Our Founders</a>
+        </div>
+      </div>
+
+      <ul class="about-ribbon" aria-label="What Milas Global does">
+        <li class="about-ribbon-brand">
+          <Image src={emblem} alt="Milas Global Import & Export LLP emblem" widths={[64, 128]} sizes="42px" />
+          <p>From India to the World. <span>Beyond Boundaries.</span></p>
+        </li>
+        {
+          ribbon.map(({ icon: Icon, title, text }) => (
+            <li>
+              <span class="about-ribbon-icon">
+                <Icon />
+              </span>
+              <div>
+                <strong>{title}</strong>
+                <span>{text}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- The two-way trade lane -->
+  <section class="section bridge" aria-labelledby="bridge-title">
+    <div class="container bridge-grid">
+      <div class="bridge-copy">
+        <span class="eyebrow" data-reveal>What We Do</span>
+        <h2 id="bridge-title" class="h2" data-reveal>Bridging Indian enterprise and <em>global markets.</em></h2>
+        <p class="lead" data-reveal>
+          We work at both ends of the trade lane: bringing goods into India, and taking the best of India to the world.
+        </p>
+        <p data-reveal>
+          Beyond buying and selling as a principal, we act as a trusted intermediary: an import-export and commission agent
+          that connects Indian and overseas counterparties and manages the transaction from first enquiry to final
+          delivery.
+        </p>
+        <ul class="bridge-support" aria-label="Included in every transaction we manage">
+          {
+            support.map((s, i) => (
+              <li data-reveal style={delay(i * 0.06)}>
+                <CheckCircle />
+                {s}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="bridge-lanes">
+        {
+          lanes.map((l, i) => (
+            <article class="lane" data-reveal style={delay(0.1 + i * 0.1)}>
+              <Photo image={l.image} alt="" sizes="(max-width: 640px) 130vw, (max-width: 960px) 70vw, 52vw" widths={[640, 960, 1280, 1600]} />
+              <span class="lane-tag">{l.tag}</span>
+              <div class="lane-body">
+                <h3>{l.title}</h3>
+                <p>{l.text}</p>
+              </div>
+            </article>
+          ))
+        }
+        <span class="lane-link" aria-hidden="true">
+          <Swap />
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seven business objectives -->
+  <section class="section objectives on-dark" aria-labelledby="objectives-title">
+    <div class="container objectives-grid">
+      <div class="objectives-head">
+        <span class="eyebrow" data-reveal>Our Business Objectives</span>
+        <h2 id="objectives-title" class="h2" data-reveal>The foundations our LLP is <em>built on.</em></h2>
+        <a href="/services" class="link-arrow objectives-link" data-reveal>See our four services <ArrowRight /></a>
+      </div>
+      {
+        objectives.map(({ icon: Icon, title, text }, i) => (
+          <article class="objective" data-reveal style={delay(i * 0.06)}>
+            <span class="objective-icon">
+              <Icon />
+            </span>
+            <span class="objective-num" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Founders -->
+  <section id="founders" class="section founders" aria-labelledby="founders-title">
+    <div class="container founders-grid">
+      <div class="founders-head">
+        <span class="eyebrow" data-reveal>Meet Our Founders</span>
+        <h2 id="founders-title" class="h2" data-reveal>The people driving <em>Milas Global</em> forward.</h2>
+        <p class="lead" data-reveal>Three co-founders lead {site.legalName}.</p>
+      </div>
+      <ul class="founder-list">
+        {
+          founders.map((f, i) => (
+            <li class="founder" data-reveal style={delay(i * 0.1)}>
+              <Image src={f.photo} alt={`Portrait of ${f.name}`} widths={[360, 480, 600]} sizes="(max-width: 640px) 46vw, (max-width: 1100px) 32vw, 26vw" format="avif" quality={80} />
+              <div class="founder-body">
+                <h3>{f.name}</h3>
+                <span>Co-Founder</span>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Values, and the way in -->
+  <section class="section values on-dark" aria-labelledby="values-title">
+    <div class="values-bg">
+      <Photo image={images.harvest} alt="" sizes="100vw" />
+    </div>
+    <div class="container">
+      <div class="values-head">
+        <span class="eyebrow" data-reveal>Our Values</span>
+        <h2 id="values-title" class="h2" data-reveal>What every partner <em>can count on.</em></h2>
+      </div>
+      <ul class="values-grid">
+        {
+          values.map(({ icon: Icon, title, text }, i) => (
+            <li class="value" data-reveal style={delay(i * 0.08)}>
+              <span class="value-icon">
+                <Icon />
+              </span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="values-cta" data-reveal>
+        <div>
+          <h3>Let&rsquo;s build a trade partnership.</h3>
+          <p>Enter any product. Our team will review your requirement and get back to you.</p>
+        </div>
+        <div class="values-cta-actions">
+          <a href="/#enquiry" class="btn">Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact" class="btn btn-outline">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <JsonLd graph={graph} />
+</BaseLayout>

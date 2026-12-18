@@ -1,0 +1,65 @@
+---
+import { categories } from "@/lib/categories";
+import { delay } from "@/lib/style";
+import Photo from "../Photo.astro";
+import { ArrowRight } from "../Icons";
+
+// The shared list (src/lib/categories.ts); import categories carry a "We import" label.
+---
+
+<section id="capabilities" class="section capabilities" aria-labelledby="cap-title">
+  <div class="container">
+    <div class="section-head split">
+      <div>
+        <span class="eyebrow" data-reveal>Product Sourcing Capabilities</span>
+        <h2 id="cap-title" class="h2" data-reveal>One Partner. <em>Diverse Product Possibilities.</em></h2>
+      </div>
+      <p class="lead" data-reveal>
+        Every buyer&rsquo;s requirement is different. Below are examples of what international buyers explore with us. They
+        are a starting point, not a limit. If it&rsquo;s made or grown anywhere in the world, ask us.
+      </p>
+    </div>
+
+    <div class="cap-grid">
+      <!-- The category cards slide sideways (dots below, auto-advance); the custom request card stays put. -->
+      <div class="cap-track" data-autoplay="always" aria-label="Product categories">
+        {
+          categories.map((c, i) => (
+            <article class="cap-card" data-reveal="scale" style={delay((i % 4) * 0.07)}>
+              <Photo
+                image={c.image}
+                widths={[480, 640, 960, 1280]}
+                sizes="(max-width: 640px) 82vw, (max-width: 960px) 46vw, 22vw"
+              />
+              <div class="cap-body">
+                {c.imported && <span class="cap-tag">We import</span>}
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+                <a href="#enquiry" class="link-arrow" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
+                  Enquire <ArrowRight />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <article class="cap-card cap-custom" data-reveal="scale" id="request-product">
+        <span class="tag">Custom Request</span>
+        <div>
+          <h3>Can&rsquo;t Find What You&rsquo;re Looking For? Tell Us What You Need.</h3>
+          <p>
+            Share any product name or requirement, along with specification and quantity. We&rsquo;ll explore sourcing
+            options in India and worldwide for you.
+          </p>
+          <a href="#enquiry" class="btn" data-enquire="">
+            Request a Product
+            <ArrowRight className="arrow" />
+          </a>
+        </div>
+      </article>
+
+      <a href="/categories" class="link-arrow cap-all">View all product categories <ArrowRight /></a>
+    </div>
+  </div>
+</section>

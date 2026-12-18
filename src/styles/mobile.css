@@ -1,0 +1,752 @@
+/* Phones (and the hero on tablets). Loaded last, so these rules win over the stacked defaults.
+   The aim: short pages. Text sits over the hero photo, rows of photos swipe sideways, and text cards become
+   tiles, two to a row. Desktop is untouched. */
+
+/* The second, map-only copy of the hero photo is for phones. */
+.hero-map {
+  display: none;
+}
+
+/* ---------- Hero: exactly the first screen, the words over the photo ---------- */
+
+/* The hero fills the first screen, so the next section starts only after a scroll. The words keep their own
+   even spacing as one block at the foot of the screen; any spare height on tall phones opens above the label,
+   where the map glows under the menu bar. The photo is cropped to its right side and set so India sits
+   behind the headline and the ship behind the buttons. */
+@media (max-width: 1100px) {
+  .hero {
+    justify-content: flex-start;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .hero-art {
+    position: absolute;
+    inset: 8% 0 -1%;
+    order: 0;
+    height: auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 8%);
+  }
+
+  /* Darker behind the words, lighter over the ship, deep again at the foot. */
+  .hero-art::after {
+    display: block;
+    background: linear-gradient(
+      180deg,
+      rgba(7, 31, 23, 0.75) 0%,
+      rgba(7, 31, 23, 0.5) 28%,
+      rgba(7, 31, 23, 0.3) 48%,
+      rgba(7, 31, 23, 0.45) 60%,
+      rgba(7, 31, 23, 0.9) 80%
+    );
+  }
+
+  .hero-art img {
+    object-position: 84% 50%;
+  }
+
+  .hero-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-top: calc(var(--header-h) + clamp(1.5rem, 4svh, 2.75rem));
+    padding-bottom: calc(clamp(2.25rem, 5svh, 3rem) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero-inner {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .hero-kicker {
+    margin: 0 0 1rem;
+  }
+
+  .hero-title {
+    margin: 0;
+  }
+
+  .hero-copy {
+    margin: 1.15rem 0 0;
+  }
+
+  .hero-actions {
+    margin: 1.75rem 0 0;
+  }
+
+  .hero-features {
+    margin: 1.5rem 0 0;
+  }
+
+  .hero-title,
+  .hero-copy,
+  .hero-features {
+    text-shadow: 0 2px 16px rgba(7, 31, 23, 0.85);
+  }
+}
+
+/* Tablets: the block sits in the middle of the screen. */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .hero-inner {
+    justify-content: center;
+  }
+}
+
+/* Stacked enquiry blocks (homepage and Contact page): heading and intro, then the form, then the steps and
+   contact details. The text column is unwrapped so the form can sit between its parts. */
+@media (max-width: 960px) {
+  .enquiry-copy,
+  .contact-copy {
+    display: contents;
+  }
+
+  .enquiry-grid {
+    row-gap: 1.25rem;
+  }
+
+  .enquiry-grid .eyebrow,
+  .enquiry-grid .breadcrumbs {
+    justify-self: start;
+  }
+
+  .enquiry-grid > .form-card {
+    order: 1;
+    margin-block: 0.5rem 1.25rem;
+  }
+
+  .enquiry-grid .contact-sub,
+  .enquiry-grid .contact-cards,
+  .enquiry-grid .next-steps,
+  .enquiry-grid .contact-lines {
+    order: 2;
+  }
+}
+
+/* Stacked sections: the words first, the photo at the foot of the section. */
+@media (max-width: 960px) {
+  .about-media,
+  .partner-media {
+    order: 1;
+    margin-top: 2.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section: 3.5rem;
+  }
+
+  /* ---------- Hero on phones: the route map across the top, the words on the left, the ship on the
+     right behind the buttons, and the three promises in a glass card at the foot. The same photo is
+     drawn twice (one download): small for the map, large for the ship. ---------- */
+
+  .hero-art {
+    inset: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* The ship: drawn large, its bow about 62% across and its hull ending at 71% of the screen height. */
+  .hero .hero-art-inner img {
+    inset: auto;
+    top: calc(71% - 99.5vw);
+    left: -62vw;
+    width: 224vw;
+    height: auto;
+    max-width: none;
+    aspect-ratio: 2560 / 1441;
+    object-fit: fill;
+    -webkit-mask-image: linear-gradient(180deg, transparent 38%, #000 52%, #000 84%, transparent 98%);
+    mask-image: linear-gradient(180deg, transparent 38%, #000 52%, #000 84%, transparent 98%);
+  }
+
+  /* The map: drawn smaller and cropped to the dotted world and its routes into India. */
+  .hero-map {
+    display: block;
+    position: absolute;
+    inset: 0;
+    animation: hero-settle 2.6s var(--ease) both;
+  }
+
+  .hero .hero-map img {
+    position: absolute;
+    inset: auto;
+    top: calc(10.5% - 4vw);
+    left: -34vw;
+    width: 142vw;
+    height: auto;
+    max-width: none;
+    aspect-ratio: 2560 / 1441;
+    object-fit: fill;
+    -webkit-mask-image: radial-gradient(46% 27% at 62% 23%, #000 52%, transparent 100%);
+    mask-image: radial-gradient(46% 27% at 62% 23%, #000 52%, transparent 100%);
+  }
+
+  /* Deeper on the left for the words, clear over the ship, deep again under the card. */
+  .hero-art::after {
+    background:
+      linear-gradient(90deg, rgba(7, 31, 23, 0.55) 0%, rgba(7, 31, 23, 0.25) 55%, transparent 78%),
+      linear-gradient(180deg, rgba(7, 31, 23, 0.3) 0%, transparent 30%, transparent 70%, rgba(7, 31, 23, 0.55) 86%, rgba(7, 31, 23, 0.85) 100%);
+  }
+
+  .hero-content {
+    padding-top: var(--header-h);
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Spare height: a larger share above the label (where the map is), a smaller one above the card. */
+  .hero-inner {
+    justify-content: flex-start;
+  }
+
+  .hero-inner::before,
+  .hero-inner::after {
+    content: "";
+  }
+
+  .hero-inner::before {
+    flex: 1.7 1 1.5rem;
+  }
+
+  .hero-inner::after {
+    order: 1;
+    flex: 1 1 1.25rem;
+  }
+
+  .hero-kicker {
+    margin: 0 0 1rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.35rem, 11vw, 3.2rem);
+  }
+
+  .hero-copy {
+    max-width: 18.5rem;
+    margin: 1rem 0 0;
+    font-size: clamp(0.9rem, 3.6vw, 0.98rem);
+    line-height: 1.5;
+  }
+
+  /* The two buttons stacked, half the width, beside the ship. */
+  .hero-actions {
+    flex-direction: column;
+    gap: 0.7rem;
+    width: min(100%, 13.75rem);
+    margin: 1.4rem 0 0;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    min-height: 3.05rem;
+    padding: 0 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  /* The three promises in a glass card, three columns. */
+  .hero-features {
+    order: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 1.05rem 0.35rem;
+    border: 1px solid rgba(250, 250, 247, 0.22);
+    border-radius: 1.35rem;
+    background: rgba(7, 31, 23, 0.4);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(250, 250, 247, 0.08);
+    text-shadow: none;
+  }
+
+  .hero-features li,
+  .hero-features li:first-child {
+    grid-template-columns: none;
+    align-content: start;
+    gap: 0.55rem;
+    padding: 0.1rem 0.75rem;
+    font-size: 0.84rem;
+  }
+
+  .hero-features li + li {
+    border-top: 0;
+    border-left: 1px solid rgba(250, 250, 247, 0.2);
+  }
+
+  .hero-features svg {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .hero-features strong {
+    display: block;
+  }
+
+  .hero-features .sub {
+    display: block;
+    margin: 0.3rem 0 0;
+    font-size: 0.88em;
+  }
+
+  /* ---------- Shared: tighter headings and gaps ---------- */
+
+  .section-head {
+    gap: 0.9rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .h2 {
+    font-size: clamp(1.75rem, 8vw, 2.2rem);
+  }
+
+  .lead {
+    font-size: 1rem;
+  }
+
+  /* Shorter photos: landscape on a phone instead of tall portrait frames. */
+  .about-media .frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .partner-media .frame {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Markets: the route map is left out on phones; the swipe row of photos already covers the section. */
+  #markets .routes {
+    display: none;
+  }
+
+  /* The quote as a small tag at the photo's lower corner, so the photo stays in view. */
+  .about-media {
+    padding-bottom: 1.75rem;
+  }
+
+  .about-quote {
+    left: 0.75rem;
+    right: auto;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: auto;
+    max-width: 68%;
+    padding: 0.7rem 0.95rem;
+    border-radius: 0.85rem;
+  }
+
+  .about-quote svg:first-child {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0;
+  }
+
+  .about-quote p {
+    font-size: 0.84rem;
+    line-height: 1.3;
+  }
+
+  .about-quote p::after,
+  .about-quote .about-quote-globe {
+    display: none;
+  }
+
+  /* ---------- Rows that swipe sideways ---------- */
+
+  .cap-track,
+  .strengths,
+  .pillars,
+  .bridge-lanes,
+  .founder-list {
+    display: flex;
+    gap: 0.85rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.25rem var(--gutter) 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .cap-track::-webkit-scrollbar,
+  .strengths::-webkit-scrollbar,
+  .pillars::-webkit-scrollbar,
+  .bridge-lanes::-webkit-scrollbar,
+  .founder-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cap-track > *,
+  .strengths > *,
+  .pillars > *,
+  .bridge-lanes > *,
+  .founder-list > * {
+    flex: 0 0 80%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  /* Cards waiting off to the side are shown at once, not left to the scroll-in animation. */
+  .cap-track > [data-reveal],
+  .strengths > [data-reveal],
+  .pillars > [data-reveal],
+  .bridge-lanes > [data-reveal],
+  .founder-list > [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* Products */
+  .cap-track > .cap-card,
+  .cap-grid > .cap-custom {
+    height: auto;
+    min-height: 21rem;
+  }
+
+  .cap-body {
+    padding: 1.25rem;
+  }
+
+  .cap-custom {
+    padding: 1.5rem 1.25rem;
+  }
+
+  /* Homepage About: the three pillars as swipe cards. */
+  .pillars {
+    margin-top: 0.75rem;
+    border-top: 0;
+  }
+
+  .pillars > .pillar {
+    flex-basis: 78%;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .pillar h3 {
+    font-size: 1.05rem;
+  }
+
+  .pillar p {
+    font-size: 0.92rem;
+  }
+
+  /* Markets */
+  .strengths > .strength {
+    flex-basis: 72%;
+    min-height: 13rem;
+  }
+
+  /* About page: the two trade lanes */
+  .bridge-lanes > .lane,
+  .bridge-lanes > .lane:nth-of-type(2) {
+    min-height: 21rem;
+    margin: 0;
+  }
+
+  .lane-link {
+    display: none;
+  }
+
+  .lane::before {
+    background: linear-gradient(180deg, rgba(7, 31, 23, 0) 20%, rgba(7, 31, 23, 0.7) 45%, rgba(7, 31, 23, 0.96) 70%);
+  }
+
+  /* About page hero: the two buttons on one row, as on the homepage. */
+  .about-hero-actions {
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+  }
+
+  .about-hero-actions .btn {
+    flex: 1 1 0;
+    width: auto;
+    min-height: 3.1rem;
+    padding: 0 0.8rem;
+    font-size: 0.86rem;
+  }
+
+  .about-hero-actions .btn .arrow {
+    display: none;
+  }
+
+  /* A shorter About introduction: the side clauses drop out on phones. */
+  .about-hero-lead .lead-more {
+    display: none;
+  }
+
+  /* About page: all three founders side by side in one row, no swiping. */
+  .founder-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    max-width: none;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .founder-list > .founder {
+    aspect-ratio: 2 / 3;
+    height: auto;
+    translate: none;
+    border-radius: var(--radius);
+  }
+
+  .founder-body {
+    gap: 0.2rem;
+    padding: 0.6rem 0.55rem;
+  }
+
+  .founder h3 {
+    font-size: clamp(0.78rem, 3.5vw, 0.92rem);
+    line-height: 1.15;
+  }
+
+  .founder-body span {
+    font-size: clamp(0.5rem, 2.3vw, 0.58rem);
+    letter-spacing: 0.12em;
+  }
+
+  .founder-body span::before {
+    display: none;
+  }
+
+  /* ---------- Text cards as tiles, two to a row ---------- */
+
+  .why-grid,
+  .steps,
+  .about-rail,
+  .objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Why Milas */
+  .why-item {
+    padding: 1.1rem 0.95rem 1.2rem;
+  }
+
+  .why-item .icon-badge {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0.7rem 0 0.75rem;
+  }
+
+  .why-item .icon-badge svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .why-item h3 {
+    font-size: 1rem;
+    line-height: 1.25;
+    margin-bottom: 0.4rem;
+  }
+
+  .why-item p {
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  /* Process: numbered tiles in reading order. */
+  .steps {
+    gap: 0.75rem;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0;
+  }
+
+  .step-marker {
+    flex-direction: row;
+    height: auto;
+  }
+
+  .step-marker::after,
+  .step:nth-child(3) .step-marker::after {
+    display: none;
+  }
+
+  .step-card {
+    flex: 1;
+    padding: 0.95rem 0.9rem 1rem;
+  }
+
+  .step-card h3 {
+    font-size: 0.98rem;
+    line-height: 1.25;
+  }
+
+  .step-card p {
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  /* Homepage About: the four highlights */
+  .about-rail {
+    gap: 0.6rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .about-rail li,
+  .about-rail li:first-child,
+  .about-rail li:last-child {
+    gap: 0.5rem;
+    padding: 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  .about-rail svg {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .about-rail span {
+    font-size: 0.95rem;
+  }
+
+  /* About page: the seven objectives */
+  .objectives-grid {
+    gap: 0.6rem;
+  }
+
+  .objectives-head {
+    padding: 0 0 0.75rem;
+  }
+
+  .objective,
+  .objective:nth-child(5),
+  .objective:nth-child(even) {
+    gap: 0.5rem;
+    padding: 0.95rem 0.85rem 1rem;
+    border: 1px solid rgba(159, 216, 185, 0.18);
+    border-radius: 14px;
+  }
+
+  .objective:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .objective-num {
+    font-size: 1.6rem;
+  }
+
+  .objective-icon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .objective h3 {
+    font-size: 0.98rem;
+  }
+
+  .objective p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  /* About page: the hero ribbon as tiles */
+  .about-ribbon {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-ribbon li,
+  .about-ribbon li + li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.85rem 0.75rem;
+    border-top: 1px solid rgba(159, 216, 185, 0.16);
+    border-left: 0;
+  }
+
+  .about-ribbon li + li + li {
+    border-left: 1px solid rgba(159, 216, 185, 0.16);
+  }
+
+  .about-ribbon .about-ribbon-brand {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    border-top: 0;
+  }
+
+  .about-ribbon-icon {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .about-ribbon strong {
+    font-size: 0.82rem;
+    line-height: 1.25;
+  }
+
+  .about-ribbon li > div span {
+    font-size: 0.74rem;
+  }
+
+  /* About page: values as short rows, icon beside the words */
+  .value,
+  .value + .value {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    align-items: start;
+    column-gap: 1rem;
+    row-gap: 0.25rem;
+    margin-top: 0;
+    padding: 1.1rem 0;
+    text-align: left;
+  }
+
+  .value-icon {
+    grid-row: span 2;
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .value h3 {
+    font-size: 1.2rem;
+  }
+
+  .value p {
+    font-size: 0.92rem;
+  }
+
+  .values-head {
+    margin-bottom: 1rem;
+  }
+
+  /* ---------- Footer: links side by side ---------- */
+
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+
+  .footer-brand,
+  .footer-top > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer .logo-mark {
+    height: 4.2rem;
+  }
+}

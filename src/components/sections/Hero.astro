@@ -1,0 +1,65 @@
+---
+import { images } from "@/lib/images";
+import Photo from "../Photo.astro";
+import { ArrowRight, Boxes, Handshake, Ship } from "../Icons";
+
+// Concrete, checkable facts from docs/BRAND.md, not adjectives.
+const features = [
+  { icon: Boxes, top: "Any product", bottom: "No fixed catalogue" },
+  { icon: Handshake, top: "One point of contact", bottom: "Suppliers managed for you" },
+  { icon: Ship, top: "Samples to shipment", bottom: "Quality checks & export papers" },
+];
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-art">
+    <div class="hero-art-inner">
+      <Photo image={images.hero} sizes="(max-width: 640px) 300vw, (max-width: 1100px) 145vw, 100vw" priority widths={[640, 960, 1280, 1600, 1920, 2560]} />
+    </div>
+    <!-- Phones only: the route map, cropped from the same photo (same sizes, so the same file is reused). -->
+    <div class="hero-map" aria-hidden="true">
+      <Photo image={images.hero} alt="" sizes="(max-width: 640px) 300vw, (max-width: 1100px) 145vw, 100vw" widths={[640, 960, 1280, 1600, 1920, 2560]} />
+    </div>
+  </div>
+
+  <div class="container container-wide hero-content">
+    <div class="hero-inner">
+      <p class="hero-kicker">
+        <span>Global Sourcing Partner<span class="kicker-more"> &middot; Headquartered in India</span></span>
+      </p>
+      <!-- Catchy, still searchable: "source ... worldwide" in the H1, "global sourcing partner" in the label above. -->
+      <h1 id="hero-title" class="hero-title">
+        <span class="line"><span>You Name It.</span></span>{" "}
+        <span class="line"><span class="key">We Source It Worldwide.</span></span>
+      </h1>
+      <!-- Kept short on purpose; the full answer-first passage (rulebook 36b) opens the About section. -->
+      <p class="hero-copy">
+        Share the product, specification and quantity. We find the right suppliers worldwide and handle samples,
+        quality checks and shipping.
+      </p>
+      <div class="hero-actions">
+        <a href="/#enquiry" class="btn" data-pulse="load">
+          Start an Enquiry
+          <ArrowRight className="arrow" />
+        </a>
+        <a href="/#capabilities" class="btn btn-outline">
+          See What We Source
+          <ArrowRight className="arrow" />
+        </a>
+      </div>
+      <ul class="hero-features">
+        {
+          features.map(({ icon: Icon, top, bottom }) => (
+            <li>
+              <Icon />
+              <span>
+                <strong>{top}</strong>
+                <span class="sub">{bottom}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,459 @@
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem 0;
+  }
+
+  .step:nth-child(3) .step-marker::after {
+    background: linear-gradient(90deg, rgba(159, 216, 185, 0.6), transparent);
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 1100px) {
+  /* Stacked hero: text first, artwork below it */
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  .hero-inner {
+    max-width: 46rem;
+  }
+
+  .hero-title {
+    white-space: normal;
+  }
+
+  .hero-content {
+    padding-top: calc(var(--header-h) + 2.75rem);
+    padding-bottom: 1rem;
+  }
+
+  .hero-art {
+    order: 2;
+    position: relative;
+    inset: auto;
+    height: clamp(300px, 68vw, 560px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 24%);
+  }
+
+  .hero-art::after {
+    display: none;
+  }
+
+  /* Stacked: show the ship and route map, not the empty green side. */
+  .hero-art img {
+    object-position: 82% 100%;
+  }
+}
+
+/* Full-screen menu takes over before the desktop nav runs out of room (the script in Header.astro
+   closes it above this width). */
+@media (max-width: 1024px) {
+  .menu-toggle {
+    display: grid;
+  }
+
+  .main-nav {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: calc(var(--header-h) + 2rem) var(--gutter) 3rem;
+    background: var(--forest-ink);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s var(--ease),
+      visibility 0s linear 0.35s;
+  }
+
+  .main-nav[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.35s var(--ease);
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 0;
+    margin-inline: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .main-nav ul li {
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .main-nav a.nav-link {
+    display: flex;
+    min-height: 0;
+    padding: 1.1rem 0;
+    border-radius: 0;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    color: var(--pearl);
+  }
+
+  .main-nav a.nav-link:hover {
+    background: none;
+    color: var(--mint);
+  }
+
+  .main-nav a.nav-link[aria-current] {
+    background: none;
+    color: var(--mint);
+  }
+
+  .main-nav .btn {
+    min-height: 3.5rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 960px) {
+  :root {
+    --header-h: 64px;
+  }
+
+  .logo-mark,
+  .site-header[data-scrolled="true"] .logo-mark {
+    height: 2.7rem;
+  }
+
+  .site-header[data-scrolled="true"] {
+    --header-h: 64px;
+  }
+
+  .quick-card,
+  .about-grid,
+  .markets-grid,
+  .partner-grid,
+  .enquiry-grid,
+  .section-head.split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .enquiry-copy {
+    position: static;
+  }
+
+  .about-media {
+    max-width: 34rem;
+  }
+
+  .about-media::before {
+    top: -0.9rem;
+    left: -0.9rem;
+  }
+
+  .about-media {
+    margin-top: 0.9rem;
+  }
+
+  .partner-media {
+    margin-top: 0.9rem;
+  }
+
+  .partner-media::before {
+    top: -0.9rem;
+    right: -0.9rem;
+  }
+
+  .about-quote {
+    right: 1rem;
+  }
+
+  .cap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .routes {
+    max-width: 36rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .form--quick .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form--quick .form-grid > .field:nth-child(n) {
+    grid-column: span 1;
+  }
+
+  .form--quick .form-grid > .field:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+
+  .form--quick .form-actions {
+    grid-column: 1 / -1;
+    padding-top: 0.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .logo-name {
+    font-size: 1.12rem;
+  }
+
+  .logo-sub {
+    font-size: 0.44rem;
+    letter-spacing: 0.24em;
+  }
+
+  .parallax {
+    animation: none !important;
+  }
+
+  .hero-title {
+    font-size: clamp(2.35rem, 10.5vw, 3.1rem);
+  }
+
+  .hero-kicker {
+    gap: 0.85rem;
+    margin-bottom: 1.15rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+  }
+
+  .hero-kicker::after {
+    width: 2.5rem;
+  }
+
+  .hero-copy {
+    margin-top: 1.15rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-top: 1.9rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    min-height: 3.5rem;
+    font-size: 1rem;
+  }
+
+  .hero-features li {
+    gap: 0.6rem;
+    padding: 0.1rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .hero-features svg {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .quick {
+    padding-block: 2.5rem;
+  }
+
+  .quick-card {
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius);
+  }
+
+  .form-grid,
+  .form--quick .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form--quick .form-actions {
+    grid-column: auto;
+  }
+
+  .about-media {
+    padding-bottom: 2.5rem;
+  }
+
+  .about-quote {
+    right: 0.75rem;
+    left: 1.75rem;
+    width: auto;
+    padding: 1.4rem 1.5rem;
+  }
+
+  .about-quote p {
+    font-size: 1.08rem;
+  }
+
+  .cap-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(18rem, auto);
+  }
+
+  .cap-card.wide,
+  .cap-custom {
+    grid-column: auto;
+  }
+
+  .cap-custom {
+    grid-row: span 1;
+    min-height: 22rem;
+    height: auto;
+  }
+
+  .why-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    gap: 1.25rem;
+    padding: 0 0 2.25rem;
+  }
+
+  .step-marker {
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    height: 100%;
+  }
+
+  .step-marker::after,
+  .step:nth-child(3) .step-marker::after {
+    width: 1px;
+    height: auto;
+    flex: 1;
+    margin: 0.75rem 0 -1.5rem;
+    background: linear-gradient(180deg, rgba(159, 216, 185, 0.55), rgba(159, 216, 185, 0.1));
+  }
+
+  .step:last-child .step-marker::after {
+    display: none;
+  }
+
+  /* Phones: a taller photo leaves room for the caption, and commitments stack. */
+  .partner-media .frame {
+    aspect-ratio: 4 / 5;
+  }
+
+  .partner-who {
+    left: calc(4px + 1.1rem);
+    right: calc(4px + 1.1rem);
+    bottom: calc(4px + 1.1rem);
+  }
+
+  .buyer-types li {
+    font-size: 0.94rem;
+  }
+
+  .commitments {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Stacked steps: the card sits beside its dot, so no notch above it. */
+  .step-card::before {
+    display: none;
+  }
+
+  .process-cta .btn {
+    width: 100%;
+  }
+
+  .strengths {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .routes-caption {
+    display: none;
+  }
+
+  /* SVG scales down on phones, so set larger labels in SVG units */
+  .route-node text {
+    font-size: 21px;
+  }
+
+  .route-node.origin text {
+    font-size: 24px;
+  }
+
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .form-card {
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius);
+  }
+}
+
+/* Hover-only effects stay off on touch screens */
+@media (hover: none) {
+  .cap-card:hover img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .js [data-reveal],
+  .js [data-reveal-img] img {
+    opacity: 1;
+    transform: none;
+  }
+
+  .parallax,
+  .hero-art,
+  .hero-art-inner {
+    animation: none !important;
+  }
+
+  .route-path {
+    stroke-dashoffset: 0;
+  }
+
+  .route-node .label,
+  .route-node.origin {
+    opacity: 1;
+  }
+}

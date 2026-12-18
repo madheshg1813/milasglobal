@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Thank-you pages (/thank-you, /thank-you-ads): one screen. The message on
+   the left over the port photo, "what happens next" on a glass card at right.
+   ========================================================================== */
+
+.ty {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + clamp(2rem, 6vh, 4rem)) 0 clamp(2rem, 5vh, 3.5rem);
+  overflow: hidden;
+  background: var(--forest-ink);
+}
+
+.ty-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.ty-bg img {
+  object-fit: cover;
+}
+
+.ty::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(7, 31, 23, 0.96) 0%, rgba(7, 31, 23, 0.86) 45%, rgba(7, 31, 23, 0.6) 100%),
+    linear-gradient(0deg, rgba(7, 31, 23, 0.9) 0%, rgba(7, 31, 23, 0) 45%);
+}
+
+.ty-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  width: 100%;
+}
+
+.ty-main {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+}
+
+.ty-check {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid rgba(159, 216, 185, 0.45);
+  border-radius: 50%;
+  background: rgba(159, 216, 185, 0.12);
+  color: var(--yes);
+  animation: ty-pop 0.7s var(--ease) both;
+}
+
+.ty-check svg {
+  width: 2rem;
+  height: 2rem;
+  stroke-width: 2;
+}
+
+@keyframes ty-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ty h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.012em;
+  color: var(--pearl);
+}
+
+.ty h1 em {
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.ty-lead {
+  max-width: 36rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.65;
+  color: rgba(250, 250, 247, 0.84);
+}
+
+.ty-lead strong {
+  color: var(--pearl);
+}
+
+.ty-ref {
+  padding: 0.4rem 0.85rem;
+  border: 1px dashed rgba(159, 216, 185, 0.45);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--mint);
+}
+
+.ty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 0.75rem;
+}
+
+.ty-actions .link-arrow {
+  color: var(--mint);
+}
+
+/* What happens next */
+.ty-side {
+  display: grid;
+  gap: 1.4rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid rgba(159, 216, 185, 0.22);
+  border-radius: calc(var(--radius) + 6px);
+  background: rgba(7, 31, 23, 0.6);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.ty-side h2 {
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  color: var(--pearl);
+}
+
+.ty-steps {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.ty-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.ty-step-num {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid rgba(159, 216, 185, 0.4);
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--mint);
+}
+
+.ty-steps strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--pearl);
+}
+
+.ty-steps p {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.7);
+}
+
+.ty-reach {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.ty-reach p {
+  font-size: 0.9rem;
+  color: rgba(250, 250, 247, 0.74);
+}
+
+.ty-reach > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ty-reach-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+  padding: 0 1.1rem;
+  border: 1px solid rgba(250, 250, 247, 0.25);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--pearl);
+  transition:
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.ty-reach-link:hover,
+.ty-reach-link:focus-visible {
+  border-color: var(--mint);
+  background: rgba(159, 216, 185, 0.12);
+}
+
+.ty-reach-link svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ty-check {
+    animation: none;
+  }
+}
+
+/* Laptops: tighter, so the page stays one screen. */
+@media (min-width: 1100px) and (min-height: 640px) {
+  .ty {
+    min-height: 100vh;
+  }
+
+  .ty h1 {
+    font-size: clamp(2.5rem, min(4.6vw, 8vh), 4.6rem);
+  }
+
+  .ty-side {
+    gap: clamp(0.9rem, 2.2vh, 1.4rem);
+    padding: clamp(1.25rem, 3vh, 2.25rem);
+  }
+
+  .ty-steps {
+    gap: clamp(0.7rem, 1.8vh, 1.1rem);
+  }
+}
+
+/* Tablets and phones: the message, then the steps below. */
+@media (max-width: 960px) {
+  .ty {
+    align-items: flex-start;
+  }
+
+  .ty-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .ty {
+    padding-top: calc(var(--header-h) + 2rem);
+  }
+
+  .ty-check {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+
+  .ty h1 {
+    font-size: 2.35rem;
+  }
+
+  .ty-actions .btn {
+    width: 100%;
+  }
+
+  .ty-reach-link {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

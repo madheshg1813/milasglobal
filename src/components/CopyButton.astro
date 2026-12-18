@@ -1,0 +1,19 @@
+---
+/**
+ * The one copy button for a value a visitor may paste (email, phone): rulebook 131.
+ * Shows a tick for 1.5 s after copying. Never on form fields or secrets.
+ * The click handling lives in src/scripts/site.ts (one listener for every copy button).
+ */
+import { Check, Copy } from "./Icons";
+
+interface Props {
+  value: string;
+  label: string;
+}
+const { value, label } = Astro.props;
+---
+
+<button type="button" class="copy-btn" data-copy={value} data-label={label} aria-label={`Copy ${label}`}>
+  <span class="copy-icon"><Copy /></span>
+  <span class="copied-icon"><Check /></span>
+</button>

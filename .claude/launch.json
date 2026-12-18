@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "milas-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 4321 },
+    { "name": "milas-prod", "runtimeExecutable": "node", "runtimeArgs": ["./server.mjs"], "port": 4321 }
+  ]
+}

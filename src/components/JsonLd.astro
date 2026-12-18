@@ -1,0 +1,12 @@
+---
+/**
+ * The one way to emit JSON-LD, inside an empty block <div> so it is never a
+ * page's first node (rulebook 98). "<" is escaped so the data cannot close the tag.
+ */
+interface Props {
+  graph: Record<string, unknown>[];
+}
+const json = JSON.stringify({ "@context": "https://schema.org", "@graph": Astro.props.graph }).replace(/</g, "\u003c");
+---
+
+<div class="jsonld"><script type="application/ld+json" set:html={json} /></div>

@@ -1,0 +1,139 @@
+---
+/**
+ * Services: the four services from src/lib/services.ts (the header's Services menu links to each one here).
+ * Facts only from docs/BRAND.md. The enquiry form sits at the foot of the page, so each service's "Enquire" link
+ * prefills it without leaving the page.
+ */
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import { ArrowRight, Boxes, CheckCircle, Handshake, Ship, Truck } from "@/components/Icons";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { absoluteUrl, breadcrumbNode, ids, pages, webPageNode } from "@/lib/seo";
+import { services } from "@/lib/services";
+import { site } from "@/lib/site";
+import { delay } from "@/lib/style";
+
+const page = pages.services;
+const trail = [pages.home, page];
+const url = absoluteUrl(page.path);
+const icons = { Truck, Ship, Handshake, Boxes };
+
+/** One Service node per service shown, all provided by the one Organization. */
+const graph = [
+  webPageNode(page, {
+    "@type": "CollectionPage",
+    breadcrumb: breadcrumbNode(trail),
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Services",
+      numberOfItems: services.length,
+      itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, item: { "@id": `${url}#${s.slug}` } })),
+    },
+  }),
+  ...services.map((s) => ({
+    "@type": "Service",
+    "@id": `${url}#${s.slug}`,
+    name: s.title.charAt(0).toUpperCase() + s.title.slice(1),
+    description: s.text,
+    provider: { "@id": ids.organization },
+    url: `${url}#${s.slug}`,
+  })),
+];
+---
+
+<BaseLayout page={page}>
+  <!-- The four services, in one screen -->
+  <section class="page-hero svc-hero" aria-labelledby="svc-page-title">
+    <div class="svc-hero-bg">
+      <Photo image={images.shipping} alt="" sizes="100vw" priority />
+    </div>
+    <div class="container svc-hero-inner">
+      <div class="svc-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Our Services</span>
+        <h1 id="svc-page-title">Trade support, <em>end to end.</em></h1>
+        <p class="svc-hero-lead">
+          {site.legalName} imports goods into India, exports from India to buyers worldwide, acts as a trade agent
+          between Indian and overseas partners<span class="lead-more">&#32;and supports each shipment with warehousing,
+          logistics, customs coordination and documentation</span
+          >.
+        </p>
+      </div>
+
+      <ul class="svc-overview">
+        {
+          services.map((s, i) => {
+            const Icon = icons[s.icon];
+            return (
+              <li>
+                <a href={`#${s.slug}`}>
+                  <span class="svc-overview-icon">
+                    <Icon />
+                  </span>
+                  <span class="svc-overview-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <strong>{s.label}</strong>
+                  <span class="svc-overview-text">{s.short}</span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    services.map((s, i) => {
+      const Icon = icons[s.icon];
+      return (
+        <section id={s.slug} class:list={["section svc", i % 2 ? "svc-alt" : ""]} aria-labelledby={`${s.slug}-title`}>
+          <div class="container svc-grid">
+            <div class="svc-media frame" data-reveal-img>
+              <Photo image={s.image} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 46vw" />
+            </div>
+            <div class="svc-copy">
+              <span class="eyebrow" data-reveal>
+                Service {String(i + 1).padStart(2, "0")}
+              </span>
+              <h2 id={`${s.slug}-title`} class="h2 svc-title" data-reveal>
+                <span class="svc-icon">
+                  <Icon />
+                </span>
+                {s.title}
+              </h2>
+              <p class="lead" data-reveal>
+                {s.text}
+              </p>
+              <ul class="svc-points">
+                {s.points.map((p, j) => (
+                  <li data-reveal style={delay(j * 0.05)}>
+                    <CheckCircle />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <div class="svc-actions" data-reveal>
+                <a href="#enquiry" class="btn" data-enquire={s.label}>
+                  Enquire about {s.label} <ArrowRight className="arrow" />
+                </a>
+                {s.more && (
+                  <a href={s.more.href} class="link-arrow">
+                    {s.more.label} <ArrowRight />
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <EnquirySection />
+  <JsonLd graph={graph} />
+</BaseLayout>

@@ -1,0 +1,132 @@
+---
+import { nav } from "@/lib/site";
+import { ArrowRight, ChevronDown, Send } from "./Icons";
+import Logo from "./Logo.astro";
+
+interface Props {
+  /** Over the homepage hero the bar starts see-through. */
+  overHero?: boolean;
+}
+const { overHero = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, "");
+// On the contact and categories pages the form is right there, so the button stays on the page.
+const enquiryHref = ["/contact", "/categories", "/services"].includes(path) ? "#enquiry" : "/#enquiry";
+---
+
+<header class="site-header" data-scrolled="false" data-open="false" data-over-hero={String(overHero)}>
+  <div class="container container-wide header-inner">
+    <Logo />
+
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+      <span></span>
+    </button>
+
+    <nav id="main-nav" class="main-nav" aria-label="Main" data-open="false">
+      <ul>
+        {
+          nav.map((item) => (
+            <li class:list={[item.children && "has-sub"]}>
+              <a class="nav-link" href={item.href} data-section={item.id} aria-current={item.href === path ? "page" : undefined}>
+                {item.label}
+                {item.children && <ChevronDown className="nav-chevron" />}
+              </a>
+              {item.children && (
+                <div class="sub-menu">
+                  <ul aria-label={`${item.label} menu`}>
+                    {item.children.map((c) => (
+                      <li>
+                        <a href={c.href}>
+                          <strong>{c.label}</strong>
+                          <span>{c.text}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <a class="sub-all" href={item.href}>
+                    All {item.label.toLowerCase()} <ArrowRight />
+                  </a>
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn" href={enquiryHref}>
+        <Send className="send" />
+        Start an Enquiry
+        <ArrowRight className="arrow" />
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header")!;
+  const nav = document.querySelector<HTMLElement>("#main-nav")!;
+  const toggle = header.querySelector<HTMLButtonElement>(".menu-toggle")!;
+  let open = false;
+  let scrolled = false;
+
+  const paint = () => {
+    header.dataset.scrolled = String(scrolled || open);
+    header.dataset.open = String(open);
+    nav.dataset.open = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    // Lock page scroll behind the full-screen menu.
+    document.documentElement.style.overflow = open ? "hidden" : "";
+  };
+
+  // Solid header once the page scrolls. One passive listener, throttled to frames.
+  let frame = 0;
+  const onScroll = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const next = window.scrollY > 24;
+      if (next !== scrolled) {
+        scrolled = next;
+        paint();
+      }
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu: open and close, Escape, any link, or the screen widening past the menu breakpoint.
+  const setOpen = (v: boolean) => {
+    open = v;
+    paint();
+  };
+  toggle.addEventListener("click", () => setOpen(!open));
+  window.addEventListener("keydown", (e) => e.key === "Escape" && open && setOpen(false));
+  header.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => open && setOpen(false)));
+  window.matchMedia("(min-width: 1025px)").addEventListener("change", (e) => e.matches && setOpen(false));
+
+  // Highlight the menu item for the homepage section in view (one observer, no scroll work).
+  if (location.pathname === "/") {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>("a[data-section]")];
+    const ids = links.map((a) => a.dataset.section!);
+    const inView = new Set<string>();
+    let active = "top";
+    const mark = () => links.forEach((a) => (a.dataset.section === active ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) inView.add(e.target.id);
+          else inView.delete(e.target.id);
+        }
+        const current = ids.filter((id) => inView.has(id)).pop();
+        // Between menu sections keep the last highlight, except back up at the hero.
+        active = current ?? (window.scrollY < window.innerHeight * 0.5 ? "top" : active);
+        mark();
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    mark();
+  }
+</script>

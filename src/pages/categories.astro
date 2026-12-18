@@ -1,0 +1,175 @@
+---
+/**
+ * Product categories: every category on one page, from the shared list in src/lib/categories.ts.
+ * Facts only from docs/BRAND.md: sources from India and worldwide, sells and supplies directly, and imports the
+ * three industrial categories into India. The enquiry form sits at the foot of the page, so each "Enquire" link
+ * prefills it without leaving the page.
+ */
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import { ArrowRight, CheckCircle } from "@/components/Icons";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories, importedCategories, sourcedCategories } from "@/lib/categories";
+import { images } from "@/lib/images";
+import { absoluteUrl, breadcrumbNode, pages, webPageNode } from "@/lib/seo";
+import { site } from "@/lib/site";
+import { delay } from "@/lib/style";
+
+const page = pages.categories;
+const trail = [pages.home, page];
+const url = absoluteUrl(page.path);
+
+/** The page's main entity: the list of categories it shows, each pointing at its card. */
+const graph = [
+  webPageNode(page, {
+    "@type": "CollectionPage",
+    breadcrumb: breadcrumbNode(trail),
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Product categories",
+      numberOfItems: categories.length,
+      itemListElement: categories.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: c.title,
+        url: `${url}#${c.slug}`,
+      })),
+    },
+  }),
+];
+---
+
+<BaseLayout page={page}>
+  <!-- What we source, in one screen -->
+  <section class="page-hero cat-hero" aria-labelledby="cat-page-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.supply} alt="" sizes="100vw" priority />
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Product Categories</span>
+        <h1 id="cat-page-title">What we source, <em>supply and import.</em></h1>
+        <p class="cat-hero-lead">
+          {site.legalName} sources products for buyers from India and from suppliers worldwide, and also sells and
+          supplies products directly.<span class="lead-more">&#32;These are the categories we work in, including the industrial materials we import into India. They are a
+            starting point, not a limit.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="#enquiry" class="btn" data-enquire="">Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="#imports" class="btn btn-outline">See What We Import</a>
+        </div>
+      </div>
+
+      <nav class="cat-jump" aria-label="Jump to a category">
+        <span class="cat-jump-label">Jump to a category</span>
+        <ul>
+          {
+            categories.map((c) => (
+              <li>
+                <a href={`#${c.slug}`}>{c.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Sourced to the buyer's requirement -->
+  <section id="sourcing" class="section cat-sourced" aria-labelledby="sourced-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Sourced Worldwide</span>
+          <h2 id="sourced-title" class="h2" data-reveal>Sourced to <em>your requirement.</em></h2>
+        </div>
+        <p class="lead" data-reveal>
+          Share the product, specification and quantity. We find suitable suppliers in India and worldwide, and come
+          back with options and pricing.
+        </p>
+      </div>
+
+      <div class="cat-grid">
+        {
+          sourcedCategories.map((c, i) => (
+            <article id={c.slug} class="cap-card cat-card" data-reveal="scale" style={delay((i % 5) * 0.06)}>
+              <Photo
+                image={c.image}
+                widths={[480, 640, 960]}
+                sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 20vw"
+              />
+              <div class="cap-body">
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+                <a href="#enquiry" class="link-arrow" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
+                  Enquire <ArrowRight />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+
+        <article class="cap-card cap-custom cat-custom" data-reveal="scale" id="request-product">
+          <span class="tag">Custom Request</span>
+          <div>
+            <h3>Not on the list? Ask us anyway.</h3>
+            <p>Tell us the product, specification and quantity, and we&rsquo;ll explore options for you.</p>
+            <a href="#enquiry" class="btn" data-enquire="">
+              Request a Product
+              <ArrowRight className="arrow" />
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Imported into India -->
+  <section id="imports" class="section cat-imports" aria-labelledby="imports-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>We Import</span>
+          <h2 id="imports-title" class="h2" data-reveal>Industrial materials, <em>imported into India.</em></h2>
+        </div>
+        <p class="lead" data-reveal>
+          We import these materials into India and supply them to distributors and buyers across the country.
+        </p>
+      </div>
+
+      <div class="import-grid">
+        {
+          importedCategories.map((c, i) => (
+            <article id={c.slug} class="import-card" data-reveal style={delay(i * 0.08)}>
+              <div class="import-media">
+                <Photo image={c.image} widths={[480, 640, 960]} sizes="(max-width: 960px) 92vw, 30vw" />
+                <span class="cap-tag">We import</span>
+              </div>
+              <div class="import-body">
+                <h3>{c.title}</h3>
+                <ul class="import-items">
+                  {(c.items ?? []).map((item) => (
+                    <li>
+                      <CheckCircle />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <a href="#enquiry" class="link-arrow" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
+                  Enquire <ArrowRight />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <EnquirySection />
+  <JsonLd graph={graph} />
+</BaseLayout>

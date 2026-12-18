@@ -1,0 +1,17 @@
+---
+import { site } from "@/lib/site";
+import { EnquiryForm } from "../EnquiryForm";
+---
+
+<section class="quick" aria-labelledby="quick-title">
+  <div class="container">
+    <div class="quick-card" data-reveal>
+      <div class="quick-intro">
+        <span class="eyebrow">Quick Buyer Enquiry</span>
+        <h2 id="quick-title">What would you like to source?</h2>
+        <p>Enter any product. Our team will review your requirement and get back to you.</p>
+      </div>
+      <EnquiryForm client:visible variant="quick" idPrefix="quick" contactEmail={site.contact.email} />
+    </div>
+  </div>
+</section>

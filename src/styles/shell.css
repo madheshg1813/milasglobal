@@ -1,0 +1,459 @@
+/* ---------- Logo ---------- */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--pearl);
+}
+
+.logo-mark {
+  height: 3.1rem;
+  width: auto;
+  flex: none;
+  filter: drop-shadow(0 4px 10px rgba(7, 31, 23, 0.35));
+  transition: height 0.4s var(--ease);
+}
+
+.site-header[data-scrolled="true"] .logo-mark {
+  height: 2.7rem;
+}
+
+.site-footer .logo-mark {
+  height: 5.5rem;
+}
+
+.logo-text {
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.logo-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.015em;
+}
+
+.logo-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.34rem;
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(250, 250, 247, 0.86);
+}
+
+.logo-sub::before,
+.logo-sub::after {
+  content: "";
+  width: 0.9rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  background: #0c3526;
+  border-bottom: 1px solid rgba(250, 250, 247, 0.06);
+  transition:
+    height 0.4s var(--ease),
+    background-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+/* Over the homepage hero the bar is see-through, so the artwork is not hidden. */
+.site-header[data-over-hero="true"]:not([data-scrolled="true"]) {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, rgba(7, 33, 24, 0.55), rgba(7, 33, 24, 0));
+  border-bottom-color: transparent;
+}
+
+.site-header[data-scrolled="true"] {
+  --header-h: 64px;
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.65);
+}
+
+.site-header[data-open="true"] {
+  background: var(--forest-ink);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.2vw, 2.25rem);
+}
+
+.main-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* The links sit together in one glass pill, centred between the logo and the button. */
+.main-nav ul {
+  display: flex;
+  gap: 0.2rem;
+  margin-inline: auto;
+  padding: 0.3rem;
+  border: 1px solid rgba(250, 250, 247, 0.12);
+  border-radius: 999px;
+  background: rgba(250, 250, 247, 0.06);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.main-nav a.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(250, 250, 247, 0.86);
+  transition:
+    color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.main-nav a.nav-link:hover {
+  color: var(--pearl);
+  background: rgba(250, 250, 247, 0.08);
+}
+
+/* The page or section you are on. */
+.main-nav a.nav-link[aria-current] {
+  color: var(--forest-ink);
+  background: var(--mint);
+}
+
+.main-nav .btn {
+  min-height: 2.9rem;
+  padding: 0 1.35rem;
+  font-size: 0.9rem;
+}
+
+.logo,
+.main-nav .btn {
+  flex: none;
+}
+
+@media (max-width: 1280px) {
+  .main-nav a.nav-link {
+    padding: 0 0.95rem;
+  }
+
+  .main-nav .btn .send {
+    display: none;
+  }
+}
+
+.btn .send {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.menu-toggle {
+  display: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  margin-left: auto;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 250, 247, 0.3);
+  background: transparent;
+  color: var(--pearl);
+  cursor: pointer;
+  place-items: center;
+}
+
+.menu-toggle span {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: currentColor;
+  transition: background-color 0.2s;
+}
+
+.menu-toggle span::before,
+.menu-toggle span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.35s var(--ease);
+}
+
+.menu-toggle span::before {
+  transform: translateY(-6px);
+}
+
+.menu-toggle span::after {
+  transform: translateY(6px);
+}
+
+.menu-toggle[aria-expanded="true"] span {
+  background: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] span::before {
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span::after {
+  transform: rotate(-45deg);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  /* 56.29vw = the artwork's 2560 x 1441 shape: the whole picture shows. */
+  min-height: clamp(680px, 56.29vw, 1200px);
+  overflow: hidden;
+  color: var(--pearl);
+  background:
+    radial-gradient(70% 80% at 28% 100%, rgba(30, 110, 76, 0.5), transparent 70%),
+    linear-gradient(100deg, #0b3122 0%, #0e3a2a 42%, #11452f 100%);
+}
+
+/* Full-bleed background: ship, port and trade routes. Its own left side is
+   deep green, so the text sits on it; the foot stays anchored for the wave. */
+.hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-art-inner {
+  position: absolute;
+  inset: 0;
+  animation: hero-settle 2.6s var(--ease) both;
+}
+
+.hero-art img {
+  object-fit: cover;
+  object-position: 62% 40%;
+}
+
+/* Keeps the copy legible wherever the crop lands. */
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 45% at 18% 88%, rgba(9, 44, 31, 0.6), transparent 75%),
+    linear-gradient(90deg, rgba(9, 44, 31, 0.6) 0%, rgba(9, 44, 31, 0.35) 30%, rgba(9, 44, 31, 0.1) 46%, transparent 58%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  width: 100%;
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 6vh, 4.5rem));
+  padding-bottom: clamp(5.5rem, 12vh, 8rem);
+}
+
+.hero-inner {
+  max-width: 60rem;
+}
+
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.6rem;
+  font-size: clamp(0.78rem, 0.95vw, 0.98rem);
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(250, 250, 247, 0.78);
+  animation: fade-up 0.8s var(--ease) 0.05s both;
+}
+
+.hero-kicker::after {
+  content: "";
+  width: 6.5rem;
+  height: 1px;
+  background: rgba(250, 250, 247, 0.4);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 4.45vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1.08;
+  white-space: nowrap;
+  letter-spacing: -0.012em;
+}
+
+.hero-title .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.08em;
+}
+
+.hero-title .line > span {
+  display: inline-block;
+  animation: line-reveal 0.95s var(--ease) both;
+}
+
+.hero-title .line:nth-child(1) > span {
+  animation-delay: 0.1s;
+}
+
+.hero-title .line:nth-child(2) > span {
+  animation-delay: 0.18s;
+}
+
+.hero-title .key {
+  font-weight: 700;
+  background: linear-gradient(180deg, #e2f6ea 0%, #b5e4c9 48%, #86cfa8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-copy {
+  margin-top: 1.6rem;
+  max-width: 36rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.32rem);
+  line-height: 1.55;
+  color: rgba(250, 250, 247, 0.84);
+  animation: fade-up 0.8s var(--ease) 0.3s both;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2.6rem;
+  animation: fade-up 0.8s var(--ease) 0.4s both;
+}
+
+.hero-actions .btn {
+  min-height: 3.9rem;
+  padding: 0 2rem;
+  font-size: 1.1rem;
+}
+
+.btn-outline {
+  --btn-bg: transparent;
+  --btn-fg: var(--pearl);
+  border: 1.5px solid rgba(250, 250, 247, 0.78);
+  box-shadow: none;
+}
+
+.btn-outline::before {
+  background: var(--pearl);
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  color: var(--forest);
+  box-shadow: none;
+}
+
+/* Hero: the second button is solid white from the start; hover tints it a soft mint. */
+.hero-actions .btn-outline,
+.cat-hero-actions .btn-outline,
+.ty-actions .btn-outline {
+  --btn-bg: var(--pearl);
+  --btn-fg: var(--forest);
+  border-color: var(--pearl);
+}
+
+.hero-actions .btn-outline::before,
+.cat-hero-actions .btn-outline::before,
+.ty-actions .btn-outline::before {
+  background: #dcefe3;
+}
+
+.hero-features {
+  display: flex;
+  margin-top: clamp(2.5rem, 5vh, 3.5rem);
+  animation: fade-up 0.8s var(--ease) 0.5s both;
+}
+
+.hero-features li {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  padding: 0.2rem clamp(1.25rem, 2.6vw, 2.25rem);
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.15vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--pearl);
+}
+
+.hero-features li:first-child {
+  padding-left: 0;
+}
+
+.hero-features li + li {
+  border-left: 1px solid rgba(250, 250, 247, 0.25);
+}
+
+.hero-features svg {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--mint);
+  stroke-width: 1.25;
+}
+
+/* ---------- Quick enquiry (last section, just above the footer) ---------- */
+
+.quick {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.quick-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow: var(--shadow-float);
+}
+
+.quick-intro h2 {
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  color: var(--forest);
+  margin-top: 0.9rem;
+}
+
+.quick-intro p {
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+}

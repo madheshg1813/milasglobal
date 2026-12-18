@@ -1,0 +1,23 @@
+---
+/**
+ * Visible breadcrumb trail. Pass the same `trail` to `breadcrumbNode()` so the
+ * markup and what the reader sees come from one list (rulebook 50). The last
+ * crumb is the current page.
+ */
+import type { PageRecord } from "@/lib/seo";
+
+interface Props {
+  trail: PageRecord[];
+}
+const { trail } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    {
+      trail.map((p, i) =>
+        i === trail.length - 1 ? <li aria-current="page">{p.crumb}</li> : <li><a href={p.path}>{p.crumb}</a></li>,
+      )
+    }
+  </ol>
+</nav>

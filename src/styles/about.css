@@ -1,0 +1,831 @@
+/* About page. Open layouts with hairline rules rather than rows of boxed cards. Desktop screens get the
+   one-screen-per-section sizing near the end, phones stack. */
+
+/* ---------- Hero: the tea gardens full-bleed, the words on the shaded left ---------- */
+
+.about-hero {
+  display: flex;
+  min-height: 88vh;
+  padding: calc(var(--header-h) + clamp(3rem, 8vh, 5rem)) 0 clamp(1.5rem, 4vh, 2.5rem);
+  background: var(--forest-ink);
+}
+
+.about-hero::before {
+  display: none;
+}
+
+.about-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.about-hero-bg img {
+  object-fit: cover;
+  object-position: 60% 50%;
+  animation: about-drift 24s var(--ease) both;
+}
+
+/* Deep green from the left, where the words sit, clearing towards the hills on the right. */
+.about-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(7, 31, 23, 0.96) 0%, rgba(7, 31, 23, 0.86) 34%, rgba(7, 31, 23, 0.35) 68%, rgba(7, 31, 23, 0.15) 100%),
+    linear-gradient(0deg, rgba(7, 31, 23, 0.92) 0%, rgba(7, 31, 23, 0) 38%);
+}
+
+@keyframes about-drift {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.about-hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(2.5rem, 7vh, 5rem);
+  width: 100%;
+}
+
+.about-hero-copy {
+  display: grid;
+  justify-items: start;
+  gap: 1.2rem;
+  max-width: 40rem;
+}
+
+.about-hero-copy .breadcrumbs ol {
+  margin-bottom: 0.25rem;
+}
+
+.about-hero h1 {
+  margin-top: 0;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1;
+}
+
+.about-hero-lead {
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.65;
+  color: rgba(250, 250, 247, 0.84);
+}
+
+.about-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* The ribbon: the emblem and slogan, then the three things the company does. */
+.about-ribbon {
+  display: grid;
+  grid-template-columns: 1.15fr repeat(3, minmax(0, 1fr));
+  border: 1px solid rgba(159, 216, 185, 0.22);
+  border-radius: calc(var(--radius) + 4px);
+  background: rgba(7, 31, 23, 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.about-ribbon li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: clamp(1rem, 2.4vh, 1.4rem) clamp(1rem, 1.8vw, 1.6rem);
+}
+
+.about-ribbon li + li {
+  border-left: 1px solid rgba(159, 216, 185, 0.16);
+}
+
+.about-ribbon-brand img {
+  width: 2.6rem;
+  height: auto;
+  flex: none;
+}
+
+.about-ribbon-brand p {
+  display: grid;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--pearl);
+}
+
+.about-ribbon-brand p span {
+  color: var(--mint);
+}
+
+.about-ribbon-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgba(159, 216, 185, 0.4);
+  border-radius: 999px;
+  color: var(--mint);
+}
+
+.about-ribbon-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.about-ribbon li > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.about-ribbon strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--pearl);
+}
+
+.about-ribbon li > div span {
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: rgba(250, 250, 247, 0.68);
+}
+
+/* ---------- The two-way trade lane ---------- */
+
+.bridge {
+  background: var(--pearl);
+}
+
+.bridge-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.bridge-copy {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.bridge-copy > p:not(.lead) {
+  color: var(--muted);
+}
+
+/* Ticked items on a hairline grid, no boxes. */
+.bridge-support {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  margin-top: 0.4rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.bridge-support li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.bridge-support svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  color: var(--emerald);
+}
+
+.bridge-lanes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.lane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(22rem, 58vh, 32rem);
+  padding: 1.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: calc(var(--radius) + 4px);
+  color: var(--pearl);
+  box-shadow: var(--shadow-float);
+}
+
+/* The second lane sits lower, so the pair reads as a crossing rather than two tiles. */
+.lane:nth-of-type(2) {
+  margin-top: 3rem;
+  margin-bottom: -3rem;
+}
+
+.lane > img {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.lane:hover > img {
+  transform: scale(1.05);
+}
+
+.lane::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(7, 31, 23, 0) 35%, rgba(7, 31, 23, 0.55) 60%, rgba(7, 31, 23, 0.95) 100%);
+}
+
+.lane-tag {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(7, 31, 23, 0.72);
+  border: 1px solid rgba(159, 216, 185, 0.45);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mint);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.lane-body {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.lane h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  font-weight: 600;
+  color: var(--pearl);
+}
+
+.lane p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(250, 250, 247, 0.82);
+}
+
+/* Two arrows, one each way, joining the lanes. */
+.lane-link {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 999px;
+  background: var(--forest);
+  border: 4px solid var(--pearl);
+  color: var(--mint);
+  transform: translate(-50%, -50%);
+  box-shadow: var(--shadow-float);
+}
+
+.lane-link svg {
+  width: 1.45rem;
+  height: 1.45rem;
+  stroke-width: 1.8;
+}
+
+/* ---------- Business objectives: open columns divided by hairlines ---------- */
+
+.objectives {
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(50% 70% at 100% 0%, rgba(23, 107, 72, 0.5), transparent 70%),
+    var(--forest);
+}
+
+.objectives::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--dots-light);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(45% 60% at 100% 100%, #000, transparent);
+  mask-image: radial-gradient(45% 60% at 100% 100%, #000, transparent);
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.objectives-head {
+  display: grid;
+  align-content: center;
+  gap: 1.1rem;
+  padding: 0 2rem 2rem 0;
+}
+
+.objectives .objectives-head .h2 {
+  font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+}
+
+.objective {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "num icon"
+    "title title"
+    "text text";
+  align-content: start;
+  gap: 0.85rem 0.75rem;
+  padding: 1.75rem 1.6rem 2rem;
+  border-top: 1px solid rgba(159, 216, 185, 0.18);
+  border-left: 1px solid rgba(159, 216, 185, 0.18);
+  transition: background 0.5s var(--ease);
+}
+
+/* The first card of the second row starts at the edge, with no rule before it. */
+.objective:nth-child(5) {
+  border-left: 0;
+  padding-left: 0;
+}
+
+/* A mint line draws along the top rule on hover. */
+.objective::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--mint);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+
+.objective:hover {
+  background: linear-gradient(180deg, rgba(159, 216, 185, 0.07), transparent 70%);
+}
+
+.objective:hover::before {
+  transform: scaleX(1);
+}
+
+.objective-num {
+  grid-area: num;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 2.6vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--mint);
+}
+
+.objective-icon {
+  grid-area: icon;
+  justify-self: end;
+  color: rgba(159, 216, 185, 0.7);
+}
+
+.objective-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.objective h3 {
+  grid-area: title;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--pearl);
+}
+
+.objective p {
+  grid-area: text;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(250, 250, 247, 0.7);
+}
+
+/* ---------- Founders: portraits with the name set on the photo ---------- */
+
+.founders {
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ivory);
+}
+
+.founders::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--dots-dark);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(40% 60% at 0% 100%, #000, transparent);
+  mask-image: radial-gradient(40% 60% at 0% 100%, #000, transparent);
+}
+
+.founders-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.2fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.founders-head {
+  display: grid;
+  gap: 1.1rem;
+}
+
+/* Kept to a modest width so the portraits stay small beside the heading. */
+.founder-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  width: 100%;
+  max-width: 44rem;
+  justify-self: center;
+}
+
+.founder {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--forest);
+  box-shadow: var(--shadow-float);
+}
+
+/* The middle portrait sits a little lower, as a group photo would. */
+.founder:nth-child(2) {
+  translate: 0 2rem;
+}
+
+.founder img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transition: transform 1.2s var(--ease);
+}
+
+.founder:hover img {
+  transform: scale(1.05);
+}
+
+.founder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(7, 31, 23, 0) 50%, rgba(7, 31, 23, 0.7) 75%, rgba(7, 31, 23, 0.95) 100%);
+}
+
+.founder-body {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 0.3rem;
+  padding: 1.25rem 1.35rem;
+}
+
+/* One line per name on the desktop cards. */
+@media (min-width: 641px) {
+  .founder h3 {
+    white-space: nowrap;
+  }
+}
+
+.founder h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+  font-weight: 600;
+  color: var(--pearl);
+}
+
+.founder-body span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.founder-body span::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ---------- Values, and the way in ---------- */
+
+.values {
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--forest-ink);
+}
+
+.values-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.values-bg img {
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.values::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(7, 31, 23, 0.7), rgba(7, 31, 23, 0.92));
+}
+
+.values-head {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin-bottom: clamp(1.75rem, 5vh, 3.5rem);
+  text-align: center;
+}
+
+.values-head .eyebrow::after {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* Three open columns divided by hairlines. */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.value {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.85rem;
+  padding: 0.5rem clamp(1.25rem, 3vw, 2.5rem);
+  text-align: center;
+}
+
+.value + .value {
+  border-left: 1px solid rgba(159, 216, 185, 0.2);
+}
+
+.value-icon {
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  border: 1px solid rgba(159, 216, 185, 0.45);
+  border-radius: 999px;
+  color: var(--mint);
+  background: radial-gradient(circle at 30% 25%, rgba(159, 216, 185, 0.2), rgba(11, 49, 34, 0.9) 70%);
+  transition: transform 0.5s var(--ease);
+}
+
+.value:hover .value-icon {
+  transform: translateY(-4px);
+}
+
+.value-icon svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.value h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1.8vw, 1.6rem);
+  font-weight: 600;
+  color: var(--pearl);
+}
+
+.value p {
+  max-width: 20rem;
+  font-size: 0.96rem;
+  color: rgba(250, 250, 247, 0.74);
+}
+
+/* The way in: a band under a hairline, not another box. */
+.values-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+  padding-top: clamp(1.5rem, 4vh, 2.5rem);
+  border-top: 1px solid rgba(159, 216, 185, 0.22);
+}
+
+.values-cta h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 500;
+  color: var(--pearl);
+}
+
+.values-cta p {
+  margin-top: 0.3rem;
+  color: rgba(250, 250, 247, 0.74);
+}
+
+.values-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+/* ---------- One screen per section on desktop ---------- */
+
+@media (min-width: 1100px) and (min-height: 640px) {
+  .about-hero {
+    min-height: 100vh;
+    padding-top: calc(var(--header-h) + clamp(1.5rem, 6vh, 4rem));
+  }
+
+  .about-hero h1 {
+    font-size: clamp(3rem, min(7vw, 11vh), 6rem);
+  }
+
+  .lane {
+    min-height: min(calc(100vh - 72px - var(--section) * 2 - 3rem), 30rem);
+  }
+
+  .objective {
+    padding-top: clamp(1rem, 2.6vh, 1.75rem);
+    padding-bottom: clamp(1rem, 2.6vh, 2rem);
+    gap: clamp(0.5rem, 1.3vh, 0.85rem) 0.75rem;
+  }
+
+  .founder {
+    aspect-ratio: auto;
+    height: min(calc(100vh - 72px - var(--section) * 2 - 2.5rem), 22rem);
+  }
+}
+
+/* ---------- Tablets and phones ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-bg img {
+    animation: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .objectives-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .objectives-head {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+
+  .objective:nth-child(5) {
+    border-left: 1px solid rgba(159, 216, 185, 0.18);
+    padding-left: 1.6rem;
+  }
+
+  .objective:nth-child(even) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .about-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-ribbon li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .about-ribbon li:nth-child(n + 3) {
+    border-top: 1px solid rgba(159, 216, 185, 0.16);
+  }
+
+  .founders-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .bridge-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-hero::after {
+    background:
+      linear-gradient(90deg, rgba(7, 31, 23, 0.94) 0%, rgba(7, 31, 23, 0.7) 100%),
+      linear-gradient(0deg, rgba(7, 31, 23, 0.92) 0%, rgba(7, 31, 23, 0) 38%);
+  }
+}
+
+@media (max-width: 640px) {
+  .bridge-lanes,
+  .objectives-grid,
+  .values-grid,
+  .bridge-support,
+  .about-ribbon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-ribbon li + li {
+    border-left: 0;
+    border-top: 1px solid rgba(159, 216, 185, 0.16);
+  }
+
+  .lane {
+    min-height: 20rem;
+  }
+
+  .lane:nth-of-type(2) {
+    margin: 0;
+  }
+
+  .lane-link {
+    top: 20rem;
+    transform: translate(-50%, calc(-50% + 0.625rem)) rotate(90deg);
+  }
+
+  .objective,
+  .objective:nth-child(5),
+  .objective:nth-child(even) {
+    border-left: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .founder-list {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 22rem;
+  }
+
+  .founder:nth-child(2) {
+    translate: none;
+  }
+
+  .value + .value {
+    border-left: 0;
+    border-top: 1px solid rgba(159, 216, 185, 0.2);
+    padding-top: 1.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .values-cta-actions,
+  .values-cta-actions .btn,
+  .about-hero-actions,
+  .about-hero-actions .btn {
+    width: 100%;
+  }
+}
+
+/* The link from the business objectives to the Services page. */
+.objectives-link {
+  margin-top: 1rem;
+  color: var(--mint);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

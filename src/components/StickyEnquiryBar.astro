@@ -1,0 +1,61 @@
+---
+/**
+ * Scroll-in enquiry bar for phones and tablets, where the header's
+ * "Start an Enquiry" button is folded into the menu (rulebook 35, adapted:
+ * on desktop the header already keeps the button in view). Fixed position, so
+ * it never moves the layout. It stays available (no close button) and only
+ * steps aside over the hero, the enquiry form and the footer.
+ */
+import { phones, digits } from "@/lib/site";
+import { ArrowRight, Phone } from "./Icons";
+
+// The first named line from docs/BRAND.md.
+const call = phones[0];
+---
+
+<aside class="sticky-enquiry" data-shown="false" aria-label="Quick enquiry" aria-hidden="true" inert>
+  <p>Looking for a product? Tell us what you need.</p>
+  <div class="sticky-enquiry-actions">
+    <a href="/#enquiry" class="btn">
+      Start an Enquiry
+      <ArrowRight className="arrow" />
+    </a>
+    <a href={`tel:${digits(call.number)}`} class="btn btn-outline" aria-label={`Call now: ${call.name}, ${call.number}`}>
+      <Phone className="call-icon" />
+      Call Now
+    </a>
+  </div>
+</aside>
+
+<script>
+  /** Blocks the bar must never sit over: the hero (first screen), the enquiry form and the footer. */
+  const AVOID = ["#top", "#enquiry", ".site-footer"];
+
+  const bar = document.querySelector<HTMLElement>(".sticky-enquiry");
+  if (bar) {
+    const button = bar.querySelector<HTMLElement>(".btn")!;
+    let pulsed = false;
+
+    const render = (blocked: boolean) => {
+      const shown = !blocked;
+      bar.dataset.shown = String(shown);
+      bar.setAttribute("aria-hidden", String(!shown));
+      bar.inert = !shown;
+      // The button pulses twice the first time the bar slides in (a moment of intent), never again.
+      if (shown && !pulsed) {
+        pulsed = true;
+        button.dataset.pulse = "";
+      }
+    };
+
+    const inView = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) inView.add(e.target);
+        else inView.delete(e.target);
+      }
+      render(inView.size > 0);
+    });
+    AVOID.map((s) => document.querySelector(s)).forEach((el) => el && io.observe(el));
+  }
+</script>

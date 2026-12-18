@@ -1,0 +1,53 @@
+---
+import JsonLd from "@/components/JsonLd.astro";
+import StickyEnquiryBar from "@/components/StickyEnquiryBar.astro";
+import About from "@/components/sections/About.astro";
+import Capabilities from "@/components/sections/Capabilities.astro";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import Hero from "@/components/sections/Hero.astro";
+import Markets from "@/components/sections/Markets.astro";
+import Partnership from "@/components/sections/Partnership.astro";
+import Process from "@/components/sections/Process.astro";
+import WhyChoose from "@/components/sections/WhyChoose.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { absoluteUrl, ids, pages, webPageNode } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+const page = pages.home;
+const serviceId = `${absoluteUrl(page.path)}#service`;
+
+/**
+ * The page's main type (rulebook 36b, 95): the sourcing service the page sells.
+ * Only facts the page itself states; no price, rating or review (none is shown).
+ */
+const graph = [
+  webPageNode(page, { about: { "@id": serviceId }, mainEntity: { "@id": serviceId } }),
+  {
+    "@type": "Service",
+    "@id": serviceId,
+    name: "Global product sourcing, imports and exports",
+    serviceType: "Global sourcing and export services",
+    description: site.description,
+    provider: { "@id": ids.organization },
+    areaServed: "Worldwide",
+    audience: {
+      "@type": "BusinessAudience",
+      audienceType: "Importers, distributors, wholesalers, retail chains, private-label brands and procurement teams",
+    },
+    url: absoluteUrl(page.path),
+  },
+];
+---
+
+<BaseLayout page={page} overHero>
+  <Hero />
+  <About />
+  <Capabilities />
+  <WhyChoose />
+  <Process />
+  <Markets />
+  <Partnership />
+  <EnquirySection />
+  <StickyEnquiryBar />
+  <JsonLd graph={graph} />
+</BaseLayout>

@@ -1,0 +1,71 @@
+---
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { breadcrumbNode, formatDate, pages, webPageNode } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+const page = pages.privacy;
+const trail = [pages.home, page];
+const email = site.contact.email;
+---
+
+<BaseLayout page={page}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs trail={trail} />
+      <span class="eyebrow light">Legal</span>
+      <h1>Privacy Notice</h1>
+      <p class="page-meta">Last updated <time datetime={page.updated}>{formatDate(page.updated)}</time></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        This notice explains how {site.legalName} (&ldquo;Milas Global&rdquo;, &ldquo;we&rdquo;) handles the information
+        you send us through this website.
+      </p>
+
+      <h2>What we collect</h2>
+      <p>When you submit an enquiry we receive the details you enter:</p>
+      <ul>
+        <li>your name, company name, business email address and country;</li>
+        <li>the product you require, the estimated quantity and any additional requirements you describe.</li>
+      </ul>
+      <p>Our hosting provider may also process standard technical data such as your IP address to keep the site secure.</p>
+
+      <h2>How we use it</h2>
+      <p>
+        We use your enquiry details only to respond to your request, prepare quotations and discuss a possible business
+        relationship with you. We do not sell your information.
+      </p>
+
+      <h2>Sharing</h2>
+      <p>
+        To answer your enquiry we may share relevant product requirements (not your contact details unless needed) with
+        suppliers in India and other countries. We use service providers to host this website and deliver enquiry emails, who process data on
+        our behalf.
+      </p>
+
+      <h2>Retention and your rights</h2>
+      <p>
+        We keep enquiry records for as long as needed to handle your request and any resulting business. You can ask us to
+        access, correct or delete your information at any time{" "}
+        {
+          email ? (
+            <>
+              by emailing <a href={`mailto:${email}`}>{email}</a>
+            </>
+          ) : (
+            <>
+              by writing to us through the <a href="/#enquiry">enquiry form on our homepage</a>
+            </>
+          )
+        }.
+      </p>
+
+      <p><a href="/">Back to the homepage</a></p>
+    </div>
+  </section>
+  <JsonLd graph={[webPageNode(page, { breadcrumb: breadcrumbNode(trail) })]} />
+</BaseLayout>

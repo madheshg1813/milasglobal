@@ -1,0 +1,212 @@
+/* Contact page and the homepage link to About (the About page has about.css). Desktop screens get the one-screen-per-section sizing at the end, phones stack. */
+
+/* Homepage About: the way through to the full About page. */
+.about-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--emerald);
+  text-decoration: underline;
+  text-decoration-color: rgba(23, 107, 72, 0.35);
+  text-underline-offset: 0.25em;
+}
+
+.about-more svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.3s var(--ease);
+}
+
+.about-more:hover {
+  color: var(--forest);
+  text-decoration-color: currentColor;
+}
+
+.about-more:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Contact page ---------- */
+
+.contact-page {
+  padding: calc(var(--header-h) + clamp(2rem, 6vh, 4rem)) 0 clamp(3rem, 7vh, 5rem);
+}
+
+.contact-grid {
+  align-items: center;
+}
+
+.contact-copy {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+}
+
+.contact-copy .breadcrumbs ol {
+  margin-bottom: 0;
+}
+
+.contact-page h1 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  line-height: 1.05;
+  color: var(--pearl);
+}
+
+.contact-page h1 em {
+  font-style: normal;
+  color: var(--mint);
+}
+
+.contact-lead {
+  max-width: 34rem;
+  font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+  color: rgba(250, 250, 247, 0.78);
+}
+
+.contact-sub {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.contact-cards li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(159, 216, 185, 0.2);
+  border-radius: var(--radius);
+  background: rgba(250, 250, 247, 0.05);
+}
+
+.contact-cards li > div {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.contact-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 10px;
+  background: rgba(159, 216, 185, 0.14);
+  color: var(--mint);
+}
+
+.contact-icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.contact-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(159, 216, 185, 0.85);
+}
+
+.contact-cards a,
+.contact-cards address,
+.contact-cards p {
+  font-size: 0.93rem;
+  font-style: normal;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.9);
+  overflow-wrap: anywhere;
+}
+
+.contact-cards a:hover {
+  color: var(--mint);
+}
+
+.contact-cards .copyable {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.contact-cards a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+/* ---------- One screen per section on desktop ---------- */
+
+@media (min-width: 1100px) and (min-height: 640px) {
+  .contact-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: calc(var(--header-h) + clamp(1rem, 3vh, 2.5rem)) 0 clamp(1.25rem, 3vh, 2.5rem);
+  }
+
+  .contact-page .enquiry-grid {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4.5rem);
+  }
+
+  .contact-copy {
+    gap: clamp(0.6rem, 1.6vh, 1.1rem);
+  }
+
+  .contact-page h1 {
+    font-size: clamp(2.4rem, min(4.6vw, 7.5vh), 4.2rem);
+  }
+
+  .contact-lead {
+    font-size: clamp(0.98rem, 2.1vh, 1.12rem);
+  }
+
+  .contact-cards {
+    gap: clamp(0.5rem, 1.2vh, 0.75rem);
+  }
+
+  .contact-cards li {
+    padding: clamp(0.65rem, 1.6vh, 1rem) 1rem;
+  }
+
+  /* Homepage enquiry: email and phone lines run in a row under the steps. */
+  .enquiry .contact-lines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin-top: 0;
+    font-size: 0.92rem;
+  }
+}
+
+/* ---------- Tablets and phones ---------- */
+
+@media (max-width: 960px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

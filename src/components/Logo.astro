@@ -1,0 +1,12 @@
+---
+import { Image } from "astro:assets";
+import logo from "@/assets/logo-mie.png";
+---
+
+<a href="/" class="logo">
+  <Image src={logo} alt="" class="logo-mark" widths={[64, 128]} sizes="64px" loading="eager" />
+  <span class="logo-text">
+    <span class="logo-name">MILAS GLOBAL</span>{" "}
+    <span class="logo-sub">Import &amp; Export LLP</span>
+  </span>
+</a>
