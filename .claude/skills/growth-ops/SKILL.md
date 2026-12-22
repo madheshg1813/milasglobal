@@ -25,7 +25,7 @@ If a page and `docs/BRAND.md` disagree on a fact, BRAND wins. A new claim goes t
 | Per-page metadata (canonical, Open Graph, X card) | `<BaseLayout page={pages.x}>` in each `src/pages/*.astro` |
 | JSON-LD | `<JsonLd graph={...} />` (`JsonLd.astro`) only, never a bare `<script>`; Organization + WebSite once in `BaseLayout.astro` |
 | Sitemap, robots, share image | `src/pages/sitemap.xml.ts`, `robots.txt.ts`, `og-image.png.ts` (built from the registry) |
-| Visible "Page updated" line | `Footer.astro` (`page` prop), from the registry |
+| Visible "Page updated" line | Not shown, at the owner's request (22 December 2026). Only the privacy notice shows its date; `updated` still feeds the sitemap and JSON-LD |
 | Design tokens, base, buttons | `src/styles/globals.css`; other styles in `src/styles/*.css` (import order in `BaseLayout.astro`) |
 | Photography | `src/lib/images.ts`, rendered through `Photo.astro` |
 

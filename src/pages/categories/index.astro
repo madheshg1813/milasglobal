@@ -34,7 +34,7 @@ const graph = [
         "@type": "ListItem",
         position: i + 1,
         name: c.title,
-        url: `${url}#${c.slug}`,
+        url: c.page ? absoluteUrl(c.page) : `${url}#${c.slug}`,
       })),
     },
   }),
@@ -63,19 +63,6 @@ const graph = [
           <a href="#imports" class="btn btn-outline">See What We Import</a>
         </div>
       </div>
-
-      <nav class="cat-jump" aria-label="Jump to a category">
-        <span class="cat-jump-label">Jump to a category</span>
-        <ul>
-          {
-            categories.map((c) => (
-              <li>
-                <a href={`#${c.slug}`}>{c.title}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
     </div>
   </section>
 
@@ -105,9 +92,15 @@ const graph = [
               <div class="cap-body">
                 <h3>{c.title}</h3>
                 <p>{c.text}</p>
-                <a href="#enquiry" class="link-arrow" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
-                  Enquire <ArrowRight />
-                </a>
+                {c.page ? (
+                  <a href={c.page} class="link-arrow" aria-label={`View ${c.title}`}>
+                    View details <ArrowRight />
+                  </a>
+                ) : (
+                  <a href="#enquiry" class="link-arrow" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
+                    Enquire <ArrowRight />
+                  </a>
+                )}
               </div>
             </article>
           ))

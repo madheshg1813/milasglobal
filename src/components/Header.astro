@@ -10,7 +10,7 @@ interface Props {
 const { overHero = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, "");
 // On the contact and categories pages the form is right there, so the button stays on the page.
-const enquiryHref = ["/contact", "/categories", "/services"].includes(path) ? "#enquiry" : "/#enquiry";
+const enquiryHref = ["/contact", "/categories", "/services"].includes(path) || path.startsWith("/categories/") ? "#enquiry" : "/#enquiry";
 ---
 
 <header class="site-header" data-scrolled="false" data-open="false" data-over-hero={String(overHero)}>
@@ -26,7 +26,7 @@ const enquiryHref = ["/contact", "/categories", "/services"].includes(path) ? "#
         {
           nav.map((item) => (
             <li class:list={[item.children && "has-sub"]}>
-              <a class="nav-link" href={item.href} data-section={item.id} aria-current={item.href === path ? "page" : undefined}>
+              <a class="nav-link" href={item.href} data-section={item.id} aria-current={item.href === path ? "page" : path.startsWith(`${item.href}/`) ? "true" : undefined}>
                 {item.label}
                 {item.children && <ChevronDown className="nav-chevron" />}
               </a>

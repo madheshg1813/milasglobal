@@ -13,6 +13,8 @@ export type Category = {
   text: string;
   image: SiteImage;
   imported?: boolean;
+  /** The category's own page, once it has one: its cards link there instead of to the enquiry form. */
+  page?: string;
   /** For import categories: the items the owner named. */
   items?: string[];
 };
@@ -23,6 +25,7 @@ export const categories: Category[] = [
     title: "Agricultural & Food Products",
     text: "Grains, pulses, rice and processed foods sourced to your grade and packing needs.",
     image: images.agri,
+    page: "/categories/agricultural-food",
   },
   {
     slug: "dried-fruits-nuts",

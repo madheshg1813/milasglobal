@@ -21,6 +21,7 @@ import "@/styles/responsive.css";
 import "@/styles/mobile.css";
 import "@/styles/cap-track.css";
 import "@/styles/categories.css";
+import "@/styles/category-page.css";
 import "@/styles/services.css";
 import "@/styles/thank-you.css";
 
@@ -132,7 +133,7 @@ function organizationGraph() {
       <slot />
     </main>
     <WhatsAppFloat />
-    <Footer page={page} />
+    <Footer />
     <JsonLd graph={organizationGraph()} />
     <script>
       import "@/scripts/site";

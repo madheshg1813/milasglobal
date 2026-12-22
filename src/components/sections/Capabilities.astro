@@ -35,9 +35,15 @@ import { ArrowRight } from "../Icons";
                 {c.imported && <span class="cap-tag">We import</span>}
                 <h3>{c.title}</h3>
                 <p>{c.text}</p>
-                <a href="#enquiry" class="link-arrow" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
-                  Enquire <ArrowRight />
-                </a>
+                {c.page ? (
+                  <a href={c.page} class="link-arrow" aria-label={`View ${c.title}`}>
+                    View details <ArrowRight />
+                  </a>
+                ) : (
+                  <a href="#enquiry" class="link-arrow" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
+                    Enquire <ArrowRight />
+                  </a>
+                )}
               </div>
             </article>
           ))

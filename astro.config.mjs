@@ -23,9 +23,13 @@ export default defineConfig({
   integrations: [react()],
   // One address style: /privacy, never /privacy/ (rulebook 80, URL-05).
   trailingSlash: "never",
-  build: { format: "file" },
+  // Files keep the shape of src/pages: about.html, and categories/index.html next to its child pages. (With "file",
+  // a page that also has child pages is written as categories.html beside a categories/ folder, and the Node server
+  // then answers /categories with a 404.) So a page with children must be <name>/index.astro.
+  build: { format: "preserve" },
+  // More encoding effort than the default (4): slower builds, smaller photos at the same quality.
   image: {
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+    service: { entrypoint: "astro/assets/services/sharp", config: { avif: { effort: 6 } } },
   },
   devToolbar: { enabled: false },
 });

@@ -6,6 +6,10 @@
  * Every file must stay under 200 KB (rulebook 63). Each width gets its own quality: small files keep full
  * quality, the widest ones (only sent to large high-density screens, where the extra pixels hide fine
  * compression) get less. scripts/fit-images.mjs checks the built files after every build.
+ * AVIF is encoded with extra effort (astro.config.mjs): smaller files at the same visual quality.
+ *
+ * `npm run dev` makes each file when the page asks for it, and AVIF takes seconds a photo, so the preview uses
+ * WebP, which is ready in a fraction of a second. The built site always serves AVIF.
  */
 import { getImage } from "astro:assets";
 import type { SiteImage } from "@/lib/images";
@@ -25,12 +29,11 @@ const { image, sizes, alt = image.alt, priority = false, widths = [640, 960, 128
   Astro.props;
 
 /** Quality by width: full below 1100px, stepping down for the large files. */
-const qualityFor = (w: number) => (w <= 1100 ? 62 : w <= 1300 ? 56 : w <= 1700 ? 50 : 44);
+const qualityFor = (w: number) => (w <= 1100 ? 60 : w <= 1300 ? 54 : w <= 1700 ? 48 : 42);
 
-// Unsplash photos are fetched as 2400 x 1600 crops (see images.ts); local files keep their own size.
-const remote = typeof image.src === "string";
-const sourceWidth = remote ? 2400 : (image.src as ImageMetadata).width;
-const ratio = remote ? 1600 / 2400 : (image.src as ImageMetadata).height / (image.src as ImageMetadata).width;
+const { width: sourceWidth, height: sourceHeight } = image.src;
+const ratio = sourceHeight / sourceWidth;
+const preview = import.meta.env.DEV;
 const usable = [...new Set(widths.map((w) => Math.min(w, sourceWidth)))].sort((a, b) => a - b);
 
 const variants = await Promise.all(
@@ -39,8 +42,8 @@ const variants = await Promise.all(
       src: image.src,
       width: w,
       height: Math.round(w * ratio),
-      format: "avif",
-      quality: qualityFor(w),
+      format: preview ? "webp" : "avif",
+      quality: preview ? 82 : qualityFor(w),
     }),
   ),
 );

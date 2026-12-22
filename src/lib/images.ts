@@ -4,17 +4,20 @@ import heroImage from "@/assets/hero-milas-2560.webp";
 /**
  * Photography used across the site.
  *
- * All images are from Unsplash (free for commercial use under the Unsplash
- * License). Astro's <Image> downloads them at build time and serves them from
- * this site as WebP at the right size for each device. Replace any of these
- * with Milas Global's own photography when it is available: put the file in
- * src/assets/, import it here, and only this file needs to change.
+ * Every photo is a file in src/assets/, so neither the preview nor the build waits for another website. Those in
+ * src/assets/photos/ are from Unsplash (free for commercial use under the Unsplash License), cropped to 2400 x 1600;
+ * README.md there lists where each came from. Photo.astro resizes and compresses them. To use Milas Global's own
+ * photo, replace the file (same name) and update its alt text here.
  */
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/photos/*.jpg", { eager: true });
 
-/** Unsplash photos are cropped to 3:2 at 2400px; Astro resizes from there. */
-const u = (id: string): SiteImage["src"] => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=2400&h=1600&q=90`;
+function photo(name: string): ImageMetadata {
+  const file = files[`../assets/photos/${name}.jpg`];
+  if (!file) throw new Error(`No photo named "${name}" in src/assets/photos`);
+  return file.default;
+}
 
-export type SiteImage = { src: string | ImageMetadata; alt: string };
+export type SiteImage = { src: ImageMetadata; alt: string };
 
 export const images = {
   // Milas Global's hero background: ship at port at sunset, trade routes converging on India.
@@ -22,31 +25,37 @@ export const images = {
     src: heroImage,
     alt: "Container ship at a port at sunset, with trade routes on a world map converging on India",
   },
-  about: { src: u("1586528116311-ad8dd3c8310d"), alt: "Warehouse with goods packed and staged for export" },
-  markets: { src: u("1635756227689-01eda5140530"), alt: "Lush green tea gardens on rolling hills in India" },
-  partnership: { src: u("1521791136064-7986c2920216"), alt: "Business partners shaking hands after agreeing terms" },
-  enquiry: { src: u("1578575437130-527eed3abbec"), alt: "Cargo ship being loaded at a port at dusk" },
+  about: { src: photo("about"), alt: "Warehouse with goods packed and staged for export" },
+  markets: { src: photo("markets"), alt: "Lush green tea gardens on rolling hills in India" },
+  partnership: { src: photo("partnership"), alt: "Business partners shaking hands after agreeing terms" },
+  enquiry: { src: photo("enquiry"), alt: "Cargo ship being loaded at a port at dusk" },
 
   // Markets section: from Indian farms and workshops to ships bound for the world.
-  harvest: { src: u("1758390285674-f1d55b9d1312"), alt: "Women harvesting tea leaves in a green tea garden in India" },
-  shipping: { src: u("1649872136245-6070c1a71349"), alt: "Aerial view of a loaded container ship at sea" },
-  supply: { src: u("1764070254247-351def349875"), alt: "Sacks of grains and spices in a storehouse" },
-  weaver: { src: u("1640292343595-889db1c8262e"), alt: "Weaver working at a handloom in India" },
+  harvest: { src: photo("harvest"), alt: "Women harvesting tea leaves in a green tea garden in India" },
+  shipping: { src: photo("shipping"), alt: "Aerial view of a loaded container ship at sea" },
+  supply: { src: photo("supply"), alt: "Sacks of grains and spices in a storehouse" },
+  weaver: { src: photo("weaver"), alt: "Weaver working at a handloom in India" },
 
-  agri: { src: u("1586771107445-d3ca888129ff"), alt: "Rows of young crops growing in an agricultural field" },
-  spices: { src: u("1532336414038-cf19250c5757"), alt: "Bowls of whole and ground Indian spices" },
-  textiles: { src: u("1558769132-cb1aea458c5e"), alt: "Garments in natural fabrics hanging on a rail" },
-  crafts: { src: u("1610701596007-11502861dcfa"), alt: "Handmade ceramic cups and home decor pieces" },
-  industrial: { src: u("1581091226825-a6a2a5aee158"), alt: "Engineer working with industrial equipment in a factory" },
-  tea: { src: u("1564890369478-c89ca6d9cde9"), alt: "Teapot and cup of freshly brewed tea" },
-  food: { src: u("1542838132-92c53300491e"), alt: "Fresh fruit and vegetables arranged in crates" },
-  wellness: { src: u("1612817288484-6f916006741a"), alt: "Natural personal care and wellness products" },
+  agri: { src: photo("agri"), alt: "Rows of young crops growing in an agricultural field" },
+  spices: { src: photo("spices"), alt: "Bowls of whole and ground Indian spices" },
+  textiles: { src: photo("textiles"), alt: "Garments in natural fabrics hanging on a rail" },
+  crafts: { src: photo("crafts"), alt: "Handmade ceramic cups and home decor pieces" },
+  industrial: { src: photo("industrial"), alt: "Engineer working with industrial equipment in a factory" },
+  tea: { src: photo("tea"), alt: "Teapot and cup of freshly brewed tea" },
+  food: { src: photo("food"), alt: "Fresh fruit and vegetables arranged in crates" },
+  wellness: { src: photo("wellness"), alt: "Natural personal care and wellness products" },
+
+  // Agricultural & Food page: one photo for each product group.
+  rice: { src: photo("rice"), alt: "A mound of uncooked long-grain white rice on a wooden board" },
+  grains: { src: photo("grains"), alt: "Close-up of whole golden wheat grains" },
+  pulses: { src: photo("pulses"), alt: "Metal bowls of dried beans, chickpeas and other pulses" },
+  packedFoods: { src: photo("packed-foods"), alt: "Jars of preserved foods and condiments on shop shelves" },
 
   // Imports into India: industrial raw materials.
-  chemicals: { src: u("1593095948071-474c5cc2989d"), alt: "A scoop of fine white industrial powder on a pile of powder" },
-  minerals: { src: u("1764119084021-f57e4d2d9ecb"), alt: "A hand holding a rough reddish-brown mineral ore sample" },
-  metals: { src: u("1697698532634-ea59b636ccea"), alt: "Rolls of steel coil lined up in a warehouse" },
+  chemicals: { src: photo("chemicals"), alt: "A scoop of fine white industrial powder on a pile of powder" },
+  minerals: { src: photo("minerals"), alt: "A hand holding a rough reddish-brown mineral ore sample" },
+  metals: { src: photo("metals"), alt: "Rolls of steel coil lined up in a warehouse" },
 
   // Dried fruits and nuts: their own line of trade.
-  driedFruits: { src: u("1710857397974-f0617001c39e"), alt: "Dried apricots, figs, nuts and other dried fruits on display" },
+  driedFruits: { src: photo("dried-fruits"), alt: "Dried apricots, figs, nuts and other dried fruits on display" },
 } satisfies Record<string, SiteImage>;

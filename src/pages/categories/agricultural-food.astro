@@ -1,0 +1,181 @@
+---
+/**
+ * Agricultural & Food Products: the first category with a page of its own.
+ * Facts about the company only from docs/BRAND.md. The specification lists are the details a buyer states in an
+ * enquiry, not claims about stock, grades held or certificates.
+ */
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import { ArrowRight, CheckCircle } from "@/components/Icons";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories } from "@/lib/categories";
+import { images } from "@/lib/images";
+import { absoluteUrl, breadcrumbNode, ids, pages, webPageNode } from "@/lib/seo";
+import { site } from "@/lib/site";
+import { delay } from "@/lib/style";
+
+const page = pages.agriculturalFood;
+const trail = [pages.home, pages.categories, page];
+const category = categories.find((c) => c.slug === "agricultural-food")!;
+const related = ["spices-herbs", "dried-fruits-nuts", "tea-coffee-beverages", "fresh-produce"].map(
+  (slug) => categories.find((c) => c.slug === slug)!,
+);
+const serviceId = `${absoluteUrl(page.path)}#service`;
+
+const groups = [
+  {
+    title: "Rice",
+    image: images.rice,
+    text: "Tell us the variety and how it should be milled.",
+    specs: ["Variety and grain length", "Raw, steamed or parboiled", "Broken percentage", "Moisture limit"],
+  },
+  {
+    title: "Grains",
+    image: images.grains,
+    text: "Whole or milled grains, for food or for further processing.",
+    specs: ["Type of grain", "Intended use", "Grade and moisture limit", "Whole, cleaned or milled"],
+  },
+  {
+    title: "Pulses",
+    image: images.pulses,
+    text: "Lentils, chickpeas, beans and peas, whole or split.",
+    specs: ["Type and size", "Whole or split", "With or without skin", "Limit on foreign matter"],
+  },
+  {
+    title: "Processed foods",
+    image: images.packedFoods,
+    text: "Packed foods for retail, wholesale or food service.",
+    specs: ["Product and ingredients", "Pack size and format", "Shelf life needed", "Label language and details"],
+  },
+];
+
+const checklist = [
+  "Product and variety",
+  "Grade or specification",
+  "Quantity",
+  "Packing and labelling",
+  "Destination port or country",
+  "Documents your market asks for",
+];
+
+const graph = [
+  webPageNode(page, { breadcrumb: breadcrumbNode(trail), mainEntity: { "@id": serviceId } }),
+  {
+    "@type": "Service",
+    "@id": serviceId,
+    name: "Agricultural and food product sourcing",
+    description: category.text,
+    provider: { "@id": ids.organization },
+    url: absoluteUrl(page.path),
+  },
+];
+---
+
+<BaseLayout page={page}>
+  <section class="page-hero cat-hero" aria-labelledby="cp-title">
+    <div class="cat-hero-bg">
+      <Photo image={category.image} alt="" sizes="100vw" priority />
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Agricultural &amp; Food Products</span>
+        <h1 id="cp-title">Food products, <em>sourced to your grade.</em></h1>
+        <p class="cat-hero-lead">
+          {site.name} sources rice, grains, pulses and processed foods from India and from suppliers worldwide for
+          importers, distributors, wholesalers and food service buyers. You set the grade, quantity and packing. We find
+          suitable suppliers, arrange samples where needed, and check the goods against the specification agreed in
+          writing.
+        </p>
+        <div class="cat-hero-actions">
+          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="#products" class="btn btn-outline">See Product Groups</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="section" aria-labelledby="products-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Product Groups</span>
+          <h2 id="products-title" class="h2" data-reveal>What to specify <em>for each product.</em></h2>
+        </div>
+        <p class="lead" data-reveal>
+          There is no fixed catalogue. These are the main groups, with the details that help a supplier quote accurately.
+        </p>
+      </div>
+
+      <div class="cp-grid">
+        {
+          groups.map((g, i) => (
+            <article class="cp-card" data-reveal style={delay(i * 0.06)}>
+              <div class="cp-media">
+                <Photo
+                  image={g.image}
+                  widths={[480, 640, 960]}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1099px) 46vw, 23vw"
+                />
+              </div>
+              <div class="cp-body">
+                <h3>{g.title}</h3>
+                <p>{g.text}</p>
+                <ul>
+                  {g.specs.map((s) => (
+                    <li>
+                      <CheckCircle />
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <nav class="cp-related" aria-label="Related categories">
+        <span>Related categories:</span>
+        {related.map((c) => <a href={c.page ?? `/categories#${c.slug}`}>{c.title}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section svc-alt" aria-labelledby="checklist-title">
+    <div class="container svc-grid">
+      <div class="svc-media">
+        <Photo image={images.supply} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 46vw" />
+      </div>
+      <div class="svc-copy">
+        <div class="svc-title">
+          <span class="eyebrow" data-reveal>Your Enquiry</span>
+          <h2 id="checklist-title" class="h2" data-reveal>Six details <em>to send us.</em></h2>
+        </div>
+        <p class="lead" data-reveal>
+          Send what you have. If something is still undecided, say so and we will work through it with you before
+          quoting.
+        </p>
+        <ul class="svc-points">
+          {
+            checklist.map((item) => (
+              <li>
+                <CheckCircle />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+        <div class="svc-actions">
+          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/#process" class="link-arrow">See the export process <ArrowRight /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EnquirySection />
+  <JsonLd graph={graph} />
+</BaseLayout>

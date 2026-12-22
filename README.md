@@ -78,9 +78,10 @@ about the company are in `docs/BRAND.md`. To add a page: add it to `pages` in `s
 
 ## Photography
 
-`src/lib/images.ts` lists every image. They are Unsplash photos (free for commercial use under the
-Unsplash License), resized and converted to AVIF at build time by Astro's `<Image>` (via `Photo.astro`). Swap in Milas Global's own photos by
-editing that one file. To use local files instead, put them in `src/assets/` and import them there.
+`src/lib/images.ts` lists every image. Most are Unsplash photos (free for commercial use under the Unsplash License)
+kept in `src/assets/photos/`; `Photo.astro` resizes them and converts them to AVIF at build time (`npm run dev` uses
+WebP, which is much quicker to make). To use Milas Global's own photo, replace the file in `src/assets/photos/` and
+update its alt text in `src/lib/images.ts`.
 
 ## Deploying
 

@@ -1,15 +1,8 @@
 ---
 import { categories } from "@/lib/categories";
-import { formatDate, type PageRecord } from "@/lib/seo";
 import { digits, phones, site } from "@/lib/site";
 import CopyButton from "./CopyButton.astro";
 import Logo from "./Logo.astro";
-
-interface Props {
-  /** The current page, for its visible "updated" date and publisher (rulebook 12, 36b). */
-  page?: PageRecord;
-}
-const { page } = Astro.props;
 
 /** Four links a column: the footer points the way, it does not repeat the page. */
 const company = [
@@ -19,7 +12,7 @@ const company = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-/** Three categories, each linking to its card on the categories page. */
+/** Three categories, each linking to its own page, or to its card on the categories page. */
 const sourcing = ["agricultural-food", "dried-fruits-nuts", "metals-steel"].map((slug) => categories.find((c) => c.slug === slug)!);
 
 const { email, whatsapp } = site.contact;
@@ -52,7 +45,7 @@ const year = new Date().getFullYear();
         {
           sourcing.map((c) => (
             <li>
-              <a href={`/categories#${c.slug}`}>{c.title}</a>
+              <a href={c.page ?? `/categories#${c.slug}`}>{c.title}</a>
             </li>
           ))
         }
@@ -96,13 +89,6 @@ const year = new Date().getFullYear();
 
   <div class="container footer-bottom">
     <span>© {year} {site.legalName}. All rights reserved.</span>
-    {
-      page && (
-        <span>
-          Page updated <time datetime={page.updated}>{formatDate(page.updated)}</time>
-        </span>
-      )
-    }
     <span><a href="/privacy">Privacy notice</a></span>
   </div>
 </footer>
