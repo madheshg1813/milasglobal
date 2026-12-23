@@ -1,7 +1,7 @@
 /* ==========================================================================
    Signature visuals: one idea per page, drawn from the trade itself. A sea
-   route, a product mosaic, three doors, stacked containers, a requirement
-   sheet, material bands, a cargo label, a route map, a porthole, a product
+   route, a product mosaic, three doors, step cards, a requirement
+   sheet, material bands, check tiles, a route map, a porthole, a product
    wall. Loaded last. Tokens only; gold stays on .btn alone. Movement stops
    under prefers-reduced-motion.
    ========================================================================== */
@@ -424,10 +424,6 @@
     border-top-right-radius: 7rem;
   }
 
-  .cargo-label {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .porthole .around-photo {
     width: min(100%, 24rem);
   }
@@ -485,16 +481,6 @@
     margin-top: -3rem;
   }
 
-  .containers li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.35rem;
-    padding: 1.1rem 4rem 1.25rem 1.1rem;
-  }
-
-  .containers li > span {
-    font-size: 2.6rem;
-  }
-
   .sheet dl > div {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -511,10 +497,6 @@
 
   .bands li {
     min-height: 27rem;
-  }
-
-  .cargo-label li {
-    padding: 1rem;
   }
 
   .creed-list li {

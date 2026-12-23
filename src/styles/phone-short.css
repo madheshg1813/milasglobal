@@ -267,15 +267,15 @@
 
   /* ---------- Export ---------- */
 
-  .containers.swipe-row {
-    gap: 6px;
+  .step-cards.swipe-row > li {
+    flex-basis: 74%;
+    padding: 1.15rem;
   }
 
-  .containers.swipe-row > li {
-    flex-basis: 74%;
-    align-content: start;
-    min-height: 0;
-    padding: 1.1rem 3.2rem 1.25rem 1.1rem;
+  .step-cards li > span {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 0.8rem;
   }
 
   .sheet-grid {
@@ -300,6 +300,34 @@
   }
 
   /* ---------- Import ---------- */
+
+  .check-tiles {
+    gap: 0.7rem;
+  }
+
+  .check-tiles li {
+    gap: 0.6rem 0.65rem;
+    padding: 0.9rem;
+  }
+
+  .check-tiles .reason-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .check-tiles .reason-icon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .check-tiles h3 {
+    font-size: 1.05rem;
+  }
+
+  .check-tiles p {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
 
   .bands.swipe-row {
     margin-inline: 0;

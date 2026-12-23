@@ -129,7 +129,7 @@ const facts = [
     </div>
   </section>
 
-  <!-- What to settle first: a photo beside a cargo label -->
+  <!-- What to settle first: a photo beside six white tiles -->
   <section class="section" aria-labelledby="settle-title">
     <div class="container settle">
       <div class="creed-side">
@@ -139,11 +139,13 @@ const facts = [
           <Photo image={images.bulkBags} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 40vw" />
         </div>
       </div>
-      <ul class="cargo-label" data-reveal>
+      <ul class="check-tiles" data-reveal>
         {
           settle.map(({ icon: Icon, title, text }) => (
             <li>
-              <Icon />
+              <span class="reason-icon">
+                <Icon />
+              </span>
               <h3>{title}</h3>
               <p>{text}</p>
             </li>

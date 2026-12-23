@@ -255,10 +255,6 @@
   gap: clamp(2.5rem, 6vw, 6rem);
 }
 
-.settle .cargo-label {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 /* ---------- Global sourcing: photos on the path, the two panels and the routes ---------- */
 
 .path > li:has(.path-photo) {

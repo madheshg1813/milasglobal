@@ -8,8 +8,8 @@ building a page, use a layout not yet taken for that section, and add the page h
 | Home | Ship at dusk | Large ruled list beside a tall photo (`.creed`) | Six ports on a wavy sea route (`.voyage`) | Category mosaic (`.mosaic`), About story, world map, partnership |
 | `/about` | Very large title over a harbour at sunset | Two photo lanes (`.bridge-lanes`) | | Seven objectives as numbered photo tiles (`.goals`), world map (`RouteFigure`), founders, values in large type |
 | `/services` | Three photo doors, one per service (`.doors`) | List beside a warehouse photo (`Creed`) | Five ports on the sea route (`Voyage`) | "Which one fits your order?": large photos on alternating sides (`.service-row-photo`) |
-| `/services/export` | Port from the air, title at the top (`look-deck`) | Photo to the screen edge with a floating "who we export for" card (`.duo-bleed`, `.partners-who`) | Stacked shipping containers over a photo (`.containers`, `.scene`) | Category mosaic (`.mosaic`), requirement sheet on a drawing (`.sheet-scene`), papers table beside a photo (`.papers-grid`) |
-| `/services/import` | Port lit at night | Four photo cards (`PhotoCards`) | Five ports on the sea route (`Voyage`) | Full-width material bands that stack on scroll (`.bands`), cargo label beside a photo (`.settle`), two customs lists over a photo (`.two-lanes`, `.scene`) |
+| `/services/export` | Port from the air, title at the top (`look-deck`) | Photo to the screen edge with a floating "who we export for" card (`.duo-bleed`, `.partners-who`) | Five rounded glass cards over a photo (`.step-cards`, `.scene`) | Category mosaic (`.mosaic`), requirement sheet on a drawing (`.sheet-scene`), papers table beside a photo (`.papers-grid`) |
+| `/services/import` | Port lit at night | Four photo cards (`PhotoCards`) | Five ports on the sea route (`Voyage`) | Full-width material bands that stack on scroll (`.bands`), six white tiles beside a photo (`.settle`, `.check-tiles`), two customs lists over a photo (`.two-lanes`, `.scene`) |
 | `/services/global-sourcing` | Dotted route map (`look-art`, `RouteMap.astro`) | Four points around a porthole (`.around.porthole`) | Path that splits on one question, with photos (`.path`) | Two halves with photos (`.versus-split`), three routes as photo cards (`.route-cards`) |
 | `/categories` | Moving wall of product photos (`.hero-wall`) | List beside a spice market photo (`Creed`) | Four ports on the sea route (`Voyage`) | Category cards, import rows |
 | `/categories/agricultural-food` | Rice field at golden hour | List beside a tea harvest photo (`Creed`) | Five ports on the sea route (`Voyage`) | Product group cards, overlapping photos with a quote (`.story-media`) |
@@ -38,3 +38,8 @@ At the owner's request (23 December 2026) phones have their own layouts, in `src
 - `Creed`: full-width photo with white cards that swipe over its foot. `Voyage`: the sea route swipes sideways.
 - Product cards: two columns, four shown (six on `/categories`), the `short` text from `src/lib/categories.ts`.
 - FAQ: five questions, then the arrow.
+
+## Boxes
+
+The owner turned down flat coloured boxes with thick dark lines between them (23 December 2026). Points and steps go in
+separate rounded cards with a gap and a 1px light border: white on light sections, dark glass on dark ones.

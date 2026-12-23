@@ -251,84 +251,55 @@
   }
 }
 
-/* ---------- Export: steps as shipping containers ---------- */
+/* ---------- Export: steps as rounded glass cards over a photo ---------- */
 
-.containers {
+.step-cards {
   display: grid;
-  gap: 6px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.containers li {
-  --box: var(--emerald);
-  --ink: var(--pearl);
-  position: relative;
+/* Tablets: two and two, the last across both. */
+@media (max-width: 1100px) {
+  .step-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .step-cards li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.step-cards li {
+  padding: 1.5rem;
+  border: 1px solid var(--line-light);
+  border-radius: calc(var(--radius) + 4px);
+  background: rgba(7, 31, 23, 0.72);
+}
+
+.step-cards li > span {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1rem, 2.5vw, 2.25rem);
-  min-height: 9.5rem;
-  padding: 1.5rem 4.5rem 1.5rem clamp(1.25rem, 3vw, 2.5rem);
-  border: 3px solid rgba(7, 31, 23, 0.45);
-  border-radius: 5px;
-  background:
-    linear-gradient(90deg, transparent calc(100% - 3.5rem), rgba(7, 31, 23, 0.3) calc(100% - 3.5rem) calc(100% - 3.35rem), transparent calc(100% - 3.35rem) calc(100% - 1.8rem), rgba(7, 31, 23, 0.3) calc(100% - 1.8rem) calc(100% - 1.6rem), transparent calc(100% - 1.6rem)),
-    repeating-linear-gradient(90deg, rgba(7, 31, 23, 0.1) 0 9px, transparent 9px 20px, rgba(250, 250, 247, 0.05) 20px 22px),
-    var(--box);
-  color: var(--ink);
-}
-
-.containers li:nth-child(2) {
-  --box: var(--mint);
-  --ink: var(--forest-ink);
-}
-
-.containers li:nth-child(3) {
-  --box: var(--forest-ink);
-}
-
-.containers li:nth-child(4) {
-  --box: var(--ivory);
-  --ink: var(--forest-ink);
-}
-
-.containers li > span {
-  min-width: 1.1em;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1.1rem;
+  border-radius: 999px;
+  background: var(--mint);
   font-family: var(--font-serif);
-  font-size: clamp(3.25rem, 6vw, 5.5rem);
+  font-size: 1.25rem;
   font-weight: 700;
-  line-height: 1;
+  color: var(--forest-ink);
 }
 
-.containers h3 {
+.step-cards h3 {
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-size: 1.35rem;
 }
 
-.containers p {
-  margin-top: 0.4rem;
+.step-cards p {
+  margin-top: 0.45rem;
   line-height: 1.5;
-}
-
-@media (min-width: 961px) {
-  .containers li {
-    width: 66%;
-  }
-
-  .containers li:nth-child(2) {
-    margin-left: 8.5%;
-  }
-
-  .containers li:nth-child(3) {
-    margin-left: 17%;
-  }
-
-  .containers li:nth-child(4) {
-    margin-left: 25.5%;
-  }
-
-  .containers li:nth-child(5) {
-    margin-left: 34%;
-  }
+  color: rgba(250, 250, 247, 0.82);
 }
 
 /* ---------- Export: the requirement sheet ---------- */
@@ -372,7 +343,7 @@
 
 .sheet-title {
   padding-bottom: 1.1rem;
-  border-bottom: 3px solid var(--forest);
+  border-bottom: 1px solid var(--line-strong);
   font-family: var(--font-serif);
   font-size: clamp(1.7rem, 2.6vw, 2.3rem);
   font-weight: 700;
@@ -462,39 +433,36 @@
   line-height: 1.5;
 }
 
-/* ---------- Import: the cargo label ---------- */
+/* ---------- Import: six points as white tiles ---------- */
 
-.cargo-label {
+.check-tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  overflow: hidden;
-  border: 3px solid var(--forest);
-  border-radius: 10px;
-  background: var(--mint-soft);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: 1rem;
 }
 
-.cargo-label li {
-  padding: clamp(1.25rem, 2.6vw, 2.25rem);
-  box-shadow: 0 0 0 1.5px var(--forest);
+.check-tiles li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: 0.75rem 0.9rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--white);
 }
 
-.cargo-label svg {
-  width: 2.1rem;
-  height: 2.1rem;
-  color: var(--forest);
+.check-tiles h3 {
+  font-size: 1.25rem;
+  line-height: 1.2;
 }
 
-.cargo-label h3 {
-  margin-top: clamp(1.25rem, 3vw, 2.75rem);
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
-  color: var(--forest);
-}
-
-.cargo-label p {
-  margin-top: 0.45rem;
+.check-tiles p {
+  grid-column: 1 / -1;
   line-height: 1.5;
-  color: var(--forest-deep);
+  color: var(--muted);
 }
 
 /* ---------- Global sourcing: porthole, and two halves ---------- */

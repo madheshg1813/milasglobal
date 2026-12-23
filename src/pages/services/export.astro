@@ -110,7 +110,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
     </div>
   </section>
 
-  <!-- How it works: five containers, each one step nearer the port -->
+  <!-- How it works: five numbered cards over a photo of containers -->
   <section class="section route scene on-dark" aria-labelledby="how-title">
     <div class="scene-photo">
       <Photo image={images.containers} alt="" sizes="100vw" />
@@ -120,7 +120,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
         <span class="eyebrow" data-reveal>Our Export Steps</span>
         <h2 id="how-title" class="h2" data-reveal>How we export <em>from India to your port</em></h2>
       </div>
-      <ol class="containers swipe-row" data-still>
+      <ol class="step-cards swipe-row" data-still>
         {
           steps.map((s, i) => (
             <li>
