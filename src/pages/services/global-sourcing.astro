@@ -72,7 +72,7 @@ const routes = [
         <span class="eyebrow" data-reveal>Why Source Through Us</span>
         <h2 id="why-title" class="h2" data-reveal>One sourcing partner <em>for any country of origin</em></h2>
       </div>
-      <div class="around porthole">
+      <div class="around porthole swipe-row" data-still>
         <div class="around-photo" data-reveal-img>
           <Photo image={images.shipping} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 34vw" />
         </div>
@@ -131,7 +131,7 @@ const routes = [
           Check the duty and import rules for the new origin with your customs broker before you approve an option.
         </p>
       </div>
-      <div class="versus versus-split">
+      <div class="versus versus-split swipe-row" data-still>
         {
           origin.map(({ image, icon: Icon, title, text, points }, i) => (
             <article data-reveal style={delay(i * 0.1)}>

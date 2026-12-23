@@ -1,6 +1,7 @@
 ---
 import { categories } from "@/lib/categories";
 import CategoryCard from "../CategoryCard.astro";
+import MoreArrow from "../MoreArrow.astro";
 import RequestBand from "../RequestBand.astro";
 
 // The shared list (src/lib/categories.ts); import categories carry a "We import" label.
@@ -19,9 +20,10 @@ import RequestBand from "../RequestBand.astro";
       </p>
     </div>
 
-    <div class="category-grid mosaic">
+    <div class="category-grid mosaic fold-4" id="category-list">
       {categories.map((c, i) => <CategoryCard category={c} index={i} sizes="(max-width: 960px) 46vw, (max-width: 1400px) 48vw, 620px" />)}
     </div>
+    <MoreArrow of="category-list" label="products" />
 
     <RequestBand
       title="Can’t Find What You’re Looking For? Tell Us What You Need."

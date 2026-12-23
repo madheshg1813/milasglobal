@@ -10,6 +10,7 @@ import SectionCta from "@/components/SectionCta.astro";
 import ServiceHero from "@/components/ServiceHero.astro";
 import { CheckCircle, FileCheck, PackageSearch, Users } from "@/components/Icons";
 import CategoryCard from "@/components/CategoryCard.astro";
+import MoreArrow from "@/components/MoreArrow.astro";
 import Faq from "@/components/Faq.astro";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -91,7 +92,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
       <div class="duo-body">
         <span class="eyebrow" data-reveal>Why Export With Us</span>
         <h2 id="why-title" class="h2" data-reveal>Buy from India <em>without the guesswork</em></h2>
-        <ul class="ruled">
+        <ul class="ruled swipe-row" data-still>
           {
             why.map((w, i) => (
               <li data-reveal style={delay(i * 0.06)}>
@@ -119,7 +120,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
         <span class="eyebrow" data-reveal>Our Export Steps</span>
         <h2 id="how-title" class="h2" data-reveal>How we export <em>from India to your port</em></h2>
       </div>
-      <ol class="containers">
+      <ol class="containers swipe-row" data-still>
         {
           steps.map((s, i) => (
             <li>
@@ -148,9 +149,10 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
           Examples of what buyers ask us for. They are a starting point, not a limit: choose one to enquire about it.
         </p>
       </div>
-      <div class="category-grid mosaic">
+      <div class="category-grid mosaic fold-4" id="category-list">
         {sourcedCategories.map((c, i) => <CategoryCard category={c} index={i} sizes="(max-width: 960px) 46vw, (max-width: 1400px) 48vw, 620px" />)}
       </div>
+      <MoreArrow of="category-list" label="products" />
       <SectionCta href="#enquiry" label="Request a Product" enquire="" more={{ href: "/services/global-sourcing", label: "Not Made in India?" }} />
     </div>
   </section>
@@ -172,7 +174,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
       </div>
       <div class="sheet" data-reveal>
         <p class="sheet-title">Your requirement</p>
-        <dl>
+        <dl class="fold-3" id="sheet-list">
           {
             brief.map((b) => (
               <div>
@@ -182,6 +184,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
             ))
           }
         </dl>
+        <MoreArrow of="sheet-list" label="details" />
       </div>
       </div>
     </div>
@@ -212,7 +215,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
             <th scope="col">When you need it</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody class="fold-3" id="papers-list">
           {
             papers.map((p) => (
               <tr>
@@ -225,6 +228,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
         </tbody>
       </table>
       </div>
+      <MoreArrow of="papers-list" label="documents" />
       <SectionCta href="#enquiry" label="Ask About Documents" enquire={service.label} />
     </div>
   </section>

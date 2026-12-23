@@ -1,0 +1,544 @@
+/* ==========================================================================
+   Phones (640px and under): short pages. Long lists swipe sideways or fold
+   behind one round arrow, the enquiry button lives in the bar at the foot, and
+   spacing is tighter. Everything stays in the HTML; wider screens are untouched.
+   ========================================================================== */
+
+.more-arrow {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section: 2.6rem;
+  }
+
+  /* ---------- Folded lists and their arrow ---------- */
+
+  .js .fold-all:not([data-open]),
+  .js .fold-3:not([data-open]) > :nth-child(n + 4),
+  .js .fold-4:not([data-open]) > :nth-child(n + 5),
+  .js .fold-6:not([data-open]) > :nth-child(n + 7) {
+    display: none;
+  }
+
+  .js .more-arrow {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin: 1rem auto 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--forest);
+    color: var(--white);
+    cursor: pointer;
+  }
+
+  .more-arrow svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .more-arrow[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  .more-arrow:focus-visible {
+    outline: 2px solid var(--emerald);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Buttons: the bar at the foot already carries the enquiry ---------- */
+
+  .js .section-cta > .btn:not(.btn-outline),
+  .js .service-row-actions > .btn:not(.btn-outline) {
+    display: none;
+  }
+
+  .section-cta,
+  .service-row-actions {
+    margin-top: 0.5rem;
+  }
+
+  .section-cta:not(:has(.btn-outline)) {
+    margin: 0;
+  }
+
+  .faq-ask {
+    display: none;
+  }
+
+  /* ---------- Heads and photos ---------- */
+
+  .section-head {
+    margin-bottom: 1.35rem;
+  }
+
+  .section-head.split {
+    gap: 0.75rem;
+  }
+
+  .section .lead {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .creed-photo {
+    aspect-ratio: 16 / 9;
+    margin-top: 0.35rem;
+  }
+
+  .creed-list.swipe-row {
+    margin-top: -3.5rem;
+  }
+
+  .swipe-row.swipe-row.swipe-row {
+    display: flex;
+    padding-bottom: 0.75rem;
+  }
+
+  /* ---------- Steps: one sea route, swiped sideways ---------- */
+
+  .voyage .swipe-row {
+    gap: 0;
+  }
+
+  .voyage li,
+  .voyage li:nth-child(even) {
+    flex-basis: 66%;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.75rem;
+    padding: 0 1.1rem 0 0;
+  }
+
+  .voyage li:not(:last-child)::before {
+    top: 1.6rem;
+    right: 0.35rem;
+    bottom: auto;
+    left: 3.6rem;
+    border-top: 2px dotted var(--mint);
+    border-left: 0;
+  }
+
+  .voyage h3 {
+    margin-top: 0.15rem;
+    font-size: 1.25rem;
+  }
+
+  .voyage p {
+    margin-top: 0.3rem;
+  }
+
+  /* ---------- White swipe cards in place of ruled lists ---------- */
+
+  :is(.ruled, .promises, .story-points).swipe-row > li,
+  .around.swipe-row > .around-point {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+  }
+
+  .around.swipe-row {
+    display: flex;
+  }
+
+  .around.swipe-row > .around-photo {
+    display: none;
+  }
+
+  /* ---------- Home ---------- */
+
+  /* Tall phones: no empty stretch between the buttons and the facts. */
+  .hero.hero,
+  .hero .hero-content.hero-content {
+    min-height: min(100svh, 48rem);
+  }
+
+  /* Said again by the cards beside them. */
+  .story-body > p:not(.lead, .eyebrow),
+  .bridge-copy > p:not(.lead, .eyebrow),
+  .tile-row {
+    display: none;
+  }
+
+  .partners-who ul {
+    flex-wrap: nowrap;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .partners-who li {
+    flex: none;
+  }
+
+  .story-grid,
+  .partners,
+  .bridge-grid,
+  .settle,
+  .svc-grid,
+  .duo {
+    gap: 1.5rem;
+  }
+
+  .story-photo,
+  .partners-photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .reach-regions {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .reach-regions li {
+    flex: none;
+  }
+
+  .request-band {
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding: 1.4rem;
+  }
+
+  .request-band-actions {
+    margin-top: 0;
+  }
+
+  /* ---------- Services ---------- */
+
+  .doors.doors :is(li, a) {
+    height: auto;
+    min-height: 9.25rem;
+  }
+
+  .service-rows.swipe-row > article {
+    display: flex;
+    flex-direction: column;
+    flex-basis: 84%;
+    gap: 1.1rem;
+    overflow: hidden;
+    margin: 0;
+    padding: 0 0 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .service-rows .service-row-photo {
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+  }
+
+  .service-rows article > div:last-child {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-inline: 1.1rem;
+  }
+
+  .service-rows h3 {
+    margin-bottom: 0;
+    font-size: 1.45rem;
+  }
+
+  .service-rows .lead {
+    display: none;
+  }
+
+  .service-rows .service-row-actions {
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  /* ---------- Export ---------- */
+
+  .containers.swipe-row {
+    gap: 6px;
+  }
+
+  .containers.swipe-row > li {
+    flex-basis: 74%;
+    align-content: start;
+    min-height: 0;
+    padding: 1.1rem 3.2rem 1.25rem 1.1rem;
+  }
+
+  .sheet-grid {
+    gap: 1.25rem;
+  }
+
+  .sheet-scene {
+    padding-top: 5rem;
+  }
+
+  .sheet-photo {
+    height: 9rem;
+    border-top-right-radius: 5rem;
+  }
+
+  .papers-photo {
+    display: none;
+  }
+
+  .papers tr {
+    padding-block: 0.8rem;
+  }
+
+  /* ---------- Import ---------- */
+
+  .bands.swipe-row {
+    margin-inline: 0;
+  }
+
+  .bands.swipe-row > li {
+    overflow: hidden;
+    min-height: 19rem;
+    border-radius: var(--radius);
+  }
+
+  .bands h3 {
+    font-size: 1.6rem;
+  }
+
+  .two-lanes.swipe-row > div {
+    flex-basis: 86%;
+    padding: 1.25rem;
+  }
+
+  .two-lanes ul {
+    margin-top: 0.9rem;
+  }
+
+  .two-lanes li {
+    padding-block: 0.65rem;
+  }
+
+  /* ---------- Global sourcing ---------- */
+
+  .path {
+    gap: 1.25rem;
+  }
+
+  .path > li {
+    padding: 1rem 1.15rem;
+  }
+
+  .path > li:not(:first-child, :last-child)::before,
+  .path > li:not(:first-child, :last-child)::after {
+    height: 1.25rem;
+  }
+
+  .path-photo {
+    display: none;
+  }
+
+  .path-answer {
+    margin-bottom: 0.5rem;
+  }
+
+  .versus.swipe-row {
+    overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .versus.swipe-row > article {
+    flex-basis: 86%;
+    overflow: hidden;
+    padding: 1.6rem 1.25rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .versus.swipe-row > article:first-child {
+    background: var(--white);
+  }
+
+  .versus-photo {
+    margin: -1.6rem -1.25rem 1.1rem;
+    aspect-ratio: 16 / 7;
+  }
+
+  .versus .reason-icon {
+    display: none;
+  }
+
+  .versus h3 {
+    margin-top: 0;
+  }
+
+  .versus ul {
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+
+  .route-cards a {
+    min-height: 18rem;
+  }
+
+  /* ---------- About, categories, food ---------- */
+
+  .about-hero .about-ribbon {
+    margin-top: 1.25rem;
+  }
+
+  /* Photos of many colours behind the words: a deeper green over them. */
+  .cat-hero.hero-wall::after {
+    background: linear-gradient(180deg, rgba(7, 31, 23, 0.93) 0%, rgba(7, 31, 23, 0.87) 58%, rgba(7, 31, 23, 0.3) 80%, rgba(7, 31, 23, 0.45) 100%);
+  }
+
+  .goals li,
+  .goals li:first-child {
+    min-height: 18.5rem;
+  }
+
+  .values-grid li {
+    padding-block: 0.9rem;
+  }
+
+  .values-cta .btn-outline {
+    display: none;
+  }
+
+  .svc-grid .story-photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* ---------- FAQ, other services ---------- */
+
+  .faq-columns,
+  .faq-column {
+    gap: 0.6rem;
+  }
+
+  .faq summary {
+    padding-block: 0.8rem;
+  }
+
+  .faq summary h3 {
+    font-size: 1.02rem;
+  }
+
+  .other-services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .other-services strong {
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+
+  .other-services a {
+    gap: 0.6rem;
+    height: 100%;
+    padding: 0.75rem;
+  }
+
+  .other-services .reason-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .other-services strong + span,
+  .other-services .arrow {
+    display: none;
+  }
+
+  /* ---------- Enquiry and contact ---------- */
+
+  .enquiry .lead {
+    display: none;
+  }
+
+  .enquiry .form-card {
+    padding: 1.15rem;
+  }
+
+  .enquiry .form-card-head {
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.8rem;
+  }
+
+  .contact-lead .lead-more {
+    display: none;
+  }
+
+  .form--full .form-grid.form-grid {
+    gap: 0.7rem;
+  }
+
+  .enquiry textarea.input {
+    min-height: 5.25rem;
+    height: 5.25rem;
+  }
+
+  .enquiry .next-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 0.75rem;
+    margin-top: 0;
+  }
+
+  .enquiry .next-steps li {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.35rem;
+    padding: 0;
+  }
+
+  .enquiry .next-steps li::before,
+  .enquiry .next-steps p {
+    display: none;
+  }
+
+  .enquiry .next-steps h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  .contact-cards {
+    gap: 0.6rem;
+  }
+
+  .contact-cards li {
+    padding: 0.8rem 0.9rem;
+  }
+
+  /* ---------- Footer ---------- */
+
+  .footer-top {
+    gap: 1.4rem 1rem;
+    padding-block: 1.75rem 1.25rem;
+  }
+
+  .footer-brand p {
+    display: none;
+  }
+
+  .footer-col ul {
+    gap: 0.35rem;
+  }
+
+  .footer-bottom {
+    gap: 0.35rem;
+    padding-block: 0.9rem;
+  }
+}

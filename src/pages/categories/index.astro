@@ -7,6 +7,7 @@
  */
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CategoryCard from "@/components/CategoryCard.astro";
+import MoreArrow from "@/components/MoreArrow.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import Photo from "@/components/Photo.astro";
 import RequestBand from "@/components/RequestBand.astro";
@@ -133,9 +134,10 @@ const graph = [
         </p>
       </div>
 
-      <div class="category-grid category-grid-3">
+      <div class="category-grid category-grid-3 fold-6" id="category-list">
         {sourcedCategories.map((c, i) => <CategoryCard category={c} index={i} id={c.slug} />)}
       </div>
+      <MoreArrow of="category-list" label="products" />
 
       <RequestBand
         title="Not on the list? Ask us anyway."

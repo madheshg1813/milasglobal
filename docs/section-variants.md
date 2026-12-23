@@ -26,11 +26,15 @@ Shared on purpose (site-wide elements): header, enquiry section, FAQ (`Faq.astro
 
 ## Phones (up to 640px)
 
-At the owner's request (23 December 2026) phones have their own layouts, all in `src/styles/phone.css`. Wider screens do not use that file's layouts.
+At the owner's request (23 December 2026) phones have their own layouts, in `src/styles/phone.css` and
+`src/styles/phone-short.css`. Wider screens do not use those layouts.
 
-- First screen: title, a short lead (`lead-more` holds the part phones leave out) and two buttons, then the photo in the clear, with the three facts at its foot.
+- Pages stay short: a long list either swipes sideways (`swipe-row`, `data-still` when it holds text) or folds behind one
+  round arrow with no words on it (`MoreArrow.astro` with `fold-3`, `fold-4`, `fold-6` or `fold-all`). Everything stays in the HTML.
+- First screen: title, a short lead (`lead-more` holds the part phones leave out), two buttons and the three facts
+  directly under them, all over the photo. No empty stretch between the buttons and the facts.
 - One bar at the bottom: Start an Enquiry, call, WhatsApp. It steps aside over the hero, the enquiry form and the footer.
-- One gold button per section; the second link is plain underlined text.
-- `Creed`: full-width photo with white cards that swipe over its foot. Card rows are `swipe-row`; `data-still` rows wait for the finger.
-- Product cards: two columns, the `short` text from `src/lib/categories.ts`.
-- FAQ: five questions, then an arrow button that opens the other five. All ten stay in the HTML.
+  Because of it, sections show no enquiry button of their own on phones, only the second link.
+- `Creed`: full-width photo with white cards that swipe over its foot. `Voyage`: the sea route swipes sideways.
+- Product cards: two columns, four shown (six on `/categories`), the `short` text from `src/lib/categories.ts`.
+- FAQ: five questions, then the arrow.

@@ -106,7 +106,7 @@ const facts = [
       <span class="eyebrow" data-reveal>What We Import</span>
       <h2 id="materials-title" class="h2" data-reveal>Raw materials <em>we import into India</em></h2>
     </div>
-    <ul class="bands">
+    <ul class="bands swipe-row" data-still>
       {
         importedCategories.map((c) => (
           <li class="on-dark">
@@ -172,7 +172,7 @@ const facts = [
           is placed.
         </p>
       </div>
-      <div class="two-lanes">
+      <div class="two-lanes swipe-row" data-still>
         {
           customs.map((lane, i) => (
             <div data-reveal style={delay(i * 0.1)}>

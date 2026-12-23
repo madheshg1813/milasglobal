@@ -23,8 +23,7 @@
   height: 1.55rem;
 }
 
-/* Phones only: the button for the rest of the questions, and the short product texts. */
-.faq-more,
+/* Phones only: the short product texts. */
 .category-short {
   display: none;
 }
@@ -62,12 +61,12 @@
     display: none;
   }
 
-  /* ---------- First screen of the inner pages: words, then the photo in the clear, then the facts ---------- */
+  /* ---------- First screen of the inner pages: words, buttons and facts together over the photo ---------- */
 
   .cat-hero.cat-hero,
   .about-hero {
-    min-height: 100svh;
-    padding: calc(var(--header-h) + 1.35rem) 0 1.25rem;
+    min-height: 0;
+    padding: calc(var(--header-h) + 1.1rem) 0 1rem;
   }
 
   .cat-hero.cat-hero .cat-hero-inner,
@@ -130,10 +129,10 @@
     display: none;
   }
 
-  /* The photo starts behind the buttons, so its subject sits in the clear space under them. */
+  /* The photo fills the whole first screen: quiet behind the words, clear behind the facts. */
   .cat-hero:not(.look-art, .hero-wall) .cat-hero-bg,
   .about-hero-bg {
-    inset: 34% 0 0;
+    inset: 0;
   }
 
   .about-hero-bg img {
@@ -142,27 +141,13 @@
 
   .cat-hero.cat-hero::after,
   .about-hero::after {
-    background: linear-gradient(
-      180deg,
-      var(--forest-ink) 0%,
-      var(--forest-ink) 35%,
-      rgba(7, 31, 23, 0.78) 48%,
-      rgba(7, 31, 23, 0.12) 66%,
-      rgba(7, 31, 23, 0.1) 78%,
-      rgba(7, 31, 23, 0.72) 100%
-    );
+    background: linear-gradient(180deg, rgba(7, 31, 23, 0.86) 0%, rgba(7, 31, 23, 0.74) 55%, rgba(7, 31, 23, 0.25) 78%, rgba(7, 31, 23, 0.45) 100%);
   }
 
   .cat-hero .hero-features,
   .about-hero .about-ribbon {
-    margin-top: auto;
+    margin-top: 0.6rem;
     background: rgba(7, 31, 23, 0.72);
-  }
-
-  /* Never less than this much of the photo between the buttons and the facts. */
-  .cat-hero-actions,
-  .about-hero-actions {
-    margin-bottom: 9.5rem;
   }
 
   .about-hero-inner {
@@ -197,11 +182,7 @@
   }
 
   .hero-wall .cat-hero-bg {
-    top: 54%;
-  }
-
-  .look-art .cat-hero-bg svg {
-    bottom: 5.5rem;
+    top: 0;
   }
 
   /* ---------- Buttons: one strong one to a section, the second as a link under it ---------- */
@@ -446,39 +427,6 @@
     align-items: stretch;
   }
 
-  /* ---------- FAQ: five questions, then an arrow for the rest ---------- */
-
-  .js .faq:has(.faq-more[aria-expanded="false"]) #faq-rest {
-    display: none;
-  }
-
-  .js .faq-more {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 3.5rem;
-    margin-top: 1rem;
-    padding: 0.6rem 1.25rem 0.6rem 1.4rem;
-    border: 1px solid var(--forest);
-    border-radius: var(--radius);
-    background: none;
-    font: inherit;
-    font-weight: 700;
-    color: var(--forest);
-    cursor: pointer;
-  }
-
-  .faq-more .faq-toggle {
-    border-color: var(--forest);
-    background: var(--forest);
-    color: var(--white);
-  }
-
-  .faq-more[aria-expanded="true"] .faq-toggle {
-    transform: rotate(180deg);
-  }
-
   /* ---------- Footer ---------- */
 
   .footer-brand .btn {
@@ -487,13 +435,5 @@
 
   .footer-brand {
     gap: 0.75rem;
-  }
-}
-
-/* Short phones: a little less photo, so the facts stay near the first screen. */
-@media (max-width: 640px) and (max-height: 740px) {
-  .cat-hero-actions,
-  .about-hero-actions {
-    margin-bottom: 7rem;
   }
 }

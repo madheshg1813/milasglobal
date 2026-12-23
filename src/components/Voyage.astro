@@ -24,7 +24,7 @@ const route = `M0 ${start} C${width * 0.2} ${start === 150 ? 90 : 60} ${width * 
   <svg class="voyage-line" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
     <path d={route}></path>
   </svg>
-  <ol>
+  <ol class="swipe-row" data-still>
     {
       steps.map(({ icon: Icon, title, text }, i) => (
         <li style={delay(i * 0.14)}>

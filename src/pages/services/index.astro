@@ -133,7 +133,7 @@ const graph = [
         <span class="eyebrow" data-reveal>Choose Your Service</span>
         <h2 id="which-title" class="h2" data-reveal>Which one <em>fits your order?</em></h2>
       </div>
-      <div class="service-rows">
+      <div class="service-rows swipe-row" data-still>
         {
           services.map((s) => (
             <article id={s.slug} aria-labelledby={`${s.slug}-title`} data-reveal>

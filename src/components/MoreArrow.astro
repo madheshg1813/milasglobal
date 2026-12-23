@@ -1,0 +1,40 @@
+---
+/** Phones only: one round arrow that opens and closes the rest of a folded list (`fold-*` in phone-short.css). */
+import { ChevronDown } from "./Icons";
+
+interface Props {
+  /** The id of the folded list. */
+  of: string;
+  /** What the arrow opens, read out by screen readers: "questions". */
+  label: string;
+}
+const { of, label } = Astro.props;
+---
+
+<button type="button" class="more-arrow" aria-expanded="false" aria-controls={of} aria-label={`More ${label}`}>
+  <ChevronDown />
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".more-arrow").forEach((button) => {
+    const list = document.getElementById(button.getAttribute("aria-controls")!);
+    if (!list) return;
+    const show = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+      list.toggleAttribute("data-open", open);
+    };
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      const before = button.getBoundingClientRect().top;
+      show(open);
+      // Closing keeps the arrow where the finger is, instead of jumping down the page.
+      if (!open) window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" });
+    });
+    // A link straight to a folded item opens the list first.
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target && target !== list && list.contains(target)) {
+      show(true);
+      target.scrollIntoView();
+    }
+  });
+</script>
