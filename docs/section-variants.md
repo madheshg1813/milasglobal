@@ -3,11 +3,14 @@
 Each page shows the same kind of section in its own way, so no two pages look like copies. Check this list before
 building a page, use a layout not yet taken for that section, and add the page here.
 
-| Page | Why choose us | How it works | The page's own sections |
-| --- | --- | --- | --- |
-| Home | Photo card with five cards (`.reasons`) | Six hairline cells with icons (`.route-steps`) | Category cards, About story, world map, partnership |
-| `/services/export` | Photo and ruled list (`.duo`, `.ruled`) | Vertical timeline beside a photo (`.line-steps`) | Photo wall of products (`.photo-wall`), what to send as ruled rows (`.ledger`), papers table (`.papers`) |
-| `/services/import` | Four icon tiles (`.quad`) | One numbered line across (`.rail-steps`) | Wide row for each material group (`.material-rows`), six tiles beside a photo (`.cover-tiles`), two customs lists (`.two-lanes`) |
-| `/services/global-sourcing` | Four points around a photo (`.around`) | Path that splits on one question (`.path`) | Two panels (`.versus`), ruled from-to rows (`.trade-routes`) |
+| Page | Hero | Why choose us | How it works | The page's own sections |
+| --- | --- | --- | --- | --- |
+| Home | Ship at dusk | Large ruled list beside a tall photo (`.creed`) | Six ports on a wavy sea route (`.voyage`) | Category mosaic (`.mosaic`), About story, world map, partnership |
+| `/about` | Very large title over a ship | Two photo lanes (`.bridge-lanes`) | Numbered index in large type (`.objectives`) | Founders, values in large type |
+| `/services` | Three photo doors, one per service (`.doors`) | | | "Which one fits your order?" rows (`.service-rows`) |
+| `/services/export` | Full photo, words on its foot (`look-deck`) | Photo to the screen edge and ruled list (`.duo-bleed`, `.ruled`) | Stacked shipping containers (`.containers`) | Photo wall (`.photo-wall`), requirement sheet (`.sheet`), papers table (`.papers`) |
+| `/services/import` | Steel coils | Four icon tiles (`.quad`) | Large numerals on a line (`.rail-steps`) | Full-width material bands that stack on scroll (`.bands`), cargo label (`.cargo-label`), two customs lists (`.two-lanes`) |
+| `/services/global-sourcing` | Dotted route map (`look-art`, `RouteMap.astro`) | Four points around a porthole (`.around.porthole`) | Path that splits on one question (`.path`) | Two halves (`.versus-split`), ruled from-to rows (`.trade-routes`) |
+| `/categories` | Moving wall of product photos (`.hero-wall`) | | | Category cards, import rows |
 
-Shared on purpose (site-wide elements): header, page hero, enquiry section, FAQ (`Faq.astro`), "other services" row, footer.
+Shared on purpose (site-wide elements): header, enquiry section, FAQ (`Faq.astro`), "other services" row, footer.

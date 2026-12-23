@@ -1,5 +1,4 @@
 ---
-import { delay } from "@/lib/style";
 import { images } from "@/lib/images";
 import Photo from "../Photo.astro";
 import SectionCta from "../SectionCta.astro";
@@ -40,27 +39,23 @@ const reasons = [
 ---
 
 <section id="why-milas" class="section" aria-labelledby="why-title">
-  <div class="container">
-    <div class="section-head split">
-      <div>
-        <span class="eyebrow" data-reveal>Why Choose Milas Global</span>
-        <h2 id="why-title" class="h2" data-reveal>Global sourcing, <em>made straightforward.</em></h2>
-      </div>
+  <div class="container creed">
+    <div class="creed-side">
+      <span class="eyebrow" data-reveal>Why Choose Milas Global</span>
+      <h2 id="why-title" class="h2" data-reveal>Global sourcing, <em>made straightforward.</em></h2>
       <p class="lead" data-reveal>
         Buying from a new country brings questions about suppliers, quality, paperwork and timelines. We exist to answer
         them for you.
       </p>
+      <div class="creed-photo" data-reveal-img>
+        <Photo image={images.about} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 40vw" />
+      </div>
     </div>
-
-    <!-- "One accountable partner" leads on a photo; the other five sit beside it. -->
-    <ul class="reasons">
+    <ul class="creed-list">
       {
-        reasons.map(({ icon: Icon, title, text }, i) => (
-          <li class:list={["reason", i === 1 && "reason-photo"]} data-reveal style={delay((i % 3) * 0.08)}>
-            {i === 1 && <Photo image={images.about} alt="" widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 32vw" />}
-            <span class="reason-icon">
-              <Icon />
-            </span>
+        reasons.map(({ icon: Icon, title, text }) => (
+          <li data-reveal>
+            <Icon />
             <div>
               <h3>{title}</h3>
               <p>{text}</p>
@@ -69,7 +64,8 @@ const reasons = [
         ))
       }
     </ul>
-
+  </div>
+  <div class="container">
     <SectionCta more={{ href: "/services", label: "See Our Services" }} />
   </div>
 </section>

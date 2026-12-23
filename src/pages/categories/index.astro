@@ -15,7 +15,6 @@ import { ArrowRight, CheckCircle } from "@/components/Icons";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { categories, importedCategories, sourcedCategories } from "@/lib/categories";
-import { images } from "@/lib/images";
 import { absoluteUrl, breadcrumbNode, pages, webPageNode } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { delay } from "@/lib/style";
@@ -45,9 +44,20 @@ const graph = [
 
 <BaseLayout page={page}>
   <!-- What we source, in one screen -->
-  <section class="page-hero cat-hero" aria-labelledby="cat-page-title">
+  <section class="page-hero cat-hero hero-wall" aria-labelledby="cat-page-title">
     <div class="cat-hero-bg">
-      <Photo image={images.about} alt="" sizes="100vw" priority />
+      <!-- Three columns of the products themselves, each listed twice so the slow drift has no seam -->
+      {
+        [0, 1, 2].map((col) => (
+          <div class="wall-col">
+            {[0, 1].flatMap(() => categories.filter((_, i) => i % 3 === col)).map((c, i) => (
+              <div class="wall-tile">
+                <Photo image={c.image} alt="" widths={[360, 480, 640]} sizes="(max-width: 640px) 34vw, 20vw" priority={i < 2} />
+              </div>
+            ))}
+          </div>
+        ))
+      }
     </div>
     <div class="container cat-hero-inner">
       <div class="cat-hero-copy">

@@ -6,6 +6,7 @@
 import JsonLd from "@/components/JsonLd.astro";
 import OtherServices from "@/components/OtherServices.astro";
 import Photo from "@/components/Photo.astro";
+import RouteMap from "@/components/RouteMap.astro";
 import SectionCta from "@/components/SectionCta.astro";
 import ServiceHero from "@/components/ServiceHero.astro";
 import { ArrowRight, CheckCircle, Document, FileCheck, Globe, Search, Users } from "@/components/Icons";
@@ -50,22 +51,23 @@ const routes = [
 ---
 
 <BaseLayout page={page}>
-  <ServiceHero trail={trail} image={images.shipping} enquire="" more={{ href: "/categories", label: "See Product Categories" }}>
+  <ServiceHero look="art" trail={trail} enquire="" more={{ href: "/categories", label: "See Product Categories" }}>
+    <RouteMap slot="art" routes="direct" />
     <Fragment slot="title">Global sourcing, <em>country to country.</em></Fragment>
     Milas Global sources products for buyers anywhere, even when India does not have them. If your country needs a product
     and another country makes or grows it, we find the supplier there, agree the specification and terms, and supply the
     goods to your country. You deal with one partner throughout.
   </ServiceHero>
 
-  <!-- Why choose us: four points around a photo -->
+  <!-- Why choose us: four points around a porthole -->
   <section class="section" aria-labelledby="why-title">
     <div class="container">
       <div class="section-head center">
         <h2 id="why-title" class="h2" data-reveal>One sourcing partner <em>for any country of origin</em></h2>
       </div>
-      <div class="around">
+      <div class="around porthole">
         <div class="around-photo" data-reveal-img>
-          <Photo image={images.about} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 34vw" />
+          <Photo image={images.shipping} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 34vw" />
         </div>
         {
           why.map(({ icon: Icon, title, text }, i) => (
@@ -113,7 +115,7 @@ const routes = [
           Check the duty and import rules for the new origin with your customs broker before you approve an option.
         </p>
       </div>
-      <div class="versus">
+      <div class="versus versus-split">
         {
           origin.map(({ icon: Icon, title, text, points }, i) => (
             <article data-reveal style={delay(i * 0.1)}>

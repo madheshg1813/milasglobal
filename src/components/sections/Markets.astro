@@ -1,25 +1,10 @@
 ---
 import { images } from "@/lib/images";
 import { delay } from "@/lib/style";
-import { INDIA, MAP_DASH, MAP_DOTS, MAP_HEIGHT, MAP_WIDTH, REGIONS } from "@/lib/world-map";
+import { REGIONS } from "@/lib/world-map";
 import Photo from "../Photo.astro";
+import RouteMap from "../RouteMap.astro";
 import SectionCta from "../SectionCta.astro";
-
-type Point = { x: number; y: number };
-
-/** Gentle arc between two places, bowed upwards like a flight path. */
-function arc(a: Point, b: Point) {
-  const lift = Math.hypot(b.x - a.x, b.y - a.y) * 0.32;
-  return `M${a.x} ${a.y} Q${(a.x + b.x) / 2} ${((a.y + b.y) / 2 - lift).toFixed(1)} ${b.x} ${b.y}`;
-}
-
-/** Country to country: examples of the idea, drawn dashed, not a record of routes traded. */
-const region = (name: string) => REGIONS.find((r) => r.name === name)!;
-const direct = [
-  arc(region("North America"), region("Africa")),
-  arc(region("Europe & UK"), region("East Asia")),
-  arc(region("Southeast Asia"), region("Australia & Oceania")),
-];
 
 const strengths = [
   {
@@ -59,32 +44,10 @@ const strengths = [
     </div>
 
     <figure class="reach-map" data-reveal-once>
-      <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-labelledby="routes-title">
-        <title id="routes-title">
-          Illustration of how we trade: lines between India and seven world regions, and dashed lines from one region to
-          another without India
-        </title>
-        <path class="reach-land" d={MAP_DOTS} stroke-dasharray={MAP_DASH} />
-        {REGIONS.map((r, i) => <path class="reach-line" d={arc(INDIA, r)} pathLength="1" style={`animation-delay: ${i * 0.12}s`} />)}
-        {direct.map((d) => <path class="reach-line reach-direct" d={d} />)}
-        {
-          REGIONS.map((r) => (
-            <g class="reach-node">
-              <circle class="halo" cx={r.x} cy={r.y} r="10" />
-              <circle class="core" cx={r.x} cy={r.y} r="4.5" />
-              <text x={r.x + r.dx} y={r.y + r.dy} text-anchor={r.anchor}>
-                {r.name}
-              </text>
-            </g>
-          ))
-        }
-        <g class="reach-node reach-origin">
-          <circle class="halo" cx={INDIA.x} cy={INDIA.y} r="24"></circle>
-          <circle class="halo" cx={INDIA.x} cy={INDIA.y} r="14"></circle>
-          <circle class="core" cx={INDIA.x} cy={INDIA.y} r="7"></circle>
-          <text x={INDIA.x} y={INDIA.y + 46} text-anchor="middle">INDIA</text>
-        </g>
-      </svg>
+      <RouteMap
+        routes="all"
+        title="Illustration of how we trade: lines between India and seven world regions, and dashed lines from one region to another without India"
+      />
       <!-- Phones: the map's labels would be too small to read, so the regions are listed under the key. -->
       <figcaption>
         <ul class="reach-key">

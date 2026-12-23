@@ -1,0 +1,62 @@
+---
+/**
+ * The dotted world map with trade routes. `all` draws the routes from and to India plus the country-to-country ones;
+ * `direct` draws only country to country. The routes illustrate how the trade works; they are not a record of
+ * shipments.
+ */
+import { INDIA, MAP_DASH, MAP_DOTS, MAP_HEIGHT, MAP_WIDTH, REGIONS } from "@/lib/world-map";
+
+interface Props {
+  routes: "all" | "direct";
+  /** Description for screen readers. Leave out where the map is only decoration. */
+  title?: string;
+}
+const { routes, title } = Astro.props;
+
+type Point = { x: number; y: number };
+
+/** Gentle arc between two places, bowed upwards like a flight path. */
+function arc(a: Point, b: Point) {
+  const lift = Math.hypot(b.x - a.x, b.y - a.y) * 0.32;
+  return `M${a.x} ${a.y} Q${(a.x + b.x) / 2} ${((a.y + b.y) / 2 - lift).toFixed(1)} ${b.x} ${b.y}`;
+}
+
+const region = (name: string) => REGIONS.find((r) => r.name === name)!;
+const pairs = [
+  ["North America", "Africa"],
+  ["Europe & UK", "East Asia"],
+  ["Southeast Asia", "Australia & Oceania"],
+  ...(routes === "direct" ? [["Africa", "Southeast Asia"], ["East Asia", "North America"]] : []),
+];
+const direct = pairs.map(([from, to]) => arc(region(from), region(to)));
+---
+
+<svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role={title ? "img" : undefined} aria-labelledby={title ? "routes-title" : undefined} aria-hidden={title ? undefined : "true"}>
+  {title && <title id="routes-title">{title}</title>}
+  <path class="reach-land" d={MAP_DOTS} stroke-dasharray={MAP_DASH} />
+  {routes === "all" && REGIONS.map((r, i) => <path class="reach-line" d={arc(INDIA, r)} pathLength="1" style={`animation-delay: ${i * 0.12}s`} />)}
+  {direct.map((d) => <path class="reach-line reach-direct" d={d} />)}
+  {
+    REGIONS.map((r) => (
+      <g class="reach-node">
+        <circle class="halo" cx={r.x} cy={r.y} r="10" />
+        <circle class="core" cx={r.x} cy={r.y} r="4.5" />
+        <text x={r.x + r.dx} y={r.y + r.dy} text-anchor={r.anchor}>
+          {r.name}
+        </text>
+      </g>
+    ))
+  }
+  {
+    routes === "all" && (
+      <g class="reach-node reach-origin">
+        <circle class="halo" cx={INDIA.x} cy={INDIA.y} r="24" />
+        <circle class="halo" cx={INDIA.x} cy={INDIA.y} r="14" />
+        <circle class="core" cx={INDIA.x} cy={INDIA.y} r="7" />
+        <text x={INDIA.x} y={INDIA.y + 46} text-anchor="middle">
+          INDIA
+        </text>
+      </g>
+    )
+  }
+</svg>

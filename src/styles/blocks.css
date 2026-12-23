@@ -94,56 +94,12 @@
 }
 
 /* The photo card runs down both rows in the first column. */
-.reason-photo {
-  position: relative;
-  isolation: isolate;
-  grid-row: span 2;
-  align-content: end;
-  min-height: 24rem;
-  overflow: hidden;
-  border: 0;
-  background: var(--forest);
-}
-
-.reason-photo img {
-  z-index: -2;
-}
-
-.reason-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(7, 31, 23, 0) 25%, rgba(7, 31, 23, 0.72) 62%, rgba(7, 31, 23, 0.94) 100%);
-}
-
-.reason-photo .reason-icon {
-  background: var(--mint);
-  color: var(--forest-ink);
-}
-
-.reason-photo h3 {
-  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
-  color: var(--pearl);
-}
-
-.reason-photo p {
-  color: rgba(250, 250, 247, 0.86);
-}
 
 @media (min-width: 961px) {
-  .reason-photo {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-  }
 
   /* Five cards fill the two columns beside the photo; the last one takes the full width under them. */
   .reasons {
     grid-template-rows: auto auto auto;
-  }
-
-  .reason-photo {
-    grid-row: 1 / span 3;
   }
 
   .reason:last-child {
@@ -158,13 +114,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .reason-photo {
-    order: -1;
-    grid-row: auto;
-    grid-column: 1 / -1;
-    min-height: 22rem;
-  }
-
   .reason:last-child {
     grid-column: 1 / -1;
   }
@@ -174,16 +123,6 @@
   .reasons {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
-  }
-
-  .reason:not(.reason-photo) {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1rem;
-    padding: 1.15rem;
-  }
-
-  .reason-photo {
-    min-height: 19rem;
   }
 
   .reason-icon {
@@ -201,10 +140,6 @@
     font-size: 1.12rem;
   }
 
-  .reason-photo h3 {
-    font-size: 1.5rem;
-  }
-
   .reason p {
     margin-top: 0.35rem;
   }
@@ -214,112 +149,6 @@
 
 .route {
   background: var(--forest);
-}
-
-.route-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  overflow: hidden;
-  border: 1px solid var(--line-light);
-  border-radius: calc(var(--radius) + 6px);
-}
-
-.route-step {
-  display: grid;
-  align-content: start;
-  gap: 1.5rem;
-  padding: clamp(1.75rem, 3vw, 2.6rem);
-  box-shadow: 0 0 0 1px var(--line-light);
-}
-
-.route-icon {
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 999px;
-  background: var(--mint);
-  color: var(--forest-ink);
-}
-
-.route-icon svg {
-  width: 1.6rem;
-  height: 1.6rem;
-}
-
-.route-num {
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--mint);
-}
-
-.route-step h3 {
-  margin-top: 0.35rem;
-  font-size: 1.35rem;
-}
-
-.route-step p {
-  margin-top: 0.6rem;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: rgba(250, 250, 247, 0.8);
-}
-
-@media (max-width: 960px) {
-  .route-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .route-steps {
-    grid-template-columns: minmax(0, 1fr);
-    overflow: visible;
-    border: 0;
-    border-radius: 0;
-  }
-
-  .route-step {
-    position: relative;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1.1rem;
-    padding: 0 0 1.9rem;
-    box-shadow: none;
-  }
-
-  .route-step:last-child {
-    padding-bottom: 0;
-  }
-
-  .route-step:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    top: 3rem;
-    bottom: 0;
-    left: calc(1.5rem - 1px);
-    width: 2px;
-    background: rgba(159, 216, 185, 0.3);
-  }
-
-  .route-icon {
-    width: 3rem;
-    height: 3rem;
-  }
-
-  .route-icon svg {
-    width: 1.35rem;
-    height: 1.35rem;
-  }
-
-  .route-step h3 {
-    margin-top: 0.1rem;
-    font-size: 1.18rem;
-  }
-
-  .route-step p {
-    margin-top: 0.35rem;
-  }
 }
 
 /* ---------- Category cards: the name on the photo, what is in it below ---------- */

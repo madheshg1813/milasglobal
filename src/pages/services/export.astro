@@ -60,16 +60,16 @@ const products = sourcedCategories.slice(0, 8);
 ---
 
 <BaseLayout page={page}>
-  <ServiceHero trail={trail} image={images.enquiry} enquire={service.label} more={{ href: "/categories", label: "See Product Categories" }}>
+  <ServiceHero look="deck" trail={trail} image={images.enquiry} enquire={service.label} more={{ href: "/categories", label: "See Product Categories" }}>
     <Fragment slot="title">Export services from India <em>for buyers abroad.</em></Fragment>
     Milas Global helps importers, distributors, wholesalers and retail chains buy from India without managing the
     suppliers themselves. Send us the product, specification and quantity. We find the producer, arrange samples, check
     the goods, prepare the export papers and dispatch to your port or destination.
   </ServiceHero>
 
-  <!-- Why choose us: a photo beside a ruled list -->
+  <!-- Why choose us: a photo to the edge of the screen, beside a ruled list -->
   <section class="section" aria-labelledby="why-title">
-    <div class="container duo">
+    <div class="container duo duo-bleed">
       <div class="duo-photo" data-reveal-img>
         <Photo image={images.weaver} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 44vw" />
       </div>
@@ -93,29 +93,26 @@ const products = sourcedCategories.slice(0, 8);
     </div>
   </section>
 
-  <!-- How it works: a vertical timeline beside the photo -->
+  <!-- How it works: five containers, each one step nearer the port -->
   <section class="section route on-dark" aria-labelledby="how-title">
-    <div class="container duo duo-flip">
-      <div class="duo-body">
+    <div class="container">
+      <div class="section-head">
         <h2 id="how-title" class="h2" data-reveal>How we export <em>from India to your port</em></h2>
-        <ol class="line-steps">
-          {
-            steps.map((s, i) => (
-              <li data-reveal style={delay(i * 0.06)}>
-                <span class="line-num">{i + 1}</span>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-        <SectionCta href="#enquiry" label="Share Your Requirement" enquire={service.label} align="start" />
       </div>
-      <div class="duo-photo duo-tall" data-reveal-img>
-        <Photo image={images.about} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 44vw" />
-      </div>
+      <ol class="containers">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={delay(i * 0.08)}>
+              <span aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta href="#enquiry" label="Share Your Requirement" enquire={service.label} />
     </div>
   </section>
 
@@ -145,28 +142,29 @@ const products = sourcedCategories.slice(0, 8);
     </div>
   </section>
 
-  <!-- What to send: heading on the left, ruled rows on the right -->
+  <!-- What to send: a requirement sheet on paper -->
   <section class="section" aria-labelledby="brief-title">
-    <div class="container ledger">
-      <div class="ledger-head">
+    <div class="container sheet-grid">
+      <div class="sheet-head">
         <h2 id="brief-title" class="h2" data-reveal>What to send for <em>an export quotation</em></h2>
         <p class="lead" data-reveal>
           Vague specifications cause most trouble later. Six details are enough to start, and you can send what you have.
         </p>
+        <SectionCta href="#enquiry" label="Send These Details" enquire={service.label} align="start" />
       </div>
-      <dl class="ledger-rows">
-        {
-          brief.map((b, i) => (
-            <div data-reveal style={delay(i * 0.05)}>
-              <dt>{b.term}</dt>
-              <dd>{b.text}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-    <div class="container">
-      <SectionCta href="#enquiry" label="Send These Details" enquire={service.label} />
+      <div class="sheet" data-reveal>
+        <p class="sheet-title">Your requirement</p>
+        <dl>
+          {
+            brief.map((b) => (
+              <div>
+                <dt>{b.term}</dt>
+                <dd>{b.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
     </div>
   </section>
 

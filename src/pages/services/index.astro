@@ -7,18 +7,15 @@
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import Photo from "@/components/Photo.astro";
-import { ArrowRight, CheckCircle, Globe, Ship, Truck } from "@/components/Icons";
+import { ArrowRight, CheckCircle } from "@/components/Icons";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { images } from "@/lib/images";
 import { absoluteUrl, breadcrumbNode, ids, pages, webPageNode } from "@/lib/seo";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
-import { delay } from "@/lib/style";
 
 const page = pages.services;
 const trail = [pages.home, page];
-const icons = { Truck, Ship, Globe };
 
 /** One Service node per service shown, all provided by the one Organization. */
 const graph = [
@@ -44,91 +41,73 @@ const graph = [
 ---
 
 <BaseLayout page={page}>
-  <!-- All the services, in one screen -->
-  <section class="page-hero svc-hero" aria-labelledby="svc-page-title">
-    <div class="svc-hero-bg">
-      <Photo image={images.enquiry} alt="" sizes="100vw" priority />
-    </div>
-    <div class="container svc-hero-inner">
-      <div class="svc-hero-copy">
+  <!-- All the services, in one screen: three doors -->
+  <section class="page-hero doors-hero" aria-labelledby="svc-page-title">
+    <div class="container doors-head">
+      <div>
         <Breadcrumbs trail={trail} />
-        <span class="eyebrow light">Our Services</span>
         <h1 id="svc-page-title">Three ways <em>we trade.</em></h1>
-        <p class="svc-hero-lead">
-          {site.legalName} supplies buyers abroad with goods from India, imports materials into India, and sources from
-          one country for a buyer in another when India does not have the product.<span class="lead-more">&#32;Choose the
-          one that matches where you are and where your goods need to go.</span>
-        </p>
       </div>
-
-      <ul class="svc-overview">
-        {
-          services.map((s, i) => {
-            const Icon = icons[s.icon];
-            return (
-              <li>
-                <a href={s.page}>
-                  <span class="svc-overview-icon">
-                    <Icon />
-                  </span>
-                  <span class="svc-overview-num" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <strong>{s.label}</strong>
-                  <span class="svc-overview-text">{s.short}</span>
-                </a>
-              </li>
-            );
-          })
-        }
-      </ul>
+      <p>
+        {site.legalName} supplies buyers abroad with goods from India, imports materials into India, and sources from
+        one country for a buyer in another when India does not have the product.<span class="lead-more">&#32;Choose the
+        one that matches where you are and where your goods need to go.</span>
+      </p>
     </div>
+    <ul class="doors">
+      {
+        services.map((s) => (
+          <li>
+            <a href={s.page}>
+              <Photo image={s.image} alt="" sizes="(max-width: 760px) 100vw, 50vw" priority />
+              <span class="door-route">
+                {s.route[0]} <ArrowRight /> <span class="sr-only">to</span> {s.route[1]}
+              </span>
+              <strong>{s.label}</strong>
+              <span class="door-text">{s.short}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
-  {
-    services.map((s, i) => {
-      const Icon = icons[s.icon];
-      return (
-        <section id={s.slug} class:list={["section svc", i % 2 ? "svc-alt" : ""]} aria-labelledby={`${s.slug}-title`}>
-          <div class="container svc-grid">
-            <div class="svc-media frame" data-reveal-img>
-              <Photo image={s.image} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 46vw" />
-            </div>
-            <div class="svc-copy">
-              <span class="eyebrow" data-reveal>
-                Service {String(i + 1).padStart(2, "0")}
-              </span>
-              <h2 id={`${s.slug}-title`} class="h2 svc-title" data-reveal>
-                <span class="svc-icon">
-                  <Icon />
-                </span>
-                {s.title}
-              </h2>
-              <p class="lead" data-reveal>
-                {s.text}
-              </p>
-              <ul class="svc-points">
-                {s.points.map((p, j) => (
-                  <li data-reveal style={delay(j * 0.05)}>
-                    <CheckCircle />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <div class="svc-actions" data-reveal>
-                <a href="#enquiry" class="btn" data-enquire={s.label}>
-                  Enquire about {s.label} <ArrowRight className="arrow" />
-                </a>
-                <a href={s.page} class="btn btn-outline">
-                  View {s.label}
-                </a>
+  <!-- Each service in words: one wide ruled row -->
+  <section class="section" aria-labelledby="which-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="which-title" class="h2" data-reveal>Which one <em>fits your order?</em></h2>
+      </div>
+      <div class="service-rows">
+        {
+          services.map((s) => (
+            <article id={s.slug} aria-labelledby={`${s.slug}-title`} data-reveal>
+              <h3 id={`${s.slug}-title`}>{s.title}</h3>
+              <div>
+                <p class="lead">{s.text}</p>
+                <ul>
+                  {s.points.map((p) => (
+                    <li>
+                      <CheckCircle />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+                <div class="service-row-actions">
+                  <a href="#enquiry" class="btn" data-enquire={s.label}>
+                    Enquire about {s.label} <ArrowRight className="arrow" />
+                  </a>
+                  <a href={s.page} class="btn btn-outline">
+                    View {s.label}
+                  </a>
+                </div>
               </div>
-            </div>
-          </div>
-        </section>
-      );
-    })
-  }
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
   <EnquirySection />
   <JsonLd graph={graph} />

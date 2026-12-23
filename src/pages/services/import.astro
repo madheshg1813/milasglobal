@@ -14,7 +14,6 @@ import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { importedCategories } from "@/lib/categories";
 import { importFaqs } from "@/lib/faqs";
-import { images } from "@/lib/images";
 import { pages } from "@/lib/seo";
 import { serviceGraph } from "@/lib/service-graph";
 import { services } from "@/lib/services";
@@ -112,62 +111,52 @@ const steps = [
     </div>
   </section>
 
-  <!-- What we import: one wide row for each category -->
+  <!-- What we import: one band across the screen for each material, stacking as you scroll -->
   <section class="section tint" aria-labelledby="materials-title">
     <div class="container">
-      <div class="section-head">
-        <h2 id="materials-title" class="h2" data-reveal>Raw materials <em>we import into India</em></h2>
-      </div>
-      <ul class="material-rows">
-        {
-          importedCategories.map((c) => (
-            <li data-reveal>
-              <div class="material-photo">
-                <Photo image={c.image} widths={[480, 640, 960]} sizes="(max-width: 760px) 92vw, 30vw" />
-              </div>
-              <div class="material-body">
-                <h3>{c.title}</h3>
-                <ul>
-                  {(c.items ?? []).map((item) => (
-                    <li>
-                      <CheckCircle />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <a href="#enquiry" class="link-arrow" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
-                  Enquire <ArrowRight />
+      <h2 id="materials-title" class="h2" data-reveal>Raw materials <em>we import into India</em></h2>
+    </div>
+    <ul class="bands">
+      {
+        importedCategories.map((c) => (
+          <li class="on-dark">
+            <Photo image={c.image} sizes="100vw" />
+            <div class="container">
+              <h3>{c.title}</h3>
+              <div>
+                <p>{(c.items ?? []).join(", ")}</p>
+                <a href="#enquiry" class="btn btn-outline" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
+                  Enquire <ArrowRight className="arrow" />
                 </a>
               </div>
-            </li>
-          ))
-        }
-      </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="container">
       <SectionCta href="#enquiry" enquire="" more={{ href: "/categories", label: "All Product Categories" }} />
     </div>
   </section>
 
-  <!-- What to settle first: tiles beside a photo -->
+  <!-- What to settle first: printed like a cargo label -->
   <section class="section" aria-labelledby="settle-title">
-    <div class="container duo">
-      <div class="duo-body">
+    <div class="container">
+      <div class="section-head">
         <h2 id="settle-title" class="h2" data-reveal>Settle these six points <em>before you import</em></h2>
-        <ul class="cover-tiles">
-          {
-            settle.map(({ icon: Icon, title, text }, i) => (
-              <li data-reveal style={delay((i % 2) * 0.06)}>
-                <Icon />
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))
-          }
-        </ul>
-        <SectionCta href="#enquiry" label="Send Your Material Details" enquire="" align="start" />
       </div>
-      <div class="duo-photo duo-tall" data-reveal-img>
-        <Photo image={images.about} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 44vw" />
-      </div>
+      <ul class="cargo-label" data-reveal>
+        {
+          settle.map(({ icon: Icon, title, text }) => (
+            <li>
+              <Icon />
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Send Your Material Details" enquire="" />
     </div>
   </section>
 

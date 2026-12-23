@@ -1,0 +1,574 @@
+/* ==========================================================================
+   Signature visuals: one idea per page, drawn from the trade itself. A sea
+   route, a product mosaic, three doors, stacked containers, a requirement
+   sheet, material bands, a cargo label, a route map, a porthole, a product
+   wall. Loaded last. Tokens only; gold stays on .btn alone. Movement stops
+   under prefers-reduced-motion.
+   ========================================================================== */
+
+/* ---------- Home: reasons as a large list beside a tall photo ---------- */
+
+.creed {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+}
+
+.creed-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.creed-photo {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-height: 20rem;
+  margin-top: 1rem;
+  border-radius: 0 12rem 0 0;
+  background: var(--forest);
+}
+
+.creed-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: clamp(1.4rem, 2.4vw, 2rem);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.creed-list li:first-child {
+  padding-top: 0;
+}
+
+.creed-list svg {
+  width: 2rem;
+  height: 2rem;
+  margin-top: 0.2rem;
+  color: var(--emerald);
+}
+
+.creed-list h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+  color: var(--forest);
+}
+
+.creed-list p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+/* ---------- Home: six steps along a sea route ---------- */
+
+.voyage {
+  position: relative;
+}
+
+.voyage-line {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  max-width: none;
+  height: 300px;
+}
+
+.voyage-line path {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 2;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.voyage ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.voyage li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1.1rem;
+  padding: 8px 0.6rem 0;
+  text-align: center;
+}
+
+.voyage li:nth-child(even) {
+  padding-top: 138px;
+}
+
+.voyage-port {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 999px;
+  background: var(--mint);
+  box-shadow: 0 0 0 10px var(--forest);
+  color: var(--forest-ink);
+}
+
+.voyage-port svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.voyage-num {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.voyage h3 {
+  margin-top: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+}
+
+.voyage p {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.8);
+}
+
+@media (min-width: 1101px) {
+  /* The line runs edge to edge, so its ports sit on the container's six columns. */
+  .voyage-line {
+    left: 0;
+    width: 100%;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 1100px) {
+  .voyage-line {
+    display: none;
+  }
+
+  .voyage ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .voyage li,
+  .voyage li:nth-child(even) {
+    position: relative;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    gap: 1.25rem;
+    padding: 0 0 2rem;
+    text-align: left;
+  }
+
+  .voyage li:last-child {
+    padding-bottom: 0;
+  }
+
+  .voyage li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 3.4rem;
+    bottom: 0.2rem;
+    left: calc(1.6rem - 1px);
+    border-left: 2px dotted var(--mint);
+  }
+
+  .voyage-port {
+    width: 3.2rem;
+    height: 3.2rem;
+    box-shadow: none;
+  }
+}
+
+/* ---------- Home: categories as a mosaic (from tablets up) ---------- */
+
+@media (min-width: 961px) {
+  .mosaic {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(14rem, 19vw, 18.5rem);
+    grid-auto-flow: dense;
+    gap: 0.75rem;
+  }
+
+  .mosaic .cat-agricultural-food {
+    grid-area: span 2 / span 2;
+  }
+
+  .mosaic :is(.cat-spices-herbs, .cat-textiles-apparel) {
+    grid-row: span 2;
+  }
+
+  .mosaic :is(.cat-metals-steel, .cat-industrial-engineering, .cat-personal-care-wellness) {
+    grid-column: span 2;
+  }
+
+  .mosaic .category-card,
+  .mosaic .category-card > a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    height: 100%;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--forest);
+    box-shadow: none;
+  }
+
+  .mosaic .category-photo {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  .mosaic .category-photo::after {
+    background: linear-gradient(180deg, rgba(7, 31, 23, 0.1) 0%, rgba(7, 31, 23, 0.35) 40%, rgba(7, 31, 23, 0.94) 100%);
+  }
+
+  .mosaic .category-photo h3 {
+    position: absolute;
+    top: auto;
+    right: 1.4rem;
+    bottom: 5.6rem;
+    left: 1.4rem;
+    max-width: none;
+    padding: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+  }
+
+  .mosaic .category-photo h3::after {
+    display: none;
+  }
+
+  .mosaic .cat-agricultural-food .category-photo h3 {
+    font-size: clamp(2.2rem, 3.6vw, 3.3rem);
+  }
+
+  .mosaic .category-tag {
+    top: 1.1rem;
+    bottom: auto;
+    left: 1.25rem;
+  }
+
+  .mosaic .category-text {
+    position: absolute;
+    inset: auto 1.4rem 1.2rem;
+    display: block;
+    height: 4rem;
+    padding: 0;
+    background: none;
+  }
+
+  .mosaic .category-text p {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.98rem;
+    line-height: 1.4;
+    color: rgba(250, 250, 247, 0.88);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .mosaic .category-go {
+    display: none;
+  }
+}
+
+/* ---------- About: a very large title, objectives as an index, values in large type ---------- */
+
+.about-hero h1 {
+  font-size: clamp(3.6rem, 10.5vw, 10rem);
+  line-height: 0.92;
+  white-space: nowrap;
+}
+
+.about-hero .about-hero-copy {
+  max-width: none;
+}
+
+.about-hero .about-hero-lead {
+  max-width: 42rem;
+}
+
+.objectives .objectives-grid {
+  display: block;
+}
+
+.objectives .objectives-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  padding: 0 0 clamp(2rem, 5vw, 3.5rem);
+  border: 0;
+}
+
+.objectives .objectives-head .eyebrow {
+  width: 100%;
+}
+
+.objectives .objective {
+  display: grid;
+  grid-template-areas: "num title text";
+  grid-template-columns: 5rem minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  min-height: 0;
+  padding: clamp(1.2rem, 2.2vw, 1.75rem) 0;
+  border: 0;
+  border-top: 1px solid var(--line-light);
+}
+
+.objectives .objective-icon {
+  display: none;
+}
+
+.objectives .objective-num {
+  position: static;
+  font-size: 1.35rem;
+  color: var(--mint);
+}
+
+.objectives .objective h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.9vw, 2.55rem);
+  transition: translate 0.4s var(--ease);
+}
+
+.objectives .objective:hover h3 {
+  translate: 0.75rem 0;
+}
+
+.objectives .objective p {
+  margin: 0;
+}
+
+.values .value h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+/* ---------- Categories: a wall of the products ---------- */
+
+.hero-wall .cat-hero-bg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  overflow: hidden;
+  left: 42%;
+  align-items: start;
+}
+
+.wall-col {
+  display: grid;
+  gap: 12px;
+}
+
+.wall-tile {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  background: var(--forest);
+}
+
+.cat-hero.hero-wall::after {
+  background: linear-gradient(90deg, var(--forest-ink) 0%, var(--forest-ink) 42%, rgba(7, 31, 23, 0.55) 56%, rgba(7, 31, 23, 0.1) 78%);
+}
+
+.wall-col:nth-child(2) {
+  margin-top: -9rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wall-col {
+    animation: wall-drift 70s linear infinite;
+  }
+
+  .wall-col:nth-child(2) {
+    animation-direction: reverse;
+  }
+}
+
+/* Half the column, plus half a gap, is exactly one set of tiles. */
+@keyframes wall-drift {
+  to {
+    transform: translateY(calc(-50% - 6px));
+  }
+}
+
+/* ---------- Tablets ---------- */
+
+/* The picture on top and the words on solid green below it, so no line of text crosses a photo or the map. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .cat-hero .cat-hero-inner {
+    justify-content: flex-end;
+  }
+
+  .cat-hero.cat-hero::after {
+    background: linear-gradient(180deg, rgba(7, 31, 23, 0.3) 0%, rgba(7, 31, 23, 0.1) 25%, rgba(7, 31, 23, 0.92) 56%, var(--forest-ink) 100%);
+  }
+
+  .look-art .cat-hero-bg svg {
+    top: calc(var(--header-h) + 0.5rem);
+    right: 1vw;
+    width: 98vw;
+    transform: none;
+  }
+
+  .hero-wall .cat-hero-bg {
+    left: 0;
+  }
+
+  .about-hero-bg img {
+    filter: brightness(0.45);
+  }
+
+  .founders-grid {
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .creed,
+  .sheet-grid,
+  .doors-head,
+  .service-rows article,
+  .bands .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The button follows the sheet once they stack. */
+  .sheet-head {
+    display: contents;
+  }
+
+  .sheet-head > :last-child {
+    order: 1;
+    margin-top: 0;
+  }
+
+  .creed-photo {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    flex: none;
+    border-top-right-radius: 7rem;
+  }
+
+  .cargo-label {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .porthole .around-photo {
+    width: min(100%, 24rem);
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 760px) {
+  .doors {
+    flex-direction: column;
+  }
+
+  .doors li,
+  .doors li:is(:hover, :focus-within) {
+    flex: none;
+    height: 16rem;
+  }
+
+  .doors a::after {
+    background: linear-gradient(180deg, rgba(7, 31, 23, 0.1) 0%, rgba(7, 31, 23, 0.25) 25%, rgba(7, 31, 23, 0.88) 58%, var(--forest-ink) 100%);
+  }
+
+  .door-text {
+    min-height: 0;
+  }
+
+  .doors-head .lead-more {
+    display: none;
+  }
+
+  .look-art .cat-hero-bg svg {
+    top: calc(var(--header-h) + 0.5rem);
+    right: -52vw;
+    width: 190vw;
+    transform: none;
+  }
+
+  .cat-hero.look-art {
+    padding-top: calc(var(--header-h) + 13rem);
+  }
+
+  .cat-hero.look-art::after {
+    background: linear-gradient(180deg, rgba(7, 31, 23, 0) 0%, rgba(7, 31, 23, 0.85) 48%, var(--forest-ink) 100%);
+  }
+
+  .cat-hero.look-deck::after {
+    background: linear-gradient(180deg, rgba(7, 31, 23, 0.3) 0%, rgba(7, 31, 23, 0.25) 18%, rgba(7, 31, 23, 0.9) 48%, var(--forest-ink) 100%);
+  }
+
+  .hero-wall .cat-hero-bg {
+    left: 0;
+    gap: 8px;
+  }
+
+  .cat-hero.hero-wall::after {
+    background: linear-gradient(180deg, rgba(7, 31, 23, 0.45) 0%, rgba(7, 31, 23, 0.9) 42%, var(--forest-ink) 100%);
+  }
+
+  .containers li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+    padding: 1.1rem 4rem 1.25rem 1.1rem;
+  }
+
+  .containers li > span {
+    font-size: 2.6rem;
+  }
+
+  .sheet dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet,
+  .sheet::before {
+    rotate: none;
+  }
+
+  .sheet::before {
+    translate: 0 0.6rem;
+    scale: 0.96 1;
+  }
+
+  .bands li {
+    min-height: 27rem;
+  }
+
+  .cargo-label li {
+    padding: 1rem;
+  }
+
+  .creed-list li {
+    gap: 1rem;
+  }
+
+  .objectives .objective {
+    grid-template-areas:
+      "num title"
+      ". text";
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.35rem 0.5rem;
+  }
+}

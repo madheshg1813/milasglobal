@@ -15,6 +15,8 @@ export type Service = {
   /** Short name for the menu. */
   label: string;
   title: string;
+  /** Where the goods come from and go to, as shown on the services page. */
+  route: [from: string, to: string];
   /** One line for the menu and the overview cards. */
   short: string;
   text: string;
@@ -29,6 +31,7 @@ export const services: Service[] = [
     page: "/services/export",
     label: "Export Services",
     title: "Exports from India for buyers abroad",
+    route: ["India", "Your country"],
     short: "For buyers abroad: one team finds, checks and ships the goods.",
     text: "We supply goods, products and commodities to international buyers, clients and markets across the world. We look in India first, and in other countries when India does not have the product.",
     points: [
@@ -37,7 +40,7 @@ export const services: Service[] = [
       "Commercial and shipping paperwork",
       "Dispatch to your port or destination",
     ],
-    image: images.about,
+    image: images.enquiry,
     icon: "Ship",
   },
   {
@@ -45,6 +48,7 @@ export const services: Service[] = [
     page: "/services/import",
     label: "Import Services",
     title: "Imports into India",
+    route: ["Other countries", "India"],
     short: "For buyers in India: materials from abroad, supplied across the country.",
     text: "We import goods, products and commodities from international markets into India, and sell and distribute them within the domestic market, placed with distributors and buyers across the country.",
     points: [
@@ -61,6 +65,7 @@ export const services: Service[] = [
     page: "/services/global-sourcing",
     label: "Global Sourcing",
     title: "Global sourcing, country to country",
+    route: ["Another country", "Your country"],
     short: "For products India does not have: sourced in one country, supplied to another.",
     text: "When a buyer in one country needs a product India does not have, we source it from a country that does and supply it to the buyer's country.",
     points: [
