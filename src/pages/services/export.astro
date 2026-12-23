@@ -1,7 +1,7 @@
 ---
 /**
  * Export Services: for buyers abroad, sourced in India first and in other countries when India does not have the product.
- * Facts only from docs/BRAND.md. Section layouts are listed in docs/section-variants.md.
+ * Company facts from docs/BRAND.md, trade facts from docs/service-research.md. Section layouts are listed in docs/section-variants.md.
  */
 import JsonLd from "@/components/JsonLd.astro";
 import OtherServices from "@/components/OtherServices.astro";
@@ -9,9 +9,11 @@ import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
 import ServiceHero from "@/components/ServiceHero.astro";
 import { ArrowRight, CheckCircle } from "@/components/Icons";
+import Faq from "@/components/Faq.astro";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { sourcedCategories } from "@/lib/categories";
+import { exportFaqs } from "@/lib/faqs";
 import { images } from "@/lib/images";
 import { pages } from "@/lib/seo";
 import { serviceGraph } from "@/lib/service-graph";
@@ -23,10 +25,10 @@ const trail = [pages.home, pages.services, page];
 const service = services.find((s) => s.slug === "export")!;
 
 const why = [
-  { title: "One team for every supplier", text: "We deal with the suppliers, samples, paperwork and follow-up, so you are not chasing several vendors." },
-  { title: "India first, then the world", text: "We work with manufacturers, producers and artisans across India. If they do not have your product, we look in other countries." },
-  { title: "Your specification, in writing", text: "Grade, packaging and quantity are agreed in writing before production or procurement begins." },
-  { title: "Checked before it ships", text: "Goods are checked against the agreed specification, and the export papers are prepared, before dispatch." },
+  { title: "One team, not a list of vendors", text: "We find the suppliers, speak with them and follow up. You deal with one contact, even when the order needs several producers." },
+  { title: "A sample that means something", text: "The specification you approve is written down, and the goods are checked against it before they ship." },
+  { title: "People in India, near the supplier", text: "We are headquartered in India and work with manufacturers, producers and artisans here, so you are not judging a supplier from photographs." },
+  { title: "A second route if India cannot supply", text: "If no Indian supplier has the product, we look in other countries and you keep the same contact." },
 ];
 
 const steps = [
@@ -37,15 +39,32 @@ const steps = [
   { title: "We check, document and dispatch", text: "The goods are checked, the commercial and shipping papers prepared, and the cargo sent to your port or destination with updates on the way." },
 ];
 
+const brief = [
+  { term: "Product and grade", text: "The name, variety or grade, size and finish. A photo or a sample of what you buy today helps." },
+  { term: "Quantity", text: "What you need now, and what you expect to need later if the first order goes well." },
+  { term: "Packing and labels", text: "Pack size, carton or bag type, and any label or language rules in your market." },
+  { term: "Destination", text: "The country, and the port or address the goods should reach." },
+  { term: "Tests and certificates", text: "Anything your customs, your bank or your own customers will ask to see." },
+  { term: "Date", text: "When the goods must arrive, so that sampling, production and sailing time can be planned back from it." },
+];
+
+const papers = [
+  { name: "Commercial invoice and packing list", shows: "What was sold, its value, and how it is packed", when: "Every export" },
+  { name: "Bill of lading or airway bill", shows: "That the carrier has the goods, and where they are going", when: "Every export" },
+  { name: "Shipping bill", shows: "The export declaration made to Indian customs", when: "Every export" },
+  { name: "Certificate of origin", shows: "The country where the goods were produced", when: "When your customs, bank or trade agreement asks" },
+  { name: "Product certificates", shows: "Test or health results for the product", when: "When your country's rules for that product ask" },
+];
+
 const products = sourcedCategories.slice(0, 8);
 ---
 
 <BaseLayout page={page}>
   <ServiceHero trail={trail} image={images.harvest} enquire={service.label} more={{ href: "/categories", label: "See Product Categories" }}>
-    <Fragment slot="title">Export services <em>from India and beyond.</em></Fragment>
-    Milas Global supplies products to importers, distributors, wholesalers and retail chains worldwide. When you send a
-    requirement, we look in India first. If India does not have the product, we source it from another country and supply
-    it to yours. Samples, quality checks, export paperwork and dispatch are managed for you.
+    <Fragment slot="title">Export services from India <em>for buyers abroad.</em></Fragment>
+    Milas Global helps importers, distributors, wholesalers and retail chains buy from India without managing the
+    suppliers themselves. Send us the product, specification and quantity. We find the producer, arrange samples, check
+    the goods, prepare the export papers and dispatch to your port or destination.
   </ServiceHero>
 
   <!-- Why choose us: a photo beside a ruled list -->
@@ -55,7 +74,7 @@ const products = sourcedCategories.slice(0, 8);
         <Photo image={images.weaver} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 44vw" />
       </div>
       <div class="duo-body">
-        <h2 id="why-title" class="h2" data-reveal>Why buyers choose <em>our export services</em></h2>
+        <h2 id="why-title" class="h2" data-reveal>Buy from India <em>without the guesswork</em></h2>
         <ul class="ruled">
           {
             why.map((w, i) => (
@@ -78,7 +97,7 @@ const products = sourcedCategories.slice(0, 8);
   <section class="section route on-dark" aria-labelledby="how-title">
     <div class="container duo duo-flip">
       <div class="duo-body">
-        <h2 id="how-title" class="h2" data-reveal>How an export order <em>reaches your country</em></h2>
+        <h2 id="how-title" class="h2" data-reveal>How we export <em>from India to your port</em></h2>
         <ol class="line-steps">
           {
             steps.map((s, i) => (
@@ -104,7 +123,7 @@ const products = sourcedCategories.slice(0, 8);
   <section class="section tint" aria-labelledby="products-title">
     <div class="container">
       <div class="section-head split">
-        <h2 id="products-title" class="h2" data-reveal>Products <em>we source for export</em></h2>
+        <h2 id="products-title" class="h2" data-reveal>Products to export <em>from India</em></h2>
         <p class="lead" data-reveal>
           Examples of what buyers ask us for. They are a starting point, not a limit: choose one to enquire about it.
         </p>
@@ -122,12 +141,73 @@ const products = sourcedCategories.slice(0, 8);
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" label="Request a Product" enquire="" more={{ href: "/services/global-sourcing", label: "When India Does Not Have It" }} />
+      <SectionCta href="#enquiry" label="Request a Product" enquire="" more={{ href: "/services/global-sourcing", label: "Not Made in India?" }} />
     </div>
   </section>
 
-  <OtherServices current={service.slug} title="More ways we support your trade" />
+  <!-- What to send: heading on the left, ruled rows on the right -->
+  <section class="section" aria-labelledby="brief-title">
+    <div class="container ledger">
+      <div class="ledger-head">
+        <h2 id="brief-title" class="h2" data-reveal>What to send for <em>an export quotation</em></h2>
+        <p class="lead" data-reveal>
+          Vague specifications cause most trouble later. Six details are enough to start, and you can send what you have.
+        </p>
+      </div>
+      <dl class="ledger-rows">
+        {
+          brief.map((b, i) => (
+            <div data-reveal style={delay(i * 0.05)}>
+              <dt>{b.term}</dt>
+              <dd>{b.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="container">
+      <SectionCta href="#enquiry" label="Send These Details" enquire={service.label} />
+    </div>
+  </section>
+
+  <!-- The papers: a table that becomes cards on phones -->
+  <section class="section tint" aria-labelledby="papers-title">
+    <div class="container">
+      <div class="section-head split">
+        <h2 id="papers-title" class="h2" data-reveal>Export documents <em>that travel with your goods</em></h2>
+        <p class="lead" data-reveal>
+          We coordinate the commercial and shipping papers. The import rules are set by your own country, so ask your
+          customs broker what it needs before the order is confirmed.
+        </p>
+      </div>
+      <table class="papers" data-reveal>
+        <thead>
+          <tr>
+            <th scope="col">Document</th>
+            <th scope="col">What it shows</th>
+            <th scope="col">When you need it</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            papers.map((p) => (
+              <tr>
+                <th scope="row">{p.name}</th>
+                <td>{p.shows}</td>
+                <td>{p.when}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <SectionCta href="#enquiry" label="Ask About Documents" enquire={service.label} />
+    </div>
+  </section>
+
+  <Faq title="Questions about exporting from India" faqs={exportFaqs} />
+
+  <OtherServices current={service.slug} title="Not buying from India?" tint />
 
   <EnquirySection />
-  <JsonLd graph={serviceGraph(trail, "Export and global sourcing", service.text)} />
+  <JsonLd graph={serviceGraph(trail, "Export from India", service.text, exportFaqs)} />
 </BaseLayout>

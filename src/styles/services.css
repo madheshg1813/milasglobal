@@ -77,7 +77,7 @@
 /* The services as glass cards along the foot of the hero. */
 .svc-overview {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.85rem;
 }
 

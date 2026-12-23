@@ -6,10 +6,8 @@ building a page, use a layout not yet taken for that section, and add the page h
 | Page | Why choose us | How it works | The page's own sections |
 | --- | --- | --- | --- |
 | Home | Photo card with five cards (`.reasons`) | Six hairline cells with icons (`.route-steps`) | Category cards, About story, world map, partnership |
-| `/services/export` | Photo and ruled list (`.duo`, `.ruled`) | Vertical timeline beside a photo (`.line-steps`) | Photo wall of products (`.photo-wall`) |
-| `/services/import` | Four icon tiles (`.quad`) | One numbered line across (`.rail-steps`) | Wide row for each material group (`.material-rows`) |
-| `/services/global-sourcing` | Four points around a photo (`.around`) | Path that splits on one question (`.path`) | Ruled from-to rows (`.trade-routes`) |
-| `/services/trade-agency` | Heading left, ruled rows right (`.ledger`) | Two by two, large numerals (`.big-steps`) | Client cards (`.reasons-two`), two roles side by side (`.versus`) |
-| `/services/warehousing-logistics` | Three open columns (`.open-cols`) | Two lanes, in and out (`.two-lanes`) | Tiles beside a photo (`.cover-tiles`) |
+| `/services/export` | Photo and ruled list (`.duo`, `.ruled`) | Vertical timeline beside a photo (`.line-steps`) | Photo wall of products (`.photo-wall`), what to send as ruled rows (`.ledger`), papers table (`.papers`) |
+| `/services/import` | Four icon tiles (`.quad`) | One numbered line across (`.rail-steps`) | Wide row for each material group (`.material-rows`), six tiles beside a photo (`.cover-tiles`), two customs lists (`.two-lanes`) |
+| `/services/global-sourcing` | Four points around a photo (`.around`) | Path that splits on one question (`.path`) | Two panels (`.versus`), ruled from-to rows (`.trade-routes`) |
 
-Shared on purpose (site-wide elements): header, page hero, enquiry section, "other services" row, footer.
+Shared on purpose (site-wide elements): header, page hero, enquiry section, FAQ (`Faq.astro`), "other services" row, footer.

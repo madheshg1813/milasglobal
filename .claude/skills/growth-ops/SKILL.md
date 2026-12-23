@@ -97,7 +97,7 @@ If a page and `docs/BRAND.md` disagree on a fact, BRAND wins. A new claim goes t
 | 36c "+" link previews | The site is one long page with one legal page; there is nothing to preview yet. Revisit when product pages exist. |
 | 36l named author, 149 author page | Waits for the owner (see `docs/BRAND.md` open questions). |
 | 53, 54, 137 to 145 (posts, hubs) | The site has no blog or hub pages yet. |
-| 96, 139, 151 FAQ | Waits for the owner's answers to the BRAND open questions; never write FAQ answers from guesses. |
+| 96, 139, 151 FAQ | Service pages have ten questions each (`src/lib/faqs.ts`), answered only from BRAND facts and the sources in `docs/service-research.md`. MOQ, payment terms and certifications still wait for the owner; never answer them from guesses. |
 | 133 CTA analytics events, 103 tags | No analytics is installed; adding tags needs the owner's yes. |
 | 148 `llms.txt` and Markdown copies | Waits for the owner. |
 | 162 international | One language (English) only. |

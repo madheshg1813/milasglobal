@@ -42,27 +42,27 @@ export const pages = {
   },
   services: {
     path: "/services",
-    title: "Global Sourcing, Import & Export Services | Milas Global",
+    title: "Export, Import & Global Sourcing Services | Milas Global",
     description:
-      "Milas Global sources products worldwide, exports to buyers abroad, imports goods into India, acts as trade agent and supports shipments with logistics.",
+      "Milas Global trades three ways: exports for buyers abroad, imports into India, and sourcing from one country to another when India lacks the product.",
     crumb: "Services",
     updated: "2026-12-23",
     priority: 0.9,
   },
   export: {
     path: "/services/export",
-    title: "Export Services from India & Worldwide | Milas Global",
+    title: "Export Services from India for Buyers | Milas Global",
     description:
-      "Milas Global supplies buyers worldwide with products sourced in India first, or in another country when India does not have them, checked and shipped.",
+      "Buying from India? Milas Global finds the supplier, arranges samples, checks the goods against your written specification and prepares the export papers.",
     crumb: "Export Services",
     updated: "2026-12-23",
     priority: 0.8,
   },
   import: {
     path: "/services/import",
-    title: "Import Services into India & Distribution | Milas Global",
+    title: "Import Services into India: Raw Materials | Milas Global",
     description:
-      "Milas Global imports industrial chemicals, minerals, ores, metals and steel into India and supplies them to distributors and buyers across the country.",
+      "Milas Global imports industrial chemicals, minerals, ores, metals and steel into India and supplies them to manufacturers, distributors and other buyers.",
     crumb: "Import Services",
     updated: "2026-12-23",
     priority: 0.8,
@@ -73,24 +73,6 @@ export const pages = {
     description:
       "Need a product India does not have? Milas Global sources it from another country and supplies it to yours, with one contact, agreed terms and paperwork.",
     crumb: "Global Sourcing",
-    updated: "2026-12-23",
-    priority: 0.8,
-  },
-  tradeAgency: {
-    path: "/services/trade-agency",
-    title: "Import-Export Trade Agent in India | Milas Global",
-    description:
-      "Milas Global acts as import-export agent, commission agent and intermediary between Indian and overseas buyers and sellers, from enquiry to delivery.",
-    crumb: "Trade Agency Services",
-    updated: "2026-12-23",
-    priority: 0.8,
-  },
-  warehousingLogistics: {
-    path: "/services/warehousing-logistics",
-    title: "Warehousing & Logistics Support in India | Milas Global",
-    description:
-      "Milas Global stores, packs and moves imported and export-bound goods in India, with customs clearance coordination, documentation and quality inspection.",
-    crumb: "Warehousing & Logistics",
     updated: "2026-12-23",
     priority: 0.8,
   },
@@ -116,9 +98,9 @@ export const pages = {
     path: "/contact",
     title: "Contact Milas Global: Import & Export Enquiries",
     description:
-      "Contact Milas Global Import & Export LLP by email, phone or the enquiry form about imports, exports, agency services, warehousing or logistics support.",
+      "Contact Milas Global Import & Export LLP by email, phone or enquiry form about exports, imports into India, or sourcing from one country to another.",
     crumb: "Contact Us",
-    updated: "2026-12-09",
+    updated: "2026-12-23",
     priority: 0.8,
   },
   privacy: {

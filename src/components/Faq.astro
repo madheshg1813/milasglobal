@@ -1,0 +1,32 @@
+---
+/** Questions and answers, one design on every page. The page passes the same list to its structured data. */
+import type { Faq } from "@/lib/faqs";
+import { ChevronDown } from "./Icons";
+import SectionCta from "./SectionCta.astro";
+
+interface Props {
+  title: string;
+  faqs: Faq[];
+}
+const { title, faqs } = Astro.props;
+---
+
+<section class="section" aria-labelledby="faq-title">
+  <div class="container faq">
+    <h2 id="faq-title" class="h2" data-reveal>{title}</h2>
+    <div class="faq-list">
+      {
+        faqs.map((f) => (
+          <details name="faq">
+            <summary>
+              <h3>{f.q}</h3>
+              <ChevronDown />
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+      <SectionCta href="#enquiry" label="Ask Your Question" enquire="" align="start" />
+    </div>
+  </div>
+</section>

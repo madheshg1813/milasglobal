@@ -7,7 +7,7 @@
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import Photo from "@/components/Photo.astro";
-import { ArrowRight, Boxes, CheckCircle, Globe, Handshake, Ship, Truck } from "@/components/Icons";
+import { ArrowRight, CheckCircle, Globe, Ship, Truck } from "@/components/Icons";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { images } from "@/lib/images";
@@ -18,7 +18,7 @@ import { delay } from "@/lib/style";
 
 const page = pages.services;
 const trail = [pages.home, page];
-const icons = { Truck, Ship, Globe, Handshake, Boxes };
+const icons = { Truck, Ship, Globe };
 
 /** One Service node per service shown, all provided by the one Organization. */
 const graph = [
@@ -53,12 +53,11 @@ const graph = [
       <div class="svc-hero-copy">
         <Breadcrumbs trail={trail} />
         <span class="eyebrow light">Our Services</span>
-        <h1 id="svc-page-title">Trade support, <em>end to end.</em></h1>
+        <h1 id="svc-page-title">Three ways <em>we trade.</em></h1>
         <p class="svc-hero-lead">
-          {site.legalName} sources products from India and other countries for buyers worldwide, imports goods into
-          India, acts as a trade agent<span class="lead-more">&#32;and supports each shipment with warehousing,
-          logistics, customs coordination and documentation</span
-          >.
+          {site.legalName} supplies buyers abroad with goods from India, imports materials into India, and sources from
+          one country for a buyer in another when India does not have the product.<span class="lead-more">&#32;Choose the
+          one that matches where you are and where your goods need to go.</span>
         </p>
       </div>
 

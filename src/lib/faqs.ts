@@ -1,0 +1,45 @@
+/**
+ * The questions on each service page: four about the company, then six about the service. No question or answer is
+ * used on two pages. Company facts come only from docs/BRAND.md; general trade facts from the sources listed in
+ * docs/service-research.md. Open owner questions (MOQ, payment terms, certifications) are not answered here.
+ */
+export type Faq = { q: string; a: string };
+
+export const exportFaqs: Faq[] = [
+  { q: "Is Milas Global a manufacturer or a trading company?", a: "Milas Global Import & Export LLP is an international trade company headquartered in India. We work with manufacturers, producers and artisans, and supply their goods to buyers abroad." },
+  { q: "Who will I deal with during an export order?", a: "You have one point of contact at Milas Global, who manages the suppliers, the samples and the paperwork from enquiry to dispatch." },
+  { q: "Will Milas Global keep my product idea and pricing private?", a: "Yes. Product, pricing and supplier details are kept confidential." },
+  { q: "What kind of buyers does Milas Global export to?", a: "Our export service is for importers, distributors, wholesalers, retail chains, private-label brands, procurement teams, and hospitality and food service businesses." },
+  { q: "What if my product is not in your export categories?", a: "Ask anyway. We have no fixed catalogue: we start from your product, specification and quantity, then look for a supplier." },
+  { q: "Can I check a sample before the full export order?", a: "Yes, where the product needs one. The sample is arranged for you to review, and the approved version becomes the reference for the order." },
+  { q: "Can the goods be packed under my own label?", a: "Tell us the label and packing you need when you enquire. Packaging is part of the specification we agree in writing before the order starts." },
+  { q: "Do I need a certificate of origin for goods from India?", a: "You may. Customs in your country, your bank or a trade agreement can ask for one. Check with your customs broker and tell us before the order is confirmed, so it is planned with the other papers." },
+  { q: "Can you export fresh fruit and vegetables from India?", a: "Fresh produce can be sourced, subject to the season and to the import rules of the destination country. Share both the product and the country when you enquire." },
+  { q: "What if no supplier in India has the product I want?", a: "We look for it in other countries and supply it to yours. That is our global sourcing service." },
+];
+
+export const importFaqs: Faq[] = [
+  { q: "Where in India is Milas Global based?", a: "Our office is at 6-3-193/3, Pillar No. 308, Airport Road, Shivrampally, Rajendranagar, RR District 500052." },
+  { q: "Who runs Milas Global?", a: "Milas Global was co-founded by Shahzad Ahmed, Mohammed Faisal and Sameer Ahmed. You can read more on the About page." },
+  { q: "Does Milas Global sell the goods it imports?", a: "Yes. We import goods into India, and sell and distribute them to distributors and buyers here." },
+  { q: "How soon will Milas Global answer my import enquiry?", a: "We typically reply within 1 to 2 business days." },
+  { q: "Can I ask for an imported material you do not list?", a: "Yes. The materials on this page are the categories we already import. Send the name, grade and quantity of anything else, and we will look at sourcing it." },
+  { q: "Which places in India can imported goods be supplied to?", a: "We supply distributors and buyers across the country. Give us the delivery place in your enquiry, because it affects the port, the transport and the price." },
+  { q: "What is a bill of entry?", a: "It is the declaration filed with Indian customs for goods arriving from abroad. Customs uses it, with the invoice and transport document, to assess duty and release the goods." },
+  { q: "Does every import into India need a licence?", a: "No. It depends on the product's ITC (HS) code. Many goods are free to import, while restricted goods need permission from the Directorate General of Foreign Trade first." },
+  { q: "What should a steel or mineral enquiry include?", a: "For steel, give the grade, size, finish and quantity. For ores and minerals, give the purity or chemical composition, particle size, moisture limit and quantity." },
+  { q: "Why can the landed cost differ from the supplier's price?", a: "The supplier's price may leave out freight, insurance, customs duty, taxes, port charges and transport in India. Compare offers on the cost at your own site." },
+];
+
+export const globalFaqs: Faq[] = [
+  { q: "Is Milas Global only an exporter of Indian goods?", a: "No. We are headquartered in India and look there first, but we also source from other countries for buyers abroad, and import goods into India." },
+  { q: "Which parts of the world does Milas Global serve?", a: "We work with enquiries from buyers anywhere, including North America, Europe and the UK, East Asia, the Middle East and GCC, Africa, Southeast Asia, Australia and Oceania." },
+  { q: "How does Milas Global agree terms with a buyer overseas?", a: "In writing. Specification, packaging, pricing, terms and timelines are confirmed before procurement begins, and you hear from us early if anything changes." },
+  { q: "Why ask a company in India to source from another country?", a: "Because one enquiry covers both. If India has the product, we source it there. If it does not, the same team looks in other countries, so you do not start again with someone new." },
+  { q: "What is country-to-country sourcing?", a: "It means buying goods in one country and supplying them to a buyer in another, with the trader based in a third. In India this is known as merchanting trade." },
+  { q: "Do the goods have to pass through India?", a: "No. In merchanting trade the goods do not enter the Indian domestic market. The route for your order is agreed with you before you confirm it." },
+  { q: "Which country will be shown as the origin of my goods?", a: "The country where they were produced or substantially transformed, not India and not the country of the company that sold them to you." },
+  { q: "Will I pay a different import duty if the origin changes?", a: "You may. Many countries set duty by product and origin, and some origins have trade agreements. Ask your customs broker for the rate before you approve an option." },
+  { q: "Can I choose the country my product comes from?", a: "Yes. If you prefer a country of origin, or need to avoid one, write it in your enquiry and we treat it as part of the requirement." },
+  { q: "Can I see a sample when the supplier is in another country?", a: "Yes, where the product needs one. Samples are arranged for you to review before you confirm, as they are for goods from India." },
+];

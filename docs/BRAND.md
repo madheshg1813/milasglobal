@@ -52,6 +52,9 @@ Milas Global sources globally. It is not only an exporter of Indian goods.
 3. **Country to country**: a buyer in one country wants a product India does not have. We source it from a country that
    has it and supply it to the buyer's country.
 
+These three are the services on the site. Trade agency and warehousing had pages in the unreleased build of 2026-12-23;
+they are kept in git (commit 4044b35) in case the owner wants them back.
+
 Never write that exports come only from India. Do not name routes, countries or shipments done: none are confirmed.
 
 ## Who it is for

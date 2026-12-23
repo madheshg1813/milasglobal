@@ -1,16 +1,18 @@
 ---
 /**
  * Global Sourcing: a product India does not have, sourced in one country and supplied to a buyer in another.
- * Facts only from docs/BRAND.md (owner, 2026-12-23). Section layouts are listed in docs/section-variants.md.
+ * Company facts from docs/BRAND.md, trade facts from docs/service-research.md. Section layouts are listed in docs/section-variants.md.
  */
 import JsonLd from "@/components/JsonLd.astro";
 import OtherServices from "@/components/OtherServices.astro";
 import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
 import ServiceHero from "@/components/ServiceHero.astro";
-import { ArrowRight, Document, FileCheck, Search, Users } from "@/components/Icons";
+import { ArrowRight, CheckCircle, Document, FileCheck, Globe, Search, Users } from "@/components/Icons";
+import Faq from "@/components/Faq.astro";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { globalFaqs } from "@/lib/faqs";
 import { images } from "@/lib/images";
 import { pages } from "@/lib/seo";
 import { serviceGraph } from "@/lib/service-graph";
@@ -33,6 +35,11 @@ const path = [
   { answer: "India has it", title: "We source it from India", text: "Suitable Indian suppliers quote, and your order goes ahead as an export from India." },
   { answer: "India does not have it", title: "We source it from another country", text: "We find suitable suppliers in a country that has the product, and come back with options and pricing." },
   { title: "The goods are supplied to your country", text: "Samples are arranged where needed, the goods are checked against the agreed specification, and shipping is arranged." },
+];
+
+const origin = [
+  { icon: Users, title: "What stays the same", text: "How you work with us does not depend on where the goods are made.", points: ["One contact at Milas Global", "Specification and terms in writing", "Samples where the product needs them", "Goods checked against what you approved"] },
+  { icon: Globe, title: "What changes", text: "The goods belong to the country that produced them, and your customs treats them that way.", points: ["The certificate of origin names that country, not India", "Import duty can differ from one origin to another", "Some countries restrict certain goods or origins", "Sailing time depends on the supplier's port"] },
 ];
 
 const routes = [
@@ -97,6 +104,40 @@ const routes = [
     </div>
   </section>
 
+  <!-- What a third country changes: two panels side by side -->
+  <section class="section" aria-labelledby="origin-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="origin-title" class="h2" data-reveal>Buying from a third country: <em>what is different</em></h2>
+        <p class="lead" data-reveal>
+          Check the duty and import rules for the new origin with your customs broker before you approve an option.
+        </p>
+      </div>
+      <div class="versus">
+        {
+          origin.map(({ icon: Icon, title, text, points }, i) => (
+            <article data-reveal style={delay(i * 0.1)}>
+              <span class="reason-icon">
+                <Icon />
+              </span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <ul>
+                {points.map((p) => (
+                  <li>
+                    <CheckCircle />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+      <SectionCta href="#enquiry" label="Ask About an Origin" enquire="" />
+    </div>
+  </section>
+
   <!-- The routes: one ruled row each, from and to -->
   <section class="section tint" aria-labelledby="routes-title">
     <div class="container">
@@ -124,7 +165,10 @@ const routes = [
     </div>
   </section>
 
-  <OtherServices current={service.slug} title="Services that support your order" />
+  <Faq title="Questions about global sourcing" faqs={globalFaqs} />
+
+  <OtherServices current={service.slug} title="Buying from India, or into India?" tint />
+
   <EnquirySection />
-  <JsonLd graph={serviceGraph(trail, "Country-to-country product sourcing", service.text)} />
+  <JsonLd graph={serviceGraph(trail, "Country-to-country product sourcing", service.text, globalFaqs)} />
 </BaseLayout>

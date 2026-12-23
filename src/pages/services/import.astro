@@ -1,17 +1,20 @@
 ---
 /**
  * Import Services: industrial materials bought abroad and distributed in India.
- * Facts only from docs/BRAND.md. Section layouts are listed in docs/section-variants.md.
+ * Company facts from docs/BRAND.md, trade facts from docs/service-research.md. Section layouts are listed in docs/section-variants.md.
  */
 import JsonLd from "@/components/JsonLd.astro";
 import OtherServices from "@/components/OtherServices.astro";
 import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
 import ServiceHero from "@/components/ServiceHero.astro";
-import { ArrowRight, CheckCircle, Document, Factory, Handshake, Shield } from "@/components/Icons";
+import { ArrowRight, Boxes, CheckCircle, ClipboardList, Document, Factory, FileCheck, Layers, PackageCheck, Pin, Shield, Users } from "@/components/Icons";
+import Faq from "@/components/Faq.astro";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { importedCategories } from "@/lib/categories";
+import { importFaqs } from "@/lib/faqs";
+import { images } from "@/lib/images";
 import { pages } from "@/lib/seo";
 import { serviceGraph } from "@/lib/service-graph";
 import { services } from "@/lib/services";
@@ -22,10 +25,24 @@ const trail = [pages.home, pages.services, page];
 const service = services.find((s) => s.slug === "import")!;
 
 const why = [
-  { icon: Factory, title: "We buy and supply directly", text: "We import as principal, so you can buy the material from us in India." },
-  { icon: Handshake, title: "Or act for you", text: "Prefer to buy from the overseas seller yourself? We can act as your import agent." },
-  { icon: Document, title: "Customs coordinated", text: "Documentation and customs clearance are coordinated for each shipment." },
-  { icon: Shield, title: "Quality inspected", text: "Goods are inspected against the specification agreed with you." },
+  { icon: Factory, title: "Buy from a company in India", text: "We import the goods and sell them to you here, so you do not have to buy from an overseas mill yourself." },
+  { icon: Document, title: "Customs coordinated", text: "The shipping papers and customs clearance are coordinated for each shipment." },
+  { icon: Shield, title: "Checked against the grade", text: "Goods are inspected against the specification agreed with you, not only against an invoice." },
+  { icon: Users, title: "One line of contact", text: "The overseas supplier, the shipment and the delivery in India are followed by the same team." },
+];
+
+const settle = [
+  { icon: Layers, title: "Grade", text: "Composition, purity, size or finish, with the limits you can accept" },
+  { icon: ClipboardList, title: "Quantity", text: "For one order, or for regular supply" },
+  { icon: FileCheck, title: "Test certificate", text: "Which results you want to see before the goods ship" },
+  { icon: PackageCheck, title: "Packing", text: "Bags, drums, coils or loose cargo, to suit your unloading" },
+  { icon: Pin, title: "Delivery place", text: "Your plant, warehouse or city in India" },
+  { icon: Boxes, title: "Date needed", text: "So that sailing and clearance time are allowed for" },
+];
+
+const customs = [
+  { title: "Filed for every import", steps: ["Bill of lading or airway bill, from the carrier", "Commercial invoice and packing list, from the supplier", "Bill of entry, the declaration made to Indian customs"] },
+  { title: "Depends on the material", steps: ["The ITC (HS) code, which decides the duty and the rules", "A licence, registration or quality certificate, if the code calls for one", "A certificate of origin, if a lower duty is claimed under a trade agreement"] },
 ];
 
 const steps = [
@@ -40,19 +57,19 @@ const steps = [
 <BaseLayout page={page}>
   <ServiceHero trail={trail} image={service.image} enquire={service.label} more={{ href: "/categories", label: "See Product Categories" }}>
     <Fragment slot="title">Import services <em>into India.</em></Fragment>
-    Milas Global imports goods and commodities from international markets into India, and sells and distributes them to
-    distributors and buyers across the country. Our import categories are industrial chemicals and materials, minerals
-    and ores, and metals and steel. Tell us the material, grade and quantity, and we manage the trade through to delivery.
+    Milas Global imports raw materials and goods into India, and supplies them to manufacturers, distributors and other
+    buyers across the country. We bring in industrial chemicals, minerals and ores, and metals and steel. Tell us the
+    material, grade and quantity, and we manage the purchase, shipment, customs papers and delivery.
   </ServiceHero>
 
   <!-- Why choose us: four icon tiles -->
   <section class="section" aria-labelledby="why-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="why-title" class="h2" data-reveal>An import partner <em>on the Indian side</em></h2>
+        <h2 id="why-title" class="h2" data-reveal>Imported materials, <em>bought in India</em></h2>
         <p class="lead" data-reveal>
-          Milas Global is headquartered in India, so the overseas purchase and the delivery in India are handled by the
-          same people.
+          Buying from abroad means a supplier you have not met, papers that must match, and a wait at sea. We take on that
+          side, and you deal with a company in India.
         </p>
       </div>
       <ul class="quad">
@@ -68,7 +85,7 @@ const steps = [
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" enquire={service.label} more={{ href: "/services/trade-agency", label: "Trade Agency Services" }} />
+      <SectionCta href="#enquiry" enquire={service.label} more={{ href: "/about", label: "About Milas Global" }} />
     </div>
   </section>
 
@@ -76,7 +93,7 @@ const steps = [
   <section class="section route on-dark" aria-labelledby="how-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="how-title" class="h2" data-reveal>From an overseas supplier <em>to your door in India</em></h2>
+        <h2 id="how-title" class="h2" data-reveal>How we import <em>into India, step by step</em></h2>
       </div>
       <ol class="rail-steps">
         {
@@ -99,7 +116,7 @@ const steps = [
   <section class="section tint" aria-labelledby="materials-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="materials-title" class="h2" data-reveal>Industrial materials <em>we bring into India</em></h2>
+        <h2 id="materials-title" class="h2" data-reveal>Raw materials <em>we import into India</em></h2>
       </div>
       <ul class="material-rows">
         {
@@ -130,8 +147,65 @@ const steps = [
     </div>
   </section>
 
-  <OtherServices current={service.slug} title="Services that work alongside your import" />
+  <!-- What to settle first: tiles beside a photo -->
+  <section class="section" aria-labelledby="settle-title">
+    <div class="container duo">
+      <div class="duo-body">
+        <h2 id="settle-title" class="h2" data-reveal>Settle these six points <em>before you import</em></h2>
+        <ul class="cover-tiles">
+          {
+            settle.map(({ icon: Icon, title, text }, i) => (
+              <li data-reveal style={delay((i % 2) * 0.06)}>
+                <Icon />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <SectionCta href="#enquiry" label="Send Your Material Details" enquire="" align="start" />
+      </div>
+      <div class="duo-photo duo-tall" data-reveal-img>
+        <Photo image={images.industrial} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 44vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Customs: two lists side by side -->
+  <section class="section route on-dark" aria-labelledby="customs-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="customs-title" class="h2" data-reveal>What Indian customs <em>asks for</em></h2>
+        <p class="lead" data-reveal>
+          Rules differ by product and change from time to time, so they are looked at for your material before the order
+          is placed.
+        </p>
+      </div>
+      <div class="two-lanes">
+        {
+          customs.map((lane, i) => (
+            <div data-reveal style={delay(i * 0.1)}>
+              <h3>{lane.title}</h3>
+              <ul>
+                {lane.steps.map((s) => (
+                  <li>
+                    <CheckCircle />
+                    <p>{s}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <SectionCta href="#enquiry" label="Ask About Your Material" enquire="" />
+    </div>
+  </section>
+
+  <Faq title="Questions about importing into India" faqs={importFaqs} />
+
+  <OtherServices current={service.slug} title="Buying from outside India?" tint />
 
   <EnquirySection />
-  <JsonLd graph={serviceGraph(trail, "Import into India and domestic distribution", service.text)} />
+  <JsonLd graph={serviceGraph(trail, "Import into India and domestic distribution", service.text, importFaqs)} />
 </BaseLayout>
