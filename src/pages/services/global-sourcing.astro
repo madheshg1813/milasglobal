@@ -60,9 +60,9 @@ const routes = [
   <ServiceHero look="art" facts={facts} trail={trail} enquire="" more={{ href: "/categories", label: "See Product Categories" }}>
     <RouteMap slot="art" routes="direct" />
     <Fragment slot="title">Global sourcing, <em>country to country.</em></Fragment>
-    Milas Global sources products for buyers anywhere, even when India does not have them. If your country needs a product
-    and another country makes or grows it, we find the supplier there, agree the specification and terms, and supply the
-    goods to your country. You deal with one partner throughout.
+    Milas Global sources products for buyers anywhere, even when India does not have them. <span class="lead-more">If your country needs a
+    product and another country makes or grows it, we find the supplier there, agree the specification and terms, and
+    supply the goods to your country.</span> You deal with one partner throughout.
   </ServiceHero>
 
   <!-- Why choose us: four points around a porthole -->
@@ -166,7 +166,7 @@ const routes = [
         <span class="eyebrow" data-reveal>Our Trade Routes</span>
         <h2 id="routes-title" class="h2" data-reveal>Three trade routes <em>we work on</em></h2>
       </div>
-      <ul class="route-cards">
+      <ul class="route-cards swipe-row">
         {
           routes.map((r) => (
             <li data-reveal>

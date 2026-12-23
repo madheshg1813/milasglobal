@@ -5,6 +5,7 @@
  * Phones only: on larger screens the rows are plain grids, the dots are hidden by CSS and nothing moves.
  *
  * Each dot is one stop the row can scroll to: one card.
+ * Rows of text cards (data-still) never advance by themselves: they are for reading.
  * Auto-advance pauses while the visitor touches, scrolls, hovers or focuses a row (and for a few seconds
  * after), when the row is off screen or the tab is hidden, and never runs for visitors who ask for reduced
  * motion.
@@ -112,6 +113,8 @@ function setup(row: HTMLElement) {
   }
   row.addEventListener("mouseenter", () => (hovering = true));
   row.addEventListener("mouseleave", () => (hovering = false));
+
+  if (row.dataset.still !== undefined) return;
 
   let visible = false;
   new IntersectionObserver(

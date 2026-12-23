@@ -23,7 +23,7 @@ const { id, eyebrow, lead, image, items } = Astro.props;
       <Photo image={image} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 40vw" />
     </div>
   </div>
-  <ul class="creed-list">
+  <ul class="creed-list swipe-row" data-still>
     {
       items.map(({ icon: Icon, title, text }) => (
         <li data-reveal>

@@ -31,7 +31,8 @@ const { category: c, index, id, sizes = "(max-width: 960px) 46vw, 23vw" } = Astr
       {c.imported && <span class="category-tag">We import</span>}
     </div>
     <div class="category-text">
-      <p>{c.text}</p>
+      <p class="category-long">{c.text}</p>
+      <p class="category-short">{c.short}</p>
       <span class="category-go">{c.page ? "View details" : "Enquire"} <ArrowRight /></span>
     </div>
   </a>

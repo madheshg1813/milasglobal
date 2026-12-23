@@ -1,7 +1,10 @@
 ---
-/** Questions and answers, one design on every page. The page passes the same list to its structured data. */
+/**
+ * Questions and answers, one design on every page. The page passes the same list to its structured data.
+ * Phones show the first column (five questions); the arrow button opens the rest. All of them stay in the HTML.
+ */
 import type { Faq } from "@/lib/faqs";
-import { Plus } from "./Icons";
+import { ChevronDown, Plus } from "./Icons";
 import SectionCta from "./SectionCta.astro";
 
 interface Props {
@@ -24,7 +27,7 @@ const columns = [faqs.slice(0, half), faqs.slice(half)];
     <div class="faq-columns" data-reveal>
       {
         columns.map((column, ci) => (
-          <div class="faq-column">
+          <div class="faq-column" id={ci ? "faq-rest" : undefined}>
             {column.map((f, i) => (
               <details name="faq" open={ci === 0 && i === 0}>
                 <summary>
@@ -40,7 +43,25 @@ const columns = [faqs.slice(0, half), faqs.slice(half)];
         ))
       }
     </div>
+    <button type="button" class="faq-more" aria-expanded="false" aria-controls="faq-rest">
+      <span class="faq-more-label">Show {columns[1].length} more questions</span>
+      <span class="faq-toggle"><ChevronDown /></span>
+    </button>
     <p class="faq-ask">Is yours not here? Send it with your enquiry. We typically reply within 1 to 2 business days.</p>
     <SectionCta href="#enquiry" label="Ask Your Question" enquire="" />
   </div>
 </section>
+
+<script>
+  /** Phones: the arrow opens and closes the second half of the questions. */
+  document.querySelectorAll<HTMLButtonElement>(".faq-more").forEach((button) => {
+    const label = button.querySelector(".faq-more-label")!;
+    const more = label.textContent;
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? "Show fewer questions" : more;
+      if (!open) button.closest(".faq")?.scrollIntoView();
+    });
+  });
+</script>

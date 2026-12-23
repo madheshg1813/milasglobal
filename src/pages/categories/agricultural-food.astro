@@ -107,9 +107,10 @@ const graph = [
         <h1 id="cp-title">Food products, <em>sourced to your grade.</em></h1>
         <p class="cat-hero-lead">
           {site.name} sources rice, grains, pulses and processed foods from India and from suppliers worldwide for
-          importers, distributors, wholesalers and food service buyers. You set the grade, quantity and packing. We find
-          suitable suppliers, arrange samples where needed, and check the goods against the specification agreed in
-          writing.
+          importers, distributors, wholesalers and food service buyers.<span class="lead-more">&#32;You set the grade, quantity and packing. We find
+            suitable suppliers, arrange samples where needed, and check the goods against the specification agreed in
+            writing.</span
+          >
         </p>
         <div class="cat-hero-actions">
           <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
@@ -163,7 +164,7 @@ const graph = [
         </p>
       </div>
 
-      <div class="cp-grid">
+      <div class="cp-grid swipe-row">
         {
           groups.map((g, i) => (
             <article class="cp-card" data-reveal style={delay(i * 0.06)}>

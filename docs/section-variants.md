@@ -23,3 +23,14 @@ Section order: hero, why choose us, how it works, then the page's own sections. 
 Home keeps the usual order. The enquiry section shows no email or phone rows; those are in the footer and on `/contact`.
 
 Shared on purpose (site-wide elements): header, enquiry section, FAQ (`Faq.astro`: centred title on the ivory background, separate white cards in two equal columns, round plus that becomes a cross, first one open; so the sections before and after it are never `tint`), "other services" row, footer.
+
+## Phones (up to 640px)
+
+At the owner's request (23 December 2026) phones have their own layouts, all in `src/styles/phone.css`. Wider screens do not use that file's layouts.
+
+- First screen: title, a short lead (`lead-more` holds the part phones leave out) and two buttons, then the photo in the clear, with the three facts at its foot.
+- One bar at the bottom: Start an Enquiry, call, WhatsApp. It steps aside over the hero, the enquiry form and the footer.
+- One gold button per section; the second link is plain underlined text.
+- `Creed`: full-width photo with white cards that swipe over its foot. Card rows are `swipe-row`; `data-still` rows wait for the finger.
+- Product cards: two columns, the `short` text from `src/lib/categories.ts`.
+- FAQ: five questions, then an arrow button that opens the other five. All ten stay in the HTML.

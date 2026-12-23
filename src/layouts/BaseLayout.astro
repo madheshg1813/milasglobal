@@ -29,12 +29,14 @@ import "@/styles/service-pages.css";
 import "@/styles/signature-services.css";
 import "@/styles/signature.css";
 import "@/styles/inner-pages.css";
+import "@/styles/phone.css";
 
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
+import StickyEnquiryBar from "@/components/StickyEnquiryBar.astro";
 import WhatsAppFloat from "@/components/WhatsAppFloat.astro";
 import JsonLd from "@/components/JsonLd.astro";
-import { absoluteUrl, ids, shareImage, type PageRecord } from "@/lib/seo";
+import { absoluteUrl, ids, pages, shareImage, type PageRecord } from "@/lib/seo";
 import { digits, phones, site } from "@/lib/site";
 
 interface Props {
@@ -138,7 +140,7 @@ function organizationGraph() {
     <main id="main">
       <slot />
     </main>
-    <WhatsAppFloat />
+    {page && page !== pages.privacy ? <StickyEnquiryBar /> : <WhatsAppFloat />}
     <Footer />
     <JsonLd graph={organizationGraph()} />
     <script>

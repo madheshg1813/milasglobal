@@ -6,30 +6,35 @@
  * it never moves the layout. It stays available (no close button) and only
  * steps aside over the hero, the enquiry form and the footer.
  */
-import { phones, digits } from "@/lib/site";
-import { ArrowRight, Phone } from "./Icons";
+import { digits, enquiryHref, phones } from "@/lib/site";
+import { ArrowRight, Phone, WhatsApp } from "./Icons";
 
 // The first named line from docs/BRAND.md.
 const call = phones[0];
+const text = encodeURIComponent("Hello Milas Global, I'd like to enquire about a product.");
+const chat = `https://wa.me/${digits(call.number).replace("+", "")}?text=${text}`;
 ---
 
 <aside class="sticky-enquiry" data-shown="false" aria-label="Quick enquiry" aria-hidden="true" inert>
   <p>Looking for a product? Tell us what you need.</p>
   <div class="sticky-enquiry-actions">
-    <a href="/#enquiry" class="btn">
+    <a href={enquiryHref(Astro.url.pathname)} class="btn">
       Start an Enquiry
       <ArrowRight className="arrow" />
     </a>
     <a href={`tel:${digits(call.number)}`} class="btn btn-outline" aria-label={`Call now: ${call.name}, ${call.number}`}>
       <Phone className="call-icon" />
-      Call Now
+      <span class="call-label">Call Now</span>
+    </a>
+    <a href={chat} class="sticky-chat" target="_blank" rel="noopener noreferrer" aria-label={`Chat on WhatsApp with ${call.name}, ${call.number}`}>
+      <WhatsApp />
     </a>
   </div>
 </aside>
 
 <script>
   /** Blocks the bar must never sit over: the hero (first screen), the enquiry form and the footer. */
-  const AVOID = ["#top", "#enquiry", ".site-footer"];
+  const AVOID = ["#top", ".page-hero", "#enquiry", ".site-footer"];
 
   const bar = document.querySelector<HTMLElement>(".sticky-enquiry");
   if (bar) {

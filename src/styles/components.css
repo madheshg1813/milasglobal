@@ -244,11 +244,6 @@
     outline: 2px solid var(--forest);
     outline-offset: 3px;
   }
-
-  /* Above the enquiry bar while it is shown. */
-  body:has(.sticky-enquiry[data-shown="true"]) .wa-float {
-    bottom: calc(5rem + env(safe-area-inset-bottom));
-  }
 }
 
 /* ---------- Position dots under the sideways card rows ---------- */

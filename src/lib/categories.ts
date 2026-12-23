@@ -11,6 +11,8 @@ export type Category = {
   slug: string;
   title: string;
   text: string;
+  /** The same in a few words, for the narrow cards on phones. */
+  short: string;
   image: SiteImage;
   imported?: boolean;
   /** The category's own page, once it has one: its cards link there instead of to the enquiry form. */
@@ -24,6 +26,7 @@ export const categories: Category[] = [
     slug: "agricultural-food",
     title: "Agricultural & Food Products",
     text: "Grains, pulses, rice and processed foods sourced to your grade and packing needs.",
+    short: "Rice, grains and pulses",
     image: images.grains,
     page: "/categories/agricultural-food",
   },
@@ -31,24 +34,28 @@ export const categories: Category[] = [
     slug: "dried-fruits-nuts",
     title: "Dried Fruits & Nuts",
     text: "Almonds, cashews, raisins, dates and more, graded and packed to your specification.",
+    short: "Almonds, cashews, dates",
     image: images.driedFruits,
   },
   {
     slug: "spices-herbs",
     title: "Spices & Herbs",
     text: "Whole, ground and blended spices, from India and other origins.",
+    short: "Whole, ground, blended",
     image: images.spices,
   },
   {
     slug: "textiles-apparel",
     title: "Textiles & Apparel",
     text: "Fabrics, garments, home textiles and made-ups.",
+    short: "Fabrics and garments",
     image: images.textiles,
   },
   {
     slug: "industrial-chemicals",
     title: "Industrial Chemicals & Materials",
     text: "Microsilica, silica fume, specialty chemicals and industrial chemical substances.",
+    short: "Silica fume, microsilica",
     image: images.chemicals,
     imported: true,
     items: ["Microsilica", "Silica fume", "Specialty chemicals", "Industrial chemical substances"],
@@ -57,6 +64,7 @@ export const categories: Category[] = [
     slug: "minerals-ores",
     title: "Minerals & Ores",
     text: "Iron ore, bauxite, quartz, silica sand and other mineral resources.",
+    short: "Iron ore, bauxite, quartz",
     image: images.minerals,
     imported: true,
     items: ["Iron ore", "Bauxite", "Quartz", "Silica sand", "Other mineral resources"],
@@ -65,6 +73,7 @@ export const categories: Category[] = [
     slug: "metals-steel",
     title: "Metals & Steel",
     text: "Iron, steel billets, steel coils, stainless steel and metal products.",
+    short: "Billets, coils, stainless",
     image: images.metals,
     imported: true,
     items: ["Iron", "Steel billets", "Steel coils", "Stainless steel", "Metal products"],
@@ -73,30 +82,35 @@ export const categories: Category[] = [
     slug: "tea-coffee-beverages",
     title: "Tea, Coffee & Beverages",
     text: "Teas, coffees and beverage ingredients.",
+    short: "Teas, coffees and more",
     image: images.tea,
   },
   {
     slug: "home-decor-handicrafts",
     title: "Home Décor & Handicrafts",
     text: "Ceramics, brassware, woodwork and artisan pieces.",
+    short: "Ceramics and brassware",
     image: images.crafts,
   },
   {
     slug: "industrial-engineering",
     title: "Industrial & Engineering Goods",
     text: "Components, tools, hardware and fabricated products made to drawing or specification.",
+    short: "Components and tools",
     image: images.components,
   },
   {
     slug: "fresh-produce",
     title: "Fresh Produce",
     text: "Fruits and vegetables, subject to season and destination rules.",
+    short: "Fruits and vegetables",
     image: images.food,
   },
   {
     slug: "personal-care-wellness",
     title: "Personal Care & Wellness",
     text: "Natural, herbal and personal care products.",
+    short: "Natural and herbal care",
     image: images.wellness,
   },
 ];

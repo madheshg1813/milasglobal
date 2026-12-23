@@ -1,0 +1,499 @@
+/* ==========================================================================
+   Phones (640px and under), loaded last. What makes the site feel made for a
+   phone rather than stacked: a clear photo in the first screen of every page,
+   cards that swipe in place of long lists, one bar at the foot for enquire,
+   call and WhatsApp, and one strong button per section. Desktop is untouched.
+   ========================================================================== */
+
+/* The enquiry bar carries the WhatsApp button on every size it is shown at. */
+.sticky-chat {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 999px;
+  /* WhatsApp's own green, so the button is recognised at a glance. */
+  background: #25d366;
+  color: #fff;
+}
+
+.sticky-chat svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+/* Phones only: the button for the rest of the questions, and the short product texts. */
+.faq-more,
+.category-short {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  /* ---------- The bar: a floating pill ---------- */
+
+  .sticky-enquiry {
+    inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
+    padding: 0.4rem;
+    border: 1px solid rgba(159, 216, 185, 0.3);
+    border-radius: 999px;
+    box-shadow: 0 16px 36px -12px rgba(7, 31, 23, 0.75);
+    transform: translateY(160%);
+  }
+
+  .sticky-enquiry .btn {
+    min-height: 2.9rem;
+    font-size: 0.95rem;
+  }
+
+  .sticky-enquiry .btn-outline {
+    flex: none;
+    width: 2.9rem;
+    padding: 0;
+  }
+
+  .sticky-enquiry .call-icon {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .sticky-enquiry .call-label {
+    display: none;
+  }
+
+  /* ---------- First screen of the inner pages: words, then the photo in the clear, then the facts ---------- */
+
+  .cat-hero.cat-hero,
+  .about-hero {
+    min-height: 100svh;
+    padding: calc(var(--header-h) + 1.35rem) 0 1.25rem;
+  }
+
+  .cat-hero.cat-hero .cat-hero-inner,
+  .cat-hero-copy,
+  .about-hero-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+
+  .about-hero-copy {
+    flex: none;
+  }
+
+  .cat-hero-copy,
+  .about-hero-copy {
+    gap: 0.95rem;
+  }
+
+  .cat-hero.cat-hero h1 {
+    font-size: clamp(2.2rem, 10.2vw, 2.75rem);
+    line-height: 1.06;
+  }
+
+  .cat-hero .eyebrow,
+  .about-hero .eyebrow {
+    align-self: flex-start;
+  }
+
+  .cat-hero-more {
+    display: contents;
+  }
+
+  .cat-hero-lead,
+  .about-hero-lead {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .cat-hero-actions,
+  .about-hero-actions {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.35rem;
+  }
+
+  .cat-hero-actions .btn,
+  .about-hero-actions .btn {
+    flex: 1 1 auto;
+    width: auto;
+    min-height: 3.05rem;
+    padding: 0 0.9rem;
+    font-size: clamp(0.8rem, 3.5vw, 0.92rem);
+    white-space: nowrap;
+  }
+
+  .cat-hero-actions .btn .arrow {
+    display: none;
+  }
+
+  /* The photo starts behind the buttons, so its subject sits in the clear space under them. */
+  .cat-hero:not(.look-art, .hero-wall) .cat-hero-bg,
+  .about-hero-bg {
+    inset: 34% 0 0;
+  }
+
+  .about-hero-bg img {
+    filter: none;
+  }
+
+  .cat-hero.cat-hero::after,
+  .about-hero::after {
+    background: linear-gradient(
+      180deg,
+      var(--forest-ink) 0%,
+      var(--forest-ink) 35%,
+      rgba(7, 31, 23, 0.78) 48%,
+      rgba(7, 31, 23, 0.12) 66%,
+      rgba(7, 31, 23, 0.1) 78%,
+      rgba(7, 31, 23, 0.72) 100%
+    );
+  }
+
+  .cat-hero .hero-features,
+  .about-hero .about-ribbon {
+    margin-top: auto;
+    background: rgba(7, 31, 23, 0.72);
+  }
+
+  /* Never less than this much of the photo between the buttons and the facts. */
+  .cat-hero-actions,
+  .about-hero-actions {
+    margin-bottom: 9.5rem;
+  }
+
+  .about-hero-inner {
+    gap: 0;
+  }
+
+  .about-ribbon .about-ribbon-brand {
+    display: none;
+  }
+
+  .about-ribbon li,
+  .about-ribbon li + li {
+    border-top: 0;
+  }
+
+  .about-ribbon li + li {
+    border-left: 1px solid rgba(159, 216, 185, 0.2);
+  }
+
+  .about-ribbon li > div span {
+    font-size: 0.82rem;
+  }
+
+  /* Contact: the port clear at the top, deep green by the time the form begins. */
+  .contact-page .enquiry-bg {
+    bottom: auto;
+    height: 34rem;
+  }
+
+  .enquiry.contact-page::before {
+    background: linear-gradient(180deg, rgba(7, 31, 23, 0.45) 0, rgba(7, 31, 23, 0.68) 9rem, rgba(7, 31, 23, 0.82) 22rem, var(--forest-ink) 33rem);
+  }
+
+  .hero-wall .cat-hero-bg {
+    top: 54%;
+  }
+
+  .look-art .cat-hero-bg svg {
+    bottom: 5.5rem;
+  }
+
+  /* ---------- Buttons: one strong one to a section, the second as a link under it ---------- */
+
+  .section-cta,
+  .service-row-actions,
+  .request-band-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    margin-top: 1.75rem;
+  }
+
+  .service-row-actions .btn {
+    width: 100%;
+  }
+
+  .section.section :is(.section-cta, .service-row-actions, .request-band-actions) .btn-outline {
+    align-self: center;
+    width: auto;
+    min-height: 2.9rem;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+    font-size: 0.97rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+
+  /* ---------- Reasons: the photo to both edges, cards that swipe over its foot ---------- */
+
+  .creed {
+    gap: 0;
+  }
+
+  .creed-side {
+    gap: 0.95rem;
+  }
+
+  .creed-photo {
+    margin: 0.75rem calc(var(--gutter) * -1) 0;
+    aspect-ratio: 4 / 3;
+    border-top-right-radius: 8rem;
+  }
+
+  .creed-list.swipe-row {
+    position: relative;
+    margin-top: -4.75rem;
+  }
+
+  .creed-list li,
+  .creed-list li:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.25rem 1.25rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+  }
+
+  .creed-list svg {
+    box-sizing: content-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    padding: 0.7rem;
+    border-radius: 0.9rem;
+    background: var(--mint-soft);
+    color: var(--forest);
+  }
+
+  .creed-list h3 {
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+
+  .creed-list p {
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  /* ---------- Product cards: even, with a few words each ---------- */
+
+  .category-photo {
+    aspect-ratio: 1 / 1.08;
+  }
+
+  .category-long {
+    display: none;
+  }
+
+  .category-short {
+    display: block;
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  /* ---------- About ---------- */
+
+  .bridge-support {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+  }
+
+  .goals.goals {
+    display: flex;
+  }
+
+  .goals li,
+  .goals li:first-child {
+    min-height: 24rem;
+    padding: 1.35rem;
+  }
+
+  .goals li:first-child h3,
+  .goals h3 {
+    font-size: 1.6rem;
+  }
+
+  .reach-map {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .reach-map figcaption {
+    padding-inline: var(--gutter);
+  }
+
+  .reach-key {
+    justify-content: flex-start;
+    gap: 0.4rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  /* ---------- Services ---------- */
+
+  .service-row-photo {
+    margin-inline: calc(var(--gutter) * -1);
+    aspect-ratio: 4 / 3;
+  }
+
+  .service-rows h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.85rem;
+  }
+
+  .service-rows ul {
+    margin-block: 1.1rem 0;
+  }
+
+  .voyage li p {
+    font-size: 0.98rem;
+  }
+
+  .partners-who li {
+    padding: 0.32rem 0.7rem;
+    font-size: 0.86rem;
+  }
+
+  .partners-who ul {
+    gap: 0.4rem;
+  }
+
+  .cargo-label svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .cargo-label h3 {
+    margin-top: 0.75rem;
+    font-size: 1.25rem;
+  }
+
+  .cargo-label p {
+    font-size: 0.95rem;
+  }
+
+  /* No stacking on a small screen: a band that slides over another would cover its words. */
+  .bands li {
+    position: relative;
+    top: auto;
+    min-height: 23rem;
+  }
+
+  /* ---------- Global sourcing: the porthole first, then four cards with the icon beside the words ---------- */
+
+  .around {
+    gap: 0.75rem;
+  }
+
+  .porthole .around-photo {
+    order: -1;
+    width: 15rem;
+    margin-bottom: 1.25rem;
+    border-width: 10px;
+  }
+
+  .around-point {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.2rem 1rem;
+    padding: 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    text-align: left;
+  }
+
+  .around-point .reason-icon {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .around-point h3,
+  .around-point p {
+    margin: 0;
+  }
+
+  .route-cards.route-cards {
+    display: flex;
+  }
+
+  .route-cards a {
+    min-height: 23rem;
+  }
+
+  /* ---------- Swipe rows share one card width, with the next card in view ---------- */
+
+  .swipe-row > * {
+    flex-basis: 80%;
+  }
+
+  .cp-card,
+  .import-card {
+    height: auto;
+  }
+
+  .swipe-row {
+    align-items: stretch;
+  }
+
+  /* ---------- FAQ: five questions, then an arrow for the rest ---------- */
+
+  .js .faq:has(.faq-more[aria-expanded="false"]) #faq-rest {
+    display: none;
+  }
+
+  .js .faq-more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 3.5rem;
+    margin-top: 1rem;
+    padding: 0.6rem 1.25rem 0.6rem 1.4rem;
+    border: 1px solid var(--forest);
+    border-radius: var(--radius);
+    background: none;
+    font: inherit;
+    font-weight: 700;
+    color: var(--forest);
+    cursor: pointer;
+  }
+
+  .faq-more .faq-toggle {
+    border-color: var(--forest);
+    background: var(--forest);
+    color: var(--white);
+  }
+
+  .faq-more[aria-expanded="true"] .faq-toggle {
+    transform: rotate(180deg);
+  }
+
+  /* ---------- Footer ---------- */
+
+  .footer-brand .btn {
+    display: none;
+  }
+
+  .footer-brand {
+    gap: 0.75rem;
+  }
+}
+
+/* Short phones: a little less photo, so the facts stay near the first screen. */
+@media (max-width: 640px) and (max-height: 740px) {
+  .cat-hero-actions,
+  .about-hero-actions {
+    margin-bottom: 7rem;
+  }
+}
