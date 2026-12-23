@@ -51,6 +51,10 @@ If a page and `docs/BRAND.md` disagree on a fact, BRAND wins. A new claim goes t
 - [ ] Link text names its target; no "click here"/"read more"; no `utm_` on internal links; no `href="#"` (33, 34, 90, 92).
 - [ ] External links with `target="_blank"` carry `rel="noopener noreferrer"` (91).
 - [ ] New indexable pages are linked from at least two other pages' content (88).
+- [ ] Menus, cards and the footer link to real pages, never to a `#` section standing in for one. A page that is not
+      built is not linked (owner, 23 December 2026). `#enquiry` stays as the jump to the form; `site.ts` keeps it out of
+      the address bar.
+- [ ] Section layouts differ from page to page: see `docs/section-variants.md`, and add new pages to it.
 - [ ] URLs are frozen: renaming a route needs a 301 in `redirects` in `astro.config.mjs` (73, 75).
 
 **Design**

@@ -150,6 +150,11 @@ ol {
   border-radius: 4px;
 }
 
+/* A whole section takes focus only after a jump to it: no ring around it. */
+:is(section, main)[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 /* On dark green the focus ring turns light so it stays visible. */
 .on-dark :focus-visible,
 .site-header :focus-visible,

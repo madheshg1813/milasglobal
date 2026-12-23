@@ -75,20 +75,6 @@
   color: var(--emerald);
 }
 
-.cp-related {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.4rem;
-  margin-top: 2rem;
-  font-size: 0.98rem;
-}
-
-.cp-related a {
-  color: var(--emerald);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 @media (max-width: 1099px) {
   .cp-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

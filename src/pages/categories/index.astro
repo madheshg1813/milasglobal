@@ -22,9 +22,8 @@ import { delay } from "@/lib/style";
 
 const page = pages.categories;
 const trail = [pages.home, page];
-const url = absoluteUrl(page.path);
 
-/** The page's main entity: the list of categories it shows, each pointing at its card. */
+/** The page's main entity: the list of categories it shows, with the address of each one that has a page. */
 const graph = [
   webPageNode(page, {
     "@type": "CollectionPage",
@@ -37,7 +36,7 @@ const graph = [
         "@type": "ListItem",
         position: i + 1,
         name: c.title,
-        url: c.page ? absoluteUrl(c.page) : `${url}#${c.slug}`,
+        ...(c.page && { url: absoluteUrl(c.page) }),
       })),
     },
   }),

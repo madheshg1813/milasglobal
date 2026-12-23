@@ -1,5 +1,5 @@
 ---
-import { nav } from "@/lib/site";
+import { enquiryHref, nav } from "@/lib/site";
 import { ArrowRight, ChevronDown, Send } from "./Icons";
 import Logo from "./Logo.astro";
 
@@ -9,8 +9,6 @@ interface Props {
 }
 const { overHero = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, "");
-// On the contact and categories pages the form is right there, so the button stays on the page.
-const enquiryHref = ["/contact", "/categories", "/services"].includes(path) || path.startsWith("/categories/") ? "#enquiry" : "/#enquiry";
 ---
 
 <header class="site-header" data-scrolled="false" data-open="false" data-over-hero={String(overHero)}>
@@ -51,7 +49,7 @@ const enquiryHref = ["/contact", "/categories", "/services"].includes(path) || p
           ))
         }
       </ul>
-      <a class="btn" href={enquiryHref}>
+      <a class="btn" href={enquiryHref(path)}>
         <Send className="send" />
         Start an Enquiry
         <ArrowRight className="arrow" />

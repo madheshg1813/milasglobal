@@ -46,8 +46,44 @@ export const pages = {
     description:
       "Milas Global imports goods into India, exports from India worldwide, acts as trade agent and supports shipments with warehousing, logistics and paperwork.",
     crumb: "Services",
-    updated: "2026-12-18",
+    updated: "2026-12-23",
     priority: 0.9,
+  },
+  export: {
+    path: "/services/export",
+    title: "Export Services from India for Global Buyers | Milas Global",
+    description:
+      "Milas Global exports products from India to buyers worldwide: supplier sourcing, samples, checks against your specification, paperwork and dispatch.",
+    crumb: "Export Services",
+    updated: "2026-12-23",
+    priority: 0.8,
+  },
+  import: {
+    path: "/services/import",
+    title: "Import Services into India & Distribution | Milas Global",
+    description:
+      "Milas Global imports industrial chemicals, minerals, ores, metals and steel into India and supplies them to distributors and buyers across the country.",
+    crumb: "Import Services",
+    updated: "2026-12-23",
+    priority: 0.8,
+  },
+  tradeAgency: {
+    path: "/services/trade-agency",
+    title: "Import-Export Trade Agent in India | Milas Global",
+    description:
+      "Milas Global acts as import-export agent, commission agent and intermediary between Indian and overseas buyers and sellers, from enquiry to delivery.",
+    crumb: "Trade Agency Services",
+    updated: "2026-12-23",
+    priority: 0.8,
+  },
+  warehousingLogistics: {
+    path: "/services/warehousing-logistics",
+    title: "Warehousing & Logistics Support in India | Milas Global",
+    description:
+      "Milas Global stores, packs and moves imported and export-bound goods in India, with customs clearance coordination, documentation and quality inspection.",
+    crumb: "Warehousing & Logistics",
+    updated: "2026-12-23",
+    priority: 0.8,
   },
   categories: {
     path: "/categories",

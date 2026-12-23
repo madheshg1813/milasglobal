@@ -20,9 +20,6 @@ import { delay } from "@/lib/style";
 const page = pages.agriculturalFood;
 const trail = [pages.home, pages.categories, page];
 const category = categories.find((c) => c.slug === "agricultural-food")!;
-const related = ["spices-herbs", "dried-fruits-nuts", "tea-coffee-beverages", "fresh-produce"].map(
-  (slug) => categories.find((c) => c.slug === slug)!,
-);
 const serviceId = `${absoluteUrl(page.path)}#service`;
 
 const groups = [
@@ -139,11 +136,6 @@ const graph = [
       </div>
 
       <SectionCta href="#enquiry" enquire={category.title} more={{ href: "/categories", label: "All Product Categories" }} />
-
-      <nav class="cp-related" aria-label="Related categories">
-        <span>Related categories:</span>
-        {related.map((c) => <a href={c.page ?? `/categories#${c.slug}`}>{c.title}</a>)}
-      </nav>
     </div>
   </section>
 
@@ -173,7 +165,7 @@ const graph = [
         </ul>
         <div class="svc-actions">
           <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
-          <a href="/#process" class="link-arrow">See the export process <ArrowRight /></a>
+          <a href="/services/export" class="link-arrow">See how we export <ArrowRight /></a>
         </div>
       </div>
     </div>

@@ -1,0 +1,137 @@
+---
+/**
+ * Import Services: industrial materials bought abroad and distributed in India.
+ * Facts only from docs/BRAND.md. Section layouts are listed in docs/section-variants.md.
+ */
+import JsonLd from "@/components/JsonLd.astro";
+import OtherServices from "@/components/OtherServices.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import ServiceHero from "@/components/ServiceHero.astro";
+import { ArrowRight, CheckCircle, Document, Factory, Handshake, Shield } from "@/components/Icons";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { importedCategories } from "@/lib/categories";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { services } from "@/lib/services";
+import { delay } from "@/lib/style";
+
+const page = pages.import;
+const trail = [pages.home, pages.services, page];
+const service = services.find((s) => s.slug === "import")!;
+
+const why = [
+  { icon: Factory, title: "We buy and supply directly", text: "We import as principal, so you can buy the material from us in India." },
+  { icon: Handshake, title: "Or act for you", text: "Prefer to buy from the overseas seller yourself? We can act as your import agent." },
+  { icon: Document, title: "Customs coordinated", text: "Documentation and customs clearance are coordinated for each shipment." },
+  { icon: Shield, title: "Quality inspected", text: "Goods are inspected against the specification agreed with you." },
+];
+
+const steps = [
+  { title: "Name the material", text: "Grade, quantity and where in India you need it." },
+  { title: "Compare options", text: "We approach overseas suppliers and return with pricing." },
+  { title: "Agree the terms", text: "Specification, terms and timelines are put in writing." },
+  { title: "Ship and clear", text: "We coordinate the papers and customs clearance." },
+  { title: "Take delivery", text: "The goods are stored or distributed to you in India." },
+];
+---
+
+<BaseLayout page={page}>
+  <ServiceHero trail={trail} image={service.image} enquire={service.label} more={{ href: "/categories", label: "See Product Categories" }}>
+    <Fragment slot="title">Import services <em>into India.</em></Fragment>
+    Milas Global imports goods and commodities from international markets into India, and sells and distributes them to
+    distributors and buyers across the country. Our import categories are industrial chemicals and materials, minerals
+    and ores, and metals and steel. Tell us the material, grade and quantity, and we manage the trade through to delivery.
+  </ServiceHero>
+
+  <!-- Why choose us: four icon tiles -->
+  <section class="section" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="why-title" class="h2" data-reveal>An import partner <em>on the Indian side</em></h2>
+        <p class="lead" data-reveal>
+          Milas Global is headquartered in India, so the overseas purchase and the delivery in India are handled by the
+          same people.
+        </p>
+      </div>
+      <ul class="quad">
+        {
+          why.map(({ icon: Icon, title, text }, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span class="reason-icon">
+                <Icon />
+              </span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" enquire={service.label} more={{ href: "/services/trade-agency", label: "Trade Agency Services" }} />
+    </div>
+  </section>
+
+  <!-- How it works: one numbered line across the page -->
+  <section class="section route on-dark" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="how-title" class="h2" data-reveal>From an overseas supplier <em>to your door in India</em></h2>
+      </div>
+      <ol class="rail-steps">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span class="line-num">{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta href="#enquiry" label="Ask for a Material" enquire="" />
+    </div>
+  </section>
+
+  <!-- What we import: one wide row for each category -->
+  <section class="section tint" aria-labelledby="materials-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="materials-title" class="h2" data-reveal>Industrial materials <em>we bring into India</em></h2>
+      </div>
+      <ul class="material-rows">
+        {
+          importedCategories.map((c) => (
+            <li data-reveal>
+              <div class="material-photo">
+                <Photo image={c.image} widths={[480, 640, 960]} sizes="(max-width: 760px) 92vw, 30vw" />
+              </div>
+              <div class="material-body">
+                <h3>{c.title}</h3>
+                <ul>
+                  {(c.items ?? []).map((item) => (
+                    <li>
+                      <CheckCircle />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <a href="#enquiry" class="link-arrow" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
+                  Enquire <ArrowRight />
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" enquire="" more={{ href: "/categories", label: "All Product Categories" }} />
+    </div>
+  </section>
+
+  <OtherServices current={service.slug} title="Services that work alongside your import" />
+
+  <EnquirySection />
+  <JsonLd graph={serviceGraph(trail, "Import into India and domestic distribution", service.text)} />
+</BaseLayout>

@@ -49,19 +49,23 @@ export type NavItem = {
   children?: { href: string; label: string; text: string }[];
 };
 
-/** Main menu. Only what a buyer needs: the logo goes home, and Global Reach stays linked from the footer. */
+/** Main menu. Real pages only, never a # section: a page joins the menu once it is built. */
 export const nav: NavItem[] = [
   { href: "/about", label: "About Us", id: "about" },
   {
     href: "/services",
     label: "Services",
     id: "services",
-    children: services.map((s) => ({ href: `/services#${s.slug}`, label: s.label, text: s.short })),
+    children: services.map((s) => ({ href: s.page, label: s.label, text: s.short })),
   },
   { href: "/categories", label: "Categories", id: "capabilities" },
-  { href: "/#process", label: "Export Process", id: "process" },
   { href: "/contact", label: "Contact", id: "enquiry" },
 ];
+
+/** Where "Start an Enquiry" goes: the form on the page itself where there is one, otherwise the homepage's. */
+export function enquiryHref(pathname: string): string {
+  return /^\/(contact|categories|services)(\/|$)/.test(pathname.replace(/\.html$/, "")) ? "#enquiry" : "/#enquiry";
+}
 
 /** Digits only, for tel: and wa.me links. */
 export function digits(value: string): string {

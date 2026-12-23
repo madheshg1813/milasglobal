@@ -1,0 +1,45 @@
+---
+/** The other services at the foot of a service page, each linking to its own page. */
+import { services } from "@/lib/services";
+import { delay } from "@/lib/style";
+import { ArrowRight, Boxes, Handshake, Ship, Truck } from "./Icons";
+
+interface Props {
+  /** The service this page is about: left out of the list. */
+  current: string;
+  title: string;
+  /** Ivory background, where the section above is the lighter one. */
+  tint?: boolean;
+}
+const { current, title, tint = false } = Astro.props;
+const icons = { Truck, Ship, Handshake, Boxes };
+---
+
+<section class:list={["section section-short", tint && "tint"]} aria-labelledby="other-title">
+  <div class="container">
+    <h2 id="other-title" class="h2 h2-small" data-reveal>{title}</h2>
+    <ul class="other-services">
+      {
+        services
+          .filter((s) => s.slug !== current)
+          .map((s, i) => {
+            const Icon = icons[s.icon];
+            return (
+              <li data-reveal style={delay(i * 0.06)}>
+                <a href={s.page}>
+                  <span class="reason-icon">
+                    <Icon />
+                  </span>
+                  <span>
+                    <strong>{s.label}</strong>
+                    <span>{s.short}</span>
+                  </span>
+                  <ArrowRight className="arrow" />
+                </a>
+              </li>
+            );
+          })
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,131 @@
+---
+/**
+ * Warehousing & Logistics: storing, packing and moving traded goods in India.
+ * Facts only from docs/BRAND.md. Section layouts are listed in docs/section-variants.md.
+ */
+import JsonLd from "@/components/JsonLd.astro";
+import OtherServices from "@/components/OtherServices.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import ServiceHero from "@/components/ServiceHero.astro";
+import { Boxes, Document, PackageCheck, Search, Ship, Truck } from "@/components/Icons";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { services } from "@/lib/services";
+import { delay } from "@/lib/style";
+
+const page = pages.warehousingLogistics;
+const trail = [pages.home, pages.services, page];
+const service = services.find((s) => s.slug === "warehousing-logistics")!;
+
+const why = [
+  { title: "Goods and papers together", text: "The people who store and pack your goods work with the people preparing the documents." },
+  { title: "Import and export", text: "Goods arriving in India and goods leaving it are both handled, so you do not need a second partner." },
+  { title: "Inspected on the way", text: "Quality inspection is part of the service, before goods move on to the next stage." },
+];
+
+const lanes = [
+  { title: "Goods arriving in India", steps: ["Customs clearance is coordinated with the shipping documents", "Goods are received, inspected and put into storage", "Orders are packed and distributed to buyers in India"] },
+  { title: "Goods leaving India", steps: ["Goods are received from the supplier and stored", "Quantity, packing and quality are checked against the order", "Export papers are prepared and the cargo is dispatched"] },
+];
+
+const covers = [
+  { icon: Boxes, title: "Storage", text: "Space for imported and export-bound goods" },
+  { icon: PackageCheck, title: "Handling & packing", text: "Goods prepared for the next journey" },
+  { icon: Truck, title: "Distribution", text: "Deliveries to buyers across India" },
+  { icon: Ship, title: "Logistics management", text: "Movements planned and followed" },
+  { icon: Document, title: "Customs & documents", text: "Clearance coordinated, papers prepared" },
+  { icon: Search, title: "Quality inspection", text: "Goods checked against the specification" },
+];
+---
+
+<BaseLayout page={page}>
+  <ServiceHero trail={trail} image={service.image} enquire={service.label} more={{ href: "/services", label: "All Services" }}>
+    <Fragment slot="title">Warehousing and logistics <em>for goods in trade.</em></Fragment>
+    Milas Global provides warehousing, storage and distribution in India for imported and export-bound goods, including
+    handling, packing and moving them. We also manage logistics and coordinate customs clearance, documentation and
+    quality inspection, so your goods and their paperwork stay together from arrival to final dispatch.
+  </ServiceHero>
+
+  <!-- Why choose us: three open columns -->
+  <section class="section" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="why-title" class="h2" data-reveal>Warehousing by people <em>who also trade</em></h2>
+        <p class="lead" data-reveal>
+          We import and export ourselves, so storage and transport are set up around how a shipment really moves.
+        </p>
+      </div>
+      <ul class="open-cols">
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.08)}>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" enquire={service.label} />
+    </div>
+  </section>
+
+  <!-- How it works: two lanes, in and out -->
+  <section class="section route on-dark" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="how-title" class="h2" data-reveal>How your goods move <em>in and out of India</em></h2>
+      </div>
+      <div class="two-lanes">
+        {
+          lanes.map((lane, i) => (
+            <div data-reveal style={delay(i * 0.1)}>
+              <h3>{lane.title}</h3>
+              <ol>
+                {lane.steps.map((s, j) => (
+                  <li>
+                    <span class="line-num">{j + 1}</span>
+                    <p>{s}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+      <SectionCta href="#enquiry" label="Tell Us About Your Goods" enquire={service.label} />
+    </div>
+  </section>
+
+  <!-- What it covers: tiles, two to a row on phones -->
+  <section class="section tint" aria-labelledby="covers-title">
+    <div class="container duo">
+      <div class="duo-body">
+        <h2 id="covers-title" class="h2" data-reveal>What our logistics support <em>covers</em></h2>
+        <ul class="cover-tiles">
+          {
+            covers.map(({ icon: Icon, title, text }, i) => (
+              <li data-reveal style={delay((i % 2) * 0.06)}>
+                <Icon />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <SectionCta href="#enquiry" enquire={service.label} align="start" />
+      </div>
+      <div class="duo-photo duo-tall" data-reveal-img>
+        <Photo image={images.supply} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 44vw" />
+      </div>
+    </div>
+  </section>
+
+  <OtherServices current={service.slug} title="Where the goods come from and go to" />
+
+  <EnquirySection />
+  <JsonLd graph={serviceGraph(trail, "Warehousing, distribution and logistics support", service.text)} />
+</BaseLayout>

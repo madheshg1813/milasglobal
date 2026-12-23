@@ -1,20 +1,17 @@
 ---
-import { categories } from "@/lib/categories";
-import { digits, phones, site } from "@/lib/site";
+import { services } from "@/lib/services";
+import { digits, enquiryHref, phones, site } from "@/lib/site";
 import CopyButton from "./CopyButton.astro";
 import { ArrowRight, Mail, Phone, Pin, WhatsApp } from "./Icons";
 import Logo from "./Logo.astro";
 
-/** Four links a column: the footer points the way, it does not repeat the page. */
+/** Four links a column, each to a page of its own (never a # section, never a page that is not built). */
 const company = [
   { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Global Reach", href: "/#markets" },
+  { label: "Product Categories", href: "/categories" },
+  { label: "Agricultural & Food Products", href: "/categories/agricultural-food" },
   { label: "Contact Us", href: "/contact" },
 ];
-
-/** Three categories, each linking to its own page, or to its card on the categories page. */
-const sourcing = ["agricultural-food", "dried-fruits-nuts", "metals-steel"].map((slug) => categories.find((c) => c.slug === slug)!);
 
 const { email, whatsapp, address } = site.contact;
 const year = new Date().getFullYear();
@@ -25,7 +22,7 @@ const year = new Date().getFullYear();
     <div class="footer-brand">
       <Logo />
       <p>{site.tagline}</p>
-      <a href="/#enquiry" class="btn">
+      <a href={enquiryHref(Astro.url.pathname)} class="btn">
         Start an Enquiry
         <ArrowRight className="arrow" />
       </a>
@@ -45,16 +42,15 @@ const year = new Date().getFullYear();
     </nav>
 
     <div class="footer-col">
-      <h2>Sourcing</h2>
+      <h2>Services</h2>
       <ul>
         {
-          sourcing.map((c) => (
+          services.map((s) => (
             <li>
-              <a href={c.page ?? `/categories#${c.slug}`}>{c.title}</a>
+              <a href={s.page}>{s.label}</a>
             </li>
           ))
         }
-        <li><a href="/categories">All product categories</a></li>
       </ul>
     </div>
 

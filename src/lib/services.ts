@@ -1,14 +1,17 @@
 import { images, type SiteImage } from "@/lib/images";
 
 /**
- * The four services, shared by the header's Services menu and the /services page.
+ * The four services, shared by the header's Services menu, the footer, the /services page and each service's own page
+ * (src/pages/services/<slug>.astro).
  *
  * Every fact is the owner's (docs/BRAND.md): the contact page lists "imports, exports, agency services, warehousing
  * or logistics support", and the business objectives describe each one.
  */
 export type Service = {
-  /** Anchor on the /services page. */
+  /** The last part of the page's address, and its anchor on /services. */
   slug: string;
+  /** The service's own page. A service is listed here only once that page exists. */
+  page: string;
   /** Short name for the menu. */
   label: string;
   title: string;
@@ -18,13 +21,12 @@ export type Service = {
   points: string[];
   image: SiteImage;
   icon: "Truck" | "Ship" | "Handshake" | "Boxes";
-  /** Optional link to related content. */
-  more?: { href: string; label: string };
 };
 
 export const services: Service[] = [
   {
     slug: "import",
+    page: "/services/import",
     label: "Import Services",
     title: "Import & domestic distribution",
     short: "Goods from international markets, distributed across India.",
@@ -37,10 +39,10 @@ export const services: Service[] = [
     ],
     image: images.metals,
     icon: "Truck",
-    more: { href: "/categories#imports", label: "See what we import" },
   },
   {
     slug: "export",
+    page: "/services/export",
     label: "Export Services",
     title: "Exports from India",
     short: "Indian goods, sourced to your specification and shipped worldwide.",
@@ -53,10 +55,10 @@ export const services: Service[] = [
     ],
     image: images.harvest,
     icon: "Ship",
-    more: { href: "/categories", label: "Browse product categories" },
   },
   {
     slug: "trade-agency",
+    page: "/services/trade-agency",
     label: "Trade Agency Services",
     title: "Trade agency & intermediary services",
     short: "Your agent between Indian and overseas buyers and sellers.",
@@ -72,6 +74,7 @@ export const services: Service[] = [
   },
   {
     slug: "warehousing-logistics",
+    page: "/services/warehousing-logistics",
     label: "Warehousing & Logistics",
     title: "Warehousing & logistics support",
     short: "Storage, distribution, customs coordination and paperwork.",

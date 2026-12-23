@@ -44,6 +44,28 @@ function enquireLinks() {
   // The form clears the pending value when it applies it, so a click made before the form has loaded is kept.
 }
 
+/**
+ * Links to a section of the same page (the enquiry form, mostly) scroll there without leaving a # in the address
+ * bar, so the address people copy and share is always the page's own. Arriving from another page works the same.
+ */
+function cleanAddresses() {
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = (e.target as Element).closest<HTMLAnchorElement>("a[href*='#']");
+    if (!link || link.target || link.origin !== location.origin || link.pathname !== location.pathname) return;
+    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView();
+    // Keyboard and screen-reader users continue from the section, as they would after an ordinary # link.
+    if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  });
+  const strip = () => location.hash && history.replaceState(history.state, "", location.pathname + location.search);
+  if (document.readyState === "complete") strip();
+  else window.addEventListener("load", () => requestAnimationFrame(strip));
+}
+
 /** Copy buttons (rulebook 131): copy the value, show a tick for 1.5 s. */
 function copyButtons() {
   document.addEventListener("click", async (e) => {
@@ -84,5 +106,6 @@ function rememberAdVisit() {
 rememberAdVisit();
 revealOnScroll();
 enquireLinks();
+cleanAddresses();
 copyButtons();
 swipeRows();
