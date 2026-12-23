@@ -154,15 +154,6 @@
   .contact-cards li {
     padding: clamp(0.65rem, 1.6vh, 1rem) 1rem;
   }
-
-  /* Homepage enquiry: email and phone lines run in a row under the steps. */
-  .enquiry .contact-lines {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.5rem;
-    margin-top: 0;
-    font-size: 0.97rem;
-  }
 }
 
 /* ---------- Tablets and phones ---------- */

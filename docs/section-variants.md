@@ -18,4 +18,8 @@ building a page, use a layout not yet taken for that section, and add the page h
 The owner asked on 23 December 2026 for the inner pages to have what the home page has, so `Creed`, `Voyage`,
 `HeroFacts`, `RouteFigure` and the mosaic are used on several pages. Each page has its own words and photos in them.
 
+Section order: hero, why choose us, how it works, then the page's own sections. Exception, at the owner's request
+(23 December 2026): on `/categories` the product categories are the third section, before how it works.
+Home keeps the usual order. The enquiry section shows no email or phone rows; those are in the footer and on `/contact`.
+
 Shared on purpose (site-wide elements): header, enquiry section, FAQ (`Faq.astro`: centred title on the ivory background, separate white cards in two equal columns, round plus that becomes a cross, first one open; so the sections before and after it are never `tint`), "other services" row, footer.

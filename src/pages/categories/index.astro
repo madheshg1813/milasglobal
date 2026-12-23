@@ -104,7 +104,7 @@ const graph = [
   </section>
 
   <!-- Why choose us -->
-  <section class="section" aria-labelledby="cat-why-title">
+  <section class="section tint" aria-labelledby="cat-why-title">
     <Creed
       id="cat-why-title"
       eyebrow="Why Buy Through Us"
@@ -116,21 +116,6 @@ const graph = [
     </Creed>
     <div class="container">
       <SectionCta href="#enquiry" label="Request a Product" enquire="" more={{ href: "/services", label: "How We Trade" }} />
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="section route on-dark" aria-labelledby="cat-how-title">
-    <div class="container">
-      <div class="section-head split">
-        <div>
-          <span class="eyebrow" data-reveal>How to Order</span>
-          <h2 id="cat-how-title" class="h2" data-reveal>From a category <em>to a shipment.</em></h2>
-        </div>
-        <p class="lead" data-reveal>The same four steps apply to a sack of rice, a roll of fabric or a coil of steel.</p>
-      </div>
-      <Voyage steps={steps} />
-      <SectionCta href="#enquiry" label="Send Your Details" enquire="" />
     </div>
   </section>
 
@@ -156,6 +141,21 @@ const graph = [
         title="Not on the list? Ask us anyway."
         text="Tell us the product, specification and quantity, and we’ll explore options for you."
       />
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section route on-dark" aria-labelledby="cat-how-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How to Order</span>
+          <h2 id="cat-how-title" class="h2" data-reveal>From a category <em>to a shipment.</em></h2>
+        </div>
+        <p class="lead" data-reveal>The same four steps apply to a sack of rice, a roll of fabric or a coil of steel.</p>
+      </div>
+      <Voyage steps={steps} />
+      <SectionCta href="#enquiry" label="Send Your Details" enquire="" />
     </div>
   </section>
 

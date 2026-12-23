@@ -100,31 +100,6 @@
   color: rgba(250, 250, 247, 0.7);
 }
 
-.contact-lines {
-  display: grid;
-  gap: 0.65rem;
-  margin-top: 0.5rem;
-}
-
-.contact-lines a,
-.contact-lines span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  color: rgba(250, 250, 247, 0.86);
-}
-
-.contact-lines a:hover {
-  color: var(--mint);
-}
-
-.contact-lines svg {
-  width: 1.15rem;
-  height: 1.15rem;
-  color: var(--mint);
-  flex: none;
-}
-
 .form-card {
   padding: clamp(1.6rem, 3.5vw, 3rem);
   border-radius: calc(var(--radius) + 6px);
@@ -146,4 +121,28 @@
   margin-top: 0.5rem;
   font-size: 0.97rem;
   color: var(--muted);
+}
+
+/* Beside the form the three steps share its height, so both columns end together. */
+@media (min-width: 961px) {
+  .enquiry:not(.contact-page) .enquiry-grid {
+    align-items: stretch;
+  }
+
+  .enquiry-copy {
+    position: static;
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  .next-steps {
+    grid-template-rows: 1fr 1fr auto;
+  }
+
+  .next-steps h3 {
+    font-size: 1.3rem;
+  }
+
+  .next-steps p {
+    font-size: 1.05rem;
+  }
 }

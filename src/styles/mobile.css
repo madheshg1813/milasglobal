@@ -119,8 +119,7 @@
 
   .enquiry-grid .contact-sub,
   .enquiry-grid .contact-cards,
-  .enquiry-grid .next-steps,
-  .enquiry-grid .contact-lines {
+  .enquiry-grid .next-steps {
     order: 2;
   }
 }

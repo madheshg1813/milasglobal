@@ -1,11 +1,9 @@
 ---
 import { images } from "@/lib/images";
-import { digits, phones, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { delay } from "@/lib/style";
-import CopyButton from "../CopyButton.astro";
 import { EnquiryForm } from "../EnquiryForm";
 import Photo from "../Photo.astro";
-import { Chat, Mail, Phone } from "../Icons";
 
 const next = [
   { title: "We review your requirement", text: "Our team studies your product, specifications, quantity and destination." },
@@ -13,7 +11,7 @@ const next = [
   { title: "You decide, with full clarity", text: "Samples, terms and timelines are agreed before any order is placed." },
 ];
 
-const { email, whatsapp } = site.contact;
+const { email } = site.contact;
 ---
 
 <section id="enquiry" class="section enquiry on-dark" aria-labelledby="enquiry-title">
@@ -42,32 +40,6 @@ const { email, whatsapp } = site.contact;
           ))
         }
       </ol>
-
-      <address class="contact-lines" style="font-style: normal" data-reveal>
-        <span class="copyable">
-          <a href={`mailto:${email}`}>
-            <Mail /> {email}
-          </a>
-          <CopyButton value={email} label="email address" />
-        </span>
-        {
-          phones.map((p) => (
-            <span class="copyable">
-              <a href={`tel:${digits(p.number)}`}>
-                <Phone /> {p.name}: {p.number}
-              </a>
-              <CopyButton value={p.number} label={`${p.name}'s phone number`} />
-            </span>
-          ))
-        }
-        {
-          whatsapp && (
-            <a href={`https://wa.me/${digits(whatsapp).replace("+", "")}`} target="_blank" rel="noopener noreferrer">
-              <Chat /> WhatsApp {whatsapp}
-            </a>
-          )
-        }
-      </address>
     </div>
 
     <div class="form-card" data-reveal="scale">

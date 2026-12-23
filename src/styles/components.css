@@ -80,8 +80,7 @@
   outline-offset: 2px;
 }
 
-.copy-btn svg,
-.contact-lines .copy-btn svg {
+.copy-btn svg {
   width: 1rem;
   height: 1rem;
   color: currentColor;
