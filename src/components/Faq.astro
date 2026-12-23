@@ -1,7 +1,7 @@
 ---
 /** Questions and answers, one design on every page. The page passes the same list to its structured data. */
 import type { Faq } from "@/lib/faqs";
-import { ChevronDown } from "./Icons";
+import { Plus } from "./Icons";
 import SectionCta from "./SectionCta.astro";
 
 interface Props {
@@ -15,34 +15,32 @@ const half = Math.ceil(faqs.length / 2);
 const columns = [faqs.slice(0, half), faqs.slice(half)];
 ---
 
-<section class="section" aria-labelledby="faq-title">
-  <div class="container">
-    <div class="faq on-dark" data-reveal>
-      <span class="faq-mark" aria-hidden="true">?</span>
+<section class="section tint" aria-labelledby="faq-title">
+  <div class="container container-wide faq">
+    <div class="section-head center" data-reveal>
+      <p class="eyebrow">FAQ</p>
       <h2 id="faq-title" class="h2">{title}</h2>
-      <div class="faq-columns">
-        {
-          columns.map((column, ci) => (
-            <div class="faq-column">
-              {column.map((f, i) => (
-                <details name="faq" open={ci === 0 && i === 0}>
-                  <summary>
-                    <h3>{f.q}</h3>
-                    <span class="faq-toggle">
-                      <ChevronDown />
-                    </span>
-                  </summary>
-                  <p>{f.a}</p>
-                </details>
-              ))}
-            </div>
-          ))
-        }
-      </div>
-      <div class="faq-ask">
-        <p>Is yours not here? Send it with your enquiry. We typically reply within 1 to 2 business days.</p>
-        <SectionCta href="#enquiry" label="Ask Your Question" enquire="" align="start" />
-      </div>
     </div>
+    <div class="faq-columns" data-reveal>
+      {
+        columns.map((column, ci) => (
+          <div class="faq-column">
+            {column.map((f, i) => (
+              <details name="faq" open={ci === 0 && i === 0}>
+                <summary>
+                  <h3>{f.q}</h3>
+                  <span class="faq-toggle">
+                    <Plus />
+                  </span>
+                </summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <p class="faq-ask">Is yours not here? Send it with your enquiry. We typically reply within 1 to 2 business days.</p>
+    <SectionCta href="#enquiry" label="Ask Your Question" enquire="" />
   </div>
 </section>

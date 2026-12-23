@@ -1,0 +1,200 @@
+---
+/** Home page, design A: a dark, moving, full-screen look. For the owner to compare; not indexed, not in the sitemap. */
+import { Image } from "astro:assets";
+import { ArrowRight, CheckCircle } from "@/components/Icons";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import CategoryCard from "@/components/CategoryCard.astro";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import StickyEnquiryBar from "@/components/StickyEnquiryBar.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories } from "@/lib/categories";
+import { founders } from "@/lib/founders";
+import { reasons, steps } from "@/lib/home-content";
+import { images } from "@/lib/images";
+import { services } from "@/lib/services";
+import { delay } from "@/lib/style";
+import "@/styles/home-a.css";
+
+/** One photo for each of the six steps. */
+const stepPhotos = [images.drawing, images.supplier, images.chemicals, images.signing, images.inspection, images.shipping];
+const sheet = ["Product", "Specifications", "Quantity", "Destination"];
+
+const statement =
+  "When a buyer abroad asks for a product, we look in India first. If India does not have it, we source it from another country and supply it to theirs. We also import goods into India for buyers here.";
+---
+
+<BaseLayout title="Home, design A" noindex overHero>
+  <section class="va-hero on-dark" aria-labelledby="va-title">
+    <canvas class="va-globe" aria-hidden="true"></canvas>
+    <div class="container container-wide va-hero-copy">
+      <p class="eyebrow">Global sourcing partner</p>
+      <h1 id="va-title">You Name It. <em>We Source It Worldwide.</em></h1>
+      <p class="lead">
+        Share the product, specification and quantity. We find the right suppliers worldwide and handle samples, quality
+        checks and shipping.
+      </p>
+      <div class="hero-actions">
+        <a href="#enquiry" class="btn">Start an Enquiry <ArrowRight className="arrow" /></a>
+        <a href="/categories" class="btn btn-outline">See What We Source <ArrowRight className="arrow" /></a>
+      </div>
+    </div>
+    <div class="va-ticker" aria-hidden="true">
+      <div>
+        {[0, 1].map(() => categories.map((c) => <span>{c.title}</span>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="va-why">
+    <div class="container container-wide">
+      <h2 id="va-why" class="va-h2" data-reveal>Global sourcing, <em>made straightforward.</em></h2>
+      <ul class="va-bento">
+        <li class="va-bento-photo" data-reveal-img>
+          <Photo image={images.about} sizes="(max-width: 960px) 92vw, 48vw" />
+        </li>
+        {
+          reasons.map(({ icon: Icon, title, text }, i) => (
+            <li data-reveal style={delay((i % 3) * 0.08)}>
+              <Icon />
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta more={{ href: "/services", label: "See Our Services" }} />
+    </div>
+  </section>
+
+  <section class="va-story on-dark" aria-labelledby="va-how">
+    <div class="va-backdrop" aria-hidden="true">
+      <div class="va-stage">
+      {
+        stepPhotos.map((image, i) => (
+          <div class="va-frame" data-on={String(i === 0)}>
+            <Photo image={image} alt="" sizes="100vw" />
+          </div>
+        ))
+      }
+      </div>
+    </div>
+    <div class="container container-wide">
+      <h2 id="va-how" class="va-h2">From your enquiry <em>to your port.</em></h2>
+      <ol class="va-steps">
+        {
+          steps.map(({ title, text }, i) => (
+            <li>
+              <div class="va-step">
+                <span class="va-num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                {i === 0 && (
+                  <ul class="va-sheet">
+                    {sheet.map((s) => (
+                      <li>
+                        <CheckCircle /> {s}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {i === steps.length - 1 && (
+                  <a href="#enquiry" class="btn">
+                    Share Your Requirement <ArrowRight className="arrow" />
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="va-products">
+    <div class="container container-wide">
+      <h2 id="va-products" class="va-h2" data-reveal>One Partner. <em>Diverse Product Possibilities.</em></h2>
+    </div>
+    <div class="va-slices category-grid">
+      {categories.map((c, i) => <CategoryCard category={c} index={i} sizes="(max-width: 960px) 46vw, 40vw" />)}
+    </div>
+    <div class="container">
+      <SectionCta label="Request a Product" href="#enquiry" enquire="" more={{ href: "/categories", label: "View All Product Categories" }} />
+    </div>
+  </section>
+
+  <section class="section va-board on-dark" aria-labelledby="va-routes">
+    <div class="container container-wide">
+      <h2 id="va-routes" class="va-h2" data-reveal>Sourced worldwide. <em>Supplied worldwide.</em></h2>
+      <ul data-reveal-once>
+        {
+          services.map((s, row) => (
+            <li>
+              <a href={s.page} aria-label={`${s.label}: from ${s.route[0].toLowerCase()} to ${s.route[1].toLowerCase()}`}>
+                {s.route.map((name, side) => (
+                  <span class="va-flaps" aria-hidden="true">
+                    <small>{side ? "To" : "From"}</small>
+                    <span>
+                      {[...name.toUpperCase()].map((ch, i) => (
+                        <b style={delay(row * 0.25 + side * 0.2 + i * 0.035)}>{ch === " " ? "\u00a0" : ch}</b>
+                      ))}
+                    </span>
+                  </span>
+                ))}
+                <span class="va-board-name">
+                  <strong>{s.label}</strong>
+                  <ArrowRight />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" more={{ href: "/services", label: "Compare the Services" }} />
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="va-about">
+    <div class="container container-wide va-about">
+      <h2 id="va-about" class="eyebrow">About Milas Global</h2>
+      <p class="va-statement">{statement.split(" ").map((w) => <><span>{w}</span>{" "}</>)}</p>
+      <ul class="va-founders">
+        {
+          founders.map((f, i) => (
+            <li data-reveal style={delay(i * 0.1)}>
+              <Image src={f.photo} alt={`Portrait of ${f.name}`} widths={[360, 480, 640]} sizes="(max-width: 760px) 44vw, 30vw" format="avif" quality={80} />
+              <h3>{f.name}</h3>
+              <p>Co-Founder</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Discuss a Partnership" more={{ href: "/about", label: "More About Milas Global" }} />
+    </div>
+  </section>
+
+  <EnquirySection />
+  <StickyEnquiryBar />
+</BaseLayout>
+
+<script>
+  import { startGlobe } from "@/scripts/globe";
+
+  startGlobe(document.querySelector<HTMLCanvasElement>(".va-globe")!);
+
+  // The photo behind the steps follows the step in the middle of the screen.
+  const frames = document.querySelectorAll<HTMLElement>(".va-frame");
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const on = [...e.target.parentElement!.children].indexOf(e.target);
+        frames.forEach((f, i) => (f.dataset.on = String(i === on)));
+      }
+    },
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+  document.querySelectorAll(".va-steps > li").forEach((li) => io.observe(li));
+</script>

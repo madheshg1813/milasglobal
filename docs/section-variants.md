@@ -13,4 +13,4 @@ building a page, use a layout not yet taken for that section, and add the page h
 | `/services/global-sourcing` | Dotted route map (`look-art`, `RouteMap.astro`) | Four points around a porthole (`.around.porthole`) | Path that splits on one question (`.path`) | Two halves (`.versus-split`), ruled from-to rows (`.trade-routes`) |
 | `/categories` | Moving wall of product photos (`.hero-wall`) | | | Category cards, import rows |
 
-Shared on purpose (site-wide elements): header, enquiry section, FAQ (`Faq.astro`: green panel, question cards in two equal columns, first one open), "other services" row, footer.
+Shared on purpose (site-wide elements): header, enquiry section, FAQ (`Faq.astro`: centred title on the ivory background, separate white cards in two equal columns, round plus that becomes a cross, first one open; so the sections before and after it are never `tint`), "other services" row, footer.

@@ -26,6 +26,11 @@ From [Unsplash](https://unsplash.com/license), free for commercial use. The addr
 | pulses.jpg | 1763368403529-0b8d9108cf9c |
 | packed-foods.jpg | 1775210291382-ad3c5a50b9af |
 | chemicals.jpg | 1593095948071-474c5cc2989d |
-| minerals.jpg | 1764119084021-f57e4d2d9ecb |
+| minerals.jpg | 1647153980948-489442cd45b7 |
 | metals.jpg | 1697698532634-ea59b636ccea |
 | dried-fruits.jpg | 1710857397974-f0617001c39e |
+| components.jpg | 1567093322503-341d262ad8f9 |
+| drawing.jpg | 1769147339214-076740872485 |
+| supplier.jpg | 1742281694879-8769f644bb07 |
+| signing.jpg | 1450101499163-c8848c66ca85 |
+| inspection.jpg | 1758873263563-5ba4aa330799 |

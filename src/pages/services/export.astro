@@ -117,7 +117,7 @@ const products = sourcedCategories.slice(0, 8);
   </section>
 
   <!-- What can be exported: a wall of photos -->
-  <section class="section tint" aria-labelledby="products-title">
+  <section class="section" aria-labelledby="products-title">
     <div class="container">
       <div class="section-head split">
         <h2 id="products-title" class="h2" data-reveal>Products to export <em>from India</em></h2>
@@ -143,7 +143,7 @@ const products = sourcedCategories.slice(0, 8);
   </section>
 
   <!-- What to send: a requirement sheet on paper -->
-  <section class="section" aria-labelledby="brief-title">
+  <section class="section tint" aria-labelledby="brief-title">
     <div class="container sheet-grid">
       <div class="sheet-head">
         <h2 id="brief-title" class="h2" data-reveal>What to send for <em>an export quotation</em></h2>
@@ -169,7 +169,7 @@ const products = sourcedCategories.slice(0, 8);
   </section>
 
   <!-- The papers: a table that becomes cards on phones -->
-  <section class="section tint" aria-labelledby="papers-title">
+  <section class="section" aria-labelledby="papers-title">
     <div class="container">
       <div class="section-head split">
         <h2 id="papers-title" class="h2" data-reveal>Export documents <em>that travel with your goods</em></h2>
@@ -204,7 +204,7 @@ const products = sourcedCategories.slice(0, 8);
 
   <Faq title="Questions about exporting from India" faqs={exportFaqs} />
 
-  <OtherServices current={service.slug} title="Not buying from India?" tint />
+  <OtherServices current={service.slug} title="Not buying from India?" />
 
   <EnquirySection />
   <JsonLd graph={serviceGraph(trail, "Export from India", service.text, exportFaqs)} />

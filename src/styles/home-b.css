@@ -1,0 +1,638 @@
+/* ==========================================================================
+   Home page, design B: a wheel of products, arches, postage stamps, a product
+   index and stacked service cards. Loaded by home-b.astro only.
+   ========================================================================== */
+
+.vb-h2 {
+  max-width: 17ch;
+  margin: 0 auto clamp(2.25rem, 5vw, 4.5rem);
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 6.2vw, 5.8rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: var(--forest);
+}
+
+.vb-h2 em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.on-dark .vb-h2 {
+  color: var(--pearl);
+}
+
+.on-dark .vb-h2 em {
+  color: var(--mint);
+}
+
+/* ---------- Hero: type a product, above a turning wheel of them ---------- */
+
+.vb-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(50rem, 100svh, 58rem);
+  padding-top: calc(var(--header-h) + clamp(1.75rem, 5vh, 3.5rem));
+  background: radial-gradient(60% 60% at 50% 100%, var(--mint), transparent 100%), var(--ivory);
+}
+
+.vb-hero-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.vb-hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.9rem, min(7vw, 12svh), 6.75rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--forest);
+}
+
+.vb-hero h1 em {
+  display: block;
+  font-style: normal;
+  color: var(--emerald);
+}
+
+.vb-hero .lead {
+  max-width: 42rem;
+  color: var(--charcoal);
+}
+
+.vb-finder {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(100%, 42rem);
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.75rem;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: var(--shadow-float);
+}
+
+.vb-finder:focus-within {
+  outline: 3px solid var(--emerald);
+  outline-offset: 3px;
+}
+
+.vb-finder label {
+  flex: none;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.vb-finder input {
+  flex: 1;
+  min-width: 0;
+  height: 3.25rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.2rem;
+  color: var(--charcoal);
+  outline: 0;
+}
+
+.vb-finder input::placeholder {
+  color: var(--muted);
+}
+
+/* The wheel's hub is far below the screen; only its top arc shows. */
+.vb-wheel {
+  --r: 1150px;
+  --w: 232px;
+  position: absolute;
+  top: calc(min(100svh, 58rem) - 15.5rem);
+  left: 50%;
+}
+
+@media (min-width: 761px) {
+  .vb-wheel {
+    top: max(calc(100% - 24rem), 33rem);
+  }
+}
+
+.vb-wheel li {
+  position: absolute;
+  left: calc(var(--w) / -2);
+  width: var(--w);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 999px 999px 22px 22px;
+  background: var(--forest);
+  box-shadow: var(--shadow-card);
+  transform-origin: 50% var(--r);
+  transform: rotate(calc(var(--i) * 15deg));
+}
+
+.vb-wheel ul {
+  transform-origin: 0 var(--r);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vb-wheel ul {
+    animation: vb-wheel 200s linear infinite;
+  }
+}
+
+@keyframes vb-wheel {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.vb-wheel li::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(7, 31, 23, 0.9));
+}
+
+.vb-wheel span {
+  position: absolute;
+  inset: auto 0.9rem 1.1rem;
+  z-index: 1;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--pearl);
+}
+
+/* ---------- Why: a row of arches ---------- */
+
+.vb-why {
+  background: var(--forest);
+}
+
+.vb-arches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.9rem;
+  padding-bottom: 3rem;
+}
+
+.vb-arches li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 31rem;
+  padding: 4.25rem 1.35rem 1.75rem;
+  border-radius: 999px 999px 24px 24px;
+  background: var(--mint);
+  text-align: center;
+  color: var(--forest-ink);
+}
+
+.vb-arches li:nth-child(even) {
+  position: relative;
+  top: 3rem;
+  background: var(--pearl);
+}
+
+.vb-arches li:nth-child(3n) {
+  background: var(--emerald);
+  color: var(--pearl);
+}
+
+.vb-arches svg {
+  width: 5rem;
+  height: 5rem;
+  margin-inline: auto;
+  stroke-width: 1.1;
+}
+
+.vb-arches h3 {
+  margin-top: auto;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 1.65vw, 1.65rem);
+  line-height: 1.1;
+  color: inherit;
+}
+
+.vb-arches p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ---------- How: six postage stamps ---------- */
+
+.vb-how {
+  background: var(--mint);
+}
+
+.vb-stamps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.vb-stamps > li {
+  position: relative;
+}
+
+.vb-stamp {
+  --hole: 9px;
+  height: 100%;
+  padding: 1.6rem 1.6rem 2rem;
+  background: var(--white);
+  rotate: -1.6deg;
+  transition: rotate 0.5s var(--ease), scale 0.5s var(--ease);
+  /* Perforated edge: a row of holes along each side. */
+  mask:
+    radial-gradient(circle at 50% 0, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) 0 0 / 27px 51% repeat-x,
+    radial-gradient(circle at 50% 100%, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) 0 100% / 27px 51% repeat-x;
+}
+
+.vb-stamps > li:nth-child(even) .vb-stamp {
+  rotate: 1.4deg;
+}
+
+.vb-stamps > li:hover .vb-stamp {
+  rotate: 0deg;
+  scale: 1.03;
+}
+
+.vb-stamp-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 5 / 3.4;
+  margin-bottom: 1.35rem;
+  background: radial-gradient(circle at 70% 15%, var(--emerald), transparent 70%), var(--forest);
+  color: var(--mint);
+}
+
+.vb-stamps > li:nth-child(3n + 2) .vb-stamp-art {
+  background: radial-gradient(circle at 25% 20%, var(--white), transparent 65%), var(--mint-soft);
+  color: var(--forest);
+}
+
+.vb-stamp-art svg {
+  width: 7rem;
+  height: 7rem;
+  stroke-width: 0.9;
+}
+
+.vb-stamp-art span {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.9rem;
+  font-family: var(--font-serif);
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.vb-stamp h3 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  line-height: 1.1;
+  color: var(--forest);
+}
+
+.vb-stamp p {
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+.vb-postmark {
+  position: absolute;
+  top: -1rem;
+  right: -1.25rem;
+  width: 10rem;
+  fill: none;
+  stroke: var(--emerald);
+  stroke-width: 2;
+  opacity: 0.6;
+  rotate: -9deg;
+  pointer-events: none;
+}
+
+/* ---------- Products: a large index, with the photo of the one under the pointer ---------- */
+
+.vb-products {
+  background: var(--forest-ink);
+}
+
+@media (min-width: 961px) {
+  .vb-index {
+    position: relative;
+    padding-right: 48%;
+  }
+
+  .vb-index a {
+    display: block;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .vb-index h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 2.9vw, 2.9rem);
+    line-height: 1.15;
+    color: rgba(250, 250, 247, 0.66);
+    transition: color 0.3s, translate 0.5s var(--ease);
+  }
+
+  .vb-index-photo,
+  .vb-index-text {
+    position: absolute;
+    right: 0;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease);
+    pointer-events: none;
+  }
+
+  .vb-index-photo {
+    inset: 0 0 0 auto;
+    overflow: hidden;
+    width: 43%;
+    border-radius: 999px 999px 32px 32px;
+  }
+
+  .vb-index-photo::after {
+    content: "";
+    position: absolute;
+    inset: 60% 0 0;
+    background: linear-gradient(transparent, rgba(7, 31, 23, 0.92));
+  }
+
+  .vb-index-text {
+    bottom: 2rem;
+    z-index: 1;
+    width: 43%;
+    padding-inline: 2.5rem;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  .vb-index li:is(:hover, :focus-within) :is(.vb-index-photo, .vb-index-text),
+  .vb-index:not(:has(li:is(:hover, :focus-within))) li:first-child :is(.vb-index-photo, .vb-index-text) {
+    opacity: 1;
+  }
+
+  .vb-index li:is(:hover, :focus-within) h3,
+  .vb-index:not(:has(li:is(:hover, :focus-within))) li:first-child h3 {
+    color: var(--mint);
+    translate: 1.25rem 0;
+  }
+}
+
+/* ---------- The three services: cards that stack ---------- */
+
+.vb-stack {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.vb-stack > li {
+  position: sticky;
+  top: calc(var(--header-h) + 1rem + var(--i) * 1.1rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  min-height: min(38rem, calc(100svh - var(--header-h) - 4.5rem));
+  border-radius: 36px;
+  background: var(--forest);
+  box-shadow: 0 -12px 40px -20px rgba(7, 31, 23, 0.5);
+}
+
+.vb-stack > li:nth-child(2) {
+  background: var(--mint);
+}
+
+.vb-stack > li:nth-child(3) {
+  background: var(--emerald);
+}
+
+.vb-stack-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: clamp(1.75rem, 4.5vw, 4.5rem);
+}
+
+.vb-stack-route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.vb-stack-route svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.vb-stack h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 5.4vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: inherit;
+}
+
+.vb-stack-copy ul {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.vb-stack-copy ul li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.vb-stack-copy ul svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.vb-stack .section-cta {
+  margin-top: 0.75rem;
+}
+
+.vb-stack-photo {
+  position: relative;
+  overflow: hidden;
+  min-height: 17rem;
+  margin: clamp(1rem, 2vw, 1.75rem);
+  border-radius: 999px 999px 24px 24px;
+}
+
+/* ---------- People ---------- */
+
+.vb-people {
+  text-align: center;
+}
+
+.vb-people > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+}
+
+.vb-portrait {
+  overflow: hidden;
+  border-radius: 999px 999px 24px 24px;
+  background: var(--mint);
+}
+
+.vb-portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.vb-people h3 {
+  margin-top: 1.1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2.2vw, 1.9rem);
+  line-height: 1.1;
+  color: var(--forest);
+}
+
+.vb-people .lead {
+  max-width: 44rem;
+  margin: 2.5rem auto 0;
+}
+
+/* ---------- Tablets and phones ---------- */
+
+@media (max-width: 1200px) and (min-width: 641px) {
+  .vb-arches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 4rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .vb-stamps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vb-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 0.9rem;
+  }
+
+  .vb-index a {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .vb-index-photo {
+    position: relative;
+    order: -1;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 18px 18px;
+  }
+
+  .vb-index h3 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.12;
+    color: var(--mint);
+  }
+
+  .vb-index-text {
+    font-size: 1rem;
+    line-height: 1.45;
+    color: rgba(250, 250, 247, 0.84);
+  }
+
+  .vb-stack > li {
+    position: relative;
+    top: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vb-stack-photo {
+    order: -1;
+    min-height: 0;
+    margin-bottom: 0;
+    aspect-ratio: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .vb-wheel {
+    --r: 620px;
+    --w: 138px;
+    top: calc(100% - 13.5rem);
+  }
+
+  .vb-wheel span {
+    font-size: 0.95rem;
+  }
+
+  .vb-hero {
+    min-height: max(100svh, 46rem);
+  }
+
+  .vb-finder {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 0.75rem 0.75rem 0.75rem;
+    border-radius: 30px;
+  }
+
+  .vb-finder label {
+    padding-left: 0.75rem;
+  }
+
+  .vb-finder .btn {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .vb-stamps {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0.5rem;
+  }
+
+  .vb-postmark {
+    right: -0.5rem;
+  }
+
+  .vb-arches {
+    display: flex;
+  }
+
+  .vb-arches li,
+  .vb-arches li:nth-child(even) {
+    top: auto;
+    flex: 0 0 74%;
+    min-height: 27rem;
+  }
+
+  .vb-arches {
+    padding-bottom: 0;
+  }
+}

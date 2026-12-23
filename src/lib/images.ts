@@ -41,6 +41,7 @@ export const images = {
   textiles: { src: photo("textiles"), alt: "Garments in natural fabrics hanging on a rail" },
   crafts: { src: photo("crafts"), alt: "Handmade ceramic cups and home decor pieces" },
   industrial: { src: photo("industrial"), alt: "Engineer working with industrial equipment in a factory" },
+  components: { src: photo("components"), alt: "Machined steel gears, bearings and shafts piled together" },
   tea: { src: photo("tea"), alt: "Teapot and cup of freshly brewed tea" },
   food: { src: photo("food"), alt: "Fresh fruit and vegetables arranged in crates" },
   wellness: { src: photo("wellness"), alt: "Natural personal care and wellness products" },
@@ -53,9 +54,15 @@ export const images = {
 
   // Imports into India: industrial raw materials.
   chemicals: { src: photo("chemicals"), alt: "A scoop of fine white industrial powder on a pile of powder" },
-  minerals: { src: photo("minerals"), alt: "A hand holding a rough reddish-brown mineral ore sample" },
+  minerals: { src: photo("minerals"), alt: "Rough lumps of metal-bearing ore with rust, copper and green colours" },
   metals: { src: photo("metals"), alt: "Rolls of steel coil lined up in a warehouse" },
 
   // Dried fruits and nuts: their own line of trade.
   driedFruits: { src: photo("dried-fruits"), alt: "Dried apricots, figs, nuts and other dried fruits on display" },
+
+  // The six steps of an order: requirement, supplier, terms in writing, quality check (samples and shipping are above).
+  drawing: { src: photo("drawing"), alt: "Two machined metal parts resting on their engineering drawings" },
+  supplier: { src: photo("supplier"), alt: "Factory worker in India noting details beside large rolls of yarn" },
+  signing: { src: photo("signing"), alt: "Person signing printed order papers at a desk" },
+  inspection: { src: photo("inspection"), alt: "Hands measuring a metal part with a digital caliper" },
 } satisfies Record<string, SiteImage>;

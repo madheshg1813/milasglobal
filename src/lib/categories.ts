@@ -85,7 +85,7 @@ export const categories: Category[] = [
     slug: "industrial-engineering",
     title: "Industrial & Engineering Goods",
     text: "Components, tools, hardware and fabricated products made to drawing or specification.",
-    image: images.industrial,
+    image: images.components,
   },
   {
     slug: "fresh-produce",

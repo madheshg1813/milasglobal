@@ -510,70 +510,29 @@
 
 /* ---------- Questions ---------- */
 
-/* One green panel: the title, two equal columns of question cards, then the way to ask. */
-.faq {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: clamp(1.25rem, 4.5vw, 4rem);
-  border-radius: calc(var(--radius) + 10px);
-  background: radial-gradient(60% 90% at 100% 0%, var(--emerald), transparent 75%), var(--forest);
-}
-
-.faq-mark {
-  position: absolute;
-  top: -0.2em;
-  right: 0.02em;
-  z-index: -1;
-  font-family: var(--font-serif);
-  font-size: clamp(15rem, 30vw, 28rem);
-  font-weight: 600;
-  line-height: 1;
-  color: var(--mint);
-  opacity: 0.16;
-  pointer-events: none;
-}
-
+/* A centred title, then two equal columns of separate white cards. The plus turns into a cross on the open one. */
 .faq-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: 0.75rem 1rem;
+  gap: 1rem;
   margin-top: clamp(1.75rem, 4vw, 3rem);
 }
 
 .faq-column {
   display: grid;
-  gap: 0.75rem;
-}
-
-.faq-ask {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-  margin-top: clamp(1.75rem, 4vw, 2.75rem);
-}
-
-.faq-ask p {
-  max-width: 34rem;
-  line-height: 1.6;
-  color: rgba(250, 250, 247, 0.88);
-}
-
-.faq-ask .section-cta {
-  margin-top: 0;
+  gap: 1rem;
 }
 
 .faq details {
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--white);
-  transition: background 0.35s var(--ease);
+  transition: border-color 0.3s var(--ease);
 }
 
 .faq details:is(:hover, [open]) {
-  background: var(--mint-soft);
+  border-color: var(--line-strong);
 }
 
 .faq summary {
@@ -581,8 +540,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  min-height: 5.25rem;
-  padding: 1rem 1rem 1rem 1.4rem;
+  min-height: 4.5rem;
+  padding: 1rem 1.25rem 1rem 1.4rem;
   border-radius: inherit;
   cursor: pointer;
   list-style: none;
@@ -593,7 +552,9 @@
 }
 
 .faq summary h3 {
-  font-size: 1.12rem;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
   line-height: 1.4;
   color: var(--forest);
 }
@@ -602,10 +563,10 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: var(--mint-soft);
   color: var(--forest);
   transition:
     transform 0.35s var(--ease),
@@ -614,21 +575,33 @@
 }
 
 .faq-toggle svg {
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .faq details[open] .faq-toggle {
+  border-color: var(--forest);
   background: var(--forest);
-  color: var(--mint);
-  transform: rotate(180deg);
+  color: var(--white);
+  transform: rotate(45deg);
 }
 
 .faq details p {
-  max-width: 44rem;
   padding: 0 4.25rem 1.4rem 1.4rem;
   line-height: 1.65;
-  color: var(--charcoal);
+  color: var(--muted);
+}
+
+.faq-ask {
+  max-width: 34rem;
+  margin: clamp(1.75rem, 4vw, 2.75rem) auto 0;
+  text-align: center;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.faq .section-cta {
+  margin-top: 1.25rem;
 }
 
 /* The answer slides open where the browser supports it, and simply appears elsewhere. */

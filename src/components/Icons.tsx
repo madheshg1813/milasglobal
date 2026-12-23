@@ -25,6 +25,7 @@ export const Check = /* @__PURE__ */ icon(Lucide.Check);
 export const CheckCircle = /* @__PURE__ */ icon(Lucide.CircleCheck);
 export const Alert = /* @__PURE__ */ icon(Lucide.CircleAlert);
 export const Close = /* @__PURE__ */ icon(Lucide.X);
+export const Plus = /* @__PURE__ */ icon(Lucide.Plus);
 export const Copy = /* @__PURE__ */ icon(Lucide.Copy);
 export const Mail = /* @__PURE__ */ icon(Lucide.Mail);
 export const Phone = /* @__PURE__ */ icon(Lucide.Phone);

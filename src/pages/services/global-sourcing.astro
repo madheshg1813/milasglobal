@@ -107,7 +107,7 @@ const routes = [
   </section>
 
   <!-- What a third country changes: two panels side by side -->
-  <section class="section" aria-labelledby="origin-title">
+  <section class="section tint" aria-labelledby="origin-title">
     <div class="container">
       <div class="section-head">
         <h2 id="origin-title" class="h2" data-reveal>Buying from a third country: <em>what is different</em></h2>
@@ -141,7 +141,7 @@ const routes = [
   </section>
 
   <!-- The routes: one ruled row each, from and to -->
-  <section class="section tint" aria-labelledby="routes-title">
+  <section class="section" aria-labelledby="routes-title">
     <div class="container">
       <div class="section-head">
         <h2 id="routes-title" class="h2" data-reveal>Three trade routes <em>we work on</em></h2>
@@ -169,7 +169,7 @@ const routes = [
 
   <Faq title="Questions about global sourcing" faqs={globalFaqs} />
 
-  <OtherServices current={service.slug} title="Buying from India, or into India?" tint />
+  <OtherServices current={service.slug} title="Buying from India, or into India?" />
 
   <EnquirySection />
   <JsonLd graph={serviceGraph(trail, "Country-to-country product sourcing", service.text, globalFaqs)} />

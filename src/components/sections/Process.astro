@@ -1,16 +1,7 @@
 ---
 import { delay } from "@/lib/style";
 import SectionCta from "../SectionCta.astro";
-import { ClipboardList, FileCheck, PackageCheck, PackageSearch, Search, Ship } from "../Icons";
-
-const steps = [
-  { icon: ClipboardList, title: "Share your requirement", text: "Tell us the product, specifications, quantity and destination." },
-  { icon: Search, title: "Sourcing & quotation", text: "We identify suitable suppliers in India and worldwide and send a clear quotation." },
-  { icon: PackageSearch, title: "Samples & approval", text: "Where needed, samples are arranged for you to review and approve." },
-  { icon: FileCheck, title: "Order confirmation", text: "Specifications, packaging, terms and timelines are confirmed in writing." },
-  { icon: PackageCheck, title: "Quality & documents", text: "Goods are checked against the agreed specs and export papers prepared." },
-  { icon: Ship, title: "Shipment & delivery", text: "Cargo is dispatched to your port or destination, with updates on the way." },
-];
+import { steps } from "@/lib/home-content";
 ---
 
 <section id="process" class="section route on-dark" aria-labelledby="process-title">
