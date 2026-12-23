@@ -50,7 +50,7 @@ const routes = [
 ---
 
 <BaseLayout page={page}>
-  <ServiceHero trail={trail} image={images.markets} enquire="" more={{ href: "/categories", label: "See Product Categories" }}>
+  <ServiceHero trail={trail} image={images.shipping} enquire="" more={{ href: "/categories", label: "See Product Categories" }}>
     <Fragment slot="title">Global sourcing, <em>country to country.</em></Fragment>
     Milas Global sources products for buyers anywhere, even when India does not have them. If your country needs a product
     and another country makes or grows it, we find the supplier there, agree the specification and terms, and supply the
@@ -65,7 +65,7 @@ const routes = [
       </div>
       <div class="around">
         <div class="around-photo" data-reveal-img>
-          <Photo image={images.shipping} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 34vw" />
+          <Photo image={images.about} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 34vw" />
         </div>
         {
           why.map(({ icon: Icon, title, text }, i) => (

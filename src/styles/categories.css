@@ -29,14 +29,14 @@
   object-position: 70% 50%;
 }
 
-/* Deep green from the left, where the words sit, clearing towards the sacks on the right. */
+/* Deep green from the left, where the words sit, clearing towards the right. */
 .cat-hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(7, 31, 23, 0.94) 0%, rgba(7, 31, 23, 0.86) 42%, rgba(7, 31, 23, 0.2) 74%, rgba(7, 31, 23, 0.05) 100%),
+    linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.9) 50%, rgba(7, 31, 23, 0.25) 76%, rgba(7, 31, 23, 0.05) 100%),
     linear-gradient(0deg, rgba(7, 31, 23, 0.55) 0%, rgba(7, 31, 23, 0) 30%);
 }
 
@@ -246,7 +246,7 @@
 
   .cat-hero::after {
     background:
-      linear-gradient(180deg, rgba(7, 31, 23, 0.9) 0%, rgba(7, 31, 23, 0.7) 50%, rgba(7, 31, 23, 0.95) 100%);
+      linear-gradient(180deg, rgba(7, 31, 23, 0.9) 0%, rgba(7, 31, 23, 0.82) 50%, rgba(7, 31, 23, 0.95) 100%);
   }
 
   .cat-hero-lead .lead-more {

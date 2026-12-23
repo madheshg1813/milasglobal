@@ -75,6 +75,8 @@ If a page and `docs/BRAND.md` disagree on a fact, BRAND wins. A new claim goes t
 - [ ] Lists use the `CheckCircle` icon, never a bare tick (36e). One icon family (Lucide, through `Icons.tsx`), no emoji (57).
 - [ ] Emails and phone numbers get `<CopyButton>` (131), never on form fields.
 - [ ] Motion is CSS + `data-reveal`, honours `prefers-reduced-motion`, causes no layout shift; no animation library (58, 141).
+- [ ] Every image shows what the text beside it is about (owner, 23 December 2026): no scenery used as decoration. If no
+      photo fits, get one that does instead of using a near match.
 - [ ] Images through `Photo.astro` (Astro `<Image>`), real `alt` (or `alt=""` when decorative), first-screen image with `priority`, files
       under 200 KiB served (62, 63, 66).
 - [ ] Contrast AA in rest, hover and focus states (36j, 59). Links inside running text are underlined (60).

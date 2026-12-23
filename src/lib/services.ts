@@ -37,7 +37,7 @@ export const services: Service[] = [
       "Commercial and shipping paperwork",
       "Dispatch to your port or destination",
     ],
-    image: images.harvest,
+    image: images.about,
     icon: "Ship",
   },
   {

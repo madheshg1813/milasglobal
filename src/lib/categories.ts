@@ -24,7 +24,7 @@ export const categories: Category[] = [
     slug: "agricultural-food",
     title: "Agricultural & Food Products",
     text: "Grains, pulses, rice and processed foods sourced to your grade and packing needs.",
-    image: images.agri,
+    image: images.grains,
     page: "/categories/agricultural-food",
   },
   {

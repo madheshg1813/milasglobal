@@ -57,7 +57,7 @@ const reasons = [
       {
         reasons.map(({ icon: Icon, title, text }, i) => (
           <li class:list={["reason", i === 1 && "reason-photo"]} data-reveal style={delay((i % 3) * 0.08)}>
-            {i === 1 && <Photo image={images.enquiry} alt="" widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 32vw" />}
+            {i === 1 && <Photo image={images.about} alt="" widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 32vw" />}
             <span class="reason-icon">
               <Icon />
             </span>

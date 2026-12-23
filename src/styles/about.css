@@ -26,14 +26,14 @@
   animation: about-drift 24s var(--ease) both;
 }
 
-/* Deep green from the left, where the words sit, clearing towards the hills on the right. */
+/* Deep green from the left, where the words sit, clearing towards the right. */
 .about-hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(7, 31, 23, 0.92) 0%, rgba(7, 31, 23, 0.78) 36%, rgba(7, 31, 23, 0.12) 70%, rgba(7, 31, 23, 0) 100%),
+    linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.88) 48%, rgba(7, 31, 23, 0.15) 76%, rgba(7, 31, 23, 0) 100%),
     linear-gradient(0deg, rgba(7, 31, 23, 0.9) 0%, rgba(7, 31, 23, 0) 46%);
 }
 

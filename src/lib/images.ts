@@ -25,7 +25,7 @@ export const images = {
     src: heroImage,
     alt: "Container ship at a port at sunset, with trade routes on a world map converging on India",
   },
-  about: { src: photo("about"), alt: "Warehouse with goods packed and staged for export" },
+  about: { src: photo("about"), alt: "Warehouse with packed goods stacked on shelves and staged for dispatch" },
   markets: { src: photo("markets"), alt: "Lush green tea gardens on rolling hills in India" },
   partnership: { src: photo("partnership"), alt: "Business partners shaking hands after agreeing terms" },
   enquiry: { src: photo("enquiry"), alt: "Cargo ship being loaded at a port at dusk" },
