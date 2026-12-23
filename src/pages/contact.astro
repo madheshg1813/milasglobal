@@ -7,7 +7,10 @@ import CopyButton from "@/components/CopyButton.astro";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import JsonLd from "@/components/JsonLd.astro";
 import Photo from "@/components/Photo.astro";
-import { Chat, Mail, Phone, Pin } from "@/components/Icons";
+import Creed from "@/components/Creed.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import Voyage from "@/components/Voyage.astro";
+import { Chat, ClipboardList, FileCheck, Globe, Handshake, Mail, PackageSearch, Phone, Pin, Search, Send, Ship, Truck } from "@/components/Icons";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { images } from "@/lib/images";
 import { breadcrumbNode, ids, pages, webPageNode } from "@/lib/seo";
@@ -17,12 +20,27 @@ import { delay } from "@/lib/style";
 const page = pages.contact;
 const trail = [pages.home, page];
 const { email, address } = site.contact;
+
+const reasons = [
+  { icon: Ship, title: "You want to buy from India", text: "Write the product, the quantity and your country. Photos and an old specification sheet are welcome." },
+  { icon: Truck, title: "You need material in India", text: "Send the material, its grade and the delivery place, whether it is steel coil, silica sand or a specialty chemical." },
+  { icon: Globe, title: "Your product comes from elsewhere", text: "Name it even if India does not make it. We look for the country that does." },
+  { icon: Handshake, title: "You make or supply goods", text: "Manufacturers, producers and distributors can write to us about working together." },
+];
+
+const steps = [
+  { icon: Send, title: "Your message arrives", text: "By form, email or phone, in your own words." },
+  { icon: Search, title: "We read it properly", text: "Product, quantity and destination are looked at together." },
+  { icon: ClipboardList, title: "We ask what is missing", text: "A short reply, so the quotation is for the right goods." },
+  { icon: PackageSearch, title: "We approach suppliers", text: "In India and in other countries, as your product needs." },
+  { icon: FileCheck, title: "You get a quotation", text: "Clear terms to accept, change or decline." },
+];
 ---
 
 <BaseLayout page={page}>
   <section id="enquiry" class="enquiry contact-page on-dark" aria-labelledby="contact-title">
     <div class="enquiry-bg">
-      <Photo image={images.enquiry} alt="" sizes="100vw" priority />
+      <Photo image={images.portDusk} alt="" sizes="100vw" priority />
     </div>
 
     <div class="container enquiry-grid contact-grid">
@@ -87,6 +105,37 @@ const { email, address } = site.contact;
         </div>
         <EnquiryForm client:visible variant="full" idPrefix="contact" contactEmail={email} />
       </div>
+    </div>
+  </section>
+
+  <!-- What to write to us about -->
+  <section class="section" aria-labelledby="write-title">
+    <Creed
+      id="write-title"
+      eyebrow="When to Write to Us"
+      lead="A few lines are enough to begin. These are the usual reasons to get in touch."
+      image={images.meeting}
+      items={reasons}
+    >
+      What brings you <em>to Milas Global?</em>
+    </Creed>
+    <div class="container">
+      <SectionCta href="#enquiry" label="Write to Us" enquire="" more={{ href: "/services", label: "Compare Our Services" }} />
+    </div>
+  </section>
+
+  <!-- What happens next -->
+  <section class="section route on-dark" aria-labelledby="next-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>After You Write</span>
+          <h2 id="next-title" class="h2" data-reveal>What happens <em>to your message.</em></h2>
+        </div>
+        <p class="lead" data-reveal>Every enquiry follows the same short path, so you know what to expect from us.</p>
+      </div>
+      <Voyage steps={steps} />
+      <SectionCta href="#enquiry" label="Send a Message" enquire="" more={{ href: "/categories", label: "Browse Products" }} />
     </div>
   </section>
 

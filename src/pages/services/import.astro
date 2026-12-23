@@ -8,12 +8,15 @@ import OtherServices from "@/components/OtherServices.astro";
 import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
 import ServiceHero from "@/components/ServiceHero.astro";
-import { ArrowRight, Boxes, CheckCircle, ClipboardList, Document, Factory, FileCheck, Layers, PackageCheck, Pin, Shield, Users } from "@/components/Icons";
+import { ArrowRight, Boxes, CheckCircle, ClipboardList, Document, FileCheck, Layers, PackageCheck, Pin, Search, Ship, Truck } from "@/components/Icons";
+import PhotoCards from "@/components/PhotoCards.astro";
+import Voyage from "@/components/Voyage.astro";
 import Faq from "@/components/Faq.astro";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { importedCategories } from "@/lib/categories";
 import { importFaqs } from "@/lib/faqs";
+import { images } from "@/lib/images";
 import { pages } from "@/lib/seo";
 import { serviceGraph } from "@/lib/service-graph";
 import { services } from "@/lib/services";
@@ -24,10 +27,10 @@ const trail = [pages.home, pages.services, page];
 const service = services.find((s) => s.slug === "import")!;
 
 const why = [
-  { icon: Factory, title: "Buy from a company in India", text: "We import the goods and sell them to you here, so you do not have to buy from an overseas mill yourself." },
-  { icon: Document, title: "Customs coordinated", text: "The shipping papers and customs clearance are coordinated for each shipment." },
-  { icon: Shield, title: "Checked against the grade", text: "Goods are inspected against the specification agreed with you, not only against an invoice." },
-  { icon: Users, title: "One line of contact", text: "The overseas supplier, the shipment and the delivery in India are followed by the same team." },
+  { image: images.warehouse, title: "Buy from a company in India", text: "We import the goods and sell them to you here, so you do not have to buy from an overseas mill yourself." },
+  { image: images.containers, title: "Customs coordinated", text: "The shipping papers and customs clearance are coordinated for each shipment." },
+  { image: images.inspection, title: "Checked against the grade", text: "Goods are inspected against the specification agreed with you, not only against an invoice." },
+  { image: images.meeting, title: "One line of contact", text: "The overseas supplier, the shipment and the delivery in India are followed by the same team." },
 ];
 
 const settle = [
@@ -45,68 +48,54 @@ const customs = [
 ];
 
 const steps = [
-  { title: "Name the material", text: "Grade, quantity and where in India you need it." },
-  { title: "Compare options", text: "We approach overseas suppliers and return with pricing." },
-  { title: "Agree the terms", text: "Specification, terms and timelines are put in writing." },
-  { title: "Ship and clear", text: "We coordinate the papers and customs clearance." },
-  { title: "Take delivery", text: "The goods are stored or distributed to you in India." },
+  { icon: ClipboardList, title: "Name the material", text: "Grade, quantity and where in India you need it." },
+  { icon: Search, title: "Compare options", text: "We approach overseas suppliers and return with pricing." },
+  { icon: FileCheck, title: "Agree the terms", text: "Specification, terms and timelines are put in writing." },
+  { icon: Ship, title: "Ship and clear", text: "We coordinate the papers and customs clearance." },
+  { icon: Truck, title: "Take delivery", text: "The goods are stored or distributed to you in India." },
+];
+
+const facts = [
+  { icon: Layers, top: "Raw materials", bottom: "Chemicals, minerals, metals" },
+  { icon: Document, top: "Customs papers", bottom: "Coordinated for you" },
+  { icon: Truck, top: "Across India", bottom: "To distributors and buyers" },
 ];
 ---
 
 <BaseLayout page={page}>
-  <ServiceHero trail={trail} image={service.image} enquire={service.label} more={{ href: "/categories", label: "See Product Categories" }}>
+  <ServiceHero trail={trail} image={images.portNight} facts={facts} enquire={service.label} more={{ href: "/categories", label: "See Product Categories" }}>
     <Fragment slot="title">Import services <em>into India.</em></Fragment>
     Milas Global imports raw materials and goods into India, and supplies them to manufacturers, distributors and other
     buyers across the country. We bring in industrial chemicals, minerals and ores, and metals and steel. Tell us the
     material, grade and quantity, and we manage the purchase, shipment, customs papers and delivery.
   </ServiceHero>
 
-  <!-- Why choose us: four icon tiles -->
+  <!-- Why choose us: four photo cards -->
   <section class="section" aria-labelledby="why-title">
     <div class="container">
-      <div class="section-head">
-        <h2 id="why-title" class="h2" data-reveal>Imported materials, <em>bought in India</em></h2>
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Why Import With Us</span>
+          <h2 id="why-title" class="h2" data-reveal>Imported materials, <em>bought in India</em></h2>
+        </div>
         <p class="lead" data-reveal>
           Buying from abroad means a supplier you have not met, papers that must match, and a wait at sea. We take on that
           side, and you deal with a company in India.
         </p>
       </div>
-      <ul class="quad">
-        {
-          why.map(({ icon: Icon, title, text }, i) => (
-            <li data-reveal style={delay(i * 0.06)}>
-              <span class="reason-icon">
-                <Icon />
-              </span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))
-        }
-      </ul>
+      <PhotoCards items={why} />
       <SectionCta href="#enquiry" enquire={service.label} more={{ href: "/about", label: "About Milas Global" }} />
     </div>
   </section>
 
-  <!-- How it works: one numbered line across the page -->
+  <!-- How it works: five ports on a sea route -->
   <section class="section route on-dark" aria-labelledby="how-title">
     <div class="container">
       <div class="section-head">
+        <span class="eyebrow" data-reveal>Our Import Steps</span>
         <h2 id="how-title" class="h2" data-reveal>How we import <em>into India, step by step</em></h2>
       </div>
-      <ol class="rail-steps">
-        {
-          steps.map((s, i) => (
-            <li data-reveal style={delay(i * 0.06)}>
-              <span class="line-num">{i + 1}</span>
-              <div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
+      <Voyage steps={steps} />
       <SectionCta href="#enquiry" label="Ask for a Material" enquire="" />
     </div>
   </section>
@@ -114,6 +103,7 @@ const steps = [
   <!-- What we import: one band across the screen for each material, stacking as you scroll -->
   <section class="section tint" aria-labelledby="materials-title">
     <div class="container">
+      <span class="eyebrow" data-reveal>What We Import</span>
       <h2 id="materials-title" class="h2" data-reveal>Raw materials <em>we import into India</em></h2>
     </div>
     <ul class="bands">
@@ -139,11 +129,15 @@ const steps = [
     </div>
   </section>
 
-  <!-- What to settle first: printed like a cargo label -->
+  <!-- What to settle first: a photo beside a cargo label -->
   <section class="section" aria-labelledby="settle-title">
-    <div class="container">
-      <div class="section-head">
+    <div class="container settle">
+      <div class="creed-side">
+        <span class="eyebrow" data-reveal>Before You Order</span>
         <h2 id="settle-title" class="h2" data-reveal>Settle these six points <em>before you import</em></h2>
+        <div class="creed-photo" data-reveal-img>
+          <Photo image={images.bulkBags} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 40vw" />
+        </div>
       </div>
       <ul class="cargo-label" data-reveal>
         {
@@ -156,15 +150,23 @@ const steps = [
           ))
         }
       </ul>
+    </div>
+    <div class="container">
       <SectionCta href="#enquiry" label="Send Your Material Details" enquire="" />
     </div>
   </section>
 
   <!-- Customs: two lists side by side -->
-  <section class="section route on-dark" aria-labelledby="customs-title">
+  <section class="section route scene on-dark" aria-labelledby="customs-title">
+    <div class="scene-photo">
+      <Photo image={images.portDusk} alt="" sizes="100vw" />
+    </div>
     <div class="container">
-      <div class="section-head">
-        <h2 id="customs-title" class="h2" data-reveal>What Indian customs <em>asks for</em></h2>
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Indian Customs</span>
+          <h2 id="customs-title" class="h2" data-reveal>What Indian customs <em>asks for</em></h2>
+        </div>
         <p class="lead" data-reveal>
           Rules differ by product and change from time to time, so they are looked at for your material before the order
           is placed.

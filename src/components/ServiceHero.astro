@@ -3,6 +3,7 @@
 import type { SiteImage } from "@/lib/images";
 import type { PageRecord } from "@/lib/seo";
 import Breadcrumbs from "./Breadcrumbs.astro";
+import HeroFacts, { type HeroFact } from "./HeroFacts.astro";
 import { ArrowRight } from "./Icons";
 import Photo from "./Photo.astro";
 
@@ -13,10 +14,12 @@ interface Props {
   /** Fills the enquiry form's product field. */
   enquire: string;
   more: { href: string; label: string };
+  /** Three facts in the frosted panel under the buttons. */
+  facts: HeroFact[];
   /** `side`: words on the left over a dark green fade. `deck`: photo left clear, words along its foot. `art`: drawing. */
   look?: "side" | "deck" | "art";
 }
-const { trail, image, enquire, more, look = "side" } = Astro.props;
+const { trail, image, enquire, more, facts, look = "side" } = Astro.props;
 ---
 
 <section class:list={["page-hero cat-hero", look !== "side" && `look-${look}`]} aria-labelledby="service-title">
@@ -29,12 +32,13 @@ const { trail, image, enquire, more, look = "side" } = Astro.props;
       <Breadcrumbs trail={trail} />
       <h1 id="service-title"><slot name="title" /></h1>
       <div class="cat-hero-more">
-      <p class="cat-hero-lead"><slot /></p>
-      <div class="cat-hero-actions">
-        <a href="#enquiry" class="btn" data-enquire={enquire}>Start an Enquiry <ArrowRight className="arrow" /></a>
-        <a href={more.href} class="btn btn-outline">{more.label}</a>
+        <p class="cat-hero-lead"><slot /></p>
+        <div class="cat-hero-actions">
+          <a href="#enquiry" class="btn" data-enquire={enquire}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href={more.href} class="btn btn-outline">{more.label}</a>
+        </div>
       </div>
-      </div>
+      <HeroFacts facts={facts} />
     </div>
   </div>
 </section>

@@ -1,0 +1,22 @@
+---
+/** The dotted world map with all three kinds of trade route, its key, and the regions as a list on phones. */
+import { REGIONS } from "@/lib/world-map";
+import RouteMap from "./RouteMap.astro";
+---
+
+<figure class="reach-map" data-reveal-once>
+  <RouteMap
+    routes="all"
+    title="Illustration of how we trade: lines between India and seven world regions, and dashed lines from one region to another without India"
+  />
+  <!-- Phones: the map's labels would be too small to read, so the regions are listed under the key. -->
+  <figcaption>
+    <ul class="reach-key">
+      <li>From and to India</li>
+      <li>Country to country</li>
+    </ul>
+    <ul class="reach-regions">
+      {REGIONS.map((r) => <li>{r.name}</li>)}
+    </ul>
+  </figcaption>
+</figure>

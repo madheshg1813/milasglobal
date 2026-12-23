@@ -65,4 +65,15 @@ export const images = {
   supplier: { src: photo("supplier"), alt: "Factory worker in India noting details beside large rolls of yarn" },
   signing: { src: photo("signing"), alt: "Person signing printed order papers at a desk" },
   inspection: { src: photo("inspection"), alt: "Hands measuring a metal part with a digital caliper" },
+
+  // Ports, containers and storage: the heroes and trade sections of the inner pages.
+  portNight: { src: photo("port-night"), alt: "Cranes unloading a container ship at a lit port in the evening" },
+  portDusk: { src: photo("port-dusk"), alt: "Port cranes against a purple and gold sky at dusk" },
+  portAerial: { src: photo("port-aerial"), alt: "Container ships at a large port at sunset, seen from above" },
+  harbour: { src: photo("harbour"), alt: "Tugboat passing port cranes as the sun sets over the water" },
+  containers: { src: photo("containers"), alt: "Wall of stacked shipping containers in many colours" },
+  warehouse: { src: photo("warehouse"), alt: "Forklift between tall warehouse racks filled with goods" },
+  bulkBags: { src: photo("bulk-bags"), alt: "Forklift carrying a pallet of bagged material inside a warehouse" },
+  meeting: { src: photo("meeting"), alt: "People taking notes together at a wooden table" },
+  paddy: { src: photo("paddy"), alt: "Path through a ripening rice field in golden evening light" },
 } satisfies Record<string, SiteImage>;

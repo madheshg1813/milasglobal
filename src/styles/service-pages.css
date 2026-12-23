@@ -13,23 +13,6 @@
   font-size: clamp(1.6rem, 2.4vw, 2.2rem);
 }
 
-:is(.ruled, .rail-steps, .quad, .versus, .two-lanes) p {
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-:is(.ruled, .quad, .versus) h3 {
-  color: var(--forest);
-}
-
-:is(.ruled, .quad, .versus) p {
-  color: var(--muted);
-}
-
-.route :is(.rail-steps, .two-lanes) p {
-  color: rgba(250, 250, 247, 0.82);
-}
-
 /* ---------- Words beside a photo ---------- */
 
 .duo {
@@ -81,13 +64,11 @@
   color: var(--emerald);
 }
 
-.ruled h3,
-.rail-steps h3 {
+.ruled h3 {
   font-size: 1.2rem;
 }
 
-.ruled p,
-.rail-steps p {
+.ruled p {
   margin-top: 0.35rem;
 }
 
@@ -103,114 +84,6 @@
   font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 800;
-}
-
-/* Photo wall: the name on the photo, the whole tile links. */
-.photo-wall {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.85rem;
-}
-
-.photo-wall a {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.75rem;
-  overflow: hidden;
-  aspect-ratio: 1;
-  padding: 1.1rem;
-  border-radius: var(--radius);
-  background: var(--forest);
-  color: var(--white);
-}
-
-.photo-wall li:first-child,
-.photo-wall li:nth-child(n + 6) {
-  grid-column: span 2;
-}
-
-.photo-wall li:is(:first-child, :nth-child(n + 6)) a {
-  aspect-ratio: auto;
-  height: 100%;
-  min-height: 15rem;
-}
-
-.photo-wall img {
-  z-index: -2;
-  transition: transform 0.8s var(--ease);
-}
-
-.photo-wall a:hover img {
-  transform: scale(1.05);
-}
-
-.photo-wall a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(7, 31, 23, 0) 40%, rgba(7, 31, 23, 0.88) 100%);
-}
-
-.photo-wall h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
-.photo-wall svg {
-  flex: none;
-  width: 1.2rem;
-  height: 1.2rem;
-}
-
-/* ---------- Import: icon tiles, numbered line, material rows ---------- */
-
-.quad {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.quad li {
-  padding: 1.6rem 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--white);
-}
-
-.quad h3 {
-  margin-top: 1.25rem;
-  font-size: 1.15rem;
-}
-
-.quad p {
-  margin-top: 0.45rem;
-}
-
-.rail-steps {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-.rail-steps li {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 1.35rem;
-}
-
-.rail-steps li:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  top: calc(1.375rem - 1px);
-  left: 3.4rem;
-  right: -0.9rem;
-  height: 2px;
-  background: rgba(159, 216, 185, 0.3);
 }
 
 /* ---------- Ruled rows, two panels ---------- */
@@ -390,46 +263,6 @@
   color: rgba(250, 250, 247, 0.82);
 }
 
-.trade-routes {
-  display: grid;
-  border-top: 1px solid var(--line-strong);
-}
-
-.trade-routes a {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) auto;
-  align-items: center;
-  gap: 1rem 2.5rem;
-  padding: 1.75rem 0.5rem;
-  border-bottom: 1px solid var(--line-strong);
-}
-
-.trade-routes h3 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.8rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
-  color: var(--forest);
-}
-
-.trade-routes h3 svg {
-  width: 1.4rem;
-  height: 1.4rem;
-  color: var(--emerald);
-}
-
-.trade-routes p {
-  color: var(--muted);
-}
-
-.trade-routes .category-go:hover,
-.trade-routes a:hover .category-go {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
 @media (max-width: 960px) {
   .around {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -445,11 +278,6 @@
 
   .around-point {
     align-self: start;
-  }
-
-  .trade-routes a {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.6rem;
   }
 }
 
@@ -674,21 +502,6 @@
 /* ---------- Tablets ---------- */
 
 @media (max-width: 960px) {
-  .quad,
-  .photo-wall {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .photo-wall li:first-child,
-  .photo-wall li:nth-child(n + 6) {
-    grid-column: auto;
-  }
-
-  .photo-wall li:is(:first-child, :nth-child(n + 6)) a {
-    aspect-ratio: 1;
-    height: auto;
-    min-height: 0;
-  }
 
   .faq-columns,
   .other-services {
@@ -698,63 +511,11 @@
   .faq details p {
     padding-right: 1.4rem;
   }
-
-  /* The numbered line turns upright. */
-  .rail-steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .rail-steps li {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1.25rem;
-    padding-bottom: 1.6rem;
-  }
-
-  .rail-steps li:last-child {
-    padding-bottom: 0;
-  }
-
-  .rail-steps li:not(:last-child)::before {
-    top: 2.75rem;
-    right: auto;
-    bottom: 0;
-    left: calc(1.375rem - 1px);
-    width: 2px;
-    height: auto;
-  }
 }
 
 /* ---------- Phones ---------- */
 
 @media (max-width: 640px) {
-  .quad {
-    gap: 0.75rem;
-  }
-
-  .quad li {
-    padding: 1rem;
-  }
-
-  .quad h3 {
-    font-size: 1.02rem;
-  }
-
-  .photo-wall {
-    gap: 0.75rem;
-  }
-
-  .photo-wall a {
-    padding: 0.85rem;
-  }
-
-  .photo-wall h3 {
-    font-size: 1.02rem;
-  }
-
-  .photo-wall svg {
-    display: none;
-  }
 
   .versus,
   .two-lanes {

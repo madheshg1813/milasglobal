@@ -7,15 +7,36 @@
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import Photo from "@/components/Photo.astro";
-import { ArrowRight, CheckCircle } from "@/components/Icons";
+import { ArrowRight, Boxes, CheckCircle, ClipboardList, FileCheck, PackageSearch, Search, Shield, Ship, Swap, Users } from "@/components/Icons";
+import Creed from "@/components/Creed.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import Voyage from "@/components/Voyage.astro";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
 import { absoluteUrl, breadcrumbNode, ids, pages, webPageNode } from "@/lib/seo";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 
 const page = pages.services;
 const trail = [pages.home, page];
+
+const why = [
+  { icon: Swap, title: "Both ends of the trade", text: "We buy and sell on our own account, and we also act as agent between a buyer in one country and a supplier in another." },
+  { icon: Users, title: "The same people throughout", text: "Whichever service you use, one contact follows the order from your first message to its delivery." },
+  { icon: Boxes, title: "Built around your product", text: "There is no stock list to choose from. The product, grade and packing come from you." },
+  { icon: Shield, title: "Inspection and papers included", text: "Quality checks, documents and customs coordination belong to the service, so you do not arrange them separately." },
+];
+
+const steps = [
+  { icon: ClipboardList, title: "Tell us both places", text: "The product you need, and the country it should reach." },
+  { icon: Search, title: "We choose the route", text: "From India, into India, or from one country to another." },
+  { icon: PackageSearch, title: "You compare", text: "Options and pricing come back to you, with samples where needed." },
+  { icon: FileCheck, title: "We agree in writing", text: "Specification, packaging, terms and timelines." },
+  { icon: Ship, title: "The goods move", text: "Checked, documented and sent, with updates on the way." },
+];
+
+const rowPhotos = { export: images.portAerial, import: images.bulkBags, "global-sourcing": images.harbour } as Record<string, typeof images.portAerial>;
 
 /** One Service node per service shown, all provided by the one Organization. */
 const graph = [
@@ -72,18 +93,55 @@ const graph = [
     </ul>
   </section>
 
-  <!-- Each service in words: one wide ruled row -->
-  <section class="section" aria-labelledby="which-title">
+  <!-- Why choose us -->
+  <section class="section" aria-labelledby="svc-why-title">
+    <Creed
+      id="svc-why-title"
+      eyebrow="Why Trade With Milas Global"
+      lead="Export, import or country to country: the goods and the direction change, the way we look after your order does not."
+      image={images.warehouse}
+      items={why}
+    >
+      Three services, <em>one team behind them.</em>
+    </Creed>
+    <div class="container">
+      <SectionCta href="#enquiry" enquire="" more={{ href: "/about", label: "Who We Are" }} />
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section route on-dark" aria-labelledby="svc-how-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How Our Services Work</span>
+          <h2 id="svc-how-title" class="h2" data-reveal>You name the places. <em>We plan the route.</em></h2>
+        </div>
+        <p class="lead" data-reveal>
+          You do not need to know which service you need. Tell us the product and where it should go, and we work out the rest.
+        </p>
+      </div>
+      <Voyage steps={steps} />
+      <SectionCta href="#enquiry" label="Tell Us the Product" enquire="" />
+    </div>
+  </section>
+
+  <!-- Each service in words, beside its photo; the sides alternate -->
+  <section class="section tint" aria-labelledby="which-title">
     <div class="container">
       <div class="section-head">
+        <span class="eyebrow" data-reveal>Choose Your Service</span>
         <h2 id="which-title" class="h2" data-reveal>Which one <em>fits your order?</em></h2>
       </div>
       <div class="service-rows">
         {
           services.map((s) => (
             <article id={s.slug} aria-labelledby={`${s.slug}-title`} data-reveal>
-              <h3 id={`${s.slug}-title`}>{s.title}</h3>
+              <div class="service-row-photo" data-reveal-img>
+                <Photo image={rowPhotos[s.slug]} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 46vw" />
+              </div>
               <div>
+                <h3 id={`${s.slug}-title`}>{s.title}</h3>
                 <p class="lead">{s.text}</p>
                 <ul>
                   {s.points.map((p) => (

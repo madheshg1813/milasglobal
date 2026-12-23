@@ -412,48 +412,6 @@
 
   /* ---------- Text cards as tiles, two to a row ---------- */
 
-  .objectives-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* About page: the seven objectives */
-  .objectives-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.6rem;
-  }
-
-  .objectives-head {
-    padding: 0 0 0.75rem;
-  }
-
-  .objective,
-  .objective:nth-child(5),
-  .objective:nth-child(even) {
-    gap: 0.5rem;
-    padding: 0.95rem 0.85rem 1rem;
-    border: 1px solid rgba(159, 216, 185, 0.18);
-    border-radius: 14px;
-  }
-
-  .objective-num {
-    font-size: 1.6rem;
-  }
-
-  .objective-icon svg {
-    width: 1.2rem;
-    height: 1.2rem;
-  }
-
-  .objective h3 {
-    font-size: 1.12rem;
-  }
-
-  .objective p {
-    font-size: 0.97rem;
-    line-height: 1.5;
-  }
-
   /* About page: the hero ribbon as tiles */
   .about-ribbon {
     grid-template-columns: repeat(3, minmax(0, 1fr));

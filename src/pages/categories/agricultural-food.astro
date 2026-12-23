@@ -8,7 +8,10 @@ import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
-import { ArrowRight, CheckCircle } from "@/components/Icons";
+import { ArrowRight, CheckCircle, ClipboardList, Document, FileCheck, Globe, Layers, PackageCheck, PackageSearch, Quote, Search, Ship } from "@/components/Icons";
+import Creed from "@/components/Creed.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import Voyage from "@/components/Voyage.astro";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { categories } from "@/lib/categories";
@@ -49,6 +52,27 @@ const groups = [
   },
 ];
 
+const facts = [
+  { icon: Layers, top: "Four food groups", bottom: "Rice, grains, pulses, packed" },
+  { icon: Globe, top: "India and beyond", bottom: "Suppliers in either" },
+  { icon: FileCheck, top: "Your grade", bottom: "Agreed in writing" },
+];
+
+const why = [
+  { icon: Search, title: "A supplier who fits the grade", text: "We look for producers who can meet your variety, moisture and cleaning limits, rather than offering whatever is in store." },
+  { icon: PackageSearch, title: "A sample you can cook", text: "Grain length and colour are easy to describe. Taste and texture are not, so ask for a sample." },
+  { icon: PackageCheck, title: "Packing for your shelf", text: "Bulk bags or retail packs, with the label language your market needs, written into the order." },
+  { icon: Document, title: "Food papers planned early", text: "Tell us which certificates your country asks for, and they are planned before the goods are packed." },
+];
+
+const steps = [
+  { icon: ClipboardList, title: "Send the grade", text: "Variety, quantity, packing and destination." },
+  { icon: Search, title: "Receive offers", text: "Options from suitable suppliers, with pricing." },
+  { icon: PackageSearch, title: "Test a sample", text: "Look at it, cook it, and tell us what to change." },
+  { icon: PackageCheck, title: "Pack and check", text: "Packed as agreed and checked against the approved sample." },
+  { icon: Ship, title: "Ship the food", text: "Papers prepared and the cargo sent to your port." },
+];
+
 const checklist = [
   "Product and variety",
   "Grade or specification",
@@ -74,7 +98,7 @@ const graph = [
 <BaseLayout page={page}>
   <section class="page-hero cat-hero" aria-labelledby="cp-title">
     <div class="cat-hero-bg">
-      <Photo image={images.agri} alt="" sizes="100vw" priority />
+      <Photo image={images.paddy} alt="" sizes="100vw" priority />
     </div>
     <div class="container cat-hero-inner">
       <div class="cat-hero-copy">
@@ -91,7 +115,39 @@ const graph = [
           <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="#products" class="btn btn-outline">See Product Groups</a>
         </div>
+        <HeroFacts facts={facts} />
       </div>
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section class="section" aria-labelledby="food-why-title">
+    <Creed
+      id="food-why-title"
+      eyebrow="Why Buy Food Through Us"
+      lead="Two sacks of the same rice can behave very differently in a kitchen. We settle the details that decide it before anything is packed."
+      image={images.harvest}
+      items={why}
+    >
+      Food buying, <em>without the surprises.</em>
+    </Creed>
+    <div class="container">
+      <SectionCta href="#enquiry" enquire={category.title} more={{ href: "/about", label: "About Milas Global" }} />
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section route on-dark" aria-labelledby="food-how-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How a Food Order Runs</span>
+          <h2 id="food-how-title" class="h2" data-reveal>From the field <em>to your warehouse.</em></h2>
+        </div>
+        <p class="lead" data-reveal>Fresh and seasonal goods can need extra steps, which are explained before you confirm.</p>
+      </div>
+      <Voyage steps={steps} />
+      <SectionCta href="#enquiry" label="Send Your Grade" enquire={category.title} />
     </div>
   </section>
 
@@ -141,8 +197,17 @@ const graph = [
 
   <section class="section svc-alt" aria-labelledby="checklist-title">
     <div class="container svc-grid">
-      <div class="svc-media">
-        <Photo image={images.supply} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 46vw" />
+      <div class="story-media">
+        <div class="story-photo" data-reveal-img>
+          <Photo image={images.supply} sizes="(max-width: 960px) 92vw, 44vw" />
+        </div>
+        <div class="story-inset" data-reveal style={delay(0.15)}>
+          <Photo image={images.pulses} alt="" sizes="(max-width: 960px) 46vw, 20vw" widths={[360, 480, 640, 960]} />
+        </div>
+        <figure class="story-quote" data-reveal style={delay(0.25)}>
+          <Quote />
+          <p>Not sure of the grade? Describe the dish it is for.</p>
+        </figure>
       </div>
       <div class="svc-copy">
         <div class="svc-title">

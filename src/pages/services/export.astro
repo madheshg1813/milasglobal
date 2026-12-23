@@ -8,7 +8,8 @@ import OtherServices from "@/components/OtherServices.astro";
 import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
 import ServiceHero from "@/components/ServiceHero.astro";
-import { ArrowRight, CheckCircle } from "@/components/Icons";
+import { CheckCircle, FileCheck, PackageSearch, Users } from "@/components/Icons";
+import CategoryCard from "@/components/CategoryCard.astro";
 import Faq from "@/components/Faq.astro";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -56,11 +57,17 @@ const papers = [
   { name: "Product certificates", shows: "Test or health results for the product", when: "When your country's rules for that product ask" },
 ];
 
-const products = sourcedCategories.slice(0, 8);
+const facts = [
+  { icon: PackageSearch, top: "India first", bottom: "Then other countries" },
+  { icon: Users, top: "One contact", bottom: "For every supplier" },
+  { icon: FileCheck, top: "Checked, then shipped", bottom: "Against your specification" },
+];
+
+const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Private-label brands", "Procurement teams", "Hospitality & food service"];
 ---
 
 <BaseLayout page={page}>
-  <ServiceHero look="deck" trail={trail} image={images.enquiry} enquire={service.label} more={{ href: "/categories", label: "See Product Categories" }}>
+  <ServiceHero look="deck" trail={trail} image={images.portAerial} facts={facts} enquire={service.label} more={{ href: "/categories", label: "See Product Categories" }}>
     <Fragment slot="title">Export services from India <em>for buyers abroad.</em></Fragment>
     Milas Global helps importers, distributors, wholesalers and retail chains buy from India without managing the
     suppliers themselves. Send us the product, specification and quantity. We find the producer, arrange samples, check
@@ -70,10 +77,19 @@ const products = sourcedCategories.slice(0, 8);
   <!-- Why choose us: a photo to the edge of the screen, beside a ruled list -->
   <section class="section" aria-labelledby="why-title">
     <div class="container duo duo-bleed">
-      <div class="duo-photo" data-reveal-img>
-        <Photo image={images.weaver} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 44vw" />
+      <div class="duo-media">
+        <div class="duo-photo" data-reveal-img>
+          <Photo image={images.weaver} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 44vw" />
+        </div>
+        <div class="partners-who" data-reveal>
+          <p id="buyers-label" class="who-title">Who we export for</p>
+          <ul aria-labelledby="buyers-label">
+            {buyers.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
       </div>
       <div class="duo-body">
+        <span class="eyebrow" data-reveal>Why Export With Us</span>
         <h2 id="why-title" class="h2" data-reveal>Buy from India <em>without the guesswork</em></h2>
         <ul class="ruled">
           {
@@ -94,9 +110,13 @@ const products = sourcedCategories.slice(0, 8);
   </section>
 
   <!-- How it works: five containers, each one step nearer the port -->
-  <section class="section route on-dark" aria-labelledby="how-title">
+  <section class="section route scene on-dark" aria-labelledby="how-title">
+    <div class="scene-photo">
+      <Photo image={images.containers} alt="" sizes="100vw" />
+    </div>
     <div class="container">
       <div class="section-head">
+        <span class="eyebrow" data-reveal>Our Export Steps</span>
         <h2 id="how-title" class="h2" data-reveal>How we export <em>from India to your port</em></h2>
       </div>
       <ol class="containers">
@@ -116,28 +136,21 @@ const products = sourcedCategories.slice(0, 8);
     </div>
   </section>
 
-  <!-- What can be exported: a wall of photos -->
+  <!-- What can be exported: a mosaic of photos -->
   <section class="section" aria-labelledby="products-title">
     <div class="container">
       <div class="section-head split">
-        <h2 id="products-title" class="h2" data-reveal>Products to export <em>from India</em></h2>
+        <div>
+          <span class="eyebrow" data-reveal>What We Export</span>
+          <h2 id="products-title" class="h2" data-reveal>Products to export <em>from India</em></h2>
+        </div>
         <p class="lead" data-reveal>
           Examples of what buyers ask us for. They are a starting point, not a limit: choose one to enquire about it.
         </p>
       </div>
-      <ul class="photo-wall">
-        {
-          products.map((c, i) => (
-            <li data-reveal style={delay((i % 4) * 0.06)}>
-              <a href={c.page ?? "#enquiry"} data-enquire={c.page ? undefined : c.title} aria-label={c.page ? `View ${c.title}` : `Enquire about ${c.title}`}>
-                <Photo image={c.image} widths={[360, 480, 640, 960]} sizes="(max-width: 760px) 46vw, 24vw" />
-                <h3>{c.title}</h3>
-                <ArrowRight />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="category-grid mosaic">
+        {sourcedCategories.map((c, i) => <CategoryCard category={c} index={i} sizes="(max-width: 960px) 46vw, (max-width: 1400px) 48vw, 620px" />)}
+      </div>
       <SectionCta href="#enquiry" label="Request a Product" enquire="" more={{ href: "/services/global-sourcing", label: "Not Made in India?" }} />
     </div>
   </section>
@@ -146,11 +159,16 @@ const products = sourcedCategories.slice(0, 8);
   <section class="section tint" aria-labelledby="brief-title">
     <div class="container sheet-grid">
       <div class="sheet-head">
+        <span class="eyebrow" data-reveal>Your Quotation</span>
         <h2 id="brief-title" class="h2" data-reveal>What to send for <em>an export quotation</em></h2>
         <p class="lead" data-reveal>
           Vague specifications cause most trouble later. Six details are enough to start, and you can send what you have.
         </p>
         <SectionCta href="#enquiry" label="Send These Details" enquire={service.label} align="start" />
+      </div>
+      <div class="sheet-scene">
+      <div class="sheet-photo" data-reveal-img>
+        <Photo image={images.drawing} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 50vw" />
       </div>
       <div class="sheet" data-reveal>
         <p class="sheet-title">Your requirement</p>
@@ -165,6 +183,7 @@ const products = sourcedCategories.slice(0, 8);
           }
         </dl>
       </div>
+      </div>
     </div>
   </section>
 
@@ -172,12 +191,19 @@ const products = sourcedCategories.slice(0, 8);
   <section class="section" aria-labelledby="papers-title">
     <div class="container">
       <div class="section-head split">
-        <h2 id="papers-title" class="h2" data-reveal>Export documents <em>that travel with your goods</em></h2>
+        <div>
+          <span class="eyebrow" data-reveal>Export Papers</span>
+          <h2 id="papers-title" class="h2" data-reveal>Export documents <em>that travel with your goods</em></h2>
+        </div>
         <p class="lead" data-reveal>
           We coordinate the commercial and shipping papers. The import rules are set by your own country, so ask your
           customs broker what it needs before the order is confirmed.
         </p>
       </div>
+      <div class="papers-grid">
+        <div class="papers-photo" data-reveal-img>
+          <Photo image={images.signing} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 36vw" />
+        </div>
       <table class="papers" data-reveal>
         <thead>
           <tr>
@@ -198,6 +224,7 @@ const products = sourcedCategories.slice(0, 8);
           }
         </tbody>
       </table>
+      </div>
       <SectionCta href="#enquiry" label="Ask About Documents" enquire={service.label} />
     </div>
   </section>

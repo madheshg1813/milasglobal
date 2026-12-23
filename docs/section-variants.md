@@ -6,11 +6,16 @@ building a page, use a layout not yet taken for that section, and add the page h
 | Page | Hero | Why choose us | How it works | The page's own sections |
 | --- | --- | --- | --- | --- |
 | Home | Ship at dusk | Large ruled list beside a tall photo (`.creed`) | Six ports on a wavy sea route (`.voyage`) | Category mosaic (`.mosaic`), About story, world map, partnership |
-| `/about` | Very large title over a ship | Two photo lanes (`.bridge-lanes`) | Numbered index in large type (`.objectives`) | Founders, values in large type |
-| `/services` | Three photo doors, one per service (`.doors`) | | | "Which one fits your order?" rows (`.service-rows`) |
-| `/services/export` | Very large title at the top, photo clear below it (`look-deck`) | Photo to the screen edge and ruled list (`.duo-bleed`, `.ruled`) | Stacked shipping containers (`.containers`) | Photo wall (`.photo-wall`), requirement sheet (`.sheet`), papers table (`.papers`) |
-| `/services/import` | Steel coils | Four icon tiles (`.quad`) | Large numerals on a line (`.rail-steps`) | Full-width material bands that stack on scroll (`.bands`), cargo label (`.cargo-label`), two customs lists (`.two-lanes`) |
-| `/services/global-sourcing` | Dotted route map (`look-art`, `RouteMap.astro`) | Four points around a porthole (`.around.porthole`) | Path that splits on one question (`.path`) | Two halves (`.versus-split`), ruled from-to rows (`.trade-routes`) |
-| `/categories` | Moving wall of product photos (`.hero-wall`) | | | Category cards, import rows |
+| `/about` | Very large title over a harbour at sunset | Two photo lanes (`.bridge-lanes`) | | Seven objectives as numbered photo tiles (`.goals`), world map (`RouteFigure`), founders, values in large type |
+| `/services` | Three photo doors, one per service (`.doors`) | List beside a warehouse photo (`Creed`) | Five ports on the sea route (`Voyage`) | "Which one fits your order?": large photos on alternating sides (`.service-row-photo`) |
+| `/services/export` | Port from the air, title at the top (`look-deck`) | Photo to the screen edge with a floating "who we export for" card (`.duo-bleed`, `.partners-who`) | Stacked shipping containers over a photo (`.containers`, `.scene`) | Category mosaic (`.mosaic`), requirement sheet on a drawing (`.sheet-scene`), papers table beside a photo (`.papers-grid`) |
+| `/services/import` | Port lit at night | Four photo cards (`PhotoCards`) | Five ports on the sea route (`Voyage`) | Full-width material bands that stack on scroll (`.bands`), cargo label beside a photo (`.settle`), two customs lists over a photo (`.two-lanes`, `.scene`) |
+| `/services/global-sourcing` | Dotted route map (`look-art`, `RouteMap.astro`) | Four points around a porthole (`.around.porthole`) | Path that splits on one question, with photos (`.path`) | Two halves with photos (`.versus-split`), three routes as photo cards (`.route-cards`) |
+| `/categories` | Moving wall of product photos (`.hero-wall`) | List beside a spice market photo (`Creed`) | Four ports on the sea route (`Voyage`) | Category cards, import rows |
+| `/categories/agricultural-food` | Rice field at golden hour | List beside a tea harvest photo (`Creed`) | Five ports on the sea route (`Voyage`) | Product group cards, overlapping photos with a quote (`.story-media`) |
+| `/contact` | Port at dusk behind the form | List beside a meeting photo (`Creed`) | Five ports on the sea route (`Voyage`) | |
+
+The owner asked on 23 December 2026 for the inner pages to have what the home page has, so `Creed`, `Voyage`,
+`HeroFacts`, `RouteFigure` and the mosaic are used on several pages. Each page has its own words and photos in them.
 
 Shared on purpose (site-wide elements): header, enquiry section, FAQ (`Faq.astro`: centred title on the ivory background, separate white cards in two equal columns, round plus that becomes a cross, first one open; so the sections before and after it are never `tint`), "other services" row, footer.

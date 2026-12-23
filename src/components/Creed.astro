@@ -1,0 +1,39 @@
+---
+/** Reasons as a large ruled list, beside the section's title and a tall photo with one round corner. */
+import type { ComponentType, SVGProps } from "react";
+import type { SiteImage } from "@/lib/images";
+import Photo from "./Photo.astro";
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  lead: string;
+  image: SiteImage;
+  items: { icon: ComponentType<SVGProps<SVGSVGElement>>; title: string; text: string }[];
+}
+const { id, eyebrow, lead, image, items } = Astro.props;
+---
+
+<div class="container creed">
+  <div class="creed-side">
+    <span class="eyebrow" data-reveal>{eyebrow}</span>
+    <h2 id={id} class="h2" data-reveal><slot /></h2>
+    <p class="lead" data-reveal>{lead}</p>
+    <div class="creed-photo" data-reveal-img>
+      <Photo image={image} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 40vw" />
+    </div>
+  </div>
+  <ul class="creed-list">
+    {
+      items.map(({ icon: Icon, title, text }) => (
+        <li data-reveal>
+          <Icon />
+          <div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</div>

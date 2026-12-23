@@ -444,7 +444,7 @@
   box-shadow: var(--shadow-card);
 }
 
-.partners-who h3 {
+.partners-who :is(h3, .who-title) {
   font-size: 1.1rem;
   color: var(--forest);
 }

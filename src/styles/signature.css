@@ -87,7 +87,7 @@
 .voyage ol {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--ports), minmax(0, 1fr));
 }
 
 .voyage li {
@@ -297,61 +297,6 @@
 
 .about-hero .about-hero-lead {
   max-width: 42rem;
-}
-
-.objectives .objectives-grid {
-  display: block;
-}
-
-.objectives .objectives-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1.25rem 3rem;
-  padding: 0 0 clamp(2rem, 5vw, 3.5rem);
-  border: 0;
-}
-
-.objectives .objectives-head .eyebrow {
-  width: 100%;
-}
-
-.objectives .objective {
-  display: grid;
-  grid-template-areas: "num title text";
-  grid-template-columns: 5rem minmax(0, 1.05fr) minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.5rem 2rem;
-  min-height: 0;
-  padding: clamp(1.2rem, 2.2vw, 1.75rem) 0;
-  border: 0;
-  border-top: 1px solid var(--line-light);
-}
-
-.objectives .objective-icon {
-  display: none;
-}
-
-.objectives .objective-num {
-  position: static;
-  font-size: 1.35rem;
-  color: var(--mint);
-}
-
-.objectives .objective h3 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.9vw, 2.55rem);
-  transition: translate 0.4s var(--ease);
-}
-
-.objectives .objective:hover h3 {
-  translate: 0.75rem 0;
-}
-
-.objectives .objective p {
-  margin: 0;
 }
 
 .values .value h3 {
@@ -574,13 +519,5 @@
 
   .creed-list li {
     gap: 1rem;
-  }
-
-  .objectives .objective {
-    grid-template-areas:
-      "num title"
-      ". text";
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-    gap: 0.35rem 0.5rem;
   }
 }

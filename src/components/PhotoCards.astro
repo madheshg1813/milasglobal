@@ -1,0 +1,25 @@
+---
+/** A photo, a title and two lines, three or four across; a swipe row on phones. */
+import type { SiteImage } from "@/lib/images";
+import { delay } from "@/lib/style";
+import Photo from "./Photo.astro";
+
+interface Props {
+  items: { image: SiteImage; title: string; text: string }[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="photo-cards swipe-row" style={`--across: ${items.length}`}>
+  {
+    items.map((s, i) => (
+      <li data-reveal style={delay(i * 0.08)}>
+        <div class="origin-photo">
+          <Photo image={s.image} alt="" sizes="(max-width: 640px) 78vw, (max-width: 960px) 46vw, 30vw" widths={[480, 640, 960]} />
+        </div>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+      </li>
+    ))
+  }
+</ul>

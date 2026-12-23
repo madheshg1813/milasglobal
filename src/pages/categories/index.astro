@@ -11,16 +11,40 @@ import JsonLd from "@/components/JsonLd.astro";
 import Photo from "@/components/Photo.astro";
 import RequestBand from "@/components/RequestBand.astro";
 import SectionCta from "@/components/SectionCta.astro";
-import { ArrowRight, CheckCircle } from "@/components/Icons";
+import { ArrowRight, Boxes, CheckCircle, ClipboardList, FileCheck, Globe, Layers, PackageCheck, PackageSearch, Search, Truck } from "@/components/Icons";
+import Creed from "@/components/Creed.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import Voyage from "@/components/Voyage.astro";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { categories, importedCategories, sourcedCategories } from "@/lib/categories";
+import { images } from "@/lib/images";
 import { absoluteUrl, breadcrumbNode, pages, webPageNode } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { delay } from "@/lib/style";
 
 const page = pages.categories;
 const trail = [pages.home, page];
+
+const facts = [
+  { icon: Boxes, top: "Twelve categories", bottom: "Food, textiles, metals, more" },
+  { icon: Globe, top: "India and worldwide", bottom: "Wherever it is made" },
+  { icon: Truck, top: "Three imported", bottom: "For buyers in India" },
+];
+
+const why = [
+  { icon: Layers, title: "Mixed orders, one contact", text: "Spices from one producer and textiles from another can sit in the same conversation. We speak with each supplier for you." },
+  { icon: ClipboardList, title: "Your grade, not ours", text: "The category is only a starting point. Variety, size, finish and packing are set by what you send us." },
+  { icon: PackageSearch, title: "Samples where they matter", text: "Colour, taste, weave or surface is hard to judge on paper, so a sample can be arranged before you decide." },
+  { icon: Search, title: "Off-list products welcome", text: "If your product fits none of these categories, send its name and we will look for a supplier." },
+];
+
+const steps = [
+  { icon: Boxes, title: "Pick a category", text: "Choose the nearest one, or simply name the product." },
+  { icon: ClipboardList, title: "Add the details", text: "Grade, quantity, packing and destination." },
+  { icon: FileCheck, title: "Get options", text: "Suitable suppliers, with pricing to compare." },
+  { icon: PackageCheck, title: "Approve and ship", text: "Goods are checked against what you approved, then sent." },
+];
 
 /** The page's main entity: the list of categories it shows, with the address of each one that has a page. */
 const graph = [
@@ -74,7 +98,39 @@ const graph = [
           <a href="#enquiry" class="btn" data-enquire="">Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="#imports" class="btn btn-outline">See What We Import</a>
         </div>
+        <HeroFacts facts={facts} />
       </div>
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section class="section" aria-labelledby="cat-why-title">
+    <Creed
+      id="cat-why-title"
+      eyebrow="Why Buy Through Us"
+      lead="Every product has its own suppliers, its own terms and its own way to go wrong. You explain it once, and we deal with the rest."
+      image={images.supply}
+      items={why}
+    >
+      Many products, <em>one conversation.</em>
+    </Creed>
+    <div class="container">
+      <SectionCta href="#enquiry" label="Request a Product" enquire="" more={{ href: "/services", label: "How We Trade" }} />
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section route on-dark" aria-labelledby="cat-how-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How to Order</span>
+          <h2 id="cat-how-title" class="h2" data-reveal>From a category <em>to a shipment.</em></h2>
+        </div>
+        <p class="lead" data-reveal>The same four steps apply to a sack of rice, a roll of fabric or a coil of steel.</p>
+      </div>
+      <Voyage steps={steps} />
+      <SectionCta href="#enquiry" label="Send Your Details" enquire="" />
     </div>
   </section>
 

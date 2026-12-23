@@ -1,5 +1,6 @@
 ---
 import { images } from "@/lib/images";
+import HeroFacts from "../HeroFacts.astro";
 import Photo from "../Photo.astro";
 import { ArrowRight, Boxes, Handshake, Ship } from "../Icons";
 
@@ -47,19 +48,7 @@ const features = [
           <ArrowRight className="arrow" />
         </a>
       </div>
-      <ul class="hero-features">
-        {
-          features.map(({ icon: Icon, top, bottom }) => (
-            <li>
-              <Icon />
-              <span>
-                <strong>{top}</strong>
-                <span class="sub">{bottom}</span>
-              </span>
-            </li>
-          ))
-        }
-      </ul>
+      <HeroFacts facts={features} />
     </div>
   </div>
 </section>

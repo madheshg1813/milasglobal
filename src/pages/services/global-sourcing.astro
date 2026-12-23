@@ -31,27 +31,33 @@ const why = [
   { icon: Document, title: "Paperwork coordinated", text: "We coordinate the commercial and shipping papers between the supplier's country and yours." },
 ];
 
+const facts = [
+  { icon: Globe, top: "Any origin", bottom: "Not only India" },
+  { icon: Users, top: "One partner", bottom: "Between both countries" },
+  { icon: FileCheck, top: "Terms in writing", bottom: "Agreed before you order" },
+];
+
 const path = [
   { title: "You tell us what you need", text: "The product, specification, quantity and the country it should reach." },
-  { answer: "India has it", title: "We source it from India", text: "Suitable Indian suppliers quote, and your order goes ahead as an export from India." },
-  { answer: "India does not have it", title: "We source it from another country", text: "We find suitable suppliers in a country that has the product, and come back with options and pricing." },
+  { image: images.supplier, answer: "India has it", title: "We source it from India", text: "Suitable Indian suppliers quote, and your order goes ahead as an export from India." },
+  { image: images.portAerial, answer: "India does not have it", title: "We source it from another country", text: "We find suitable suppliers in a country that has the product, and come back with options and pricing." },
   { title: "The goods are supplied to your country", text: "Samples are arranged where needed, the goods are checked against the agreed specification, and shipping is arranged." },
 ];
 
 const origin = [
-  { icon: Users, title: "What stays the same", text: "How you work with us does not depend on where the goods are made.", points: ["One contact at Milas Global", "Specification and terms in writing", "Samples where the product needs them", "Goods checked against what you approved"] },
-  { icon: Globe, title: "What changes", text: "The goods belong to the country that produced them, and your customs treats them that way.", points: ["The certificate of origin names that country, not India", "Import duty can differ from one origin to another", "Some countries restrict certain goods or origins", "Sailing time depends on the supplier's port"] },
+  { image: images.inspection, icon: Users, title: "What stays the same", text: "How you work with us does not depend on where the goods are made.", points: ["One contact at Milas Global", "Specification and terms in writing", "Samples where the product needs them", "Goods checked against what you approved"] },
+  { image: images.containers, icon: Globe, title: "What changes", text: "The goods belong to the country that produced them, and your customs treats them that way.", points: ["The certificate of origin names that country, not India", "Import duty can differ from one origin to another", "Some countries restrict certain goods or origins", "Sailing time depends on the supplier's port"] },
 ];
 
 const routes = [
-  { from: "Another country", to: "Your country", text: "India does not have the product, so we source it from a country that does." },
-  { from: "India", to: "Your country", text: "Indian suppliers have the product, and we export it to you.", href: "/services/export", label: "Export Services" },
-  { from: "Other countries", to: "India", text: "We import goods and distribute them to buyers across India.", href: "/services/import", label: "Import Services" },
+  { image: images.shipping, from: "Another country", to: "Your country", text: "India does not have the product, so we source it from a country that does." },
+  { image: images.harvest, from: "India", to: "Your country", text: "Indian suppliers have the product, and we export it to you.", href: "/services/export", label: "Export Services" },
+  { image: images.metals, from: "Other countries", to: "India", text: "We import goods and distribute them to buyers across India.", href: "/services/import", label: "Import Services" },
 ];
 ---
 
 <BaseLayout page={page}>
-  <ServiceHero look="art" trail={trail} enquire="" more={{ href: "/categories", label: "See Product Categories" }}>
+  <ServiceHero look="art" facts={facts} trail={trail} enquire="" more={{ href: "/categories", label: "See Product Categories" }}>
     <RouteMap slot="art" routes="direct" />
     <Fragment slot="title">Global sourcing, <em>country to country.</em></Fragment>
     Milas Global sources products for buyers anywhere, even when India does not have them. If your country needs a product
@@ -63,6 +69,7 @@ const routes = [
   <section class="section" aria-labelledby="why-title">
     <div class="container">
       <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why Source Through Us</span>
         <h2 id="why-title" class="h2" data-reveal>One sourcing partner <em>for any country of origin</em></h2>
       </div>
       <div class="around porthole">
@@ -89,12 +96,18 @@ const routes = [
   <section class="section route on-dark" aria-labelledby="how-title">
     <div class="container">
       <div class="section-head center">
+        <span class="eyebrow" data-reveal>How We Source</span>
         <h2 id="how-title" class="h2" data-reveal>How we decide <em>where to source it</em></h2>
       </div>
       <ol class="path">
         {
           path.map((s, i) => (
             <li data-reveal style={delay(i * 0.06)}>
+              {s.image && (
+                <div class="path-photo">
+                  <Photo image={s.image} alt="" widths={[480, 640, 960]} sizes="(max-width: 640px) 92vw, 46vw" />
+                </div>
+              )}
               {s.answer && <span class="path-answer">{s.answer}</span>}
               <h3>{s.title}</h3>
               <p>{s.text}</p>
@@ -109,16 +122,22 @@ const routes = [
   <!-- What a third country changes: two panels side by side -->
   <section class="section tint" aria-labelledby="origin-title">
     <div class="container">
-      <div class="section-head">
-        <h2 id="origin-title" class="h2" data-reveal>Buying from a third country: <em>what is different</em></h2>
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>A Different Origin</span>
+          <h2 id="origin-title" class="h2" data-reveal>Buying from a third country: <em>what is different</em></h2>
+        </div>
         <p class="lead" data-reveal>
           Check the duty and import rules for the new origin with your customs broker before you approve an option.
         </p>
       </div>
       <div class="versus versus-split">
         {
-          origin.map(({ icon: Icon, title, text, points }, i) => (
+          origin.map(({ image, icon: Icon, title, text, points }, i) => (
             <article data-reveal style={delay(i * 0.1)}>
+              <div class="versus-photo">
+                <Photo image={image} alt="" widths={[480, 640, 960]} sizes="(max-width: 760px) 92vw, 46vw" />
+              </div>
               <span class="reason-icon">
                 <Icon />
               </span>
@@ -144,13 +163,15 @@ const routes = [
   <section class="section" aria-labelledby="routes-title">
     <div class="container">
       <div class="section-head">
+        <span class="eyebrow" data-reveal>Our Trade Routes</span>
         <h2 id="routes-title" class="h2" data-reveal>Three trade routes <em>we work on</em></h2>
       </div>
-      <ul class="trade-routes">
+      <ul class="route-cards">
         {
           routes.map((r) => (
             <li data-reveal>
-              <a href={r.href ?? "#enquiry"} data-enquire={r.href ? undefined : ""}>
+              <a class="on-dark" href={r.href ?? "#enquiry"} data-enquire={r.href ? undefined : ""}>
+                <Photo image={r.image} alt="" widths={[480, 640, 960]} sizes="(max-width: 760px) 92vw, 32vw" />
                 <h3>
                   {r.from} <ArrowRight /> <span class="sr-only">to</span> {r.to}
                 </h3>

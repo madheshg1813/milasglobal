@@ -462,32 +462,6 @@
   line-height: 1.5;
 }
 
-/* ---------- Import: large numerals on the line ---------- */
-
-@media (min-width: 961px) {
-  .rail-steps .line-num {
-    width: auto;
-    height: auto;
-    padding-right: 1.25rem;
-    justify-self: start;
-    background: var(--forest);
-    font-family: var(--font-serif);
-    font-size: clamp(5rem, 8vw, 7.5rem);
-    line-height: 0.9;
-    color: var(--mint);
-  }
-
-  .rail-steps .line-num {
-    position: relative;
-  }
-
-  .rail-steps li:not(:last-child)::before {
-    top: clamp(2.25rem, 3.6vw, 3.4rem);
-    left: 0;
-    right: -1.5rem;
-  }
-}
-
 /* ---------- Import: the cargo label ---------- */
 
 .cargo-label {

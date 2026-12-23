@@ -7,8 +7,9 @@ import { Image } from "astro:assets";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import Photo from "@/components/Photo.astro";
+import RouteFigure from "@/components/RouteFigure.astro";
 import SectionCta from "@/components/SectionCta.astro";
-import { ArrowRight, Boxes, CheckCircle, Document, Factory, Globe, Handshake, Shield, Ship, Swap, Truck } from "@/components/Icons";
+import { ArrowRight, CheckCircle, Globe, Handshake, Shield, Ship, Swap, Truck } from "@/components/Icons";
 import emblem from "@/assets/logo-mie.png";
 import faisalPhoto from "@/assets/founders/mohammed-faisal.jpg";
 import sameerPhoto from "@/assets/founders/sameer.jpg";
@@ -47,37 +48,37 @@ const support = ["Warehousing", "Customs coordination", "Documentation", "Qualit
 
 const objectives = [
   {
-    icon: Truck,
+    image: images.portNight,
     title: "Import & Domestic Distribution",
     text: "Importing goods, products and commodities from international markets into India, and selling and distributing them within the domestic market.",
   },
   {
-    icon: Ship,
+    image: images.weaver,
     title: "Exports from India",
     text: "Exporting goods, products and commodities sourced or procured from India to international buyers, clients and markets across the world.",
   },
   {
-    icon: Handshake,
+    image: images.partnership,
     title: "Trade Intermediary Services",
     text: "Acting as an import-export agent, commission agent and trade intermediary between Indian and overseas buyers and sellers.",
   },
   {
-    icon: Boxes,
+    image: images.supply,
     title: "Trading in All Commodities",
     text: "Trading, buying, selling and dealing in all types of goods, merchandise and commodities, imported or domestically sourced, as principal or agent.",
   },
   {
-    icon: Factory,
+    image: images.warehouse,
     title: "Warehousing & Distribution",
     text: "Warehousing, storage and distribution facilities for handling, packing and moving imported and export-bound goods.",
   },
   {
-    icon: Globe,
+    image: images.meeting,
     title: "Market Development & Partnerships",
     text: "New product categories, international trade opportunities and strategic partnerships with suppliers, manufacturers, buyers and distributors.",
   },
   {
-    icon: Document,
+    image: images.signing,
     title: "End-to-End Trade Support",
     text: "Logistics management, customs clearance coordination, documentation, quality inspection and supply chain management.",
   },
@@ -109,7 +110,7 @@ const graph = [
   <!-- Who we are -->
   <section class="page-hero about-hero" aria-labelledby="about-page-title">
     <div class="about-hero-bg">
-      <Photo image={images.shipping} alt="" sizes="100vw" priority />
+      <Photo image={images.harbour} alt="" sizes="100vw" priority />
     </div>
     <div class="container about-hero-inner">
       <div class="about-hero-copy">
@@ -197,28 +198,47 @@ const graph = [
     </div>
   </section>
 
-  <!-- Seven business objectives -->
-  <section class="section objectives on-dark" aria-labelledby="objectives-title">
-    <div class="container objectives-grid">
-      <div class="objectives-head">
-        <span class="eyebrow" data-reveal>Our Business Objectives</span>
-        <h2 id="objectives-title" class="h2" data-reveal>The foundations our LLP is <em>built on.</em></h2>
-        <a href="/services" class="link-arrow objectives-link" data-reveal>See all our services <ArrowRight /></a>
+  <!-- Seven business objectives, as a mosaic of photos -->
+  <section class="section tint" aria-labelledby="objectives-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Our Business Objectives</span>
+          <h2 id="objectives-title" class="h2" data-reveal>The foundations our LLP is <em>built on.</em></h2>
+        </div>
+        <p class="lead" data-reveal>Seven objectives set out what the company was formed to do, on both sides of a trade.</p>
       </div>
-      {
-        objectives.map(({ icon: Icon, title, text }, i) => (
-          <article class="objective" data-reveal style={delay(i * 0.06)}>
-            <span class="objective-icon">
-              <Icon />
-            </span>
-            <span class="objective-num" aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </article>
-        ))
-      }
+      <ol class="goals">
+        {
+          objectives.map(({ image, title, text }, i) => (
+            <li class="on-dark" data-reveal style={delay((i % 4) * 0.06)}>
+              <Photo image={image} alt="" widths={[480, 640, 960, 1280]} sizes="(max-width: 760px) 92vw, (max-width: 1400px) 48vw, 620px" />
+              <span class="goal-num" aria-hidden="true">{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta label="Discuss a Trade" more={{ href: "/services", label: "See All Our Services" }} />
+    </div>
+  </section>
+
+  <!-- Where the trade can run -->
+  <section class="section reach on-dark" aria-labelledby="where-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Where We Trade</span>
+          <h2 id="where-title" class="h2" data-reveal>Headquartered in India, <em>open to every market.</em></h2>
+        </div>
+        <p class="lead" data-reveal>
+          Buyers can write to us from any of these regions. The goods may leave India, arrive in India, or travel between
+          two other countries.
+        </p>
+      </div>
+      <RouteFigure />
+      <SectionCta more={{ href: "/services/global-sourcing", label: "Country-to-Country Sourcing" }} />
     </div>
   </section>
 

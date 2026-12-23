@@ -82,7 +82,7 @@ export const pages = {
     description:
       "Product categories Milas Global sources from India and worldwide, sells directly, and imports into India, from food and textiles to minerals and steel.",
     crumb: "Product Categories",
-    updated: "2026-12-22",
+    updated: "2026-12-23",
     priority: 0.9,
   },
   agriculturalFood: {
@@ -91,7 +91,7 @@ export const pages = {
     description:
       "Milas Global sources rice, grains, pulses and processed foods from India and worldwide for importers and distributors, to your grade and packing needs.",
     crumb: "Agricultural & Food Products",
-    updated: "2026-12-22",
+    updated: "2026-12-23",
     priority: 0.8,
   },
   contact: {

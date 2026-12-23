@@ -1,0 +1,43 @@
+---
+/** Steps as ports on one sea route: a wave on wide screens, a straight dotted line on tablets and phones. */
+import type { ComponentType, SVGProps } from "react";
+import { delay } from "@/lib/style";
+
+interface Props {
+  steps: { icon: ComponentType<SVGProps<SVGSVGElement>>; title: string; text: string }[];
+}
+const { steps } = Astro.props;
+
+const TOP = 40;
+const LOW = 170;
+const width = 1200 / steps.length;
+/** One port in the middle of each column, high and low in turn. */
+const ports = steps.map((_, i) => ({ x: (i + 0.5) * width, y: i % 2 ? LOW : TOP }));
+const curves = ports.slice(1).map((p, i) => `C${ports[i].x + width * 0.3} ${ports[i].y} ${p.x - width * 0.3} ${p.y} ${p.x} ${p.y}`);
+const last = ports[ports.length - 1];
+/** Wide columns: the line starts higher, clear of the first step's text. */
+const start = steps.length < 6 ? 88 : 150;
+const route = `M0 ${start} C${width * 0.2} ${start === 150 ? 90 : 60} ${width * 0.35} ${TOP} ${ports[0].x} ${TOP} ${curves.join(" ")} S${1200 - width * 0.15} ${last.y === LOW ? 150 : 60} 1200 ${last.y === LOW ? 120 : 90}`;
+---
+
+<div class="voyage" data-reveal-once style={`--ports: ${steps.length}`}>
+  <svg class="voyage-line" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d={route}></path>
+  </svg>
+  <ol>
+    {
+      steps.map(({ icon: Icon, title, text }, i) => (
+        <li style={delay(i * 0.14)}>
+          <span class="voyage-port">
+            <Icon />
+          </span>
+          <div>
+            <span class="voyage-num">Step {i + 1}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>

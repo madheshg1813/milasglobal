@@ -1,7 +1,7 @@
 ---
-import { delay } from "@/lib/style";
-import SectionCta from "../SectionCta.astro";
 import { steps } from "@/lib/home-content";
+import SectionCta from "../SectionCta.astro";
+import Voyage from "../Voyage.astro";
 ---
 
 <section id="process" class="section route on-dark" aria-labelledby="process-title">
@@ -16,28 +16,8 @@ import { steps } from "@/lib/home-content";
       </p>
     </div>
 
-    <!-- The six steps are ports on one sea route: a wave on wide screens, a straight line on phones. -->
-    <div class="voyage" data-reveal-once>
-      <svg class="voyage-line" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 150 C40 90 70 40 100 40 S240 170 300 170 S440 40 500 40 S640 170 700 170 S840 40 900 40 S1040 170 1100 170 S1170 150 1200 120"></path>
-      </svg>
-      <ol>
-        {
-          steps.map(({ icon: Icon, title, text }, i) => (
-            <li style={delay(i * 0.14)}>
-              <span class="voyage-port">
-                <Icon />
-              </span>
-              <div>
-                <span class="voyage-num">Step {i + 1}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
+    <!-- The six steps are ports on one sea route. -->
+    <Voyage steps={steps} />
 
     <SectionCta label="Share Your Requirement" />
   </div>
