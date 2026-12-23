@@ -518,11 +518,188 @@
   margin-top: 0.25rem;
 }
 
+/* ---------- Global sourcing: points around a photo, a two-way path, trade routes ---------- */
+
+.around {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 3.5vw, 3.25rem);
+}
+
+.around-photo {
+  position: relative;
+  overflow: hidden;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-height: 27rem;
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--forest);
+}
+
+.around-point {
+  align-self: center;
+}
+
+.around-point h3 {
+  margin-top: 1.1rem;
+  font-size: 1.25rem;
+  color: var(--forest);
+}
+
+.around-point p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.path {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.25rem 1.25rem;
+}
+
+.path > li {
+  position: relative;
+  padding: clamp(1.4rem, 2.6vw, 2.1rem);
+  border: 1px solid var(--line-light);
+  border-radius: calc(var(--radius) + 4px);
+  background: rgba(7, 31, 23, 0.35);
+}
+
+.path > :is(:first-child, :last-child) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 40rem);
+  text-align: center;
+}
+
+/* Lines join the first step to both answers, and both answers to the last step. */
+.path > li:not(:first-child, :last-child)::before,
+.path > li:not(:first-child, :last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 2px;
+  height: 3.25rem;
+  background: rgba(159, 216, 185, 0.45);
+}
+
+.path > li:not(:first-child, :last-child)::after {
+  top: 100%;
+  bottom: auto;
+}
+
+.path-answer {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--forest-ink);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.path h3 {
+  font-size: 1.35rem;
+}
+
+.path p {
+  margin-top: 0.5rem;
+  color: rgba(250, 250, 247, 0.82);
+}
+
+.trade-routes {
+  display: grid;
+  border-top: 1px solid var(--line-strong);
+}
+
+.trade-routes a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: 1rem 2.5rem;
+  padding: 1.75rem 0.5rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.trade-routes h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.8rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  color: var(--forest);
+}
+
+.trade-routes h3 svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--emerald);
+}
+
+.trade-routes p {
+  color: var(--muted);
+}
+
+.trade-routes .category-go:hover,
+.trade-routes a:hover .category-go {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 960px) {
+  .around {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .around-photo {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    order: 1;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .around-point {
+    align-self: start;
+  }
+
+  .trade-routes a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .around,
+  .path {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .path {
+    gap: 1.75rem;
+  }
+
+  .path > li:not(:first-child, :last-child)::before,
+  .path > li:not(:first-child, :last-child)::after {
+    height: 1.75rem;
+  }
+
+  /* The two answers are either/or: no line between them. */
+  .path > li:nth-child(2)::after,
+  .path > li:nth-child(3)::before {
+    display: none;
+  }
+}
+
 /* ---------- The other services ---------- */
 
 .other-services {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1.75rem;
 }

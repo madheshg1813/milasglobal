@@ -252,17 +252,49 @@
   fill: var(--mint);
 }
 
-.reach-map figcaption {
+/* Sourced in one region, supplied to another. */
+.reach-map .reach-direct {
+  stroke: var(--pearl);
+  stroke-dasharray: 7 8;
+  opacity: 0.75;
+}
+
+.reach-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  margin-top: 1.25rem;
+  color: rgba(250, 250, 247, 0.86);
+}
+
+.reach-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.reach-key li::before {
+  content: "";
+  width: 2.25rem;
+  border-top: 2px solid var(--mint);
+}
+
+.reach-key li + li::before {
+  border-top: 2px dashed var(--pearl);
+}
+
+.reach-regions {
   display: none;
 }
 
 /* The routes draw themselves the first time the map is seen. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .reach-map:not(.is-visible) .reach-line {
+  .js .reach-map:not(.is-visible) .reach-line:not(.reach-direct) {
     stroke-dashoffset: 1;
   }
 
-  .js .reach-map.is-visible .reach-line {
+  .js .reach-map.is-visible .reach-line:not(.reach-direct) {
     animation: reach-draw 1.3s var(--ease) backwards;
   }
 }
@@ -274,7 +306,7 @@
 }
 
 .origin-cards {
-  margin-top: clamp(2rem, 4vw, 3.5rem);
+  margin-top: 1.5rem;
 }
 
 /* From tablets up; on phones the cards are a swipe row (blocks.css). */
@@ -294,7 +326,13 @@
   background: var(--forest);
 }
 
-.origin-cards h3 {
+.origin-title {
+  margin-top: clamp(2.25rem, 4.5vw, 4rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+}
+
+.origin-cards h4 {
   margin-top: 1.1rem;
   font-size: 1.18rem;
 }
@@ -329,18 +367,18 @@
     stroke-width: 3;
   }
 
-  .reach-map figcaption {
-    display: block;
-    margin-top: 1.5rem;
+  .reach-key {
+    justify-content: flex-start;
   }
 
-  .reach-map figcaption ul {
+  .reach-regions {
     display: flex;
     flex-wrap: wrap;
+    margin-top: 1.25rem;
     gap: 0.5rem;
   }
 
-  .reach-map figcaption li {
+  .reach-regions li {
     padding: 0.4rem 0.85rem;
     border: 1px solid rgba(159, 216, 185, 0.35);
     border-radius: 999px;

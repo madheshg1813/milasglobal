@@ -42,6 +42,18 @@ company that is not here or already on the live site. A new claim needs the owne
 - Dried fruits and nuts are a category of their own (a card in the homepage Capabilities grid, not part of
   Agricultural & Food). The import categories above are cards in the same grid, tagged "We import".
 
+## From the owner, 2026-12-23 (how the trade works; this wins where older wording differs)
+
+Milas Global sources globally. It is not only an exporter of Indian goods.
+
+1. **Export**: a buyer abroad asks for a product. We source it from India; if India does not have it, we source it from
+   another country.
+2. **Import**: we import goods into India.
+3. **Country to country**: a buyer in one country wants a product India does not have. We source it from a country that
+   has it and supply it to the buyer's country.
+
+Never write that exports come only from India. Do not name routes, countries or shipments done: none are confirmed.
+
 ## Who it is for
 
 Importers, distributors, wholesalers, retail chains, private-label brands, procurement teams, hospitality and food

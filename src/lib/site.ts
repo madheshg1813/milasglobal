@@ -20,7 +20,7 @@ export const site = {
   legalName: "Milas Global Import & Export LLP",
   tagline: "Your Trusted Global Sourcing Partner from India.",
   description:
-    "Milas Global Import & Export LLP is an international trade company headquartered in India, helping buyers source a wide range of products from India and worldwide, with flexible sourcing, supplier coordination and professional export support.",
+    "Milas Global Import & Export LLP is an international trade company headquartered in India that sources products worldwide: from India first, from other countries when India does not have them, and into India for Indian buyers.",
   url: rawUrl.replace(/\/+$/, ""),
   contact: {
     email: clean(import.meta.env.PUBLIC_CONTACT_EMAIL) ?? "info@milasglobal.com",

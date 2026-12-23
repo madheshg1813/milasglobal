@@ -28,32 +28,32 @@ export const pages = {
     description:
       "Milas Global Import & Export LLP sources products from India and worldwide, imports industrial materials and supplies dried fruits and nuts to buyers.",
     crumb: "Home",
-    updated: "2026-12-11",
+    updated: "2026-12-23",
     priority: 1,
   },
   about: {
     path: "/about",
-    title: "About Us: Indian Import & Export Company | Milas Global",
+    title: "About Us: Global Sourcing & Trade Company | Milas Global",
     description:
-      "Milas Global Import & Export LLP links Indian enterprise with global markets: exports from India, imports into India, trade agency and end-to-end support.",
+      "Milas Global Import & Export LLP sources products from India and other countries for buyers worldwide, imports goods into India and acts as a trade agent.",
     crumb: "About Us",
-    updated: "2026-12-09",
+    updated: "2026-12-23",
     priority: 0.8,
   },
   services: {
     path: "/services",
-    title: "Import, Export & Trade Agency Services | Milas Global",
+    title: "Global Sourcing, Import & Export Services | Milas Global",
     description:
-      "Milas Global imports goods into India, exports from India worldwide, acts as trade agent and supports shipments with warehousing, logistics and paperwork.",
+      "Milas Global sources products worldwide, exports to buyers abroad, imports goods into India, acts as trade agent and supports shipments with logistics.",
     crumb: "Services",
     updated: "2026-12-23",
     priority: 0.9,
   },
   export: {
     path: "/services/export",
-    title: "Export Services from India for Global Buyers | Milas Global",
+    title: "Export Services from India & Worldwide | Milas Global",
     description:
-      "Milas Global exports products from India to buyers worldwide: supplier sourcing, samples, checks against your specification, paperwork and dispatch.",
+      "Milas Global supplies buyers worldwide with products sourced in India first, or in another country when India does not have them, checked and shipped.",
     crumb: "Export Services",
     updated: "2026-12-23",
     priority: 0.8,
@@ -64,6 +64,15 @@ export const pages = {
     description:
       "Milas Global imports industrial chemicals, minerals, ores, metals and steel into India and supplies them to distributors and buyers across the country.",
     crumb: "Import Services",
+    updated: "2026-12-23",
+    priority: 0.8,
+  },
+  globalSourcing: {
+    path: "/services/global-sourcing",
+    title: "Country-to-Country Global Sourcing | Milas Global",
+    description:
+      "Need a product India does not have? Milas Global sources it from another country and supplies it to yours, with one contact, agreed terms and paperwork.",
+    crumb: "Global Sourcing",
     updated: "2026-12-23",
     priority: 0.8,
   },

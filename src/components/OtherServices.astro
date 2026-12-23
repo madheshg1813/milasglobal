@@ -2,7 +2,7 @@
 /** The other services at the foot of a service page, each linking to its own page. */
 import { services } from "@/lib/services";
 import { delay } from "@/lib/style";
-import { ArrowRight, Boxes, Handshake, Ship, Truck } from "./Icons";
+import { ArrowRight, Boxes, Globe, Handshake, Ship, Truck } from "./Icons";
 
 interface Props {
   /** The service this page is about: left out of the list. */
@@ -12,7 +12,7 @@ interface Props {
   tint?: boolean;
 }
 const { current, title, tint = false } = Astro.props;
-const icons = { Truck, Ship, Handshake, Boxes };
+const icons = { Truck, Ship, Globe, Handshake, Boxes };
 ---
 
 <section class:list={["section section-short", tint && "tint"]} aria-labelledby="other-title">

@@ -1,13 +1,13 @@
 ---
 /**
- * Services: the four services from src/lib/services.ts and the way to each one's own page.
+ * Services: the services from src/lib/services.ts and the way to each one's own page.
  * Facts only from docs/BRAND.md. The enquiry form sits at the foot of the page, so each service's "Enquire" link
  * prefills it without leaving the page.
  */
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import Photo from "@/components/Photo.astro";
-import { ArrowRight, Boxes, CheckCircle, Handshake, Ship, Truck } from "@/components/Icons";
+import { ArrowRight, Boxes, CheckCircle, Globe, Handshake, Ship, Truck } from "@/components/Icons";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { images } from "@/lib/images";
@@ -18,7 +18,7 @@ import { delay } from "@/lib/style";
 
 const page = pages.services;
 const trail = [pages.home, page];
-const icons = { Truck, Ship, Handshake, Boxes };
+const icons = { Truck, Ship, Globe, Handshake, Boxes };
 
 /** One Service node per service shown, all provided by the one Organization. */
 const graph = [
@@ -44,7 +44,7 @@ const graph = [
 ---
 
 <BaseLayout page={page}>
-  <!-- The four services, in one screen -->
+  <!-- All the services, in one screen -->
   <section class="page-hero svc-hero" aria-labelledby="svc-page-title">
     <div class="svc-hero-bg">
       <Photo image={images.enquiry} alt="" sizes="100vw" priority />
@@ -55,8 +55,8 @@ const graph = [
         <span class="eyebrow light">Our Services</span>
         <h1 id="svc-page-title">Trade support, <em>end to end.</em></h1>
         <p class="svc-hero-lead">
-          {site.legalName} imports goods into India, exports from India to buyers worldwide, acts as a trade agent
-          between Indian and overseas partners<span class="lead-more">&#32;and supports each shipment with warehousing,
+          {site.legalName} sources products from India and other countries for buyers worldwide, imports goods into
+          India, acts as a trade agent<span class="lead-more">&#32;and supports each shipment with warehousing,
           logistics, customs coordination and documentation</span
           >.
         </p>

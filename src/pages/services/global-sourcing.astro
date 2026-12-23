@@ -1,0 +1,130 @@
+---
+/**
+ * Global Sourcing: a product India does not have, sourced in one country and supplied to a buyer in another.
+ * Facts only from docs/BRAND.md (owner, 2026-12-23). Section layouts are listed in docs/section-variants.md.
+ */
+import JsonLd from "@/components/JsonLd.astro";
+import OtherServices from "@/components/OtherServices.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import ServiceHero from "@/components/ServiceHero.astro";
+import { ArrowRight, Document, FileCheck, Search, Users } from "@/components/Icons";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { services } from "@/lib/services";
+import { delay } from "@/lib/style";
+
+const page = pages.globalSourcing;
+const trail = [pages.home, pages.services, page];
+const service = services.find((s) => s.slug === "global-sourcing")!;
+
+const why = [
+  { icon: Search, title: "The search does not stop at India", text: "If Indian suppliers do not have your product, we look for it in other countries." },
+  { icon: Users, title: "Same contact, any origin", text: "You keep dealing with Milas Global, whichever country the goods come from." },
+  { icon: FileCheck, title: "The same written terms", text: "Specification, packaging, terms and timelines are agreed in writing before you order." },
+  { icon: Document, title: "Paperwork coordinated", text: "We coordinate the commercial and shipping papers between the supplier's country and yours." },
+];
+
+const path = [
+  { title: "You tell us what you need", text: "The product, specification, quantity and the country it should reach." },
+  { answer: "India has it", title: "We source it from India", text: "Suitable Indian suppliers quote, and your order goes ahead as an export from India." },
+  { answer: "India does not have it", title: "We source it from another country", text: "We find suitable suppliers in a country that has the product, and come back with options and pricing." },
+  { title: "The goods are supplied to your country", text: "Samples are arranged where needed, the goods are checked against the agreed specification, and shipping is arranged." },
+];
+
+const routes = [
+  { from: "Another country", to: "Your country", text: "India does not have the product, so we source it from a country that does." },
+  { from: "India", to: "Your country", text: "Indian suppliers have the product, and we export it to you.", href: "/services/export", label: "Export Services" },
+  { from: "Other countries", to: "India", text: "We import goods and distribute them to buyers across India.", href: "/services/import", label: "Import Services" },
+];
+---
+
+<BaseLayout page={page}>
+  <ServiceHero trail={trail} image={images.markets} enquire="" more={{ href: "/categories", label: "See Product Categories" }}>
+    <Fragment slot="title">Global sourcing, <em>country to country.</em></Fragment>
+    Milas Global sources products for buyers anywhere, even when India does not have them. If your country needs a product
+    and another country makes or grows it, we find the supplier there, agree the specification and terms, and supply the
+    goods to your country. You deal with one partner throughout.
+  </ServiceHero>
+
+  <!-- Why choose us: four points around a photo -->
+  <section class="section" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head center">
+        <h2 id="why-title" class="h2" data-reveal>One sourcing partner <em>for any country of origin</em></h2>
+      </div>
+      <div class="around">
+        <div class="around-photo" data-reveal-img>
+          <Photo image={images.shipping} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 34vw" />
+        </div>
+        {
+          why.map(({ icon: Icon, title, text }, i) => (
+            <div class="around-point" data-reveal style={delay((i % 2) * 0.08)}>
+              <span class="reason-icon">
+                <Icon />
+              </span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <SectionCta href="#enquiry" enquire="" />
+    </div>
+  </section>
+
+  <!-- How it works: a path that splits on one question -->
+  <section class="section route on-dark" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head center">
+        <h2 id="how-title" class="h2" data-reveal>How we decide <em>where to source it</em></h2>
+      </div>
+      <ol class="path">
+        {
+          path.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              {s.answer && <span class="path-answer">{s.answer}</span>}
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta href="#enquiry" label="Tell Us the Product" enquire="" />
+    </div>
+  </section>
+
+  <!-- The routes: one ruled row each, from and to -->
+  <section class="section tint" aria-labelledby="routes-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="routes-title" class="h2" data-reveal>Three trade routes <em>we work on</em></h2>
+      </div>
+      <ul class="trade-routes">
+        {
+          routes.map((r) => (
+            <li data-reveal>
+              <a href={r.href ?? "#enquiry"} data-enquire={r.href ? undefined : ""}>
+                <h3>
+                  {r.from} <ArrowRight /> <span class="sr-only">to</span> {r.to}
+                </h3>
+                <p>{r.text}</p>
+                <span class="category-go">
+                  {r.label ?? "Start an enquiry"} <ArrowRight />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" enquire="" more={{ href: "/services", label: "All Services" }} />
+    </div>
+  </section>
+
+  <OtherServices current={service.slug} title="Services that support your order" />
+  <EnquirySection />
+  <JsonLd graph={serviceGraph(trail, "Country-to-country product sourcing", service.text)} />
+</BaseLayout>

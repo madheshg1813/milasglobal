@@ -1,7 +1,7 @@
 import { images, type SiteImage } from "@/lib/images";
 
 /**
- * The four services, shared by the header's Services menu, the footer, the /services page and each service's own page
+ * The services, shared by the header's Services menu, the footer, the /services page and each service's own page
  * (src/pages/services/<slug>.astro).
  *
  * Every fact is the owner's (docs/BRAND.md): the contact page lists "imports, exports, agency services, warehousing
@@ -20,7 +20,7 @@ export type Service = {
   text: string;
   points: string[];
   image: SiteImage;
-  icon: "Truck" | "Ship" | "Handshake" | "Boxes";
+  icon: "Truck" | "Ship" | "Globe" | "Handshake" | "Boxes";
 };
 
 export const services: Service[] = [
@@ -44,9 +44,9 @@ export const services: Service[] = [
     slug: "export",
     page: "/services/export",
     label: "Export Services",
-    title: "Exports from India",
-    short: "Indian goods, sourced to your specification and shipped worldwide.",
-    text: "We export goods, products and commodities sourced or procured from India to international buyers, clients and markets across the world, starting from your product, specification and quantity.",
+    title: "Exports from India and beyond",
+    short: "Sourced in India first, or in another country, and shipped to you.",
+    text: "We supply goods, products and commodities to international buyers, clients and markets across the world. We look in India first, and in other countries when India does not have the product.",
     points: [
       "Sourced to your specification and quantity",
       "Samples and quality checks against agreed specifications",
@@ -55,6 +55,22 @@ export const services: Service[] = [
     ],
     image: images.harvest,
     icon: "Ship",
+  },
+  {
+    slug: "global-sourcing",
+    page: "/services/global-sourcing",
+    label: "Global Sourcing",
+    title: "Global sourcing, country to country",
+    short: "From one country to another, when India does not have the product.",
+    text: "When a buyer in one country needs a product India does not have, we source it from a country that does and supply it to the buyer's country.",
+    points: [
+      "Suppliers found in other countries",
+      "One point of contact for buyer and supplier",
+      "Specifications agreed in writing",
+      "Shipping paperwork coordinated",
+    ],
+    image: images.shipping,
+    icon: "Globe",
   },
   {
     slug: "trade-agency",

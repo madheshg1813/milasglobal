@@ -36,7 +36,7 @@ export const categories: Category[] = [
   {
     slug: "spices-herbs",
     title: "Spices & Herbs",
-    text: "Whole, ground and blended spices from India's growing regions.",
+    text: "Whole, ground and blended spices, from India and other origins.",
     image: images.spices,
   },
   {

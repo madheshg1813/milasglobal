@@ -5,11 +5,21 @@ import { INDIA, MAP_DASH, MAP_DOTS, MAP_HEIGHT, MAP_WIDTH, REGIONS } from "@/lib
 import Photo from "../Photo.astro";
 import SectionCta from "../SectionCta.astro";
 
-/** Gentle arc from India to a region, bowed upwards like a flight path. */
-function arc(x: number, y: number) {
-  const lift = Math.hypot(x - INDIA.x, y - INDIA.y) * 0.32;
-  return `M${INDIA.x} ${INDIA.y} Q${(INDIA.x + x) / 2} ${((INDIA.y + y) / 2 - lift).toFixed(1)} ${x} ${y}`;
+type Point = { x: number; y: number };
+
+/** Gentle arc between two places, bowed upwards like a flight path. */
+function arc(a: Point, b: Point) {
+  const lift = Math.hypot(b.x - a.x, b.y - a.y) * 0.32;
+  return `M${a.x} ${a.y} Q${(a.x + b.x) / 2} ${((a.y + b.y) / 2 - lift).toFixed(1)} ${b.x} ${b.y}`;
 }
+
+/** Country to country: examples of the idea, drawn dashed, not a record of routes traded. */
+const region = (name: string) => REGIONS.find((r) => r.name === name)!;
+const direct = [
+  arc(region("North America"), region("Africa")),
+  arc(region("Europe & UK"), region("East Asia")),
+  arc(region("Southeast Asia"), region("Australia & Oceania")),
+];
 
 const strengths = [
   {
@@ -39,22 +49,24 @@ const strengths = [
   <div class="container">
     <div class="section-head split">
       <div>
-        <span class="eyebrow" data-reveal>From Indian Farms to Global Markets</span>
-        <h2 id="markets-title" class="h2" data-reveal>One origin. <em>Every destination.</em></h2>
+        <span class="eyebrow" data-reveal>Global Sourcing</span>
+        <h2 id="markets-title" class="h2" data-reveal>Sourced worldwide. <em>Supplied worldwide.</em></h2>
       </div>
       <p class="lead" data-reveal>
-        India is one of the world&rsquo;s most diverse sourcing destinations. Wherever your business is based, we help you
-        access that breadth through one dependable partner.
+        We look in India first. If India does not have your product, we source it from another country and supply it to
+        yours. And we bring goods into India for buyers here.
       </p>
     </div>
 
     <figure class="reach-map" data-reveal-once>
       <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-labelledby="routes-title">
         <title id="routes-title">
-          Trade routes from India to North America, Europe, East Asia, the Middle East, Africa, Southeast Asia and Oceania
+          Illustration of how we trade: lines between India and seven world regions, and dashed lines from one region to
+          another without India
         </title>
         <path class="reach-land" d={MAP_DOTS} stroke-dasharray={MAP_DASH} />
-        {REGIONS.map((r, i) => <path class="reach-line" d={arc(r.x, r.y)} pathLength="1" style={`animation-delay: ${i * 0.12}s`} />)}
+        {REGIONS.map((r, i) => <path class="reach-line" d={arc(INDIA, r)} pathLength="1" style={`animation-delay: ${i * 0.12}s`} />)}
+        {direct.map((d) => <path class="reach-line reach-direct" d={d} />)}
         {
           REGIONS.map((r) => (
             <g class="reach-node">
@@ -73,14 +85,19 @@ const strengths = [
           <text x={INDIA.x} y={INDIA.y + 46} text-anchor="middle">INDIA</text>
         </g>
       </svg>
-      <!-- Phones: the map's labels would be too small to read, so the regions are listed under it. -->
+      <!-- Phones: the map's labels would be too small to read, so the regions are listed under the key. -->
       <figcaption>
-        <ul>
+        <ul class="reach-key">
+          <li>From and to India</li>
+          <li>Country to country</li>
+        </ul>
+        <ul class="reach-regions">
           {REGIONS.map((r) => <li>{r.name}</li>)}
         </ul>
       </figcaption>
     </figure>
 
+    <h3 class="origin-title" data-reveal>Why we look in India first</h3>
     <ul class="origin-cards swipe-row">
       {
         strengths.map((s, i) => (
@@ -88,13 +105,13 @@ const strengths = [
             <div class="origin-photo">
               <Photo image={s.image} alt="" sizes="(max-width: 640px) 78vw, (max-width: 960px) 46vw, 23vw" widths={[480, 640, 960]} />
             </div>
-            <h3>{s.title}</h3>
+            <h4>{s.title}</h4>
             <p>{s.text}</p>
           </li>
         ))
       }
     </ul>
 
-    <SectionCta />
+    <SectionCta more={{ href: "/services/global-sourcing", label: "How Global Sourcing Works" }} />
   </div>
 </section>
