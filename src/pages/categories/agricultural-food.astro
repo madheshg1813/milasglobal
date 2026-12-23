@@ -7,6 +7,7 @@
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
 import { ArrowRight, CheckCircle } from "@/components/Icons";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -136,6 +137,8 @@ const graph = [
           ))
         }
       </div>
+
+      <SectionCta href="#enquiry" enquire={category.title} more={{ href: "/categories", label: "All Product Categories" }} />
 
       <nav class="cp-related" aria-label="Related categories">
         <span>Related categories:</span>

@@ -1,0 +1,28 @@
+---
+/** The way forward at the foot of a section: one primary button, and an optional secondary one beside it. */
+import { ArrowRight } from "./Icons";
+
+interface Props {
+  label?: string;
+  href?: string;
+  /** Prefills the enquiry form's product field ("" clears it). */
+  enquire?: string;
+  more?: { href: string; label: string };
+  align?: "start" | "center";
+}
+const { label = "Start an Enquiry", href = "/#enquiry", enquire, more, align = "center" } = Astro.props;
+---
+
+<div class:list={["section-cta", align === "start" && "section-cta-start"]} data-reveal>
+  <a href={href} class="btn" data-enquire={enquire}>
+    {label}
+    <ArrowRight className="arrow" />
+  </a>
+  {
+    more && (
+      <a href={more.href} class="btn btn-outline">
+        {more.label}
+      </a>
+    )
+  }
+</div>

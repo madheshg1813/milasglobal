@@ -3,7 +3,8 @@ import { images } from "@/lib/images";
 import { site } from "@/lib/site";
 import { delay } from "@/lib/style";
 import Photo from "../Photo.astro";
-import { ArrowRight, Boxes, Factory, Globe, Layers, Quote, Search, Ship, Truck } from "../Icons";
+import SectionCta from "../SectionCta.astro";
+import { Boxes, Factory, Globe, Layers, Quote, Search, Ship, Truck } from "../Icons";
 
 const pillars = [
   {
@@ -32,64 +33,64 @@ const highlights = [
 ];
 ---
 
-<section id="about" class="section" aria-labelledby="about-title">
-  <div class="container about-grid">
-    <div class="about-media">
-      <div class="frame" data-reveal-img>
-        <div class="parallax">
-          <Photo image={images.about} sizes="(max-width: 960px) 92vw, 72vw" />
+<section id="about" class="section story" aria-labelledby="about-title">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-media">
+        <div class="story-photo" data-reveal-img>
+          <Photo image={images.about} sizes="(max-width: 960px) 92vw, 44vw" />
         </div>
+        <div class="story-inset" data-reveal style={delay(0.15)}>
+          <Photo image={images.harvest} sizes="(max-width: 960px) 46vw, 20vw" widths={[360, 480, 640, 960]} />
+        </div>
+        <figure class="story-quote" data-reveal style={delay(0.25)}>
+          <Quote />
+          <p>{site.tagline}</p>
+        </figure>
       </div>
-      <figure class="about-quote" data-reveal style={delay(0.2)}>
-        <Quote />
-        <p>{site.tagline}</p>
-        <Globe className="about-quote-globe" />
-      </figure>
+
+      <div class="story-body">
+        <span class="eyebrow" data-reveal>About Milas Global</span>
+        <h2 id="about-title" class="h2" data-reveal>
+          A versatile global trade partner, built around <em>your requirements.</em>
+        </h2>
+        <p class="lead" data-reveal>
+          {site.legalName} helps businesses source products from India and around the world. We work both ways: we
+          source to your requirement, and we also sell and supply products directly.
+        </p>
+        <p data-reveal>
+          From food and agricultural goods to textiles, home décor, industrial products and beyond, we connect buyers with
+          producers and manufacturers worldwide, and coordinate the journey from first enquiry to delivery.
+        </p>
+        <ul class="story-points">
+          {
+            pillars.map(({ icon: Icon, title, text }, i) => (
+              <li data-reveal style={delay(i * 0.08)}>
+                <span class="reason-icon">
+                  <Icon />
+                </span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
 
-    <div class="about-body">
-      <span class="eyebrow" data-reveal>About Milas Global</span>
-      <h2 id="about-title" class="h2" data-reveal>
-        A versatile global trade partner, built around <em>your requirements.</em>
-      </h2>
-      <p class="lead" data-reveal>
-        {site.legalName} helps businesses source products from India and around the world. We work both ways: we
-        source to your requirement, and we also sell and supply products directly.
-      </p>
-      <p data-reveal>
-        From food and agricultural goods to textiles, home décor, industrial products and beyond, we connect buyers with
-        producers and manufacturers worldwide, and coordinate the journey from first enquiry to delivery.
-      </p>
-      <ul class="pillars">
-        {
-          pillars.map(({ icon: Icon, title, text }, i) => (
-            <li class="pillar" data-reveal style={delay(i * 0.08)}>
-              <span class="icon-badge">
-                <Icon />
-              </span>
-              <div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-      <a href="/about" class="about-more" data-reveal>
-        More about Milas Global and our founders <ArrowRight />
-      </a>
-    </div>
-
-    <ul class="about-rail" aria-label="What Milas Global offers">
+    <ul class="tile-row" aria-label="What Milas Global offers">
       {
         highlights.map(({ icon: Icon, label }, i) => (
-          <li data-reveal style={delay(0.1 + i * 0.08)}>
+          <li data-reveal style={delay(i * 0.06)}>
             <Icon />
             <span>{label}</span>
           </li>
         ))
       }
     </ul>
-  </div>
 
+    <SectionCta more={{ href: "/about", label: "More About Milas Global" }} />
+  </div>
 </section>

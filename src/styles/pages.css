@@ -1,35 +1,3 @@
-/* Contact page and the homepage link to About (the About page has about.css). Desktop screens get the one-screen-per-section sizing at the end, phones stack. */
-
-/* Homepage About: the way through to the full About page. */
-.about-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  justify-self: start;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--emerald);
-  text-decoration: underline;
-  text-decoration-color: rgba(23, 107, 72, 0.35);
-  text-underline-offset: 0.25em;
-}
-
-.about-more svg {
-  width: 1rem;
-  height: 1rem;
-  transition: transform 0.3s var(--ease);
-}
-
-.about-more:hover {
-  color: var(--forest);
-  text-decoration-color: currentColor;
-}
-
-.about-more:hover svg {
-  transform: translateX(3px);
-}
-
 /* ---------- Contact page ---------- */
 
 .contact-page {
@@ -72,7 +40,7 @@
 .contact-sub {
   margin-top: 0.5rem;
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -81,7 +49,7 @@
 
 .contact-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: 0.75rem;
   width: 100%;
 }
@@ -89,8 +57,8 @@
 .contact-cards li {
   display: flex;
   align-items: flex-start;
-  gap: 0.85rem;
-  padding: 1rem 1.1rem;
+  gap: 0.7rem;
+  padding: 1rem 0.95rem;
   border: 1px solid rgba(159, 216, 185, 0.2);
   border-radius: var(--radius);
   background: rgba(250, 250, 247, 0.05);
@@ -120,9 +88,9 @@
 
 .contact-label {
   font-family: var(--font-display);
-  font-size: 0.7rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(159, 216, 185, 0.85);
 }
@@ -130,7 +98,7 @@
 .contact-cards a,
 .contact-cards address,
 .contact-cards p {
-  font-size: 0.93rem;
+  font-size: 0.97rem;
   font-style: normal;
   line-height: 1.5;
   color: rgba(250, 250, 247, 0.9);
@@ -193,7 +161,7 @@
     flex-wrap: wrap;
     gap: 0.4rem 1.5rem;
     margin-top: 0;
-    font-size: 0.92rem;
+    font-size: 0.97rem;
   }
 }
 
@@ -206,6 +174,32 @@
 }
 
 @media (max-width: 640px) {
+  .contact-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Small laptops: a tighter card, so the email address and phone numbers stay on one line. */
+@media (min-width: 961px) and (max-width: 1439.98px) {
+  .contact-cards li {
+    gap: 0.55rem;
+    padding-inline: 0.7rem;
+  }
+
+  .contact-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .contact-cards a,
+  .contact-cards address,
+  .contact-cards p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Between a tablet and a laptop the words column is narrow: one card to a row. */
+@media (min-width: 961px) and (max-width: 1099.98px) {
   .contact-cards {
     grid-template-columns: minmax(0, 1fr);
   }

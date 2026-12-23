@@ -1,5 +1,8 @@
 ---
 import { delay } from "@/lib/style";
+import { images } from "@/lib/images";
+import Photo from "../Photo.astro";
+import SectionCta from "../SectionCta.astro";
 import { Chat, Document, Handshake, Layers, Search, Shield } from "../Icons";
 
 const reasons = [
@@ -38,28 +41,35 @@ const reasons = [
 
 <section id="why-milas" class="section" aria-labelledby="why-title">
   <div class="container">
-    <div class="section-head center">
-      <span class="eyebrow" data-reveal>Why Choose Milas Global</span>
-      <h2 id="why-title" class="h2" data-reveal>Global sourcing, <em>made straightforward.</em></h2>
+    <div class="section-head split">
+      <div>
+        <span class="eyebrow" data-reveal>Why Choose Milas Global</span>
+        <h2 id="why-title" class="h2" data-reveal>Global sourcing, <em>made straightforward.</em></h2>
+      </div>
       <p class="lead" data-reveal>
         Buying from a new country brings questions about suppliers, quality, paperwork and timelines. We exist to answer
         them for you.
       </p>
     </div>
 
-    <ul class="why-grid">
+    <!-- "One accountable partner" leads on a photo; the other five sit beside it. -->
+    <ul class="reasons">
       {
         reasons.map(({ icon: Icon, title, text }, i) => (
-          <li class="why-item" data-reveal style={delay((i % 3) * 0.08)}>
-            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-            <span class="icon-badge">
+          <li class:list={["reason", i === 1 && "reason-photo"]} data-reveal style={delay((i % 3) * 0.08)}>
+            {i === 1 && <Photo image={images.enquiry} alt="" widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 32vw" />}
+            <span class="reason-icon">
               <Icon />
             </span>
-            <h3>{title}</h3>
-            <p>{text}</p>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
           </li>
         ))
       }
     </ul>
+
+    <SectionCta more={{ href: "/services", label: "See Our Services" }} />
   </div>
 </section>

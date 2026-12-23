@@ -3,7 +3,7 @@
 .site-footer {
   background: var(--forest-ink);
   color: rgba(250, 250, 247, 0.72);
-  font-size: 0.95rem;
+  font-size: 1rem;
   border-top: 1px solid var(--line-light);
 }
 
@@ -19,11 +19,34 @@
   max-width: 22rem;
 }
 
+.footer-brand .btn {
+  margin-top: 1.75rem;
+}
+
+.footer-contact :is(li, a) {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.footer-contact .footer-address {
+  align-items: flex-start;
+}
+
+.footer-contact svg {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--emerald);
+}
+
+.footer-contact .footer-address svg {
+  margin-top: 0.2rem;
+}
+
 .footer-col h2 {
-  font-size: 0.78rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
   color: var(--mint);
   margin-bottom: 1.25rem;
 }
@@ -48,7 +71,7 @@
   gap: 1rem;
   padding-block: 1.75rem;
   border-top: 1px solid var(--line-light);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: rgba(250, 250, 247, 0.5);
 }
 
@@ -152,14 +175,6 @@
 
 /* Subtle parallax: pure CSS scroll-driven animation where supported,
    no JS and no scroll listeners. Ignored by older browsers. */
-@supports (animation-timeline: view()) {
-  .parallax {
-    animation: parallax linear both;
-    animation-timeline: view();
-    animation-range: cover 0% cover 100%;
-  }
-
-}
 
 /* ---------- Keyframes ---------- */
 

@@ -1,36 +1,14 @@
 ---
 import { images } from "@/lib/images";
 import { delay } from "@/lib/style";
+import { INDIA, MAP_DASH, MAP_DOTS, MAP_HEIGHT, MAP_WIDTH, REGIONS } from "@/lib/world-map";
 import Photo from "../Photo.astro";
-
-const ORIGIN = { x: 330, y: 300 };
-
-const regions = [
-  { name: "North America", x: 85, y: 165 },
-  { name: "Europe & UK", x: 235, y: 105 },
-  { name: "East Asia", x: 505, y: 150 },
-  { name: "Middle East & GCC", x: 115, y: 320 },
-  { name: "Africa", x: 185, y: 470 },
-  { name: "Southeast Asia", x: 505, y: 380 },
-  { name: "Australia & Oceania", x: 420, y: 505 },
-];
+import SectionCta from "../SectionCta.astro";
 
 /** Gentle arc from India to a region, bowed upwards like a flight path. */
-function arc(x2: number, y2: number) {
-  const { x: x1, y: y1 } = ORIGIN;
-  const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2;
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const len = Math.hypot(dx, dy);
-  let nx = -dy / len;
-  let ny = dx / len;
-  if (ny > 0) {
-    nx = -nx;
-    ny = -ny;
-  }
-  const k = len * 0.28;
-  return `M${x1} ${y1} Q${(mx + nx * k).toFixed(1)} ${(my + ny * k).toFixed(1)} ${x2} ${y2}`;
+function arc(x: number, y: number) {
+  const lift = Math.hypot(x - INDIA.x, y - INDIA.y) * 0.32;
+  return `M${INDIA.x} ${INDIA.y} Q${(INDIA.x + x) / 2} ${((INDIA.y + y) / 2 - lift).toFixed(1)} ${x} ${y}`;
 }
 
 const strengths = [
@@ -57,72 +35,66 @@ const strengths = [
 ];
 ---
 
-<section id="markets" class="section" aria-labelledby="markets-title">
-  <div class="container markets-grid">
-    <div class="markets-copy">
-      <span class="eyebrow" data-reveal>From Indian Farms to Global Markets</span>
-      <h2 id="markets-title" class="h2" data-reveal>One origin. <em>Every destination.</em></h2>
+<section id="markets" class="section reach on-dark" aria-labelledby="markets-title">
+  <div class="container">
+    <div class="section-head split">
+      <div>
+        <span class="eyebrow" data-reveal>From Indian Farms to Global Markets</span>
+        <h2 id="markets-title" class="h2" data-reveal>One origin. <em>Every destination.</em></h2>
+      </div>
       <p class="lead" data-reveal>
         India is one of the world&rsquo;s most diverse sourcing destinations. Wherever your business is based, we help you
         access that breadth through one dependable partner.
       </p>
-      <div class="strengths">
-        {
-          strengths.map((s, i) => (
-            <div class="strength" data-reveal style={delay(i * 0.08)}>
-              <Photo image={s.image} alt="" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 22vw" widths={[480, 768, 1080, 1280]} />
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
-          ))
-        }
-      </div>
     </div>
 
-    <figure class="routes" data-reveal-once>
-      <Photo image={images.markets} alt="" sizes="(max-width: 960px) 92vw, 58vw" />
-      <svg viewBox="0 0 600 600" role="img" aria-labelledby="routes-title">
+    <figure class="reach-map" data-reveal-once>
+      <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-labelledby="routes-title">
         <title id="routes-title">
           Trade routes from India to North America, Europe, East Asia, the Middle East, Africa, Southeast Asia and Oceania
         </title>
-        <defs>
-          <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
-            <circle cx="1.5" cy="1.5" r="1.1" fill="rgba(250,250,247,0.10)"></circle>
-          </pattern>
-        </defs>
-        <rect width="600" height="600" fill="url(#dots)"></rect>
+        <path class="reach-land" d={MAP_DOTS} stroke-dasharray={MAP_DASH} />
+        {REGIONS.map((r, i) => <path class="reach-line" d={arc(r.x, r.y)} pathLength="1" style={`animation-delay: ${i * 0.12}s`} />)}
         {
-          [90, 170, 250].map((r) => (
-            <circle cx={ORIGIN.x} cy={ORIGIN.y} r={r} fill="none" stroke="rgba(159,216,185,0.16)" stroke-dasharray="2 6" />
-          ))
-        }
-        {
-          regions.map((r, i) => (
-            <path class="route-path" d={arc(r.x, r.y)} pathLength="1" style={`animation-delay: ${i * 0.12}s`} />
-          ))
-        }
-        {
-          regions.map((r) => (
-            <g class="route-node">
-              <circle class="halo" cx={r.x} cy={r.y} r="11" />
-              <circle class="core" cx={r.x} cy={r.y} r="4" />
-              <text class="label" x={r.x} y={r.y + 30} text-anchor="middle">
+          REGIONS.map((r) => (
+            <g class="reach-node">
+              <circle class="halo" cx={r.x} cy={r.y} r="10" />
+              <circle class="core" cx={r.x} cy={r.y} r="4.5" />
+              <text x={r.x + r.dx} y={r.y + r.dy} text-anchor={r.anchor}>
                 {r.name}
               </text>
             </g>
           ))
         }
-        <g class="route-node origin">
-          <circle class="halo" cx={ORIGIN.x} cy={ORIGIN.y} r="30"></circle>
-          <circle class="halo" cx={ORIGIN.x} cy={ORIGIN.y} r="17"></circle>
-          <circle class="core" cx={ORIGIN.x} cy={ORIGIN.y} r="7"></circle>
-          <text x={ORIGIN.x} y={ORIGIN.y + 54} text-anchor="middle">INDIA</text>
+        <g class="reach-node reach-origin">
+          <circle class="halo" cx={INDIA.x} cy={INDIA.y} r="24"></circle>
+          <circle class="halo" cx={INDIA.x} cy={INDIA.y} r="14"></circle>
+          <circle class="core" cx={INDIA.x} cy={INDIA.y} r="7"></circle>
+          <text x={INDIA.x} y={INDIA.y + 46} text-anchor="middle">INDIA</text>
         </g>
       </svg>
-      <figcaption class="routes-caption">
-        <span>Origin · Indian farms &amp; makers</span>
-        <span>Destination · Worldwide</span>
+      <!-- Phones: the map's labels would be too small to read, so the regions are listed under it. -->
+      <figcaption>
+        <ul>
+          {REGIONS.map((r) => <li>{r.name}</li>)}
+        </ul>
       </figcaption>
     </figure>
+
+    <ul class="origin-cards swipe-row">
+      {
+        strengths.map((s, i) => (
+          <li data-reveal style={delay(i * 0.08)}>
+            <div class="origin-photo">
+              <Photo image={s.image} alt="" sizes="(max-width: 640px) 78vw, (max-width: 960px) 46vw, 23vw" widths={[480, 640, 960]} />
+            </div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <SectionCta />
   </div>
 </section>

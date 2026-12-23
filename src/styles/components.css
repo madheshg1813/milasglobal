@@ -254,7 +254,7 @@
 
 /* ---------- Position dots under the sideways card rows ---------- */
 
-/* Shown on phones for every swipe row; cap-track.css also shows them for Capabilities on larger screens. */
+/* Phones only: on larger screens the rows are plain grids. */
 .swipe-dots {
   display: none;
   justify-content: center;

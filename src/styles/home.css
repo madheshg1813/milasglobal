@@ -1,0 +1,441 @@
+/* ==========================================================================
+   Homepage sections with a layout of their own: the About story, the dotted
+   world map in Markets, and Partnership. The blocks they share with other
+   pages are in blocks.css.
+   ========================================================================== */
+
+/* ---------- About: two photos and a quote beside the story ---------- */
+
+.story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5.5vw, 5.5rem);
+}
+
+.story-media {
+  position: relative;
+  padding: 0 0 5.5rem 0;
+}
+
+.story-photo {
+  position: relative;
+  overflow: hidden;
+  width: 88%;
+  aspect-ratio: 4 / 4.6;
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--forest);
+}
+
+.story-inset {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  width: 46%;
+  aspect-ratio: 1;
+  border: 6px solid var(--pearl);
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--forest);
+}
+
+.story-quote {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  width: 50%;
+  margin: 0;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--forest);
+  color: var(--pearl);
+}
+
+.story-quote svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--mint);
+}
+
+.story-quote p {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+.story-body {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.story-body > p {
+  max-width: 40rem;
+}
+
+.story-body > p:not(.lead) {
+  color: var(--muted);
+}
+
+.story-points {
+  display: grid;
+  gap: 1.35rem;
+  margin-top: 0.85rem;
+}
+
+.story-points li {
+  display: flex;
+  gap: 1.1rem;
+}
+
+.story-points h3 {
+  font-size: 1.15rem;
+  color: var(--forest);
+}
+
+.story-points p {
+  margin-top: 0.3rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Icon and label tiles: four across, two on phones. */
+.tile-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.tile-row li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--forest);
+}
+
+.tile-row svg {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--emerald);
+}
+
+@media (max-width: 960px) {
+  .story-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Words first, photos after, as elsewhere on the site. */
+  .story-media {
+    order: 1;
+    padding-bottom: 4rem;
+  }
+
+  .story-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .tile-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .story-photo {
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .story-inset {
+    display: none;
+  }
+
+  .story-media {
+    padding-bottom: 2.5rem;
+  }
+
+  .story-quote {
+    bottom: 0;
+    left: 1rem;
+    width: auto;
+    max-width: calc(100% - 2rem);
+  }
+
+  .tile-row {
+    gap: 0.75rem;
+  }
+
+  .tile-row li {
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.95rem;
+    font-size: 0.98rem;
+  }
+
+  .tile-row svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+}
+
+/* ---------- Markets: the dotted world map and what India brings ---------- */
+
+.reach {
+  background: var(--forest-ink);
+}
+
+.reach-map {
+  margin: 0;
+}
+
+.reach-map svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.reach-map path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.reach-land {
+  stroke: rgba(159, 216, 185, 0.36);
+  stroke-width: 4;
+}
+
+.reach-line {
+  stroke: var(--mint);
+  stroke-width: 1.75;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.reach-node .halo {
+  fill: rgba(159, 216, 185, 0.22);
+}
+
+.reach-node .core {
+  fill: var(--mint);
+}
+
+.reach-origin .core {
+  fill: var(--pearl);
+}
+
+.reach-node text {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--pearl);
+  paint-order: stroke;
+  stroke: var(--forest-ink);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.reach-origin text {
+  font-size: 18px;
+  fill: var(--mint);
+}
+
+.reach-map figcaption {
+  display: none;
+}
+
+/* The routes draw themselves the first time the map is seen. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reach-map:not(.is-visible) .reach-line {
+    stroke-dashoffset: 1;
+  }
+
+  .js .reach-map.is-visible .reach-line {
+    animation: reach-draw 1.3s var(--ease) backwards;
+  }
+}
+
+@keyframes reach-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.origin-cards {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* From tablets up; on phones the cards are a swipe row (blocks.css). */
+@media (min-width: 641px) {
+  .origin-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.origin-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius);
+  background: var(--forest);
+}
+
+.origin-cards h3 {
+  margin-top: 1.1rem;
+  font-size: 1.18rem;
+}
+
+.origin-cards p {
+  margin-top: 0.45rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(250, 250, 247, 0.78);
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  .origin-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .reach-node:not(.reach-origin) text {
+    display: none;
+  }
+
+  .reach-origin text {
+    font-size: 34px;
+  }
+
+  .reach-node .core {
+    r: 9px;
+  }
+
+  .reach-line {
+    stroke-width: 3;
+  }
+
+  .reach-map figcaption {
+    display: block;
+    margin-top: 1.5rem;
+  }
+
+  .reach-map figcaption ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .reach-map figcaption li {
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgba(159, 216, 185, 0.35);
+    border-radius: 999px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ---------- Partnership ---------- */
+
+.partners {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5.5vw, 5.5rem);
+}
+
+.partners-body {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.promises {
+  display: grid;
+  gap: 0;
+  margin-top: 0.6rem;
+}
+
+.promises li {
+  display: flex;
+  gap: 0.9rem;
+  padding-block: 1.05rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.promises svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--emerald);
+}
+
+.promises strong {
+  color: var(--forest);
+}
+
+.partners-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.4;
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--forest);
+}
+
+.partners-who {
+  position: relative;
+  margin: -3.5rem 1.5rem 0;
+  padding: 1.4rem 1.5rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.partners-who h3 {
+  font-size: 1.1rem;
+  color: var(--forest);
+}
+
+.partners-who ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.partners-who li {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(23, 107, 72, 0.1);
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+@media (max-width: 960px) {
+  .partners {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .partners-who {
+    margin-inline: 0.75rem;
+    padding: 1.15rem;
+  }
+}

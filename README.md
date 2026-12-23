@@ -54,11 +54,12 @@ src/
     api/enquiry.ts      enquiry backend (the only server-rendered route)
     sitemap.xml.ts, robots.txt.ts, og-image.png.ts (share image, drawn at build time)
   components/
-    sections/           Hero, About, Capabilities, WhyChoose,
-                        Process, Markets, Partnership, EnquirySection (.astro)
+    sections/           homepage sections, in page order: Hero, WhyChoose, Process, Capabilities,
+                        About, Markets, Partnership, EnquirySection (.astro)
+    SectionCta, CategoryCard, RequestBand (.astro): shared blocks, styled in styles/blocks.css
     EnquiryForm.tsx     shared form, a React island (quick + full variants)
     Header, Footer, Logo, Photo, JsonLd, Breadcrumbs, CopyButton, StickyEnquiryBar (.astro)
-    Icons.tsx           the one icon set
+    Icons.tsx           the one icon set (Lucide)
   scripts/site.ts       scroll reveal, "Enquire" links that prefill the form, copy buttons
   styles/               globals.css (tokens, base, buttons) + the rest, imported in order by BaseLayout (each < 1,000 lines)
   lib/

@@ -1,0 +1,36 @@
+---
+/**
+ * One product category: its name on the photo, what is in it below. The whole card is the link, to the category's
+ * own page or to the enquiry form with the category filled in.
+ */
+import type { Category } from "@/lib/categories";
+import { delay } from "@/lib/style";
+import { ArrowRight } from "./Icons";
+import Photo from "./Photo.astro";
+
+interface Props {
+  category: Category;
+  index: number;
+  /** Anchor on the categories page. */
+  id?: string;
+}
+const { category: c, index, id } = Astro.props;
+---
+
+<article id={id} class="category-card" data-reveal style={delay((index % 4) * 0.06)}>
+  <a
+    href={c.page ?? "#enquiry"}
+    data-enquire={c.page ? undefined : c.title}
+    aria-label={c.page ? `View ${c.title}` : `Enquire about ${c.title}`}
+  >
+    <div class="category-photo">
+      <Photo image={c.image} widths={[360, 480, 640, 960]} sizes="(max-width: 960px) 46vw, 23vw" />
+      <h3>{c.title}</h3>
+      {c.imported && <span class="category-tag">We import</span>}
+    </div>
+    <div class="category-text">
+      <p>{c.text}</p>
+      <span class="category-go">{c.page ? "View details" : "Enquire"} <ArrowRight /></span>
+    </div>
+  </a>
+</article>

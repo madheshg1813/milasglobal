@@ -6,8 +6,11 @@
  * prefills it without leaving the page.
  */
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import CategoryCard from "@/components/CategoryCard.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import Photo from "@/components/Photo.astro";
+import RequestBand from "@/components/RequestBand.astro";
+import SectionCta from "@/components/SectionCta.astro";
 import { ArrowRight, CheckCircle } from "@/components/Icons";
 import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -45,7 +48,7 @@ const graph = [
   <!-- What we source, in one screen -->
   <section class="page-hero cat-hero" aria-labelledby="cat-page-title">
     <div class="cat-hero-bg">
-      <Photo image={images.supply} alt="" sizes="100vw" priority />
+      <Photo image={images.spices} alt="" sizes="100vw" priority />
     </div>
     <div class="container cat-hero-inner">
       <div class="cat-hero-copy">
@@ -80,49 +83,19 @@ const graph = [
         </p>
       </div>
 
-      <div class="cat-grid">
-        {
-          sourcedCategories.map((c, i) => (
-            <article id={c.slug} class="cap-card cat-card" data-reveal="scale" style={delay((i % 5) * 0.06)}>
-              <Photo
-                image={c.image}
-                widths={[480, 640, 960]}
-                sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 20vw"
-              />
-              <div class="cap-body">
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-                {c.page ? (
-                  <a href={c.page} class="link-arrow" aria-label={`View ${c.title}`}>
-                    View details <ArrowRight />
-                  </a>
-                ) : (
-                  <a href="#enquiry" class="link-arrow" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
-                    Enquire <ArrowRight />
-                  </a>
-                )}
-              </div>
-            </article>
-          ))
-        }
-
-        <article class="cap-card cap-custom cat-custom" data-reveal="scale" id="request-product">
-          <span class="tag">Custom Request</span>
-          <div>
-            <h3>Not on the list? Ask us anyway.</h3>
-            <p>Tell us the product, specification and quantity, and we&rsquo;ll explore options for you.</p>
-            <a href="#enquiry" class="btn" data-enquire="">
-              Request a Product
-              <ArrowRight className="arrow" />
-            </a>
-          </div>
-        </article>
+      <div class="category-grid category-grid-3">
+        {sourcedCategories.map((c, i) => <CategoryCard category={c} index={i} id={c.slug} />)}
       </div>
+
+      <RequestBand
+        title="Not on the list? Ask us anyway."
+        text="Tell us the product, specification and quantity, and we’ll explore options for you."
+      />
     </div>
   </section>
 
   <!-- Imported into India -->
-  <section id="imports" class="section cat-imports" aria-labelledby="imports-title">
+  <section id="imports" class="section tint" aria-labelledby="imports-title">
     <div class="container">
       <div class="section-head split">
         <div>
@@ -140,7 +113,7 @@ const graph = [
             <article id={c.slug} class="import-card" data-reveal style={delay(i * 0.08)}>
               <div class="import-media">
                 <Photo image={c.image} widths={[480, 640, 960]} sizes="(max-width: 960px) 92vw, 30vw" />
-                <span class="cap-tag">We import</span>
+                <span class="category-tag">We import</span>
               </div>
               <div class="import-body">
                 <h3>{c.title}</h3>
@@ -160,6 +133,8 @@ const graph = [
           ))
         }
       </div>
+
+      <SectionCta href="#enquiry" enquire="" />
     </div>
   </section>
 

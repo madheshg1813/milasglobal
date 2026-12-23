@@ -7,6 +7,7 @@ import { Image } from "astro:assets";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import JsonLd from "@/components/JsonLd.astro";
 import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
 import { ArrowRight, Boxes, CheckCircle, Document, Factory, Globe, Handshake, Shield, Ship, Swap, Truck } from "@/components/Icons";
 import emblem from "@/assets/logo-mie.png";
 import faisalPhoto from "@/assets/founders/mohammed-faisal.jpg";
@@ -242,6 +243,9 @@ const graph = [
           ))
         }
       </ul>
+    </div>
+    <div class="container">
+      <SectionCta more={{ href: "/contact", label: "Contact Us" }} />
     </div>
   </section>
 

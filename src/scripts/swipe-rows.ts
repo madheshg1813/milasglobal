@@ -2,15 +2,14 @@
  * Sideways card rows: a row of position dots under each one, and an automatic advance every 2 seconds
  * while the row is on screen, going back to the start after the end.
  *
- * Phones: every swipe row. Larger screens: only rows marked data-autoplay="always" (the Capabilities track,
- * two rows of cards); elsewhere the rows are plain grids there, the dots are hidden by CSS and nothing moves.
+ * Phones only: on larger screens the rows are plain grids, the dots are hidden by CSS and nothing moves.
  *
- * Each dot is one stop the row can scroll to: one card on a phone, one column of cards on a wider screen.
+ * Each dot is one stop the row can scroll to: one card.
  * Auto-advance pauses while the visitor touches, scrolls, hovers or focuses a row (and for a few seconds
  * after), when the row is off screen or the tab is hidden, and never runs for visitors who ask for reduced
  * motion.
  */
-const ROWS = ".cap-track, .strengths, .pillars, .bridge-lanes";
+const ROWS = ".swipe-row, .bridge-lanes";
 const PHONE = window.matchMedia("(max-width: 640px)");
 const STILL = window.matchMedia("(prefers-reduced-motion: reduce)");
 const STEP_MS = 2000;
@@ -22,8 +21,6 @@ function setup(row: HTMLElement) {
     (el) => el.getAttribute("aria-hidden") !== "true" && getComputedStyle(el).display !== "none",
   );
   if (cards.length < 2) return;
-  const always = row.dataset.autoplay === "always";
-  const active = () => always || PHONE.matches;
 
   const dots = document.createElement("div");
   dots.className = "swipe-dots";
@@ -125,7 +122,7 @@ function setup(row: HTMLElement) {
   ).observe(row);
 
   window.setInterval(() => {
-    if (!active() || STILL.matches || !visible || hovering || document.hidden || Date.now() < heldUntil) return;
+    if (!PHONE.matches || STILL.matches || !visible || hovering || document.hidden || Date.now() < heldUntil) return;
     if (stops.length < 2 || row.contains(document.activeElement)) return;
     const i = nearest();
     go(i >= stops.length - 1 ? 0 : i + 1);

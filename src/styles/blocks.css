@@ -1,0 +1,578 @@
+/* ==========================================================================
+   Section blocks: the call to action under a section, reason cards, the steps
+   route, category cards, the request band and sideways card rows on phones.
+   Each block ends with its own tablet and phone layout. Loaded last, with
+   home.css. Tokens only; gold stays on .btn alone.
+   ========================================================================== */
+
+/* ---------- Backgrounds ---------- */
+
+.tint {
+  background: var(--ivory);
+}
+
+/* ---------- The way forward under a section's content ---------- */
+
+.section-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.section-cta-start {
+  justify-content: flex-start;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .section-cta,
+  .request-band-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .section-cta .btn,
+  .request-band-actions .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- Why choose: one photo card and five reasons around it ---------- */
+
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.reason {
+  display: grid;
+  align-content: start;
+  gap: 1.35rem;
+  padding: clamp(1.5rem, 2.2vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  transition:
+    border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.reason:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.reason-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 14px;
+  background: rgba(23, 107, 72, 0.1);
+  color: var(--emerald);
+}
+
+.reason-icon svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.reason h3 {
+  font-size: 1.25rem;
+  color: var(--forest);
+}
+
+.reason p {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* The photo card runs down both rows in the first column. */
+.reason-photo {
+  position: relative;
+  isolation: isolate;
+  grid-row: span 2;
+  align-content: end;
+  min-height: 24rem;
+  overflow: hidden;
+  border: 0;
+  background: var(--forest);
+}
+
+.reason-photo img {
+  z-index: -2;
+}
+
+.reason-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(7, 31, 23, 0) 25%, rgba(7, 31, 23, 0.72) 62%, rgba(7, 31, 23, 0.94) 100%);
+}
+
+.reason-photo .reason-icon {
+  background: var(--mint);
+  color: var(--forest-ink);
+}
+
+.reason-photo h3 {
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  color: var(--pearl);
+}
+
+.reason-photo p {
+  color: rgba(250, 250, 247, 0.86);
+}
+
+@media (min-width: 961px) {
+  .reason-photo {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  /* Five cards fill the two columns beside the photo; the last one takes the full width under them. */
+  .reasons {
+    grid-template-rows: auto auto auto;
+  }
+
+  .reason-photo {
+    grid-row: 1 / span 3;
+  }
+
+  .reason:last-child {
+    grid-column: 2 / -1;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+@media (max-width: 960px) {
+  .reasons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reason-photo {
+    order: -1;
+    grid-row: auto;
+    grid-column: 1 / -1;
+    min-height: 22rem;
+  }
+
+  .reason:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .reasons {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .reason:not(.reason-photo) {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.15rem;
+  }
+
+  .reason-photo {
+    min-height: 19rem;
+  }
+
+  .reason-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 12px;
+  }
+
+  .reason-icon svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .reason h3 {
+    font-size: 1.12rem;
+  }
+
+  .reason-photo h3 {
+    font-size: 1.5rem;
+  }
+
+  .reason p {
+    margin-top: 0.35rem;
+  }
+}
+
+/* ---------- Process: six steps, split by hairlines; a timeline on phones ---------- */
+
+.route {
+  background: var(--forest);
+}
+
+.route-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--line-light);
+  border-radius: calc(var(--radius) + 6px);
+}
+
+.route-step {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 3vw, 2.6rem);
+  box-shadow: 0 0 0 1px var(--line-light);
+}
+
+.route-icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--forest-ink);
+}
+
+.route-icon svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.route-num {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.route-step h3 {
+  margin-top: 0.35rem;
+  font-size: 1.35rem;
+}
+
+.route-step p {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(250, 250, 247, 0.8);
+}
+
+@media (max-width: 960px) {
+  .route-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .route-steps {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .route-step {
+    position: relative;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.1rem;
+    padding: 0 0 1.9rem;
+    box-shadow: none;
+  }
+
+  .route-step:last-child {
+    padding-bottom: 0;
+  }
+
+  .route-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 3rem;
+    bottom: 0;
+    left: calc(1.5rem - 1px);
+    width: 2px;
+    background: rgba(159, 216, 185, 0.3);
+  }
+
+  .route-icon {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .route-icon svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .route-step h3 {
+    margin-top: 0.1rem;
+    font-size: 1.18rem;
+  }
+
+  .route-step p {
+    margin-top: 0.35rem;
+  }
+}
+
+/* ---------- Category cards: the name on the photo, what is in it below ---------- */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+/* Nine cards: three even rows. */
+.category-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.category-card {
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+.category-card > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  transition:
+    border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.category-card > a:hover,
+.category-card > a:focus-visible {
+  border-color: var(--emerald);
+  box-shadow: var(--shadow-card);
+}
+
+.category-photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.3;
+  background: var(--forest);
+}
+
+.category-photo img {
+  z-index: -2;
+  transition: transform 0.8s var(--ease);
+}
+
+.category-card > a:hover .category-photo img {
+  transform: scale(1.05);
+}
+
+/* Shade only behind the name, so the rest of the photo stays bright. */
+.category-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(7, 31, 23, 0.86) 0%, rgba(7, 31, 23, 0.6) 34%, rgba(7, 31, 23, 0) 74%);
+}
+
+.category-photo h3 {
+  padding: 1.1rem 1.15rem 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--white);
+}
+
+.category-photo h3::after {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 3px;
+  margin-top: 0.6rem;
+  border-radius: 3px;
+  background: var(--mint);
+}
+
+.category-tag {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 0.85rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--forest-ink);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.category-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem 1.15rem;
+}
+
+.category-text p {
+  font-size: 0.97rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.category-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.category-go svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  transition: transform 0.35s var(--ease);
+}
+
+.category-card > a:hover .category-go svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1099.98px) {
+  .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .category-grid,
+  .category-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .category-photo {
+    aspect-ratio: 1;
+  }
+
+  .category-photo h3 {
+    padding: 0.85rem 0.85rem 0;
+    font-size: 1.02rem;
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+
+  .category-text {
+    padding: 0.8rem 0.85rem 0.95rem;
+  }
+
+  .category-text p {
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  .category-tag {
+    bottom: 0.65rem;
+    left: 0.65rem;
+  }
+}
+
+/* An odd last card fills its row on phones. */
+@media (max-width: 760px) {
+  .category-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .category-card:last-child:nth-child(odd) .category-photo {
+    aspect-ratio: 2;
+  }
+}
+
+/* ---------- The open request under a category grid ---------- */
+
+.request-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.75rem clamp(2rem, 5vw, 5rem);
+  margin-top: 1.25rem;
+  padding: clamp(1.75rem, 3.6vw, 3rem);
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--forest);
+}
+
+.request-band h3 {
+  margin-top: 0.8rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.request-band p {
+  max-width: 44rem;
+  margin-top: 0.75rem;
+  color: rgba(250, 250, 247, 0.82);
+}
+
+.request-band-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (max-width: 960px) {
+  .request-band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .request-band-actions {
+    flex-flow: row wrap;
+  }
+}
+
+/* ---------- Sideways card rows on phones (dots and auto-advance: src/scripts/swipe-rows.ts) ---------- */
+
+@media (max-width: 640px) {
+  .swipe-row {
+    display: flex;
+    gap: 0.85rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.25rem var(--gutter) 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .swipe-row > * {
+    flex: 0 0 78%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  /* Cards waiting off to the side are shown at once, not left to the scroll-in animation. */
+  .swipe-row > [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

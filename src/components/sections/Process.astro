@@ -1,18 +1,19 @@
 ---
 import { delay } from "@/lib/style";
-import { ArrowRight } from "../Icons";
+import SectionCta from "../SectionCta.astro";
+import { ClipboardList, FileCheck, PackageCheck, PackageSearch, Search, Ship } from "../Icons";
 
 const steps = [
-  { title: "Share your requirement", text: "Tell us the product, specifications, quantity and destination." },
-  { title: "Sourcing & quotation", text: "We identify suitable suppliers in India and worldwide and send a clear quotation." },
-  { title: "Samples & approval", text: "Where needed, samples are arranged for you to review and approve." },
-  { title: "Order confirmation", text: "Specifications, packaging, terms and timelines are confirmed in writing." },
-  { title: "Quality & documents", text: "Goods are checked against the agreed specs and export papers prepared." },
-  { title: "Shipment & delivery", text: "Cargo is dispatched to your port or destination, with updates on the way." },
+  { icon: ClipboardList, title: "Share your requirement", text: "Tell us the product, specifications, quantity and destination." },
+  { icon: Search, title: "Sourcing & quotation", text: "We identify suitable suppliers in India and worldwide and send a clear quotation." },
+  { icon: PackageSearch, title: "Samples & approval", text: "Where needed, samples are arranged for you to review and approve." },
+  { icon: FileCheck, title: "Order confirmation", text: "Specifications, packaging, terms and timelines are confirmed in writing." },
+  { icon: PackageCheck, title: "Quality & documents", text: "Goods are checked against the agreed specs and export papers prepared." },
+  { icon: Ship, title: "Shipment & delivery", text: "Cargo is dispatched to your port or destination, with updates on the way." },
 ];
 ---
 
-<section id="process" class="section process on-dark" aria-labelledby="process-title">
+<section id="process" class="section route on-dark" aria-labelledby="process-title">
   <div class="container">
     <div class="section-head split">
       <div>
@@ -24,28 +25,23 @@ const steps = [
       </p>
     </div>
 
-    <ol class="steps">
+    <ol class="route-steps">
       {
-        steps.map((s, i) => (
-          <li class="step" data-reveal style={delay(i * 0.08)}>
-            <div class="step-marker">
-              <span class="step-dot">{String(i + 1).padStart(2, "0")}</span>
-            </div>
-            <div class="step-card">
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
+        steps.map(({ icon: Icon, title, text }, i) => (
+          <li class="route-step" data-reveal style={delay((i % 3) * 0.08)}>
+            <span class="route-icon">
+              <Icon />
+            </span>
+            <div>
+              <span class="route-num">Step {i + 1}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
             </div>
           </li>
         ))
       }
     </ol>
 
-    <div class="process-cta" data-reveal>
-      <p>Ready to begin with step one?</p>
-      <a href="/#enquiry" class="btn">
-        Share Your Requirement
-        <ArrowRight className="arrow" />
-      </a>
-    </div>
+    <SectionCta label="Share Your Requirement" />
   </div>
 </section>

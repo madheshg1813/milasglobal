@@ -2,7 +2,8 @@
 import { images } from "@/lib/images";
 import { delay } from "@/lib/style";
 import Photo from "../Photo.astro";
-import { ArrowRight, CheckCircle } from "../Icons";
+import SectionCta from "../SectionCta.astro";
+import { CheckCircle } from "../Icons";
 
 const buyers = [
   "Importers",
@@ -22,24 +23,9 @@ const commitments = [
 ];
 ---
 
-<section id="partnership" class="section partner" aria-labelledby="partner-title">
-  <div class="container partner-grid">
-    <div class="partner-media">
-      <div class="frame" data-reveal-img>
-        <div class="parallax">
-          <Photo image={images.partnership} sizes="(max-width: 960px) 92vw, 62vw" />
-        </div>
-      </div>
-
-      <div class="partner-who" data-reveal style={delay(0.15)}>
-        <span id="partner-who-label" class="partner-who-label">Who we work with</span>
-        <ul class="buyer-types" aria-labelledby="partner-who-label">
-          {buyers.map((b) => <li>{b}</li>)}
-        </ul>
-      </div>
-    </div>
-
-    <div class="partner-body">
+<section id="partnership" class="section tint" aria-labelledby="partner-title">
+  <div class="container partners">
+    <div class="partners-body">
       <span class="eyebrow" data-reveal>International Business Partnerships</span>
       <h2 id="partner-title" class="h2" data-reveal>Partnerships built for <em>the long term.</em></h2>
       <p class="lead" data-reveal>
@@ -47,7 +33,7 @@ const commitments = [
         order.
       </p>
 
-      <ul class="commitments">
+      <ul class="promises">
         {
           commitments.map((c, i) => (
             <li data-reveal style={delay(i * 0.06)}>
@@ -61,11 +47,18 @@ const commitments = [
         }
       </ul>
 
-      <div data-reveal>
-        <a href="/#enquiry" class="btn">
-          Discuss a Partnership
-          <ArrowRight className="arrow" />
-        </a>
+      <SectionCta label="Discuss a Partnership" align="start" />
+    </div>
+
+    <div class="partners-media">
+      <div class="partners-photo" data-reveal-img>
+        <Photo image={images.partnership} sizes="(max-width: 960px) 92vw, 46vw" />
+      </div>
+      <div class="partners-who" data-reveal style={delay(0.15)}>
+        <h3 id="partner-who-label">Who we work with</h3>
+        <ul aria-labelledby="partner-who-label">
+          {buyers.map((b) => <li>{b}</li>)}
+        </ul>
       </div>
     </div>
   </div>

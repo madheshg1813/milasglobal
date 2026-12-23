@@ -2,6 +2,7 @@
 import { categories } from "@/lib/categories";
 import { digits, phones, site } from "@/lib/site";
 import CopyButton from "./CopyButton.astro";
+import { ArrowRight, Mail, Phone, Pin, WhatsApp } from "./Icons";
 import Logo from "./Logo.astro";
 
 /** Four links a column: the footer points the way, it does not repeat the page. */
@@ -15,7 +16,7 @@ const company = [
 /** Three categories, each linking to its own page, or to its card on the categories page. */
 const sourcing = ["agricultural-food", "dried-fruits-nuts", "metals-steel"].map((slug) => categories.find((c) => c.slug === slug)!);
 
-const { email, whatsapp } = site.contact;
+const { email, whatsapp, address } = site.contact;
 const year = new Date().getFullYear();
 ---
 
@@ -24,6 +25,10 @@ const year = new Date().getFullYear();
     <div class="footer-brand">
       <Logo />
       <p>{site.tagline}</p>
+      <a href="/#enquiry" class="btn">
+        Start an Enquiry
+        <ArrowRight className="arrow" />
+      </a>
     </div>
 
     <nav class="footer-col" aria-label="Footer">
@@ -53,13 +58,15 @@ const year = new Date().getFullYear();
       </ul>
     </div>
 
-    <div class="footer-col">
+    <div class="footer-col footer-contact">
       <h2>Contact</h2>
       <ul>
         {
           email && (
             <li class="copyable">
-              <a href={`mailto:${email}`}>{email}</a>
+              <a href={`mailto:${email}`}>
+                <Mail /> {email}
+              </a>
               <CopyButton value={email} label="email address" />
             </li>
           )
@@ -68,7 +75,7 @@ const year = new Date().getFullYear();
           phones.map((p) => (
             <li class="copyable">
               <a href={`tel:${digits(p.number)}`}>
-                {p.name}: {p.number}
+                <Phone /> {p.name}: {p.number}
               </a>
               <CopyButton value={p.number} label={`${p.name}'s phone number`} />
             </li>
@@ -78,11 +85,14 @@ const year = new Date().getFullYear();
           whatsapp && (
             <li>
               <a href={`https://wa.me/${digits(whatsapp).replace("+", "")}`} target="_blank" rel="noopener noreferrer">
-                WhatsApp
+                <WhatsApp /> WhatsApp
               </a>
             </li>
           )
         }
+        <li class="footer-address">
+          <Pin /> <span>{address}</span>
+        </li>
       </ul>
     </div>
   </div>

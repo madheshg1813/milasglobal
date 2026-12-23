@@ -1,13 +1,12 @@
 ---
 import { categories } from "@/lib/categories";
-import { delay } from "@/lib/style";
-import Photo from "../Photo.astro";
-import { ArrowRight } from "../Icons";
+import CategoryCard from "../CategoryCard.astro";
+import RequestBand from "../RequestBand.astro";
 
 // The shared list (src/lib/categories.ts); import categories carry a "We import" label.
 ---
 
-<section id="capabilities" class="section capabilities" aria-labelledby="cap-title">
+<section id="capabilities" class="section tint" aria-labelledby="cap-title">
   <div class="container">
     <div class="section-head split">
       <div>
@@ -20,52 +19,14 @@ import { ArrowRight } from "../Icons";
       </p>
     </div>
 
-    <div class="cap-grid">
-      <!-- The category cards slide sideways (dots below, auto-advance); the custom request card stays put. -->
-      <div class="cap-track" data-autoplay="always" aria-label="Product categories">
-        {
-          categories.map((c, i) => (
-            <article class="cap-card" data-reveal="scale" style={delay((i % 4) * 0.07)}>
-              <Photo
-                image={c.image}
-                widths={[480, 640, 960, 1280]}
-                sizes="(max-width: 640px) 82vw, (max-width: 960px) 46vw, 22vw"
-              />
-              <div class="cap-body">
-                {c.imported && <span class="cap-tag">We import</span>}
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-                {c.page ? (
-                  <a href={c.page} class="link-arrow" aria-label={`View ${c.title}`}>
-                    View details <ArrowRight />
-                  </a>
-                ) : (
-                  <a href="#enquiry" class="link-arrow" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
-                    Enquire <ArrowRight />
-                  </a>
-                )}
-              </div>
-            </article>
-          ))
-        }
-      </div>
-
-      <article class="cap-card cap-custom" data-reveal="scale" id="request-product">
-        <span class="tag">Custom Request</span>
-        <div>
-          <h3>Can&rsquo;t Find What You&rsquo;re Looking For? Tell Us What You Need.</h3>
-          <p>
-            Share any product name or requirement, along with specification and quantity. We&rsquo;ll explore sourcing
-            options in India and worldwide for you.
-          </p>
-          <a href="#enquiry" class="btn" data-enquire="">
-            Request a Product
-            <ArrowRight className="arrow" />
-          </a>
-        </div>
-      </article>
-
-      <a href="/categories" class="link-arrow cap-all">View all product categories <ArrowRight /></a>
+    <div class="category-grid">
+      {categories.map((c, i) => <CategoryCard category={c} index={i} />)}
     </div>
+
+    <RequestBand
+      title="Can’t Find What You’re Looking For? Tell Us What You Need."
+      text="Share any product name or requirement, along with specification and quantity. We’ll explore sourcing options in India and worldwide for you."
+      more={{ href: "/categories", label: "View All Product Categories" }}
+    />
   </div>
 </section>

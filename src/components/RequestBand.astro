@@ -1,0 +1,32 @@
+---
+/** The open invitation under a category grid: ask for anything that is not shown. */
+import { ArrowRight } from "./Icons";
+
+interface Props {
+  title: string;
+  text: string;
+  more?: { href: string; label: string };
+}
+const { title, text, more } = Astro.props;
+---
+
+<div class="request-band on-dark" id="request-product" data-reveal>
+  <div>
+    <span class="eyebrow">Custom Request</span>
+    <h3>{title}</h3>
+    <p>{text}</p>
+  </div>
+  <div class="request-band-actions">
+    <a href="#enquiry" class="btn" data-enquire="">
+      Request a Product
+      <ArrowRight className="arrow" />
+    </a>
+    {
+      more && (
+        <a href={more.href} class="btn btn-outline">
+          {more.label}
+        </a>
+      )
+    }
+  </div>
+</div>

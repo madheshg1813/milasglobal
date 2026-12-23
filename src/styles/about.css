@@ -33,8 +33,8 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(7, 31, 23, 0.96) 0%, rgba(7, 31, 23, 0.86) 34%, rgba(7, 31, 23, 0.35) 68%, rgba(7, 31, 23, 0.15) 100%),
-    linear-gradient(0deg, rgba(7, 31, 23, 0.92) 0%, rgba(7, 31, 23, 0) 38%);
+    linear-gradient(90deg, rgba(7, 31, 23, 0.92) 0%, rgba(7, 31, 23, 0.78) 36%, rgba(7, 31, 23, 0.12) 70%, rgba(7, 31, 23, 0) 100%),
+    linear-gradient(0deg, rgba(7, 31, 23, 0.9) 0%, rgba(7, 31, 23, 0) 46%);
 }
 
 @keyframes about-drift {
@@ -154,7 +154,7 @@
 }
 
 .about-ribbon li > div span {
-  font-size: 0.86rem;
+  font-size: 0.97rem;
   line-height: 1.4;
   color: rgba(250, 250, 247, 0.68);
 }
@@ -197,7 +197,7 @@
   padding: 0.8rem 0;
   border-bottom: 1px solid var(--hairline);
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.97rem;
   font-weight: 600;
   color: var(--forest);
 }
@@ -285,7 +285,7 @@
 }
 
 .lane p {
-  font-size: 0.95rem;
+  font-size: 0.97rem;
   line-height: 1.55;
   color: rgba(250, 250, 247, 0.82);
 }
@@ -426,7 +426,7 @@
 
 .objective p {
   grid-area: text;
-  font-size: 0.9rem;
+  font-size: 0.97rem;
   line-height: 1.6;
   color: rgba(250, 250, 247, 0.7);
 }
@@ -537,7 +537,7 @@
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: 0.86rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -584,14 +584,6 @@
   gap: 1rem;
   margin-bottom: clamp(1.75rem, 5vh, 3.5rem);
   text-align: center;
-}
-
-.values-head .eyebrow::after {
-  content: "";
-  width: 2.25rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.7;
 }
 
 /* Three open columns divided by hairlines. */
@@ -825,7 +817,7 @@
 .objectives-link {
   margin-top: 1rem;
   color: var(--mint);
-  font-size: 0.82rem;
+  font-size: 0.97rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

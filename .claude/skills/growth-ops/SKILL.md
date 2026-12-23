@@ -68,7 +68,7 @@ If a page and `docs/BRAND.md` disagree on a fact, BRAND wins. A new claim goes t
 - [ ] Only the primary button glows (`--cta-glow`, stronger on hover and focus). It pulses twice only at a moment of
       intent via `data-pulse` (`"load"` on the hero, on first show in the sticky bar); never an endless pulse (32c).
 - [ ] No two neighbouring sections look alike or share a background (30, 36f).
-- [ ] Lists use the `CheckCircle` icon, never a bare tick (36e). One icon family (`Icons.tsx`), no emoji (57).
+- [ ] Lists use the `CheckCircle` icon, never a bare tick (36e). One icon family (Lucide, through `Icons.tsx`), no emoji (57).
 - [ ] Emails and phone numbers get `<CopyButton>` (131), never on form fields.
 - [ ] Motion is CSS + `data-reveal`, honours `prefers-reduced-motion`, causes no layout shift; no animation library (58, 141).
 - [ ] Images through `Photo.astro` (Astro `<Image>`), real `alt` (or `alt=""` when decorative), first-screen image with `priority`, files

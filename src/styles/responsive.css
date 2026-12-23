@@ -1,14 +1,6 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
-  .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3rem 0;
-  }
-
-  .step:nth-child(3) .step-marker::after {
-    background: linear-gradient(90deg, rgba(159, 216, 185, 0.6), transparent);
-  }
 
   .footer-top {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -143,9 +135,6 @@
   }
 
   .quick-card,
-  .about-grid,
-  .markets-grid,
-  .partner-grid,
   .enquiry-grid,
   .section-head.split {
     grid-template-columns: minmax(0, 1fr);
@@ -153,46 +142,6 @@
 
   .enquiry-copy {
     position: static;
-  }
-
-  .about-media {
-    max-width: 34rem;
-  }
-
-  .about-media::before {
-    top: -0.9rem;
-    left: -0.9rem;
-  }
-
-  .about-media {
-    margin-top: 0.9rem;
-  }
-
-  .partner-media {
-    margin-top: 0.9rem;
-  }
-
-  .partner-media::before {
-    top: -0.9rem;
-    right: -0.9rem;
-  }
-
-  .about-quote {
-    right: 1rem;
-  }
-
-  .cap-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .why-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .routes {
-    max-width: 36rem;
-    width: 100%;
-    margin-inline: auto;
   }
 
   .form--quick .form-grid {
@@ -227,10 +176,6 @@
     letter-spacing: 0.24em;
   }
 
-  .parallax {
-    animation: none !important;
-  }
-
   .hero-title {
     font-size: clamp(2.35rem, 10.5vw, 3.1rem);
   }
@@ -238,12 +183,8 @@
   .hero-kicker {
     gap: 0.85rem;
     margin-bottom: 1.15rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.22em;
-  }
-
-  .hero-kicker::after {
-    width: 2.5rem;
+    font-size: 0.84rem;
+    letter-spacing: 0.12em;
   }
 
   .hero-copy {
@@ -291,118 +232,6 @@
     grid-column: auto;
   }
 
-  .about-media {
-    padding-bottom: 2.5rem;
-  }
-
-  .about-quote {
-    right: 0.75rem;
-    left: 1.75rem;
-    width: auto;
-    padding: 1.4rem 1.5rem;
-  }
-
-  .about-quote p {
-    font-size: 1.08rem;
-  }
-
-  .cap-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: minmax(18rem, auto);
-  }
-
-  .cap-card.wide,
-  .cap-custom {
-    grid-column: auto;
-  }
-
-  .cap-custom {
-    grid-row: span 1;
-    min-height: 22rem;
-    height: auto;
-  }
-
-  .why-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .step {
-    display: grid;
-    grid-template-columns: 3.25rem 1fr;
-    gap: 1.25rem;
-    padding: 0 0 2.25rem;
-  }
-
-  .step-marker {
-    flex-direction: column;
-    align-items: center;
-    margin: 0;
-    height: 100%;
-  }
-
-  .step-marker::after,
-  .step:nth-child(3) .step-marker::after {
-    width: 1px;
-    height: auto;
-    flex: 1;
-    margin: 0.75rem 0 -1.5rem;
-    background: linear-gradient(180deg, rgba(159, 216, 185, 0.55), rgba(159, 216, 185, 0.1));
-  }
-
-  .step:last-child .step-marker::after {
-    display: none;
-  }
-
-  /* Phones: a taller photo leaves room for the caption, and commitments stack. */
-  .partner-media .frame {
-    aspect-ratio: 4 / 5;
-  }
-
-  .partner-who {
-    left: calc(4px + 1.1rem);
-    right: calc(4px + 1.1rem);
-    bottom: calc(4px + 1.1rem);
-  }
-
-  .buyer-types li {
-    font-size: 0.94rem;
-  }
-
-  .commitments {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* Stacked steps: the card sits beside its dot, so no notch above it. */
-  .step-card::before {
-    display: none;
-  }
-
-  .process-cta .btn {
-    width: 100%;
-  }
-
-  .strengths {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .routes-caption {
-    display: none;
-  }
-
-  /* SVG scales down on phones, so set larger labels in SVG units */
-  .route-node text {
-    font-size: 21px;
-  }
-
-  .route-node.origin text {
-    font-size: 24px;
-  }
-
   .footer-top {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
@@ -415,11 +244,6 @@
 }
 
 /* Hover-only effects stay off on touch screens */
-@media (hover: none) {
-  .cap-card:hover img {
-    transform: none;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -442,18 +266,8 @@
     transform: none;
   }
 
-  .parallax,
   .hero-art,
   .hero-art-inner {
     animation: none !important;
-  }
-
-  .route-path {
-    stroke-dashoffset: 0;
-  }
-
-  .route-node .label,
-  .route-node.origin {
-    opacity: 1;
   }
 }

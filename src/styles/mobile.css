@@ -126,13 +126,6 @@
 }
 
 /* Stacked sections: the words first, the photo at the foot of the section. */
-@media (max-width: 960px) {
-  .about-media,
-  .partner-media {
-    order: 1;
-    margin-top: 2.25rem;
-  }
-}
 
 @media (max-width: 640px) {
   :root {
@@ -306,60 +299,8 @@
     font-size: 1rem;
   }
 
-  /* Shorter photos: landscape on a phone instead of tall portrait frames. */
-  .about-media .frame {
-    aspect-ratio: 4 / 3;
-  }
-
-  .partner-media .frame {
-    aspect-ratio: 1 / 1;
-  }
-
-  /* Markets: the route map is left out on phones; the swipe row of photos already covers the section. */
-  #markets .routes {
-    display: none;
-  }
-
-  /* The quote as a small tag at the photo's lower corner, so the photo stays in view. */
-  .about-media {
-    padding-bottom: 1.75rem;
-  }
-
-  .about-quote {
-    left: 0.75rem;
-    right: auto;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    width: auto;
-    max-width: 68%;
-    padding: 0.7rem 0.95rem;
-    border-radius: 0.85rem;
-  }
-
-  .about-quote svg:first-child {
-    flex: none;
-    width: 1.15rem;
-    height: 1.15rem;
-    margin: 0;
-  }
-
-  .about-quote p {
-    font-size: 0.84rem;
-    line-height: 1.3;
-  }
-
-  .about-quote p::after,
-  .about-quote .about-quote-globe {
-    display: none;
-  }
-
   /* ---------- Rows that swipe sideways ---------- */
 
-  .cap-track,
-  .strengths,
-  .pillars,
   .bridge-lanes,
   .founder-list {
     display: flex;
@@ -373,17 +314,11 @@
     scrollbar-width: none;
   }
 
-  .cap-track::-webkit-scrollbar,
-  .strengths::-webkit-scrollbar,
-  .pillars::-webkit-scrollbar,
   .bridge-lanes::-webkit-scrollbar,
   .founder-list::-webkit-scrollbar {
     display: none;
   }
 
-  .cap-track > *,
-  .strengths > *,
-  .pillars > *,
   .bridge-lanes > *,
   .founder-list > * {
     flex: 0 0 80%;
@@ -392,60 +327,11 @@
   }
 
   /* Cards waiting off to the side are shown at once, not left to the scroll-in animation. */
-  .cap-track > [data-reveal],
-  .strengths > [data-reveal],
-  .pillars > [data-reveal],
   .bridge-lanes > [data-reveal],
   .founder-list > [data-reveal] {
     opacity: 1;
     transform: none;
     filter: none;
-  }
-
-  /* Products */
-  .cap-track > .cap-card,
-  .cap-grid > .cap-custom {
-    height: auto;
-    min-height: 21rem;
-  }
-
-  .cap-body {
-    padding: 1.25rem;
-  }
-
-  .cap-custom {
-    padding: 1.5rem 1.25rem;
-  }
-
-  /* Homepage About: the three pillars as swipe cards. */
-  .pillars {
-    margin-top: 0.75rem;
-    border-top: 0;
-  }
-
-  .pillars > .pillar {
-    flex-basis: 78%;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: 0.75rem;
-    padding: 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--white);
-  }
-
-  .pillar h3 {
-    font-size: 1.05rem;
-  }
-
-  .pillar p {
-    font-size: 0.92rem;
-  }
-
-  /* Markets */
-  .strengths > .strength {
-    flex-basis: 72%;
-    min-height: 13rem;
   }
 
   /* About page: the two trade lanes */
@@ -526,105 +412,14 @@
 
   /* ---------- Text cards as tiles, two to a row ---------- */
 
-  .why-grid,
-  .steps,
-  .about-rail,
   .objectives-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Why Milas */
-  .why-item {
-    padding: 1.1rem 0.95rem 1.2rem;
-  }
-
-  .why-item .icon-badge {
-    width: 2.5rem;
-    height: 2.5rem;
-    margin: 0.7rem 0 0.75rem;
-  }
-
-  .why-item .icon-badge svg {
-    width: 1.2rem;
-    height: 1.2rem;
-  }
-
-  .why-item h3 {
-    font-size: 1rem;
-    line-height: 1.25;
-    margin-bottom: 0.4rem;
-  }
-
-  .why-item p {
-    font-size: 0.84rem;
-    line-height: 1.5;
-  }
-
-  /* Process: numbered tiles in reading order. */
-  .steps {
-    gap: 0.75rem;
-  }
-
-  .step {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    padding: 0;
-  }
-
-  .step-marker {
-    flex-direction: row;
-    height: auto;
-  }
-
-  .step-marker::after,
-  .step:nth-child(3) .step-marker::after {
-    display: none;
-  }
-
-  .step-card {
-    flex: 1;
-    padding: 0.95rem 0.9rem 1rem;
-  }
-
-  .step-card h3 {
-    font-size: 0.98rem;
-    line-height: 1.25;
-  }
-
-  .step-card p {
-    font-size: 0.84rem;
-    line-height: 1.5;
-  }
-
-  /* Homepage About: the four highlights */
-  .about-rail {
-    gap: 0.6rem;
-    padding: 0;
-    border: 0;
-  }
-
-  .about-rail li,
-  .about-rail li:first-child,
-  .about-rail li:last-child {
-    gap: 0.5rem;
-    padding: 0.9rem;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-  }
-
-  .about-rail svg {
-    width: 1.9rem;
-    height: 1.9rem;
-  }
-
-  .about-rail span {
-    font-size: 0.95rem;
-  }
-
   /* About page: the seven objectives */
   .objectives-grid {
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;
   }
 
@@ -641,10 +436,6 @@
     border-radius: 14px;
   }
 
-  .objective:last-child {
-    grid-column: 1 / -1;
-  }
-
   .objective-num {
     font-size: 1.6rem;
   }
@@ -655,11 +446,11 @@
   }
 
   .objective h3 {
-    font-size: 0.98rem;
+    font-size: 1.12rem;
   }
 
   .objective p {
-    font-size: 0.82rem;
+    font-size: 0.97rem;
     line-height: 1.5;
   }
 
@@ -695,12 +486,12 @@
   }
 
   .about-ribbon strong {
-    font-size: 0.82rem;
+    font-size: 0.88rem;
     line-height: 1.25;
   }
 
   .about-ribbon li > div span {
-    font-size: 0.74rem;
+    font-size: 0.9rem;
   }
 
   /* About page: values as short rows, icon beside the words */
@@ -727,7 +518,7 @@
   }
 
   .value p {
-    font-size: 0.92rem;
+    font-size: 0.97rem;
   }
 
   .values-head {

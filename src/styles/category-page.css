@@ -47,7 +47,7 @@
 }
 
 .cp-card p {
-  font-size: 0.95rem;
+  font-size: 0.97rem;
   line-height: 1.55;
   color: var(--muted);
 }
@@ -57,7 +57,7 @@
   gap: 0.5rem;
   padding-top: 0.9rem;
   border-top: 1px solid var(--line);
-  font-size: 0.95rem;
+  font-size: 0.97rem;
   line-height: 1.4;
 }
 
