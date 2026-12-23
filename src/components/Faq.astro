@@ -6,52 +6,43 @@ import SectionCta from "./SectionCta.astro";
 
 interface Props {
   title: string;
-  /** Names the second group of questions, such as "Exporting from India". */
-  topic: string;
   faqs: Faq[];
 }
-const { title, topic, faqs } = Astro.props;
+const { title, faqs } = Astro.props;
 
-/** The first four questions on every page are about the company (see src/lib/faqs.ts). */
-const groups = [
-  { label: "Milas Global", items: faqs.slice(0, 4) },
-  { label: topic, items: faqs.slice(4) },
-];
+/** Two equal columns. Each is its own stack, so opening a question never moves the other column. */
+const half = Math.ceil(faqs.length / 2);
+const columns = [faqs.slice(0, half), faqs.slice(half)];
 ---
 
 <section class="section" aria-labelledby="faq-title">
-  <div class="container faq">
-    <div class="faq-panel on-dark" data-reveal>
+  <div class="container">
+    <div class="faq on-dark" data-reveal>
       <span class="faq-mark" aria-hidden="true">?</span>
       <h2 id="faq-title" class="h2">{title}</h2>
+      <div class="faq-columns">
+        {
+          columns.map((column, ci) => (
+            <div class="faq-column">
+              {column.map((f, i) => (
+                <details name="faq" open={ci === 0 && i === 0}>
+                  <summary>
+                    <h3>{f.q}</h3>
+                    <span class="faq-toggle">
+                      <ChevronDown />
+                    </span>
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          ))
+        }
+      </div>
       <div class="faq-ask">
         <p>Is yours not here? Send it with your enquiry. We typically reply within 1 to 2 business days.</p>
         <SectionCta href="#enquiry" label="Ask Your Question" enquire="" align="start" />
       </div>
-    </div>
-    <div class="faq-groups">
-      {
-        groups.map((g, gi) => (
-          <div class="faq-group">
-            <p class="faq-label">{g.label}</p>
-            {g.items.map((f, i) => (
-              <details name="faq" open={gi === 0 && i === 0}>
-                <summary>
-                  <h3>{f.q}</h3>
-                  <span class="faq-toggle">
-                    <ChevronDown />
-                  </span>
-                </summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </div>
-        ))
-      }
-    </div>
-    <div class="faq-ask-after">
-      <p>Is yours not here? Send it with your enquiry. We typically reply within 1 to 2 business days.</p>
-      <SectionCta href="#enquiry" label="Ask Your Question" enquire="" align="start" />
     </div>
   </div>
 </section>

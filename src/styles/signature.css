@@ -408,21 +408,34 @@
   }
 }
 
+/* ---------- Enquiry and footer: no empty band where they meet ---------- */
+
+.section.enquiry {
+  padding-bottom: clamp(2rem, 3vw, 2.75rem);
+}
+
+.site-footer .footer-top {
+  padding-top: clamp(2rem, 3vw, 2.75rem);
+}
+
 /* ---------- Tablets ---------- */
 
-/* The picture on top and the words on solid green below it, so no line of text crosses a photo or the map. */
-@media (min-width: 761px) and (max-width: 1100px) {
+/* The words come first, on solid green, and the picture clears below them: no line of text crosses a photo or the map. */
+@media (max-width: 1100px) {
   .cat-hero .cat-hero-inner {
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 
   .cat-hero.cat-hero::after {
-    background: linear-gradient(180deg, rgba(7, 31, 23, 0.3) 0%, rgba(7, 31, 23, 0.1) 25%, rgba(7, 31, 23, 0.92) 56%, var(--forest-ink) 100%);
+    background: linear-gradient(180deg, var(--forest-ink) 0%, rgba(7, 31, 23, 0.94) 50%, rgba(7, 31, 23, 0.35) 78%, rgba(7, 31, 23, 0.05) 100%);
   }
+}
 
+@media (min-width: 761px) and (max-width: 1100px) {
   .look-art .cat-hero-bg svg {
-    top: calc(var(--header-h) + 0.5rem);
+    top: auto;
     right: 1vw;
+    bottom: max(-3rem, calc(100svh - 1000px));
     width: 98vw;
     transform: none;
   }
@@ -501,31 +514,30 @@
   }
 
   .look-art .cat-hero-bg svg {
-    top: calc(var(--header-h) + 0.5rem);
+    top: auto;
     right: -52vw;
+    bottom: -1.5rem;
     width: 190vw;
     transform: none;
   }
 
+  /* Room for the map under the buttons. */
   .cat-hero.look-art {
-    padding-top: calc(var(--header-h) + 13rem);
+    padding-bottom: 12.5rem;
   }
 
-  .cat-hero.look-art::after {
-    background: linear-gradient(180deg, rgba(7, 31, 23, 0) 0%, rgba(7, 31, 23, 0.85) 48%, var(--forest-ink) 100%);
-  }
-
-  .cat-hero.look-deck::after {
-    background: linear-gradient(180deg, rgba(7, 31, 23, 0.3) 0%, rgba(7, 31, 23, 0.25) 18%, rgba(7, 31, 23, 0.9) 48%, var(--forest-ink) 100%);
+  .cat-hero.cat-hero::after {
+    background: linear-gradient(180deg, var(--forest-ink) 0%, rgba(7, 31, 23, 0.94) 62%, rgba(7, 31, 23, 0.25) 88%, rgba(7, 31, 23, 0.05) 100%);
   }
 
   .hero-wall .cat-hero-bg {
+    top: 45%;
     left: 0;
     gap: 8px;
   }
 
-  .cat-hero.hero-wall::after {
-    background: linear-gradient(180deg, rgba(7, 31, 23, 0.45) 0%, rgba(7, 31, 23, 0.9) 42%, var(--forest-ink) 100%);
+  .wall-col:nth-child(2) {
+    margin-top: -3rem;
   }
 
   .containers li {

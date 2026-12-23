@@ -160,7 +160,7 @@
   margin-top: 1.9rem;
 }
 
-/* ---------- Service heroes: a clear photo with the words on its foot, or a drawing ---------- */
+/* ---------- Service heroes: a very large title at the top with the photo clear below it, or a drawing ---------- */
 
 .cat-hero-more {
   display: grid;
@@ -168,12 +168,18 @@
   gap: 1.1rem;
 }
 
-.look-deck::after {
-  background: linear-gradient(180deg, rgba(7, 31, 23, 0.35) 0%, rgba(7, 31, 23, 0.1) 25%, rgba(7, 31, 23, 0.88) 66%, var(--forest-ink) 100%);
+.cat-hero.look-deck::after {
+  background:
+    linear-gradient(180deg, rgba(7, 31, 23, 0.8) 0%, rgba(7, 31, 23, 0.6) 38%, rgba(7, 31, 23, 0) 62%),
+    linear-gradient(90deg, rgba(7, 31, 23, 0.92) 0%, rgba(7, 31, 23, 0.8) 38%, rgba(7, 31, 23, 0) 72%);
+}
+
+.look-deck .cat-hero-bg img {
+  object-position: 100% 62%;
 }
 
 .look-deck .cat-hero-inner {
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .look-deck .cat-hero-copy {
@@ -236,15 +242,8 @@
     border-radius: 0 18rem 0 0;
   }
 
-  .look-deck .cat-hero-more {
-    grid-template-columns: minmax(0, 1.35fr) auto;
-    align-items: end;
-    gap: 1.5rem 4rem;
-    width: 100%;
-  }
-
   .look-deck .cat-hero-lead {
-    max-width: 46rem;
+    max-width: 42rem;
   }
 
   .look-deck h1 em {
