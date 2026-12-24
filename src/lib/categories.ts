@@ -4,7 +4,8 @@ import { images, type SiteImage } from "@/lib/images";
  * The product categories, shared by the homepage Capabilities grid and the /categories page.
  *
  * Examples only: they illustrate the range buyers ask about, not a limit (the custom request card says so).
- * `imported` marks the owner's import categories, with the items the owner listed (docs/BRAND.md, 2026-12-11).
+ * `imported` marks the categories the import service page lists, with the items the owner named (docs/BRAND.md,
+ * 2026-12-11). They are not import-only: every category is both imported and exported (owner, 2026-12-24).
  */
 export type Category = {
   /** Anchor on the /categories page. */

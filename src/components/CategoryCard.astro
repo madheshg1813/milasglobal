@@ -30,7 +30,6 @@ const { category: c, index, id, title = Astro.props.category.title, sizes = "(ma
     <div class="category-photo">
       <Photo image={c.image} widths={[360, 480, 640, 960, 1280]} sizes={sizes} />
       <h3>{title}</h3>
-      {c.imported && <span class="category-tag">We import</span>}
     </div>
     <div class="category-text">
       <p class="category-long">{c.text}</p>

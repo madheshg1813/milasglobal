@@ -40,7 +40,7 @@ company that is not here or already on the live site. A new claim needs the owne
   2. Minerals & Ores: iron ore, bauxite, quartz, silica sand and other mineral resources.
   3. Metals & Steel: iron, steel billets, steel coils, stainless steel and metal products.
 - Dried fruits and nuts are a category of their own (a card in the homepage Capabilities grid, not part of
-  Agricultural & Food). The import categories above are cards in the same grid, tagged "We import".
+  Agricultural & Food). The import categories above are cards in the same grid.
 
 ## From the owner, 2026-12-23 (how the trade works; this wins where older wording differs)
 
@@ -51,6 +51,9 @@ Milas Global sources globally. It is not only an exporter of Indian goods.
 2. **Import**: we import goods into India.
 3. **Country to country**: a buyer in one country wants a product India does not have. We source it from a country that
    has it and supply it to the buyer's country.
+
+Every product category goes both ways: we import and export, to and from other countries as well as India (owner,
+2026-12-24). So the categories share one grid with no "We import" label and no section of their own.
 
 These three are the services on the site. Trade agency and warehousing had pages in the unreleased build of 2026-12-23;
 they are kept in git (commit 4044b35) in case the owner wants them back.

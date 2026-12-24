@@ -406,8 +406,7 @@
     flex-basis: 80%;
   }
 
-  .cp-card,
-  .import-card {
+  .cp-card {
     height: auto;
   }
 

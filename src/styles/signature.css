@@ -253,12 +253,6 @@
     font-size: clamp(2.2rem, 3.6vw, 3.3rem);
   }
 
-  .mosaic .category-tag {
-    top: 1.1rem;
-    bottom: auto;
-    left: 1.25rem;
-  }
-
   .mosaic .category-text {
     position: absolute;
     inset: auto 1.4rem 1.2rem;

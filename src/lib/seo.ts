@@ -80,7 +80,7 @@ export const pages = {
     path: "/categories",
     title: "Indian Products Supplier & Global Sourcing | Milas Global",
     description:
-      "Milas Global supplies Indian products to buyers abroad and sources others worldwide: food, spices, textiles, home goods, plus materials we import.",
+      "Milas Global supplies Indian products and sources worldwide. We import and export food, spices, textiles, home goods, minerals, metals and more.",
     crumb: "Product Categories",
     updated: "2026-12-24",
     priority: 0.9,
