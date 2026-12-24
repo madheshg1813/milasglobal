@@ -11,3 +11,5 @@ npm-debug.log*
 
 # Presentation screenshots (not part of the site)
 presentation-screenshots/
+.cloudflare/
+.dev.vars*

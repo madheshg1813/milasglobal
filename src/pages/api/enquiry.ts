@@ -50,10 +50,6 @@ function recordHit(ip: string): void {
   }
 }
 
-function clientIp(req: Request): string {
-  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
-}
-
 function makeReference(): string {
   const d = new Date();
   const ymd = `${String(d.getUTCFullYear()).slice(2)}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}`;
@@ -143,7 +139,7 @@ async function sendViaWebhook(e: EnquiryInput, reference: string, receivedAt: st
   if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
 }
 
-export const POST: APIRoute = async ({ request: req }) => {
+export const POST: APIRoute = async ({ request: req, clientAddress }) => {
   // Reject cross-site form posts.
   const origin = req.headers.get("origin");
   const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
@@ -182,7 +178,8 @@ export const POST: APIRoute = async ({ request: req }) => {
     return json({ ok: false, error: "Please check the highlighted fields.", errors }, { status: 422 });
   }
 
-  const ip = clientIp(req);
+  // The visitor's address as the host reports it (Cloudflare, Vercel or the Node server).
+  const ip = clientAddress;
   if (rateLimited(ip)) {
     return json(
       { ok: false, error: "You've sent several enquiries in a short time. Please wait a few minutes and try again." },

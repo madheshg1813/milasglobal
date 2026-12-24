@@ -13,10 +13,13 @@ import sharp from "sharp";
 
 const LIMIT = 200 * 1024;
 const TARGET = 195 * 1024;
-// Vercel builds write the served files to .vercel/output/static; Node builds to dist/client.
-const root = fileURLToPath(
-  new URL(process.env.VERCEL ? "../.vercel/output/static/" : "../dist/client/", import.meta.url),
-);
+// Each host's build puts the served files in its own folder; Node builds use dist/client.
+const served = process.env.VERCEL
+  ? "../.vercel/output/static/"
+  : process.env.WORKERS_CI || process.env.DEPLOY_TARGET === "cloudflare"
+    ? "../.cloudflare/output/v1/workers/default/assets/"
+    : "../dist/client/";
+const root = fileURLToPath(new URL(served, import.meta.url));
 
 async function* files(dir, type = /\.(avif|webp|jpe?g|png)$/i) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {

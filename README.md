@@ -86,6 +86,8 @@ update its alt text in `src/lib/images.ts`.
 
 ## Deploying
 
+The live site is moving to Cloudflare: see `docs/cloudflare.md`.
+
 Any Node.js host (22.12+) works: set the environment variables above, run `npm ci && npm run build`,
-then `npm start`. The pages are prerendered HTML; only `/api/enquiry` runs on the server. To host on
-Vercel or Netlify instead, swap `@astrojs/node` in `astro.config.mjs` for that host's Astro adapter.
+then `npm start`. The pages are prerendered HTML; only `/api/enquiry` runs on the server. `astro.config.mjs`
+picks the adapter for the host: Cloudflare, Vercel or Node.
