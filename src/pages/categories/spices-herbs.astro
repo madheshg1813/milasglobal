@@ -1,0 +1,262 @@
+---
+/**
+ * Spices & Herbs: turmeric, red chilli and cumin first, then the rest of the range.
+ * Company facts from docs/BRAND.md, spice facts from docs/category-research.md. The page claims no registration,
+ * certificate, stock or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, CheckCircle, FileCheck, Globe, Layers } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import MoreArrow from "@/components/MoreArrow.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories } from "@/lib/categories";
+import { spiceFaqs } from "@/lib/faqs";
+import { images } from "@/lib/images";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.spicesHerbs;
+const trail = [pages.home, pages.categories, page];
+const category = categories.find((c) => c.slug === "spices-herbs")!;
+
+/** The round spice box beside the words: one tin in the middle, six around it. */
+const tins = [images.turmeric, images.chillies, images.cumin, images.cardamom, images.spiceBox, images.pepper, images.chilliMarket];
+
+const facts = [
+  { icon: Layers, top: "Whole, ground, blended", bottom: "In the form you use" },
+  { icon: Globe, top: "India and other origins", bottom: "Wherever it grows well" },
+  { icon: FileCheck, top: "Tests agreed first", bottom: "Before you confirm" },
+];
+
+const why = [
+  { image: images.turmericRoot, title: "Bought by numbers", text: "Colour, heat, purity and moisture can be measured. We ask for figures, not for “premium quality”." },
+  { image: images.spiceBox, title: "Your sample decides", text: "Smell it, cook with it, send it to your laboratory. The one you approve sets the standard for the order." },
+  { image: images.chilliMarket, title: "More than one origin", text: "If India is not the right source for a spice, we look in other countries and you keep the same contact." },
+  { image: images.supply, title: "Packed to stay dry", text: "Bag type, inner lining and labels are part of the order, because damp ruins a good lot." },
+];
+
+const steps = [
+  { image: images.chilliPowder, title: "Name the spice", text: "Form, quantity, use and destination." },
+  { image: images.spiceSacks, title: "Compare lots", text: "Options from suitable suppliers, with pricing." },
+  { image: images.cardamom, title: "Test a sample", text: "In your kitchen, your plant or your laboratory." },
+  { image: images.signing, title: "Agree the terms", text: "Limits, tests, packing and dates in writing." },
+  { image: images.shipping, title: "Check and ship", text: "Goods checked, papers prepared, cargo sent." },
+];
+
+const main = [
+  { title: "Turmeric", image: images.turmeric, text: "Dried fingers or fine powder, for food makers, packers and wholesalers.", specs: ["Fingers or powder", "Curcumin level", "Moisture limit", "Mesh size, if ground"] },
+  { title: "Red chilli", image: images.chillies, text: "Some varieties are bought for heat and others for a deep red colour.", specs: ["Whole, flakes or powder", "Heat in Scoville units", "Colour in ASTA units", "With or without stems"] },
+  { title: "Cumin", image: images.cumin, text: "Seeds or powder. Cleaning makes the biggest difference between lots.", specs: ["Seeds or powder", "Purity after cleaning", "Volatile oil", "Moisture limit"] },
+];
+
+const also = ["Black pepper", "Cardamom", "Coriander", "Fennel", "Fenugreek", "Dried ginger", "Dried herbs", "Spice blends"];
+
+const forms = [
+  { title: "Whole", image: images.pepper, text: "Keeps its aroma longest, and you can see what you are buying.", fit: "Packers, grinders and wholesalers" },
+  { title: "Ground", image: images.turmeric, text: "Ready to use. Agree the mesh size, and test for purity as well as taste.", fit: "Food factories and catering" },
+  { title: "Blended", image: images.spiceBox, text: "Made to a recipe, so every bag must taste like the one you approved.", fit: "Private-label brands and restaurants" },
+];
+
+const tests = [
+  { name: "Moisture", tells: "Whether the lot will keep, or cake and mould on the way" },
+  { name: "Foreign matter", tells: "How much stem, dust and stone is left after cleaning" },
+  { name: "Volatile oil", tells: "How much aroma the spice still holds" },
+  { name: "Microbes", tells: "Whether salmonella is absent and other counts are within your limit" },
+  { name: "Aflatoxins", tells: "Whether mould toxins are under your country’s limit" },
+  { name: "Residues and metals", tells: "Traces of pesticides, and metals such as lead" },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- A round spice box beside the words -->
+  <section class="page-hero cat-hero hero-dabba" aria-labelledby="sp-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.spiceSacks} alt="" sizes="100vw" priority />
+    </div>
+    <div class="dabba" aria-hidden="true">
+      {
+        tins.map((image) => (
+          <span>
+            <Photo image={image} alt="" widths={[240, 360, 480]} sizes="13rem" />
+          </span>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Spices &amp; Herbs</span>
+        <h1 id="sp-title">Indian spices exporter <em>for wholesale buyers.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global sources turmeric, red chilli, cumin and other spices for importers, food makers, wholesalers and
+          private-label brands.<span class="lead-more">&#32;Tell us the form, grade and quantity. We find suitable suppliers
+            in India and other origins, arrange samples and check the goods against the limits you set.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="#spices" class="btn btn-outline">See the Spices</a>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: photos and words in a chequered pattern -->
+  <section class="section" aria-labelledby="sp-why-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why Buy Spices Through Us</span>
+        <h2 id="sp-why-title" class="h2" data-reveal>Wholesale spices <em>without the lucky dip</em></h2>
+      </div>
+      <ul class="chess swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <div class="chess-photo">
+                <Photo image={w.image} alt="" widths={[360, 480, 640]} sizes="(max-width: 640px) 80vw, (max-width: 960px) 46vw, 23vw" />
+              </div>
+              <div class="chess-text">
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Ask About a Spice" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- How it works: five round photos on one line -->
+  <section class="section route on-dark" aria-labelledby="sp-how-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How a Spice Order Runs</span>
+          <h2 id="sp-how-title" class="h2" data-reveal>From the drying yard <em>to your spice shelf</em></h2>
+        </div>
+        <p class="lead" data-reveal>Harvests differ from year to year, so each order is matched to a sample of its own.</p>
+      </div>
+      <ol class="rounds swipe-row" data-still>
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <div class="round-photo">
+                <Photo image={s.image} alt="" widths={[240, 360, 480]} sizes="11rem" />
+              </div>
+              <span class="round-n" aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta href="#enquiry" label="Send Your Spice List" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- The three main spices as tall photo cards, the rest as a list -->
+  <section id="spices" class="section" aria-labelledby="sp-range-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>What We Source</span>
+          <h2 id="sp-range-title" class="h2" data-reveal>Turmeric, red chilli <em>and cumin in bulk</em></h2>
+        </div>
+        <p class="lead" data-reveal>Three staples of Indian cooking, each with the details that decide its price.</p>
+      </div>
+      <div class="posters swipe-row">
+        {
+          main.map((m, i) => (
+            <article class="poster" data-reveal style={delay(i * 0.08)}>
+              <Photo image={m.image} widths={[480, 640, 960]} sizes="(max-width: 960px) 80vw, 30vw" />
+              <div class="poster-body">
+                <h3>{m.title}</h3>
+                <p>{m.text}</p>
+                <ul>
+                  {m.specs.map((s) => (
+                    <li>
+                      <CheckCircle />
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <div class="also" data-reveal>
+        <p id="also-label">Also ask us about</p>
+        <ul aria-labelledby="also-label">
+          {also.map((a) => <li>{a}</li>)}
+        </ul>
+      </div>
+      <SectionCta href="#enquiry" enquire={category.title} more={{ href: "/categories/agricultural-food", label: "Rice, Grains and Pulses" }} />
+    </div>
+  </section>
+
+  <!-- Whole, ground or blended -->
+  <section class="section tint" aria-labelledby="sp-form-title">
+    <div class="container forms-grid">
+      <div class="forms-head">
+        <span class="eyebrow" data-reveal>Choosing a Form</span>
+        <h2 id="sp-form-title" class="h2" data-reveal>Whole, ground <em>or blended?</em></h2>
+        <p class="lead" data-reveal>The same spice can be three different purchases. Pick the form first, then the grade.</p>
+      </div>
+      <ul class="forms">
+        {
+          forms.map((f, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <div class="form-photo">
+                <Photo image={f.image} alt="" widths={[240, 360, 480]} sizes="9rem" />
+              </div>
+              <div>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+                <p class="form-fit">{f.fit}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Tests, laid out like a laboratory sheet -->
+  <section class="section" aria-labelledby="sp-test-title">
+    <div class="container lab-grid">
+      <div class="lab-photo" data-reveal-img>
+        <Photo image={images.chilliPowder} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 44vw" />
+      </div>
+      <div class="lab" data-reveal>
+        <span class="eyebrow">Food Safety</span>
+        <h2 id="sp-test-title" class="h2">Spice tests to agree <em>before you order</em></h2>
+        <dl class="fold-3" id="lab-list">
+          {
+            tests.map((t) => (
+              <div>
+                <dt>{t.name}</dt>
+                <dd>{t.tells}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <MoreArrow of="lab-list" label="tests" />
+        <p class="lab-note">Limits are set by the country you import into. Send us yours, and see how our <a href="/services/export">export service</a> handles the papers.</p>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying Indian spices" faqs={spiceFaqs} />
+
+  <EnquirySection />
+  <JsonLd graph={serviceGraph(trail, "Spice sourcing and export", category.text, spiceFaqs)} />
+</BaseLayout>

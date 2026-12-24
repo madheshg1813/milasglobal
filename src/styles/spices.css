@@ -1,0 +1,501 @@
+/* ==========================================================================
+   Spices & Herbs page (/categories/spices-herbs): the round spice box in the
+   hero, chequered reasons, round step photos, tall spice cards, the three
+   forms and the laboratory sheet. Card headings are shared with textiles.css.
+   ========================================================================== */
+
+/* ---------- Hero: a masala dabba ---------- */
+
+.dabba {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-dabba.hero-dabba::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.94) 0%, rgba(7, 31, 23, 0.86) 45%, rgba(7, 31, 23, 0.42) 100%);
+  }
+
+  .dabba {
+    --d: min(35rem, calc(100vw - 2 * var(--gutter) - 45rem), 74vh);
+    position: absolute;
+    top: calc(50% + var(--header-h) / 2);
+    right: max(var(--gutter), calc((100vw - var(--container)) / 2));
+    z-index: 0;
+    display: block;
+    width: var(--d);
+    height: var(--d);
+    border: 0.6rem solid rgba(250, 250, 247, 0.55);
+    border-radius: 999px;
+    background: var(--forest-deep);
+    box-shadow: var(--shadow-float);
+    transform: translateY(-50%);
+  }
+
+  /* Seven tins: each a little under a third of the box, the outer six 60 degrees apart. */
+  .dabba span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    overflow: hidden;
+    width: 30%;
+    height: 30%;
+    margin: -15% 0 0 -15%;
+    border: 0.25rem solid rgba(250, 250, 247, 0.6);
+    border-radius: 999px;
+    transform: rotate(var(--turn, 0deg)) translateY(var(--out, -104%)) rotate(calc(var(--turn, 0deg) * -1));
+  }
+
+  .dabba span:nth-child(1) {
+    --out: 0%;
+  }
+
+  .dabba span:nth-child(3) {
+    --turn: 60deg;
+  }
+
+  .dabba span:nth-child(4) {
+    --turn: 120deg;
+  }
+
+  .dabba span:nth-child(5) {
+    --turn: 180deg;
+  }
+
+  .dabba span:nth-child(6) {
+    --turn: 240deg;
+  }
+
+  .dabba span:nth-child(7) {
+    --turn: 300deg;
+  }
+}
+
+/* ---------- Why: photo and words change places in every other column ---------- */
+
+.chess {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.chess li {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.chess-photo {
+  position: relative;
+  overflow: hidden;
+  min-height: 15rem;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--forest);
+}
+
+.chess-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 961px) {
+  .chess li:nth-child(even) .chess-photo {
+    order: 1;
+  }
+}
+
+/* ---------- How: round photos on one line ---------- */
+
+.rounds {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.rounds li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+}
+
+.rounds li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 5rem;
+  left: calc(50% + 5.4rem);
+  width: calc(100% + 1.5rem - 10.8rem);
+  border-top: 2px dotted var(--mint);
+}
+
+.round-photo {
+  position: relative;
+  overflow: hidden;
+  width: 10rem;
+  height: 10rem;
+  border: 0.3rem solid rgba(159, 216, 185, 0.35);
+  border-radius: 999px;
+}
+
+.round-n {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -1.25rem 0 0.85rem;
+  font-size: 1.1rem;
+}
+
+/* ---------- The three main spices, and the others ---------- */
+
+.posters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.poster {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  min-height: 36rem;
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--forest-ink);
+  color: var(--pearl);
+}
+
+.poster > img {
+  z-index: -2;
+  transition: transform 1.1s var(--ease);
+}
+
+.poster:hover > img {
+  transform: scale(1.04);
+}
+
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(7, 31, 23, 0) 25%, rgba(7, 31, 23, 0.86) 58%, rgba(7, 31, 23, 0.95) 100%);
+}
+
+.poster-body {
+  width: 100%;
+  padding: 1.75rem;
+}
+
+.poster h3 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+}
+
+.poster p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+}
+
+.poster-body li svg {
+  color: var(--mint);
+}
+
+.also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.also p {
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.also ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.also li {
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 0.97rem;
+}
+
+/* ---------- Whole, ground or blended ---------- */
+
+.forms-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.forms-head {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.forms {
+  display: grid;
+  gap: 1rem;
+}
+
+.forms li {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.6rem;
+  padding: 0.75rem 1.75rem 0.75rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.form-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 999px;
+}
+
+.forms p {
+  margin-top: 0.2rem;
+}
+
+.forms .form-fit {
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+/* ---------- Tests ---------- */
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+}
+
+.lab-photo {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1 / 8;
+  align-self: stretch;
+  overflow: hidden;
+  min-height: 40rem;
+  border-radius: 0 9rem 0 0;
+  background: var(--forest-ink);
+}
+
+.lab {
+  position: relative;
+  grid-row: 1;
+  grid-column: 6 / 13;
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--white);
+  box-shadow: var(--shadow-float);
+}
+
+.lab .h2 {
+  margin-top: 0.75rem;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+}
+
+.lab dl {
+  margin: 1.25rem 0 0;
+}
+
+.lab dl > div {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.lab-note {
+  margin-top: 1rem;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 1100px) {
+  .rounds {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .rounds li {
+    grid-column: span 2;
+  }
+
+  .rounds li:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .rounds li:not(:last-child)::before {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .chess {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chess li {
+    grid-template-rows: auto 1fr;
+  }
+
+  .forms-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .poster {
+    min-height: 32rem;
+  }
+
+  .poster::after {
+    background: linear-gradient(180deg, rgba(7, 31, 23, 0) 8%, rgba(7, 31, 23, 0.84) 42%, rgba(7, 31, 23, 0.95) 100%);
+  }
+
+  .poster-body {
+    padding: 1.2rem;
+  }
+
+  .lab-photo {
+    grid-column: 1 / -1;
+    align-self: start;
+    min-height: 22rem;
+  }
+
+  .lab {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin: -5rem 1.25rem 0;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .chess li {
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+  }
+
+  .chess-photo {
+    min-height: 0;
+    height: 9rem;
+    border-radius: 0;
+  }
+
+  .chess-text {
+    justify-content: flex-start;
+    padding: 1.1rem 1.15rem 1.2rem;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .rounds.swipe-row > li {
+    flex-basis: 52%;
+  }
+
+  .round-photo {
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+
+  .rounds li:not(:last-child)::before {
+    display: block;
+    top: 3.75rem;
+    left: calc(50% + 4.1rem);
+    width: calc(100% - 7rem);
+  }
+
+  .poster {
+    min-height: 25rem;
+  }
+
+  .poster h3 {
+    font-size: 1.6rem;
+  }
+
+  .also {
+    margin-top: 1rem;
+  }
+
+  .also ul {
+    gap: 0.4rem;
+  }
+
+  .also li {
+    padding: 0.25rem 0.75rem;
+  }
+
+  .forms-grid {
+    gap: 1.25rem;
+  }
+
+  .forms-head {
+    gap: 0.75rem;
+  }
+
+  .forms {
+    gap: 0.7rem;
+  }
+
+  .forms li {
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.95rem;
+    padding: 0.85rem;
+    border-radius: var(--radius);
+  }
+
+  .forms p {
+    font-size: 0.97rem;
+    line-height: 1.45;
+  }
+
+  .lab-photo {
+    min-height: 0;
+    height: 11rem;
+    border-top-right-radius: 5rem;
+  }
+
+  .lab {
+    margin: -3rem 0.6rem 0;
+    padding: 1.35rem 1.2rem;
+  }
+
+  .lab dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}

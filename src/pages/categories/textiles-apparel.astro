@@ -1,0 +1,308 @@
+---
+/**
+ * Textiles & Apparel: cotton fabric first, then home textiles and made-ups.
+ * Company facts from docs/BRAND.md, fabric facts from docs/category-research.md. The page names no stock, minimum
+ * order, price or certificate. Section layouts are listed in docs/section-variants.md.
+ */
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, CheckCircle, FileCheck, Handshake, Layers, PackageSearch, Search, Swap } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import MoreArrow from "@/components/MoreArrow.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import WeaveSwatch from "@/components/WeaveSwatch.astro";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories } from "@/lib/categories";
+import { textileFaqs } from "@/lib/faqs";
+import { images } from "@/lib/images";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.textilesApparel;
+const trail = [pages.home, pages.categories, page];
+const category = categories.find((c) => c.slug === "textiles-apparel")!;
+
+const bolts = [images.foldedCloth, images.loomColours, images.printedCloth, images.fabricRolls];
+
+const facts = [
+  { icon: Layers, top: "Greige or finished", bottom: "Cloth at either stage" },
+  { icon: PackageSearch, top: "Feel it first", bottom: "Samples before you order" },
+  { icon: FileCheck, top: "Weave and weight", bottom: "Agreed in writing" },
+];
+
+const why = [
+  { icon: Search, title: "A mill that suits the cloth", text: "A weaver of light voile is rarely the right one for canvas. We look for a maker who already works in your weight." },
+  { icon: Swap, title: "Matched to your swatch", text: "Send the fabric you buy today. It says more about handle and colour than a page of description." },
+  { icon: Handshake, title: "One contact, many makers", text: "Cloth from a mill and cushion covers from a stitching unit can run through the same person." },
+  { icon: FileCheck, title: "Rolls checked to a limit", text: "Width, weight, shade and the faults you will accept are written down, then checked before dispatch." },
+];
+
+const steps = [
+  { title: "Send a swatch or a spec", text: "Fibre, weave, weight and width, or the cloth you want matched." },
+  { title: "Compare mills", text: "You see suitable makers and their pricing, in India first and elsewhere if needed." },
+  { title: "Handle the sample", text: "Wash it, stretch it and check the shade in daylight." },
+  { title: "Fix the details", text: "Shade, shrinkage, roll length, packing and dates are confirmed in writing." },
+  { title: "Check, roll and ship", text: "The goods are compared with your approved sample, the papers prepared and the cargo sent." },
+];
+
+const ranges = [
+  {
+    title: "Cotton fabric",
+    image: images.rawCotton,
+    text: "Greige, bleached, dyed or printed cloth by the roll, for garment makers, converters and fabric wholesalers.",
+    items: ["Poplin, voile and cambric", "Twill, drill and canvas", "Sateen and sheeting", "Dyed, printed or yarn-dyed"],
+  },
+  {
+    title: "Home textiles",
+    image: images.towels,
+    text: "For retailers, hotels and private-label brands.",
+    items: ["Bed linen and towels", "Table and kitchen linen", "Curtains and cushion covers"],
+  },
+  {
+    title: "Made-ups",
+    image: images.toteBags,
+    text: "Finished goods, other than clothing, that are cut and sewn from cloth.",
+    items: ["Tote and drawstring bags", "Aprons and napkins", "Throws and covers"],
+  },
+];
+
+const weaves = [
+  { kind: "plain" as const, title: "Plain weave", text: "Over one, under one. Crisp and even, so it takes print well.", use: "Poplin, voile and cambric for shirts, linings and quilting" },
+  { kind: "twill" as const, title: "Twill weave", text: "Each row steps sideways, which makes the diagonal rib. Denser and harder wearing.", use: "Drill and chino for workwear, trousers and bags" },
+  { kind: "satin" as const, title: "Satin weave", text: "Long floats on the face give a smooth hand and a soft shine.", use: "Cotton sateen for bedding, linings and curtains" },
+];
+
+const weights = [
+  { name: "Light", range: "Up to about 150 GSM", use: "Voile, lawn, poplin" },
+  { name: "Medium", range: "About 150 to 250 GSM", use: "Sheeting, light twill" },
+  { name: "Heavy", range: "Above about 250 GSM", use: "Drill, canvas, denim" },
+];
+
+const details = [
+  { term: "Fibre", text: "100% cotton, or the blend" },
+  { term: "Weave", text: "Plain, twill or satin" },
+  { term: "Weight", text: "In GSM, with a tolerance" },
+  { term: "Width", text: "Usable width, edge to edge" },
+  { term: "Colour", text: "Greige, white, dyed or printed" },
+  { term: "Shrinkage", text: "The most you can accept" },
+  { term: "Quantity", text: "Metres for each colour" },
+  { term: "Destination", text: "Port or country, and the date" },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- Four lengths of cloth hanging beside the words -->
+  <section class="page-hero cat-hero hero-bolts" aria-labelledby="tx-title">
+    <div class="cat-hero-bg">
+      {
+        bolts.map((image, i) => (
+          <div class="bolt">
+            <Photo image={image} alt="" widths={[360, 540, 720, 1000]} sizes="(max-width: 1100px) 60vh, 58vh" priority={i === 0} />
+          </div>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Textiles &amp; Apparel</span>
+        <h1 id="tx-title">Cotton fabric wholesale, <em>from India and beyond.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global sources cotton fabric, home textiles and made-ups for importers, wholesalers, retail chains and
+          private-label brands.<span class="lead-more">&#32;Send the weave, weight, width and quantity. We find a suitable
+            mill, arrange samples and check the goods against the specification you agreed.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="#range" class="btn btn-outline">See What We Source</a>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: a wide loom photo with four cards over its foot -->
+  <section class="section" aria-labelledby="tx-why-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Why Buy Textiles Through Us</span>
+          <h2 id="tx-why-title" class="h2" data-reveal>An Indian fabric supplier <em>who starts from your swatch</em></h2>
+        </div>
+        <p class="lead" data-reveal>
+          Cloth is hard to buy from a photograph. We settle how it should feel, weigh and wash before a loom is booked.
+        </p>
+      </div>
+      <div class="loom">
+        <div class="loom-photo" data-reveal-img>
+          <Photo image={images.loomWhite} sizes="(max-width: 1320px) 94vw, 1240px" />
+        </div>
+        <ul class="loom-points swipe-row" data-still>
+          {
+            why.map(({ icon: Icon, title, text }, i) => (
+              <li data-reveal style={delay(i * 0.06)}>
+                <Icon />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <SectionCta href="#enquiry" label="Send Your Fabric Spec" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- How it works: steps along a line of stitching -->
+  <section class="section route on-dark" aria-labelledby="tx-how-title">
+    <div class="container stitch-grid">
+      <div class="stitch-side">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>How a Textile Order Runs</span>
+          <h2 id="tx-how-title" class="h2" data-reveal>From a swatch <em>to a shipped roll</em></h2>
+        </div>
+        <div class="stitch-photo" data-reveal-img>
+          <Photo image={images.handLoom} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 40vw" />
+        </div>
+      </div>
+      <ol class="stitch swipe-row" data-still>
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={delay(i * 0.05)}>
+              <span aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- The range: cotton fabric large, the two finished ranges beside it -->
+  <section id="range" class="section" aria-labelledby="tx-range-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>What We Source</span>
+          <h2 id="tx-range-title" class="h2" data-reveal>Cotton fabric, home textiles <em>and made-ups</em></h2>
+        </div>
+        <p class="lead" data-reveal>
+          Examples, not a stock list. Garments can be sourced too: send the style, the fabric and the sizes.
+        </p>
+      </div>
+      <div class="cloth-grid swipe-row">
+        {
+          ranges.map((r, i) => (
+            <article class="cloth-card" data-reveal style={delay(i * 0.08)}>
+              <div class="cloth-photo">
+                <Photo image={r.image} widths={[480, 640, 960, 1280]} sizes={i ? "(max-width: 960px) 80vw, 22vw" : "(max-width: 960px) 80vw, 44vw"} />
+              </div>
+              <div class="cloth-body">
+                <h3>{r.title}</h3>
+                <p>{r.text}</p>
+                <ul>
+                  {r.items.map((item) => (
+                    <li>
+                      <CheckCircle />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p class="cloth-note" data-reveal>
+        Buying from abroad? See how our <a href="/services/export">export services from India</a> take an order from the
+        supplier to your port.
+      </p>
+    </div>
+  </section>
+
+  <!-- A drawn guide to weaves, and a weight scale -->
+  <section class="section tint" aria-labelledby="tx-weave-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Fabric Guide</span>
+          <h2 id="tx-weave-title" class="h2" data-reveal>Choose the weave, <em>then the weight</em></h2>
+        </div>
+        <p class="lead" data-reveal>The weave decides how cotton looks and wears. The weight, in grams per square metre, decides what it is for.</p>
+      </div>
+      <ul class="weaves swipe-row" data-still>
+        {
+          weaves.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <WeaveSwatch kind={w.kind} />
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+              <p class="weave-use">{w.use}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <ol class="gsm" data-reveal aria-label="Cotton fabric weights">
+        {
+          weights.map((w) => (
+            <li>
+              <strong>{w.name}</strong>
+              <span>{w.range}</span>
+              <span class="gsm-use">{w.use}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="gsm-note">Mills draw these lines differently, so give the number, not the word.</p>
+    </div>
+  </section>
+
+  <!-- What to send: a swing tag over swatches -->
+  <section class="section" aria-labelledby="tx-quote-title">
+    <div class="container tag-grid">
+      <div class="tag-copy">
+        <span class="eyebrow" data-reveal>Your Quotation</span>
+        <h2 id="tx-quote-title" class="h2" data-reveal>Eight details for <em>a bulk cotton quote</em></h2>
+        <p class="lead" data-reveal>
+          Two mills can only be compared if both price the same cloth. Fill in what you know, and we will ask about the
+          rest.
+        </p>
+        <SectionCta href="#enquiry" enquire={category.title} align="start" more={{ href: "/contact", label: "Request a Textiles Quote" }} />
+      </div>
+      <div class="tag-scene">
+        <div class="tag-photo" data-reveal-img>
+          <Photo image={images.swatches} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 50vw" />
+        </div>
+        <div class="tag-hang" data-reveal>
+          <div class="tag">
+            <p class="tag-title">Fabric details</p>
+            <dl class="fold-4" id="tag-list">
+              {
+                details.map((d) => (
+                  <div>
+                    <dt>{d.term}</dt>
+                    <dd>{d.text}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <MoreArrow of="tag-list" label="details" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying textiles in bulk" faqs={textileFaqs} />
+
+  <EnquirySection />
+  <JsonLd graph={serviceGraph(trail, "Textile sourcing and supply", category.text, textileFaqs)} />
+</BaseLayout>

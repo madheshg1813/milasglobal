@@ -15,19 +15,21 @@ interface Props {
   id?: string;
   /** Widths the photo is shown at, where cards differ in size. */
   sizes?: string;
+  /** The name on the card, where a page words it more fully. */
+  title?: string;
 }
-const { category: c, index, id, sizes = "(max-width: 960px) 46vw, 23vw" } = Astro.props;
+const { category: c, index, id, title = Astro.props.category.title, sizes = "(max-width: 960px) 46vw, 23vw" } = Astro.props;
 ---
 
 <article id={id} class={`category-card cat-${c.slug}`} data-reveal style={delay((index % 4) * 0.06)}>
   <a
     href={c.page ?? "#enquiry"}
     data-enquire={c.page ? undefined : c.title}
-    aria-label={c.page ? `View ${c.title}` : `Enquire about ${c.title}`}
+    aria-label={c.page ? `View ${title}` : `Enquire about ${c.title}`}
   >
     <div class="category-photo">
       <Photo image={c.image} widths={[360, 480, 640, 960, 1280]} sizes={sizes} />
-      <h3>{c.title}</h3>
+      <h3>{title}</h3>
       {c.imported && <span class="category-tag">We import</span>}
     </div>
     <div class="category-text">

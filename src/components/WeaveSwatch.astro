@@ -1,0 +1,23 @@
+---
+/** A weave drawn as weavers draw it: a dark square where the lengthwise thread is on top, a pale one where it is under. */
+interface Props {
+  kind: "plain" | "twill" | "satin";
+}
+const { kind } = Astro.props;
+
+const COLS = 20;
+const ROWS = 10;
+const over = {
+  plain: (x: number, y: number) => (x + y) % 2 === 0,
+  twill: (x: number, y: number) => (x + y) % 4 < 2,
+  satin: (x: number, y: number) => (x + 2 * y) % 5 !== 0,
+}[kind];
+
+const squares = Array.from({ length: COLS * ROWS }, (_, i) => [i % COLS, Math.floor(i / COLS)]).filter(([x, y]) => over(x, y));
+/** One path for every dark square, so the drawing is a single small element. */
+const d = squares.map(([x, y]) => `M${x * 10 + 0.7} ${y * 10 + 0.7}h8.6v8.6h-8.6z`).join("");
+---
+
+<svg class="weave-swatch" viewBox={`0 0 ${COLS * 10} ${ROWS * 10}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d={d}></path>
+</svg>

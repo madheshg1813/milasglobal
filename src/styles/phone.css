@@ -23,9 +23,11 @@
   height: 1.55rem;
 }
 
-/* Phones only: the short product texts. */
-.category-short {
-  display: none;
+/* Phones only: the short product texts (three classes, to win over the photo mosaic's own text rule). */
+@media (min-width: 641px) {
+  .category-card .category-text .category-short {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {

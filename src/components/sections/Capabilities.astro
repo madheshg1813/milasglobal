@@ -21,7 +21,7 @@ import RequestBand from "../RequestBand.astro";
     </div>
 
     <div class="category-grid mosaic fold-4" id="category-list">
-      {categories.map((c, i) => <CategoryCard category={c} index={i} sizes="(max-width: 960px) 46vw, (max-width: 1400px) 48vw, 620px" />)}
+      {categories.map((c, i) => <CategoryCard category={c} index={i} title={c.homeTitle} sizes="(max-width: 960px) 46vw, (max-width: 1400px) 48vw, 620px" />)}
     </div>
     <MoreArrow of="category-list" label="products" />
 

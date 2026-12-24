@@ -17,6 +17,8 @@ export type Category = {
   imported?: boolean;
   /** The category's own page, once it has one: its cards link there instead of to the enquiry form. */
   page?: string;
+  /** A fuller name for the home page card, which is the link's text there. */
+  homeTitle?: string;
   /** For import categories: the items the owner named. */
   items?: string[];
 };
@@ -43,13 +45,16 @@ export const categories: Category[] = [
     text: "Whole, ground and blended spices, from India and other origins.",
     short: "Whole, ground, blended",
     image: images.spices,
+    page: "/categories/spices-herbs",
   },
   {
     slug: "textiles-apparel",
     title: "Textiles & Apparel",
-    text: "Fabrics, garments, home textiles and made-ups.",
-    short: "Fabrics and garments",
-    image: images.textiles,
+    homeTitle: "Textiles & Apparel from India",
+    text: "Cotton fabric, home textiles, made-ups and garments.",
+    short: "Cotton fabric, home textiles",
+    image: images.fabricRolls,
+    page: "/categories/textiles-apparel",
   },
   {
     slug: "industrial-chemicals",

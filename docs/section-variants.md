@@ -13,6 +13,8 @@ building a page, use a layout not yet taken for that section, and add the page h
 | `/services/global-sourcing` | Dotted route map (`look-art`, `RouteMap.astro`) | Four points around a porthole (`.around.porthole`) | Path that splits on one question, with photos (`.path`) | Two halves with photos (`.versus-split`), three routes as photo cards (`.route-cards`) |
 | `/categories` | Moving wall of product photos (`.hero-wall`) | List beside a spice market photo (`Creed`) | Four ports on the sea route (`Voyage`) | Category cards, import rows |
 | `/categories/agricultural-food` | Rice field at golden hour | List beside a tea harvest photo (`Creed`) | Five ports on the sea route (`Voyage`) | Product group cards, overlapping photos with a quote (`.story-media`) |
+| `/categories/textiles-apparel` | Four lengths of cloth hanging beside the words (`.hero-bolts`) | Wide loom photo with four cards over its foot (`.loom`) | Five steps along a line of stitching (`.stitch`) | One large and two small range cards (`.cloth-grid`), drawn weaves with a weight scale (`.weaves`, `.gsm`), swing tag over swatches (`.tag`) |
+| `/categories/spices-herbs` | Round spice box beside the words (`.hero-dabba`) | Photos and words in a chequered pattern (`.chess`) | Five round photos on one line (`.rounds`) | Three tall photo cards (`.posters`), three pill rows (`.forms`), laboratory sheet over a photo (`.lab`) |
 | `/contact` | Port at dusk behind the form | List beside a meeting photo (`Creed`) | Five ports on the sea route (`Voyage`) | |
 
 The owner asked on 23 December 2026 for the inner pages to have what the home page has, so `Creed`, `Voyage`,

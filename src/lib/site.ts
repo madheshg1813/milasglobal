@@ -1,3 +1,4 @@
+import { categories } from "@/lib/categories";
 import { services } from "@/lib/services";
 
 /**
@@ -58,7 +59,12 @@ export const nav: NavItem[] = [
     id: "services",
     children: services.map((s) => ({ href: s.page, label: s.label, text: s.short })),
   },
-  { href: "/categories", label: "Categories", id: "capabilities" },
+  {
+    href: "/categories",
+    label: "Products We Source",
+    id: "capabilities",
+    children: categories.flatMap((c) => (c.page ? [{ href: c.page, label: c.title, text: c.short }] : [])),
+  },
   { href: "/contact", label: "Contact", id: "enquiry" },
 ];
 

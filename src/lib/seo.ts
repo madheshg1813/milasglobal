@@ -24,11 +24,11 @@ export type PageRecord = {
 export const pages = {
   home: {
     path: "/",
-    title: "Global Sourcing, Import & Export Partner | Milas Global",
+    title: "Global Sourcing Company: Import & Export | Milas Global",
     description:
-      "Milas Global Import & Export LLP sources products from India and worldwide, imports industrial materials and supplies dried fruits and nuts to buyers.",
+      "Milas Global is a global sourcing company in India: it sources products from India and worldwide, exports for buyers abroad and imports into India.",
     crumb: "Home",
-    updated: "2026-12-23",
+    updated: "2026-12-24",
     priority: 1,
   },
   about: {
@@ -78,11 +78,11 @@ export const pages = {
   },
   categories: {
     path: "/categories",
-    title: "Product Categories: What We Source & Import | Milas Global",
+    title: "Indian Products Supplier & Global Sourcing | Milas Global",
     description:
-      "Product categories Milas Global sources from India and worldwide, sells directly, and imports into India, from food and textiles to minerals and steel.",
+      "Milas Global supplies Indian products to buyers abroad and sources others worldwide: food, spices, textiles, home goods, plus materials we import.",
     crumb: "Product Categories",
-    updated: "2026-12-23",
+    updated: "2026-12-24",
     priority: 0.9,
   },
   agriculturalFood: {
@@ -92,6 +92,24 @@ export const pages = {
       "Milas Global sources rice, grains, pulses and processed foods from India and worldwide for importers and distributors, to your grade and packing needs.",
     crumb: "Agricultural & Food Products",
     updated: "2026-12-23",
+    priority: 0.8,
+  },
+  spicesHerbs: {
+    path: "/categories/spices-herbs",
+    title: "Indian Spices Exporter: Wholesale Spices | Milas Global",
+    description:
+      "Wholesale turmeric, red chilli, cumin and other spices from India and other origins. Milas Global sources whole, ground and blended spices to your spec.",
+    crumb: "Spices & Herbs",
+    updated: "2026-12-24",
+    priority: 0.8,
+  },
+  textilesApparel: {
+    path: "/categories/textiles-apparel",
+    title: "Cotton Fabric Wholesale & Home Textiles | Milas Global",
+    description:
+      "Cotton fabric wholesale, home textiles and made-ups from India and beyond. Milas Global finds the mill, arranges samples and checks the goods to your spec.",
+    crumb: "Textiles & Apparel",
+    updated: "2026-12-24",
     priority: 0.8,
   },
   contact: {

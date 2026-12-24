@@ -5,7 +5,7 @@ import heroImage from "@/assets/hero-milas-2560.webp";
  * Photography used across the site.
  *
  * Every photo is a file in src/assets/, so neither the preview nor the build waits for another website. Those in
- * src/assets/photos/ are from Unsplash (free for commercial use under the Unsplash License), cropped to 2400 x 1600;
+ * src/assets/photos/ are from Unsplash (free for commercial use under the Unsplash License), cropped to 2400 x 1600 or to the shape of their frame;
  * README.md there lists where each came from. Photo.astro resizes and compresses them. To use Milas Global's own
  * photo, replace the file (same name) and update its alt text here.
  */
@@ -76,4 +76,28 @@ export const images = {
   bulkBags: { src: photo("bulk-bags"), alt: "Forklift carrying a pallet of bagged material inside a warehouse" },
   meeting: { src: photo("meeting"), alt: "People taking notes together at a wooden table" },
   paddy: { src: photo("paddy"), alt: "Path through a ripening rice field in golden evening light" },
+
+  // Textiles & Apparel page.
+  loomWhite: { src: photo("loom-white"), alt: "Power loom in a mill winding white woven cloth onto a wide roll" },
+  loomColours: { src: photo("loom-colours"), alt: "Brightly coloured warp threads stretched on a loom" },
+  fabricRolls: { src: photo("fabric-rolls"), alt: "Rolls of patterned and plain fabric stacked on a shelf" },
+  foldedCloth: { src: photo("folded-cloth"), alt: "Folded lengths of green and blue fabric in a stack" },
+  rawCotton: { src: photo("raw-cotton"), alt: "Bales of undyed cotton cloth stacked in a mill" },
+  printedCloth: { src: photo("printed-cloth"), alt: "Printed fabrics in blue, cream and brown hanging in a row" },
+  swatches: { src: photo("swatches"), alt: "Fabric swatch cards fanned out in many colours" },
+  towels: { src: photo("towels"), alt: "Folded cotton towels stacked by colour on a shelf" },
+  toteBags: { src: photo("tote-bags"), alt: "Plain cotton tote bags laid out on white cloth" },
+  handLoom: { src: photo("hand-loom"), alt: "Hands checking newly woven white cloth on a wooden loom" },
+
+  // Spices & Herbs page.
+  spiceSacks: { src: photo("spice-sacks"), alt: "Open sacks of red and yellow ground spices at a market" },
+  turmeric: { src: photo("turmeric"), alt: "Wooden spoon of ground turmeric beside dried turmeric fingers" },
+  chillies: { src: photo("chillies"), alt: "Dried red chillies filling an open jute sack" },
+  cumin: { src: photo("cumin"), alt: "Close-up of whole cumin seeds" },
+  pepper: { src: photo("pepper"), alt: "Close-up of whole black peppercorns" },
+  cardamom: { src: photo("cardamom"), alt: "Green cardamom pods on dark slate" },
+  spiceBox: { src: photo("spice-box"), alt: "Round steel spice box holding seven spices and blends" },
+  chilliPowder: { src: photo("chilli-powder"), alt: "Pot of chilli powder with dried chillies and a stone mortar" },
+  turmericRoot: { src: photo("turmeric-root"), alt: "Turmeric as fresh root, dried fingers and ground powder" },
+  chilliMarket: { src: photo("chilli-market"), alt: "White sacks of dried chillies at a market" },
 } satisfies Record<string, SiteImage>;

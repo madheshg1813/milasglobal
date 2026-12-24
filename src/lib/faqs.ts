@@ -43,3 +43,29 @@ export const globalFaqs: Faq[] = [
   { q: "Can I choose the country my product comes from?", a: "Yes. If you prefer a country of origin, or need to avoid one, write it in your enquiry and we treat it as part of the requirement." },
   { q: "Can I see a sample when the supplier is in another country?", a: "Yes, where the product needs one. Samples are arranged for you to review before you confirm, as they are for goods from India." },
 ];
+
+export const textileFaqs: Faq[] = [
+  { q: "Is there a fabric catalogue I can choose from?", a: "No. We have no fixed catalogue. Tell us the fibre, weave, weight, width and finish you need, and we look for a mill or maker who can supply it." },
+  { q: "Can one order combine fabric and home textiles from different makers?", a: "Yes. One contact at Milas Global speaks with each supplier. Say in your enquiry if the goods should travel together, so the packing and dates are planned that way." },
+  { q: "Can you match a fabric swatch I already have?", a: "Tell us you have one when you enquire. A swatch settles handle and colour better than a description, and we use it as the reference when we approach suppliers." },
+  { q: "Do you source textiles from outside India too?", a: "Yes. India is where we look first for textiles. If the fabric or finish you want is not made here, we look for it in other countries." },
+  { q: "What does GSM mean when buying cotton fabric wholesale?", a: "Grams per square metre, the weight of the cloth. Cotton voile is usually around 50 to 80 GSM and poplin around 120 to 150. A higher number means a heavier, denser fabric." },
+  { q: "What is greige fabric?", a: "Cloth straight from the loom or knitting machine, before any bleaching, dyeing or printing. Buyers choose it when they want to do the colour and finish themselves. Finished fabric is ready to cut." },
+  { q: "Should I choose poplin, twill or sateen?", a: "Poplin is a plain weave: crisp and light, for shirts and linings. Twill has a diagonal rib and wears harder, for workwear and bags. Sateen is smooth with a soft shine, for bedding and curtains." },
+  { q: "How is the quality of a fabric roll judged?", a: "Many buyers use the four-point system. Each fault scores one to four points, and the total is counted per 100 square yards. A roll with up to 40 points is commonly accepted, but agree your own limit." },
+  { q: "What must a label on imported home textiles say?", a: "It depends on your market. The United States asks for the fibres with their percentages, the country of origin and the company responsible. The European Union requires the fibre composition. Confirm the wording with your customs broker." },
+  { q: "Can I ask for organic or certified cotton?", a: "Yes. Name the standard your customers expect in your enquiry, so it is part of the requirement from the start and only suppliers who can meet it are considered." },
+];
+
+export const spiceFaqs: Faq[] = [
+  { q: "Can Milas Global supply spices that are not grown in India?", a: "Yes. We source spices from India and from other origins, so an order is not limited to what Indian farms grow." },
+  { q: "Can I ask for just one spice?", a: "Yes. Ask for one spice or a full list. Send the quantity of each, because suppliers, packing and price are worked out spice by spice." },
+  { q: "Can you source a blend made to my recipe?", a: "Ask us. Send the recipe, or a sample of the blend you use today, with the pack size. Your product details are kept confidential." },
+  { q: "Who checks the spices before they are shipped?", a: "We coordinate checks against the specification and the sample you approved. If you need a laboratory report, name the tests before the order is confirmed so that they are planned in." },
+  { q: "What curcumin level should I ask for in turmeric?", a: "Curcumin gives turmeric its yellow colour. Ground turmeric is commonly traded at around 2, 3 or 5 percent, and higher levels cost more. Choose by use: colour matters more in some recipes than in others." },
+  { q: "What is the difference between ASTA colour and Scoville heat in chilli?", a: "ASTA is a measure of how much red colour the chilli gives. Scoville heat units measure how hot it is. A chilli can be deep red and mild, so state both." },
+  { q: "Is it better to buy spices whole or ground?", a: "Whole spices hold their aroma for longer and are easier to inspect. Ground spices are ready to use but need a mesh size and closer testing, because the original seed or root can no longer be seen." },
+  { q: "Which contaminants do spice importers test for?", a: "Salmonella, aflatoxins, pesticide residues and heavy metals such as lead are common ones. The limits differ by country, so ask your customs broker or laboratory for yours." },
+  { q: "Do spices need to be steam sterilised?", a: "Not always, but many buyers ask for it to reduce microbes without chemicals. Say so before the quotation, because it adds a step, a cost and some time." },
+  { q: "How are bulk spices packed for export?", a: "Often in food-grade bags of 12.5 or 25 kilograms that keep out air and moisture. Tell us if you need another size, or retail packs with your own label." },
+];
