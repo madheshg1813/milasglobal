@@ -215,6 +215,15 @@
     text-underline-offset: 0.35em;
   }
 
+  /* A plain link has no fill to slide in, so none of it can show as a stray line underneath. */
+  .section.section :is(.section-cta, .service-row-actions, .request-band-actions) .btn-outline::before {
+    display: none;
+  }
+
+  .section.section :is(.section-cta, .service-row-actions, .request-band-actions) .btn-outline:is(:hover, :focus-visible) {
+    color: var(--btn-fg);
+  }
+
   /* ---------- Reasons: the photo to both edges, cards that swipe over its foot ---------- */
 
   .creed {

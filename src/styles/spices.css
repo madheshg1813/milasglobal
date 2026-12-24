@@ -207,33 +207,38 @@
   color: var(--mint);
 }
 
+/* The other spices: equal tags in full rows (8 in a row, then 4, then 2). */
 .also {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem 1.25rem;
+  display: grid;
+  gap: 0.9rem;
   margin-top: 1.75rem;
 }
 
 .also p {
+  text-align: center;
   font-weight: 600;
   color: var(--forest);
 }
 
 .also ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.6rem;
 }
 
 .also li {
-  padding: 0.4rem 0.95rem;
+  padding: 0.45rem 0.5rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--white);
   font-size: 0.97rem;
+  text-align: center;
+}
+
+@media (max-width: 1180px) {
+  .also ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* ---------- Whole, ground or blended ---------- */
@@ -451,11 +456,8 @@
   }
 
   .also ul {
-    gap: 0.4rem;
-  }
-
-  .also li {
-    padding: 0.25rem 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 
   .forms-grid {
