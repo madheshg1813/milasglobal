@@ -1,0 +1,433 @@
+/* ==========================================================================
+   Tea, Coffee & Beverages (/categories/tea-coffee): a cup from above in the
+   hero, photos cut like cups, cups that fill, the drinks menu, the
+   coffee name table, photos of who buys what and leaf sizes beside the garden. Tokens only.
+   ========================================================================== */
+
+:is(.cups, .fills, .specials, .leaves) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.cups, .specials, .leaves) h3 {
+  color: var(--forest);
+}
+
+:is(.cups, .specials, .leaves) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Hero: half coffee, half tea ---------- */
+
+.cup {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-cup.hero-cup::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.86) 46%, rgba(7, 31, 23, 0.4) 100%);
+  }
+
+  .cat-hero.hero-cup h1 {
+    font-size: clamp(2.5rem, min(4.4vw, 7.4vh), 4.1rem);
+  }
+
+  .hero-cup .cat-hero-copy {
+    max-width: 40rem;
+  }
+
+  .cup {
+    --d: min(29rem, calc(100vw - 2 * var(--gutter) - 46rem), 62vh);
+    position: absolute;
+    top: calc(50% + var(--header-h) / 2);
+    right: max(calc(var(--gutter) + 3rem), calc((100vw - var(--container)) / 2 + 3rem));
+    z-index: 0;
+    display: block;
+    width: var(--d);
+    height: var(--d);
+    transform: translateY(-50%);
+  }
+
+  .cup-rim {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    overflow: hidden;
+    border: 1.1rem solid var(--pearl);
+    border-radius: 999px;
+    background: var(--pearl);
+    box-shadow: var(--shadow-float);
+    transform: rotate(18deg);
+  }
+
+  .cup-rim span {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cup-handle {
+    position: absolute;
+    top: 50%;
+    left: calc(100% - 1.2rem);
+    width: 4.6rem;
+    height: 6.5rem;
+    border: 1.1rem solid var(--pearl);
+    border-radius: 0 3rem 3rem 0;
+    transform: translateY(-50%);
+  }
+
+  .cup-tag {
+    position: absolute;
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    background: var(--forest-ink);
+    font-weight: 600;
+    color: var(--pearl);
+  }
+
+  .cup-tag:nth-of-type(1) {
+    top: 8%;
+    left: -2%;
+  }
+
+  .cup-tag:nth-of-type(2) {
+    right: 0;
+    bottom: 7%;
+  }
+}
+
+/* ---------- Why: photos in the shape of a cup ---------- */
+
+.cups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.cups-photo {
+  position: relative;
+  margin: 0 1.9rem 1.4rem 0;
+}
+
+.cups-photo > span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 6 / 5;
+  border-radius: 0.9rem 0.9rem 6.5rem 6.5rem;
+  background: var(--forest);
+  box-shadow: var(--shadow-card);
+}
+
+/* The handle. */
+.cups-photo::after {
+  content: "";
+  position: absolute;
+  top: 16%;
+  right: -1.8rem;
+  width: 3.4rem;
+  height: 42%;
+  border: 0.7rem solid var(--forest);
+  border-radius: 0 999px 999px 0;
+}
+
+/* ---------- How: a cup that fills ---------- */
+
+.fills {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.brew {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 7rem;
+  height: 6rem;
+  margin-bottom: 1.25rem;
+  border: 3px solid var(--mint);
+  border-top-color: transparent;
+  border-radius: 0.4rem 0.4rem 2.6rem 2.6rem;
+  background: linear-gradient(0deg, var(--emerald) var(--level), transparent var(--level));
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.fills p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+/* ---------- The four coffee names ---------- */
+
+.names-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+}
+
+.names-photo {
+  position: relative;
+  grid-row: 1;
+  grid-column: 7 / 13;
+  align-self: stretch;
+  overflow: hidden;
+  min-height: 38rem;
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--forest);
+}
+
+.names-card {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1 / 9;
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--white);
+  box-shadow: var(--shadow-float);
+}
+
+.names-card .h2 {
+  margin: 0.75rem 0;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+}
+
+.names {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.names :is(th, td) {
+  padding: 1rem 1rem 1rem 0;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.names thead :is(th, td) {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.names th {
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+.names strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--forest);
+}
+
+.names td span {
+  display: block;
+  margin-top: 0.25rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.specials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.specials li {
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--mint);
+}
+
+/* ---------- Tea ---------- */
+
+.leaves-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.leaves-copy {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.leaves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 2rem;
+  margin-top: 0.75rem;
+}
+
+/* Three pieces of leaf, smaller with each grade. */
+.leaf {
+  --w: 3.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.leaf i {
+  width: var(--w);
+  height: calc(var(--w) * 0.34);
+  border-radius: 100% 0;
+  background: var(--emerald);
+  transform: rotate(-14deg);
+}
+
+.leaf-md {
+  --w: 2rem;
+}
+
+.leaf-sm {
+  --w: 1.1rem;
+}
+
+.leaf-xs {
+  --w: 0.5rem;
+}
+
+.leaves-more a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.leaves-photos {
+  position: relative;
+  height: 40rem;
+}
+
+.leaves-photos > div {
+  position: absolute;
+  top: 0;
+  right: 0;
+  overflow: hidden;
+  width: 82%;
+  height: 86%;
+  border-radius: 12rem 12rem var(--radius) var(--radius);
+  background: var(--forest);
+}
+
+.leaves-photos > div:last-child {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: 0;
+  width: 46%;
+  height: 38%;
+  border: 0.5rem solid var(--pearl);
+  border-radius: calc(var(--radius) + 6px);
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 960px) {
+  .cups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fills {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .fills li {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .brew {
+    width: 5rem;
+    height: 4.25rem;
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  .names-photo {
+    grid-column: 1 / -1;
+    min-height: 20rem;
+  }
+
+  .names-card {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin: -4rem 1.25rem 0;
+  }
+
+  .leaves-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .leaves-photos {
+    height: 28rem;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .cups.swipe-row > li {
+    flex-basis: 68%;
+  }
+
+  .names-photo {
+    min-height: 0;
+    height: 11rem;
+  }
+
+  .names-card {
+    margin: -2.5rem 0 0;
+    padding: 1.35rem 1.15rem;
+  }
+
+  .names :is(th, td) {
+    padding: 0.8rem 0.6rem 0.8rem 0;
+    font-size: 0.97rem;
+  }
+
+  .names strong {
+    font-size: 1.08rem;
+  }
+
+  .specials {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  :is(.leaves, .specials) h3 {
+    font-size: 1.12rem;
+  }
+
+  .leaves {
+    gap: 1.1rem 1rem;
+  }
+
+  .leaves p {
+    font-size: 0.97rem;
+    line-height: 1.4;
+  }
+
+  .leaves-photos {
+    height: 17rem;
+  }
+}

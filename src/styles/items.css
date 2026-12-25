@@ -1,0 +1,229 @@
+/* ==========================================================================
+   The full range on the category pages: every item with its own photo.
+   Each page shows its items its own way (docs/section-variants.md): the drinks
+   page as a menu here, the nuts page as bins (dried-fruits-nuts.css). Then the
+   photo sections about uses and buyers. Tokens only.
+   ========================================================================== */
+
+.drink-menu h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.drink-menu h3 {
+  color: var(--forest);
+}
+
+.drink-menu p {
+  margin-top: 0.2rem;
+  font-size: 0.97rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.drink-menu img {
+  transition: transform 0.9s var(--ease);
+}
+
+.drink-menu li:hover img {
+  transform: scale(1.05);
+}
+
+/* ---------- Drinks: a menu in two columns ---------- */
+
+.drink-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 4rem;
+  padding: 1.5rem 3rem;
+  border-radius: calc(var(--radius) + 8px);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.drink-menu li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.35rem;
+  padding: 1.1rem 0;
+}
+
+.drink-menu li:nth-child(n + 3) {
+  border-top: 1px dashed var(--line-strong);
+}
+
+.drink-photo {
+  position: relative;
+  height: 5rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--forest);
+}
+
+/* ---------- Nuts: what buyers make, four photos laid like bricks ---------- */
+
+.nut-uses {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.nut-uses article {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  grid-column: span 7;
+  min-height: 21rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--forest);
+  color: var(--white);
+}
+
+.nut-uses article:nth-child(2),
+.nut-uses article:nth-child(3) {
+  grid-column: span 5;
+}
+
+.nut-uses img {
+  z-index: -2;
+  transition: transform 0.9s var(--ease);
+}
+
+.nut-uses article:hover img {
+  transform: scale(1.04);
+}
+
+.nut-uses article::after {
+  content: "";
+  position: absolute;
+  inset: 15% 0 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(7, 31, 23, 0.95) 10%, rgba(7, 31, 23, 0.78) 38%, rgba(7, 31, 23, 0));
+}
+
+.nut-uses article > div {
+  max-width: 32rem;
+  padding: 1.5rem 1.6rem;
+}
+
+:is(.nut-uses, .drink-buyers) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.nut-uses p {
+  margin-top: 0.4rem;
+  line-height: 1.5;
+}
+
+/* ---------- Drinks: who buys what, a card over the foot of each photo ---------- */
+
+.drink-buyers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.drink-buyers article {
+  display: flex;
+  flex-direction: column;
+}
+
+.buyer-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--forest);
+}
+
+.buyer-photo img {
+  transition: transform 0.9s var(--ease);
+}
+
+.drink-buyers article:hover img {
+  transform: scale(1.04);
+}
+
+.buyer-card {
+  position: relative;
+  flex: 1;
+  margin: -2.75rem 0.6rem 0;
+  padding: 1rem 1.05rem 1.15rem;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.drink-buyers h3 {
+  font-size: 1.15rem;
+  color: var(--forest);
+}
+
+.buyer-card p {
+  margin-top: 0.3rem;
+  font-size: 0.97rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .nut-uses article:nth-child(n) {
+    grid-column: span 6;
+    min-height: 20rem;
+  }
+
+  .drink-buyers {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .drink-buyers article {
+    grid-column: span 2;
+  }
+
+  .drink-buyers article:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .drink-buyers article:nth-child(n + 4) .buyer-photo {
+    aspect-ratio: 3 / 2;
+  }
+
+  .drink-menu {
+    gap: 0 2rem;
+    padding: 1rem 1.5rem;
+  }
+
+  .drink-menu li {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .drink-buyers article:nth-child(n) .buyer-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .drink-menu {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.4rem 1rem;
+  }
+
+  .drink-menu li {
+    padding: 0.7rem 0;
+  }
+
+  .drink-menu li:nth-child(n + 2) {
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .drink-photo {
+    height: 4rem;
+  }
+}

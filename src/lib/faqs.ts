@@ -69,3 +69,29 @@ export const spiceFaqs: Faq[] = [
   { q: "Do spices need to be steam sterilised?", a: "Not always, but many buyers ask for it to reduce microbes without chemicals. Say so before the quotation, because it adds a step, a cost and some time." },
   { q: "How are bulk spices packed for export?", a: "Often in food-grade bags of 12.5 or 25 kilograms that keep out air and moisture. Tell us if you need another size, or retail packs with your own label." },
 ];
+
+export const teaCoffeeFaqs: Faq[] = [
+  { q: "Does Milas Global sell coffee under its own brand?", a: "No. We source coffee and tea to your requirement and supply it to you. The brand on the bag is yours, or the lot travels as plain bulk." },
+  { q: "Can one enquiry cover both coffee and tea?", a: "Yes. List each one with its grade and quantity. They come from different suppliers, and one person at Milas Global speaks with all of them for you." },
+  { q: "Can you source coffee from countries other than India?", a: "Yes. If your blend needs a coffee India does not grow, we look for it in another origin and supply it to your country." },
+  { q: "What should I send to get a coffee or tea quote?", a: "For coffee: Arabica or Robusta, washed or unwashed, the grade, the quantity and the destination. For tea: the type, the leaf grade and how it will be packed. If you are not sure, tell us what you serve now." },
+  { q: "What is the difference between Plantation and Cherry coffee?", a: "In India, Plantation means washed Arabica. Cherry means the fruit was dried whole around the bean, so Arabica Cherry and Robusta Cherry are both unwashed coffees. Washed Robusta is sold as Robusta Parchment." },
+  { q: "What does AA mean on Indian coffee beans?", a: "It is a size grade. For Plantation AA, at least 90 percent of the beans by weight stay on a screen with 7.10 mm holes, known as screen 18. It describes the size of the bean, so taste a sample as well." },
+  { q: "What is Monsooned Malabar coffee?", a: "Unwashed coffee that is left open to the damp monsoon winds on India’s west coast. The beans swell and turn pale, and the cup is mellow with low acidity. It is packed at a higher moisture level than other Indian coffees." },
+  { q: "How much moisture should green coffee beans have?", a: "Indian standards set about 10.5 percent for washed coffees and 11.5 percent for unwashed ones at packing, with half a point of tolerance. Monsooned coffee is packed at 13 to 14.5 percent." },
+  { q: "What is the difference between CTC and orthodox tea?", a: "CTC stands for crush, tear, curl. Machines turn the leaf into small, even pellets that brew quickly. Orthodox tea is rolled in the traditional way and sold by leaf size, from whole leaf down to dust." },
+  { q: "Is a higher tea grade always a better tea?", a: "No. A grade describes the size and look of the leaf, not its flavour. Fannings from a fine garden can taste better than whole leaf from a plain one, so choose by the sample in your cup." },
+];
+
+export const nutFaqs: Faq[] = [
+  { q: "Does Milas Global import nuts and dried fruits as well as export them?", a: "Yes. This category goes both ways. We bring nuts and dried fruits into India, export them from India, and supply buyers in one country with goods from another." },
+  { q: "Can I order cashews, almonds and raisins from you together?", a: "Yes. Send one list with the size and quantity of each. They usually come from different suppliers, and we tell you which of them can travel in the same shipment." },
+  { q: "How does Milas Global check a lot of nuts before dispatch?", a: "Against the size, moisture and defect limits in your order, and against the sample you approved. If you want a laboratory report as well, name the tests before the order is confirmed." },
+  { q: "Can you pack nuts and dried fruits for my shop brand?", a: "Ask us. Send the net weight, the type of pouch or jar and your label artwork, so that packing is quoted as part of the order." },
+  { q: "What does W320 mean for cashews?", a: "W stands for white wholes, and 320 is the number of kernels in a pound. A lower number means a bigger kernel, so W180 is larger than W320, and W450 is smaller." },
+  { q: "Which cashew grade should I buy in bulk?", a: "Match it to the use. Large wholes suit gift packs and snack counters, middle sizes suit everyday retail packs, and splits or pieces suit bakeries, sauces and sweets where the shape is not seen." },
+  { q: "How much moisture is acceptable in nuts and raisins?", a: "Common trade limits are 5 percent for cashew kernels, 6 percent for almonds and 18 percent for seedless raisins. Some buyers ask for less. Write your figure into the order." },
+  { q: "Why are nuts tested for aflatoxin?", a: "Aflatoxins are toxins made by moulds that grow on nuts kept warm and damp. Most countries set a legal limit, and a lot above it can be refused at the border, so test before the goods leave." },
+  { q: "Are raisins treated with sulphur dioxide?", a: "Some golden raisins are, to keep their light colour. Sulphur dioxide has to be declared on the label in many markets, so tell us if you need untreated fruit." },
+  { q: "How are cashews packed in bulk?", a: "Usually in airtight tins or flexible bags of 10 to 25 kilograms, with the air removed or replaced by nitrogen or carbon dioxide. That keeps the kernels fresh and slows down insects." },
+];

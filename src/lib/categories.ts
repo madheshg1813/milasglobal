@@ -39,6 +39,7 @@ export const categories: Category[] = [
     text: "Almonds, cashews, raisins, dates and more, graded and packed to your specification.",
     short: "Almonds, cashews, dates",
     image: images.driedFruits,
+    page: "/categories/dried-fruits-nuts",
   },
   {
     slug: "spices-herbs",
@@ -90,6 +91,7 @@ export const categories: Category[] = [
     text: "Teas, coffees and beverage ingredients.",
     short: "Teas, coffees and more",
     image: images.tea,
+    page: "/categories/tea-coffee",
   },
   {
     slug: "home-decor-handicrafts",

@@ -1,0 +1,307 @@
+---
+/**
+ * Tea, Coffee & Beverages: the whole range, tea, coffee, herbal tea and cocoa.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no registration,
+ * certificate, stock or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, Globe, Layers, PackageCheck } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import MoreArrow from "@/components/MoreArrow.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories } from "@/lib/categories";
+import { teaCoffeeFaqs } from "@/lib/faqs";
+import { images } from "@/lib/images";
+import { drinkItems } from "@/lib/items";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.teaCoffee;
+const trail = [pages.home, pages.categories, page];
+const category = categories.find((c) => c.slug === "tea-coffee-beverages")!;
+
+const facts = [
+  { icon: Layers, top: "Tea, coffee and cocoa", bottom: "Herbal teas too" },
+  { icon: PackageCheck, top: "Taste before you buy", bottom: "Samples arranged first" },
+  { icon: Globe, top: "India and other origins", bottom: "Whatever your blend needs" },
+];
+
+const why = [
+  { image: images.coffeeSpoon, title: "The cup decides", text: "You taste the sample first. The lot is then checked against the one you liked." },
+  { image: images.coffeeGreen, title: "Grades in plain words", text: "Indian coffee has its own grade names. We explain what each one means before you choose." },
+  { image: images.teaSpoons, title: "Coffee and tea together", text: "Two trades with different suppliers, handled for you by one person." },
+  { image: images.coffeeSack, title: "Bags that suit the beans", text: "Bag, lining and marks are written into the order, because beans and leaves take in damp and smells." },
+];
+
+const steps = [
+  { title: "Say what you serve", text: "The drink, the quantity and the country." },
+  { title: "Pick a grade", text: "We suggest lots that fit, with prices." },
+  { title: "Taste the sample", text: "Roast it or brew it your own way." },
+  { title: "Settle the order", text: "Grade, moisture, bags and dates in writing." },
+  { title: "Receive the lot", text: "Checked, documented and shipped to you." },
+];
+
+const buyers = [
+  { image: images.espresso, title: "Cafés and roasters", text: "Arabica for a clean cup, washed Robusta for crema." },
+  { image: images.teaTin, title: "Tea shops and packers", text: "Whole leaf for tins, broken leaf and fannings for bags." },
+  { image: images.teaRoom, title: "Hotels and tea rooms", text: "Tea bags, ground coffee and instant, in catering packs." },
+  { image: images.herbalPot, title: "Herbal tea brands", text: "Chamomile and hibiscus, whole or cut for your blend." },
+  { image: images.hotChocolate, title: "Cocoa and chocolate makers", text: "Cocoa beans by origin, bean count and fermentation." },
+];
+
+const specials = [
+  { name: "Monsooned Malabar", text: "Left open to the monsoon winds. Mellow, with low acidity." },
+  { name: "Mysore Nuggets Extra Bold", text: "Washed Arabica with very large beans and a rich aroma." },
+  { name: "Robusta Kaapi Royale", text: "Washed Robusta with good crema, suited to espresso blends." },
+];
+
+const leaves = [
+  { name: "Whole leaf", size: "lg", text: "Long twisted leaves for loose tea and gift tins. Needs a longer brew." },
+  { name: "Broken", size: "md", text: "Smaller pieces and a stronger, quicker cup. Sold loose or in bags." },
+  { name: "Fannings", size: "sm", text: "Small, even bits. The usual filling for tea bags." },
+  { name: "Dust", size: "xs", text: "The finest size. Brews fastest, for strong milk tea and catering." },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- A cup seen from above: half green coffee, half black tea -->
+  <section class="page-hero cat-hero hero-cup" aria-labelledby="tc-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.coffeeCherries} alt="" sizes="100vw" priority />
+    </div>
+    <div class="cup" aria-hidden="true">
+      <div class="cup-handle"></div>
+      <div class="cup-rim">
+        <span><Photo image={images.coffeeGreen} alt="" widths={[480, 640, 960]} sizes="26rem" /></span>
+        <span><Photo image={images.blackTea} alt="" widths={[480, 640, 960]} sizes="26rem" /></span>
+      </div>
+      <span class="cup-tag">Green coffee</span>
+      <span class="cup-tag">Black tea</span>
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Tea, Coffee &amp; Beverages</span>
+        <h1 id="tc-title">Tea and coffee wholesale, <em>tasted first.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global sources tea, coffee and other beverages in bulk for importers, roasters, tea packers, cafés and wholesalers.<span
+            class="lead-more"
+            >&#32;Tell us the grade, or just describe the cup you want to serve. We find suitable suppliers in India or other
+            origins, send samples to taste and check the lot before it ships.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="#items" class="btn btn-outline">See Every Item</a>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: photos cut in the shape of a cup -->
+  <section class="section" aria-labelledby="tc-why-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why Source It Through Us</span>
+        <h2 id="tc-why-title" class="h2" data-reveal>Bulk tea and coffee, <em>chosen by taste</em></h2>
+      </div>
+      <ul class="cups swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <div class="cups-photo">
+                <span>
+                  <Photo image={w.image} alt="" widths={[360, 480, 640]} sizes="(max-width: 640px) 60vw, (max-width: 960px) 40vw, 20vw" />
+                </span>
+              </div>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Ask for a Sample" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- How it works: a cup that fills with each step -->
+  <section class="section route on-dark" aria-labelledby="tc-how-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How a Coffee or Tea Order Runs</span>
+          <h2 id="tc-how-title" class="h2" data-reveal>From first sip <em>to full container</em></h2>
+        </div>
+        <p class="lead" data-reveal>Nothing is ordered until you have tasted it and agreed the terms.</p>
+      </div>
+      <ol class="fills">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span class="brew" style={`--level:${(i + 1) * 20}%`} aria-hidden="true">
+                <span>{i + 1}</span>
+              </span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta href="#enquiry" label="Describe Your Coffee or Tea" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Every item, set out like a drinks menu -->
+  <section id="items" class="section tint" aria-labelledby="tc-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>The Full Range</span>
+        <h2 id="tc-items-title" class="h2" data-reveal>Green coffee, tea bags, cocoa <em>and more to order</em></h2>
+        <p class="lead" data-reveal>Read it like a menu. Under each name is what to put in your message.</p>
+      </div>
+      <ul id="drink-items" class="drink-menu fold-6">
+        {
+          drinkItems.map((d, i) => (
+            <li data-reveal style={delay((i % 2) * 0.06)}>
+              <span class="drink-photo"><Photo image={d.image} widths={[240, 360, 480]} sizes="8rem" /></span>
+              <div>
+                <h3>{d.name}</h3>
+                <p>{d.note}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <MoreArrow of="drink-items" label="drinks" />
+      <SectionCta href="#enquiry" label="Send Your Drinks List" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Coffee names as a table over a photo of the sack -->
+  <section id="coffee" class="section" aria-labelledby="tc-names-title">
+    <div class="container names-grid">
+      <div class="names-photo" data-reveal-img>
+        <Photo image={images.coffeeSack} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 50vw" />
+      </div>
+      <div class="names-card" data-reveal>
+        <span class="eyebrow">Green Coffee</span>
+        <h2 id="tc-names-title" class="h2">Four names cover <em>most Indian coffee</em></h2>
+        <p>The name tells you the bean and how the fruit was taken off it.</p>
+        <table class="names">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">Washed</th>
+              <th scope="col">Unwashed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Arabica</th>
+              <td><strong>Plantation</strong><span>Clean cup, for filter and lighter roasts</span></td>
+              <td><strong>Arabica Cherry</strong><span>Dried in the fruit, for fuller blends</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Robusta</th>
+              <td><strong>Robusta Parchment</strong><span>Smoother Robusta, for espresso</span></td>
+              <td><strong>Robusta Cherry</strong><span>Strong body, for blends and instant coffee</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Moisture</th>
+              <td>About 10.5%</td>
+              <td>About 11.5%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="container">
+      <ul class="specials">
+        {
+          specials.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Ask About a Coffee" enquire="Green coffee beans" more={{ href: "/services/export", label: "How We Export" }} />
+    </div>
+  </section>
+
+  <!-- Who buys what: five tall photos with a card over the foot -->
+  <section id="buyers" class="section tint" aria-labelledby="tc-buyers-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Choose by Business</span>
+          <h2 id="tc-buyers-title" class="h2" data-reveal>From espresso bars <em>to tea rooms</em></h2>
+        </div>
+        <p class="lead" data-reveal>The same bean or leaf does not suit everyone. Find the business closest to yours and start there.</p>
+      </div>
+      <div class="drink-buyers swipe-row">
+        {
+          buyers.map((b, i) => (
+            <article data-reveal style={delay(i * 0.06)}>
+              <div class="buyer-photo"><Photo image={b.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 80vw, (max-width: 960px) 30vw, 19vw" /></div>
+              <div class="buyer-card">
+                <h3>{b.title}</h3>
+                <p>{b.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Tea: leaf sizes beside the garden -->
+  <section class="section" aria-labelledby="tc-tea-title">
+    <div class="container leaves-grid">
+      <div class="leaves-copy">
+        <span class="eyebrow" data-reveal>Tea</span>
+        <h2 id="tc-tea-title" class="h2" data-reveal>Indian tea wholesale, <em>by the size of the leaf</em></h2>
+        <p class="lead" data-reveal>
+          Name the region, such as Assam, Darjeeling or Nilgiri, then the leaf. Tea is sold in the four sizes below, or as CTC: small,
+          even pellets that brew quickly.
+        </p>
+        <ul class="leaves">
+          {
+            leaves.map((l, i) => (
+              <li data-reveal style={delay(i * 0.05)}>
+                <span class={`leaf leaf-${l.size}`} aria-hidden="true"><i></i><i></i><i></i></span>
+                <div>
+                  <h3>{l.name}</h3>
+                  <p>{l.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="leaves-more" data-reveal>
+          Green tea, herbal tea and tea bags are on the menu above. For masala tea, see our&#32;<a href="/categories/spices-herbs">whole and ground spices</a>.
+        </p>
+        <SectionCta href="#enquiry" label="Ask About Tea" enquire="Indian tea" more={{ href: "/categories/dried-fruits-nuts", label: "Nuts and Dried Fruits" }} align="start" />
+      </div>
+      <div class="leaves-photos">
+        <div data-reveal-img><Photo image={images.teaPicker} widths={[480, 640, 960]} sizes="(max-width: 960px) 60vw, 28vw" /></div>
+        <div data-reveal-img><Photo image={images.blackTea} widths={[360, 480, 640]} sizes="(max-width: 960px) 35vw, 18vw" /></div>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions about Indian coffee and tea" faqs={teaCoffeeFaqs} />
+
+  <EnquirySection />
+  <JsonLd graph={serviceGraph(trail, "Coffee and tea sourcing and export", page.description, teaCoffeeFaqs)} />
+</BaseLayout>

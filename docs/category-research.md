@@ -25,3 +25,26 @@ Global. Target searches come from the owner's 15-day plan sheet. Apify was not u
 
 **For the owner:** India's Spices Board says a [Certificate of Registration as Exporter of Spices](https://indianspices.com/box3_faq.html)
 is mandatory for exporting spices. The page does not say whether Milas Global holds one. Confirm before it goes live.
+
+## Tea, Coffee & Beverages (`/categories/tea-coffee`), checked 25 December 2026
+
+| Fact on the page | Source |
+| --- | --- |
+| Grade names, screen sizes in mm, moisture at packing (10.5%, 11.5%, 13 to 14.5% monsooned, tolerance 0.5) | [Indian green coffee standard, FSSAI file](https://cdd.fssai.gov.in/viewFile.php?id=176) |
+| Plantation is washed Arabica, Parchment washed Robusta, Cherry is dry-processed; letters are size and defect grades | [Sucafina](https://sucafina.com/na/offerings/plantation-a) |
+| Karnataka, Kerala and Tamil Nadu grow nearly 96% of India's coffee; shade grown; Monsooned Malabar, Mysore Nuggets Extra Bold, Robusta Kaapi Royale | [PIB](https://pib.gov.in/PressReleasePage.aspx?PRID=2196210) |
+| Orthodox and CTC; whole leaf, broken, fannings, dust; a grade is not a flavour ranking | [Wikipedia, tea leaf grading](https://en.wikipedia.org/wiki/Tea_leaf_grading) |
+
+## Dried Fruits & Nuts (`/categories/dried-fruits-nuts`), checked 25 December 2026
+
+| Fact on the page | Source |
+| --- | --- |
+| Whole cashews graded by kernels per pound, 150 to 500; moisture 5% at most; bulk packs of 10 to 25 kg, vacuum or gas filled; EU aflatoxin limits 5 (B1) and 10 (total) micrograms per kg | [CBI, cashew nuts](https://www.cbi.eu/node/5661) |
+| Almond moisture 6% or less; sizes in mm or kernels per ounce | [CBI, almonds](https://www.cbi.eu/node/5271) |
+| Raisin moisture 18% for seedless; ochratoxin A below 10 micrograms per kg in the EU; sulphur dioxide declared; cartons of 5 to 15 kg | [CBI, dried grapes](https://www.cbi.eu/node/5310) |
+
+## Main headings
+
+The H1, title and description of a category page use the phrase for the whole category ("Dried fruits and nuts wholesale"),
+never one of its products. Product phrases such as "bulk cashews" or "cotton fabric wholesale" belong to the item, in the
+sections below, until the product has its own page. The search volumes of the category phrases have not been checked.

@@ -1,0 +1,262 @@
+---
+/**
+ * Dried Fruits & Nuts: the whole range, nuts and dried fruits alike.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no registration,
+ * certificate, stock or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, CheckCircle, PackageCheck, Search, Swap } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import MoreArrow from "@/components/MoreArrow.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories } from "@/lib/categories";
+import { nutFaqs } from "@/lib/faqs";
+import { images } from "@/lib/images";
+import { driedFruitItems, nutItems } from "@/lib/items";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.driedFruitsNuts;
+const trail = [pages.home, pages.categories, page];
+const category = categories.find((c) => c.slug === "dried-fruits-nuts")!;
+
+/** The snack tray in the hero, one photo to a compartment. */
+const tray = [images.cashews, images.dates, images.almonds, images.pistachios, images.raisins, images.driedFruits];
+
+const facts = [
+  { icon: Search, top: "Sized and graded", bottom: "Agreed by number" },
+  { icon: Swap, top: "Import and export", bottom: "India and other countries" },
+  { icon: PackageCheck, top: "Bulk or retail packs", bottom: "Packed as you need" },
+];
+
+const why = [
+  { image: images.cashewPile, title: "The right size for the job", text: "A gift box and a bakery do not need the same nut. Tell us the use and we suggest the grade." },
+  { image: images.nutBowls, title: "Samples side by side", text: "Compare lots on your own table before you choose one. Your choice becomes the standard." },
+  { image: images.cashewTree, title: "Bought where it grows", text: "Cashews, almonds and dates come from different parts of the world. We look in the country that suits each." },
+  { image: images.bulkBags, title: "One order, one contact", text: "Several products can mean several suppliers. You still speak with one person." },
+];
+
+const steps = [
+  { title: "Send your list", text: "Products, sizes, quantities and the country they are for." },
+  { title: "Narrow it to a few lots", text: "Suitable suppliers, with the crop, grade and price of each." },
+  { title: "Choose one sample", text: "Look, taste and test. Keep half of it for comparison." },
+  { title: "Fix the limits", text: "Size, moisture, tests, packing and dates in writing." },
+  { title: "Seal the cartons", text: "Goods checked, papers ready, shipment sent." },
+];
+
+/** The two shelves of the range, each folded on phones. */
+const shelves = [
+  { id: "nut-items", title: "Nuts and makhana", items: nutItems },
+  { id: "dried-fruit-items", title: "Dried fruits", items: driedFruitItems },
+];
+
+const uses = [
+  { image: images.snackMix, title: "Snack packs and gift boxes", text: "Large cashews, almonds, pistachios and makhana, whole and even in colour." },
+  { image: images.nutCake, title: "Bakeries", text: "Walnuts, sliced almonds, raisins and pieces, where flavour matters more than shape." },
+  { image: images.cashewSweets, title: "Indian sweets", text: "Cashew splits for the paste, with pistachios, dates and figs for the top." },
+  { image: images.granola, title: "Breakfast cereals and trail mixes", text: "Cranberries, goji berries, diced apricots and nuts, dry enough to stay loose in the bag." },
+];
+
+const gauges = [
+  { name: "Cashew kernels", max: 5 },
+  { name: "Almonds", max: 6 },
+  { name: "Seedless raisins", max: 18 },
+];
+
+const checks = [
+  "Aflatoxin, a mould toxin, in nuts",
+  "Ochratoxin A, another mould toxin, in raisins",
+  "Sulphur dioxide declared, if the fruit is treated",
+  "Insects, shell pieces and stones",
+  "Broken, shrivelled or rancid kernels",
+];
+---
+
+<BaseLayout page={page}>
+  <!-- A tray with six compartments beside the words -->
+  <section class="page-hero cat-hero hero-tray" aria-labelledby="nut-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.driedFruitHeap} alt="" sizes="100vw" priority />
+    </div>
+    <div class="tray" aria-hidden="true">
+      {
+        tray.map((image) => (
+          <span>
+            <Photo image={image} alt="" widths={[360, 480, 640]} sizes="18rem" />
+          </span>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Dried Fruits &amp; Nuts</span>
+        <h1 id="nut-title">Dried fruits and nuts wholesale, <em>sourced worldwide.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global sources dried fruits and nuts in bulk, from cashews and almonds to makhana, dates and raisins, for
+          importers, packers and wholesalers.<span class="lead-more">&#32;Give us the size, the quantity and the use. We find suitable suppliers in India
+            and other countries, arrange samples and check the goods against your limits.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="#items" class="btn btn-outline">See Every Item</a>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: wide cards with a round photo leaving the edge -->
+  <section class="section" aria-labelledby="nut-why-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Why Order Through Us</span>
+          <h2 id="nut-why-title" class="h2" data-reveal>A nut and dried fruit supplier <em>for the whole mix</em></h2>
+        </div>
+        <p class="lead" data-reveal>Nuts and dried fruits are bought by crop, size and condition. We settle all three before you order.</p>
+      </div>
+      <ul class="rolls swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay((i % 2) * 0.06)}>
+              <div>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </div>
+              <span class="rolls-photo">
+                <Photo image={w.image} alt="" widths={[360, 480, 640]} sizes="(max-width: 640px) 50vw, 18rem" />
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Tell Us the Mix" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- How it works: bars that narrow down to one sealed carton -->
+  <section class="section route on-dark" aria-labelledby="nut-how-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>How a Nut Order Runs</span>
+        <h2 id="nut-how-title" class="h2" data-reveal>Many lots, <em>narrowed down to yours</em></h2>
+      </div>
+      <ol class="funnel">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={`--i:${i};${delay(i * 0.06)}`}>
+              <span aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta href="#enquiry" label="Send Your Nut List" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- The range: photo bins with a tag -->
+  <section id="items" class="section" aria-labelledby="nut-range-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>What We Source</span>
+        <h2 id="nut-range-title" class="h2" data-reveal>Cashews, almonds, makhana and raisins <em>in bulk</em></h2>
+        <p class="lead" data-reveal>Pick from the nuts and dried fruits below. Each tag shows what to tell us, so the price fits what you need.</p>
+      </div>
+      {
+        shelves.map((shelf) => (
+          <div class="bins-shelf">
+            <h3 class="bins-title" data-reveal>{shelf.title}</h3>
+            <ul id={shelf.id} class="bins fold-6">
+              {shelf.items.map((r, i) => (
+                <li data-reveal style={delay((i % 5) * 0.05)}>
+                  <Photo image={r.image} widths={[240, 360, 480]} sizes="(max-width: 640px) 46vw, (max-width: 960px) 30vw, 18vw" />
+                  <div class="bin-tag">
+                    <h4>{r.name}</h4>
+                    <p>{r.note}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <MoreArrow of={shelf.id} label={shelf.title.toLowerCase()} />
+          </div>
+        ))
+      }
+      <p class="bins-note" data-reveal>Not on a tag? Ask us about Brazil nuts, pumpkin seeds, dried mango or anything else your list needs.</p>
+      <SectionCta href="#enquiry" label="Ask for a Price" enquire={category.title} more={{ href: "/categories/tea-coffee", label: "Coffee and Tea" }} />
+    </div>
+  </section>
+
+  <!-- What buyers make with the range: four photos laid like bricks -->
+  <section id="uses" class="section tint" aria-labelledby="nut-use-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Choose by Use</span>
+          <h2 id="nut-use-title" class="h2" data-reveal>Snack packs, bakeries <em>and sweet shops</em></h2>
+        </div>
+        <p class="lead" data-reveal>Say what the nuts and dried fruits are for. The right size and form follow from that, and so does the price.</p>
+      </div>
+      <div class="nut-uses swipe-row">
+        {
+          uses.map((u, i) => (
+            <article data-reveal style={delay((i % 2) * 0.08)}>
+              <Photo image={u.image} widths={[480, 640, 960, 1280]} sizes="(max-width: 640px) 80vw, (max-width: 960px) 46vw, 55vw" />
+              <div>
+                <h3>{u.title}</h3>
+                <p>{u.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Moisture gauges and the checks beside them -->
+  <section class="section" aria-labelledby="nut-test-title">
+    <div class="container gauges-grid">
+      <div>
+        <span class="eyebrow" data-reveal>Keeping Quality</span>
+        <h2 id="nut-test-title" class="h2" data-reveal>Dry enough to store, <em>clean enough to sell</em></h2>
+        <dl class="gauges">
+          {
+            gauges.map((g) => (
+              <div data-reveal>
+                <dt>{g.name}</dt>
+                <dd>
+                  <strong>{g.max}%</strong>
+                  <span class="gauge" style={`--fill:${g.max * 5}%`} aria-hidden="true"></span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="gauges-note" data-reveal>The most moisture commonly accepted in the trade, on a scale of 0 to 20%. Your own limit can be tighter.</p>
+      </div>
+      <div class="gauges-card" data-reveal>
+        <h3>Also agree a limit for</h3>
+        <ul>
+          {checks.map((c) => <li><CheckCircle />{c}</li>)}
+        </ul>
+        <p>
+          The legal limits depend on the product and on the country you sell in. Bringing goods into India? Read about our&#32;<a href="/services/import">import service</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying nuts and dried fruits" faqs={nutFaqs} />
+
+  <EnquirySection />
+  <JsonLd graph={serviceGraph(trail, "Dried fruit and nut sourcing and supply", page.description, nutFaqs)} />
+</BaseLayout>

@@ -28,7 +28,7 @@ export const pages = {
     description:
       "Milas Global is a global sourcing company in India: it sources products from India and worldwide, exports for buyers abroad and imports into India.",
     crumb: "Home",
-    updated: "2026-12-24",
+    updated: "2026-12-25",
     priority: 1,
   },
   about: {
@@ -82,7 +82,7 @@ export const pages = {
     description:
       "Milas Global supplies Indian products and sources worldwide. We import and export food, spices, textiles, home goods, minerals, metals and more.",
     crumb: "Product Categories",
-    updated: "2026-12-24",
+    updated: "2026-12-25",
     priority: 0.9,
   },
   agriculturalFood: {
@@ -101,6 +101,24 @@ export const pages = {
       "Wholesale turmeric, red chilli, cumin and other spices from India and other origins. Milas Global sources whole, ground and blended spices to your spec.",
     crumb: "Spices & Herbs",
     updated: "2026-12-24",
+    priority: 0.8,
+  },
+  teaCoffee: {
+    path: "/categories/tea-coffee",
+    title: "Tea & Coffee Wholesale Supplier, India | Milas Global",
+    description:
+      "Tea and coffee wholesale from India and other origins. Milas Global sources coffee beans, black, green and herbal teas and cocoa, with samples first.",
+    crumb: "Tea, Coffee & Beverages",
+    updated: "2026-12-25",
+    priority: 0.8,
+  },
+  driedFruitsNuts: {
+    path: "/categories/dried-fruits-nuts",
+    title: "Dried Fruits & Nuts Wholesale Supplier | Milas Global",
+    description:
+      "Dried fruits and nuts wholesale: cashews, almonds, makhana, dates, raisins and more. Milas Global agrees the size and tests, then checks the lot.",
+    crumb: "Dried Fruits & Nuts",
+    updated: "2026-12-25",
     priority: 0.8,
   },
   textilesApparel: {

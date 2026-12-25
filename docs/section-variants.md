@@ -16,6 +16,8 @@ building a page, use a layout not yet taken for that section, and add the page h
 | `/categories/textiles-apparel` | Four lengths of cloth hanging beside the words (`.hero-bolts`) | Wide loom photo with four cards over its foot (`.loom`) | Five steps along a line of stitching (`.stitch`) | One large and two small range cards (`.cloth-grid`), drawn weaves with a weight scale (`.weaves`, `.gsm`), swing tag over swatches (`.tag`) |
 | `/categories/spices-herbs` | Round spice box beside the words (`.hero-dabba`) | Photos and words in a chequered pattern (`.chess`) | Five round photos on one line (`.rounds`) | Three tall photo cards (`.posters`), three pill rows (`.forms`), laboratory sheet over a photo (`.lab`) |
 | `/contact` | Port at dusk behind the form | List beside a meeting photo (`Creed`) | Five ports on the sea route (`Voyage`) | |
+| `/categories/tea-coffee` | Cup seen from above, half coffee and half tea (`.hero-cup`) | Photos cut like cups, with a handle (`.cups`) | Five cups that fill step by step (`.fills`) | Coffee names as a table over a sack photo (`.names`), five tall photos with a card over the foot (`.drink-buyers`), leaf sizes in a tall photo pair (`.leaves`) |
+| `/categories/dried-fruits-nuts` | Snack tray with six compartments (`.hero-tray`) | Wide cards with a round photo leaving the edge (`.rolls`) | Bars that narrow from enquiry to carton (`.funnel`) | Photo bins with a price-tag card, in two shelves of ten items (`.bins`), four photos laid like bricks (`.nut-uses`), moisture gauges (`.gauges`) |
 
 The owner asked on 23 December 2026 for the inner pages to have what the home page has, so `Creed`, `Voyage`,
 `HeroFacts`, `RouteFigure` and the mosaic are used on several pages. Each page has its own words and photos in them.
