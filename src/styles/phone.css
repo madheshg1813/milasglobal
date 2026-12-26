@@ -1,27 +1,9 @@
 /* ==========================================================================
    Phones (640px and under), loaded last. What makes the site feel made for a
    phone rather than stacked: a clear photo in the first screen of every page,
-   cards that swipe in place of long lists, one bar at the foot for enquire,
-   call and WhatsApp, and one strong button per section. Desktop is untouched.
+   cards that swipe in place of long lists, one bar at the foot for enquire
+   and call, and one strong button per section. Desktop is untouched.
    ========================================================================== */
-
-/* The enquiry bar carries the WhatsApp button on every size it is shown at. */
-.sticky-chat {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 2.9rem;
-  height: 2.9rem;
-  border-radius: 999px;
-  /* WhatsApp's own green, so the button is recognised at a glance. */
-  background: #25d366;
-  color: #fff;
-}
-
-.sticky-chat svg {
-  width: 1.55rem;
-  height: 1.55rem;
-}
 
 /* Phones only: the short product texts (three classes, to win over the photo mosaic's own text rule). */
 @media (min-width: 641px) {

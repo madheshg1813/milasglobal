@@ -23,7 +23,7 @@ See `.env.example` for the full list.
 | Variable | Purpose |
 | --- | --- |
 | `PUBLIC_SITE_URL` | Live URL, e.g. `https://www.yourdomain.com`. Used for canonical URLs, sitemap, robots and schema. **Required at build time in production.** |
-| `PUBLIC_CONTACT_EMAIL` / `_PHONE` / `_WHATSAPP` / `_ADDRESS` | Contact details shown in the enquiry section, footer and schema. Leave empty to hide. Read at build time: rebuild after changing them. |
+| `PUBLIC_CONTACT_EMAIL` / `_PHONE` / `_ADDRESS` | Contact details shown in the enquiry section, footer and schema. Leave empty to hide. Read at build time: rebuild after changing them. |
 | `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL` | Email delivery of enquiries via [Resend](https://resend.com). Read at run time. |
 | `ENQUIRY_WEBHOOK_URL`, `ENQUIRY_WEBHOOK_SECRET` | Optional JSON webhook (CRM, Google Apps Script, Zapier, Make, n8n…). Read at run time. |
 

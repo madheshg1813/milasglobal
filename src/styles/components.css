@@ -207,45 +207,6 @@
   }
 }
 
-/* ---------- WhatsApp button (phones) ---------- */
-
-.wa-float {
-  display: none;
-}
-
-@media (max-width: 640px) {
-  .wa-float {
-    position: fixed;
-    right: 1rem;
-    bottom: calc(1rem + env(safe-area-inset-bottom));
-    z-index: 41;
-    display: grid;
-    place-items: center;
-    width: 3.4rem;
-    height: 3.4rem;
-    border-radius: 999px;
-    /* WhatsApp's own green, so the button is recognised at a glance. */
-    background: #25d366;
-    color: #fff;
-    box-shadow: 0 10px 24px -8px rgba(7, 31, 23, 0.55);
-    transition: bottom 0.4s var(--ease), transform 0.2s var(--ease);
-  }
-
-  .wa-float svg {
-    width: 1.9rem;
-    height: 1.9rem;
-  }
-
-  .wa-float:active {
-    transform: scale(0.94);
-  }
-
-  .wa-float:focus-visible {
-    outline: 2px solid var(--forest);
-    outline-offset: 3px;
-  }
-}
-
 /* ---------- Position dots under the sideways card rows ---------- */
 
 /* Phones only: on larger screens the rows are plain grids. */

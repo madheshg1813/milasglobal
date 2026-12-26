@@ -27,7 +27,6 @@ export const site = {
     email: clean(import.meta.env.PUBLIC_CONTACT_EMAIL) ?? "info@milasglobal.com",
     /** One extra number from the environment, shown after the named phone lines. */
     phone: clean(import.meta.env.PUBLIC_CONTACT_PHONE),
-    whatsapp: clean(import.meta.env.PUBLIC_CONTACT_WHATSAPP),
     address:
       clean(import.meta.env.PUBLIC_CONTACT_ADDRESS) ??
       "6-3-193/3, Pillar No. 308, Airport Road, Shivrampally, Rajendranagar, RR District 500052, India",
@@ -68,7 +67,7 @@ export const nav: NavItem[] = [
   { href: "/contact", label: "Contact", id: "enquiry" },
 ];
 
-/** Digits only, for tel: and wa.me links. */
+/** Digits only, for tel: links. */
 export function digits(value: string): string {
   return value.replace(/[^\d+]/g, "");
 }

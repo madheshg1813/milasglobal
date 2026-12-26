@@ -7,12 +7,10 @@
  * steps aside over the hero, the enquiry form and the footer.
  */
 import { digits, phones } from "@/lib/site";
-import { ArrowRight, Phone, WhatsApp } from "./Icons";
+import { ArrowRight, Phone } from "./Icons";
 
 // The first named line from docs/BRAND.md.
 const call = phones[0];
-const text = encodeURIComponent("Hello Milas Global, I'd like to enquire about a product.");
-const chat = `https://wa.me/${digits(call.number).replace("+", "")}?text=${text}`;
 ---
 
 <aside class="sticky-enquiry" data-shown="false" aria-label="Quick enquiry" aria-hidden="true" inert>
@@ -25,9 +23,6 @@ const chat = `https://wa.me/${digits(call.number).replace("+", "")}?text=${text}
     <a href={`tel:${digits(call.number)}`} class="btn btn-outline" aria-label={`Call now: ${call.name}, ${call.number}`}>
       <Phone className="call-icon" />
       <span class="call-label">Call Now</span>
-    </a>
-    <a href={chat} class="sticky-chat" target="_blank" rel="noopener noreferrer" aria-label={`Chat on WhatsApp with ${call.name}, ${call.number}`}>
-      <WhatsApp />
     </a>
   </div>
 </aside>
