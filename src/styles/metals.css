@@ -1,0 +1,615 @@
+/* ==========================================================================
+   Metals & Steel (/categories/metals-steel): leaning plates in the hero, cards
+   hung from a beam, a bar rolled thinner at each pass, a rack sorted by shape,
+   paired choices, ruled rows with long photos and a bolted certificate plate.
+   Tokens only.
+   ========================================================================== */
+
+:is(.girder, .passes, .rack-label, .pairs, .sites, .mill-plate) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.girder, .rack-label, .pairs, .sites, .mill-plate) h3 {
+  color: var(--forest);
+}
+
+:is(.girder, .rack, .sites) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Hero: three leaning plates ---------- */
+
+.plates {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-plates.hero-plates::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.86) 46%, rgba(7, 31, 23, 0.35) 100%);
+  }
+
+  .cat-hero.hero-plates h1 {
+    font-size: clamp(2.5rem, min(4.2vw, 7.4vh), 4rem);
+  }
+
+  .hero-plates .cat-hero-copy {
+    max-width: 38rem;
+  }
+
+  .plates {
+    position: absolute;
+    top: calc(var(--header-h) + 2.5rem);
+    right: max(calc(var(--gutter) + 2.5rem), calc((100vw - var(--container)) / 2 + 2.5rem));
+    bottom: 3rem;
+    z-index: 0;
+    display: flex;
+    gap: 0.9rem;
+    width: min(33rem, calc(100vw - 2 * var(--gutter) - 44rem));
+  }
+
+  .plates span {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    border: 1px solid var(--line-light);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-float);
+    transform: skewX(-7deg);
+  }
+
+  .plates span:nth-child(1) {
+    margin-bottom: 5rem;
+  }
+
+  .plates span:nth-child(2) {
+    margin-block: 2.5rem;
+  }
+
+  .plates span:nth-child(3) {
+    margin-top: 5rem;
+  }
+
+  /* Upright again inside the lean, and wide enough to reach its corners. */
+  .plates img {
+    transform: skewX(7deg) scale(1.55);
+  }
+}
+
+/* ---------- Why: cards hung from one beam ---------- */
+
+.girder {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem;
+  padding-top: 3.25rem;
+}
+
+/* The beam: two flanges and a web. */
+.girder::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1.75rem;
+  border-block: 0.4rem solid var(--forest);
+  border-radius: 3px;
+  background: var(--emerald);
+}
+
+.girder li {
+  position: relative;
+  padding: 0.75rem 0.75rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.girder li:nth-child(even) {
+  margin-top: 2.75rem;
+}
+
+/* The rod it hangs by. */
+.girder li::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 3px;
+  height: 1.5rem;
+  background: var(--forest);
+}
+
+.girder li:nth-child(even)::before {
+  height: 4.25rem;
+}
+
+.girder-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--forest);
+}
+
+.girder :is(h3, p) {
+  padding-inline: 0.6rem;
+}
+
+/* ---------- How: one bar, thinner after each pass ---------- */
+
+.passes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.passes li {
+  display: grid;
+  grid-template-rows: 5.5rem auto;
+}
+
+.pass-bar {
+  align-self: center;
+  height: calc(var(--pass) * 1rem);
+  background: linear-gradient(180deg, var(--mint-soft), var(--mint) 45%, var(--emerald));
+}
+
+.passes li:first-child .pass-bar {
+  border-radius: 6px 0 0 6px;
+}
+
+.passes li:last-child .pass-bar {
+  border-radius: 0 6px 6px 0;
+}
+
+.passes li > div {
+  padding: 1rem 1.25rem 0 0;
+}
+
+.passes h3 > span {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.passes p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+/* ---------- The range: racks sorted by shape ---------- */
+
+.rack {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 3rem;
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.rack-label h3 {
+  font-size: 1.6rem;
+}
+
+.rack-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
+}
+
+/* One corner cut off, like a gusset plate. */
+.rack-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--forest);
+  clip-path: polygon(0 0, calc(100% - 2.2rem) 0, 100% 2.2rem, 100% 100%, 0 100%);
+}
+
+.rack-photo img {
+  transition: transform 0.9s var(--ease);
+}
+
+.rack-items li:hover img {
+  transform: scale(1.05);
+}
+
+.rack-items h4 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--forest);
+}
+
+.rack-items p {
+  margin-top: 0.25rem;
+  font-size: 0.97rem;
+  line-height: 1.4;
+}
+
+.rack .rack-label p {
+  margin-top: 0.6rem;
+}
+
+.rack-note {
+  max-width: 44rem;
+  margin: 0.5rem auto 0;
+  text-align: center;
+  line-height: 1.55;
+}
+
+/* ---------- Three choices, each a pair ---------- */
+
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.pairs article {
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.pairs dl {
+  display: grid;
+  justify-items: stretch;
+  margin: 1.1rem 0 0;
+}
+
+.pairs dl > div {
+  padding: 1.1rem 1.2rem 1.35rem;
+  border-radius: var(--radius-sm);
+  background: var(--ivory);
+}
+
+.pairs dl > div:last-child {
+  background: var(--forest);
+  color: var(--pearl);
+}
+
+.pairs dl > span {
+  z-index: 1;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-block: -0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+.pairs dt {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pairs dd {
+  margin: 0.35rem 0 0;
+  line-height: 1.5;
+}
+
+/* ---------- Who buys it: ruled rows ---------- */
+
+.sites li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.sites li:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.sites h3 {
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+}
+
+.sites p {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.sites-photo {
+  position: relative;
+  overflow: hidden;
+  height: 9rem;
+  border-radius: 999px;
+  background: var(--forest);
+}
+
+.sites-photo img {
+  transition: transform 0.9s var(--ease);
+}
+
+.sites li:hover img {
+  transform: scale(1.05);
+}
+
+/* ---------- The mill certificate ---------- */
+
+.mill-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.mill-copy {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.cert-types {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.cert-types dt {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--emerald);
+}
+
+.cert-types dd {
+  margin: 0.4rem 0 0;
+  line-height: 1.5;
+}
+
+.mill-more a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mill-plate {
+  position: relative;
+  padding: 3.25rem clamp(1.75rem, 3.5vw, 3.25rem) 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--white), var(--ivory) 55%, var(--white));
+  box-shadow: var(--shadow-float);
+}
+
+/* A bolt in each corner. */
+.mill-plate i {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.1rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2px solid var(--forest);
+  border-radius: 999px;
+  background: var(--mint-soft);
+}
+
+.mill-plate i:nth-of-type(2n) {
+  right: 1.1rem;
+  left: auto;
+}
+
+.mill-plate i:nth-of-type(n + 3) {
+  top: auto;
+  bottom: 1.1rem;
+}
+
+.mill-plate h3 {
+  font-size: 1.7rem;
+}
+
+.mill-plate li {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1rem;
+  line-height: 1.5;
+}
+
+.mill-plate li + li {
+  border-top: 1px dashed var(--line-strong);
+}
+
+.mill-plate ol {
+  margin-top: 0.75rem;
+}
+
+.mill-plate strong {
+  color: var(--emerald);
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 1099px) {
+  .rack {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .girder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .girder li:nth-child(n + 3)::before {
+    display: none;
+  }
+
+  .passes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+
+  .passes li {
+    grid-template-rows: auto;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .passes li:nth-child(n) .pass-bar {
+    height: calc(var(--pass) * 0.7rem);
+    border-radius: 5px;
+  }
+
+  .passes li > div {
+    padding: 0;
+  }
+
+  .passes h3 > span {
+    display: inline;
+    margin-right: 0.35rem;
+  }
+
+  .pairs:not(.swipe-row) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pairs article {
+    padding: 1.1rem;
+  }
+
+  .sites li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: 0.4rem 1.75rem;
+  }
+
+  .sites-photo {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+
+  .sites h3 {
+    align-self: end;
+  }
+
+  .sites p {
+    align-self: start;
+  }
+
+  .mill-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .girder.swipe-row {
+    padding-top: 0;
+  }
+
+  .girder.swipe-row::before,
+  .girder li:nth-child(n)::before {
+    display: none;
+  }
+
+  .girder li:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .passes li {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .rack {
+    gap: 1rem;
+    padding-block: 1.5rem;
+  }
+
+  .rack-label h3 {
+    font-size: 1.35rem;
+  }
+
+  .rack-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.9rem;
+  }
+
+  .rack-items li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .rack-items li:last-child:nth-child(odd) .rack-photo {
+    aspect-ratio: 5 / 2;
+  }
+
+  .rack-photo {
+    margin-bottom: 0.6rem;
+    clip-path: polygon(0 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% 100%, 0 100%);
+  }
+
+  .rack-items h4 {
+    font-size: 1.05rem;
+  }
+
+  .rack-items p {
+    font-size: 0.95rem;
+  }
+
+  .sites li {
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+    gap: 0.25rem 1rem;
+    padding-block: 1rem;
+  }
+
+  .sites h3 {
+    font-size: 1.2rem;
+  }
+
+  .sites p {
+    font-size: 0.97rem;
+    line-height: 1.4;
+  }
+
+  .sites-photo {
+    align-self: center;
+    height: 6.5rem;
+  }
+
+  .cert-types dt {
+    font-size: 2rem;
+  }
+
+  .mill-plate {
+    padding: 2.75rem 1.4rem 2.25rem;
+  }
+
+  .mill-plate li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+    padding-block: 0.8rem;
+  }
+}

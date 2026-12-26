@@ -121,3 +121,29 @@ export const usaSpiceFaqs: Faq[] = [
   { q: "Why is Salmonella such a concern in spices?", a: "Spices are dried outdoors in many places and are often added to food that is not cooked again. The FDA can detain goods from a firm with a record of Salmonella without examining them first." },
   { q: "Do I need heat-treated or steam-treated spices?", a: "It depends on how you use them. If your process has no step that kills bacteria, you will probably want a treated lot. Decide with your food safety lead and tell us before we ask for prices." },
 ];
+
+export const metalFaqs: Faq[] = [
+  { q: "Does Milas Global own a steel mill?", a: "No. We are a trade company, so we are not tied to one mill. We look for a mill or stockist that makes your grade and size, and manage the order for you." },
+  { q: "Can Milas Global supply steel into India as well as out of it?", a: "Yes. Metals move both ways: we bring them into India, export them from India, and supply buyers in one country with metal made in another." },
+  { q: "Can one enquiry list plates, pipes and beams together?", a: "Yes. Put each size on its own line with the grade and tonnes. Different mills roll different shapes, and one person at Milas Global follows all of them." },
+  { q: "Can I send drawings for cut or fabricated steel parts?", a: "Yes. Send the drawing, the material grade, the tolerance and the finish. Your drawing is kept confidential and shared only as far as a supplier needs it to quote." },
+  { q: "What is a mill test certificate?", a: "It is the maker's record of the steel, listed by heat number. It shows the chemistry, strength, elongation and dimensions, so you can check the metal you receive against the grade you ordered." },
+  { q: "What is the difference between a 3.1 and a 3.2 certificate?", a: "Both come from the standard EN 10204. A 3.1 is signed by the maker's own inspector, who is independent of production. A 3.2 is also signed by an outside inspector, so it costs more and takes longer." },
+  { q: "Should I buy hot rolled or cold rolled steel coil?", a: "Hot rolled coil suits structures, frames and pipes, where a rough surface is fine. Cold rolled coil has a smoother face and closer size, for panels, appliances and parts that will be painted." },
+  { q: "When is 316 stainless steel worth the extra cost over 304?", a: "When the metal will meet salt or chlorides, as in marine, coastal and chemical use. The molybdenum in 316 helps it resist that attack. Indoors and in most kitchens, 304 is usually enough." },
+  { q: "What is a steel billet used for?", a: "A billet is a semi-finished length with a square or round section. Rolling mills heat it and roll it into bars, rods and wire. Wider pieces, called slabs, become plate and coil." },
+  { q: "Does imported steel need BIS approval in India?", a: "Many grades do, under quality control orders, and steel imports are also registered on the government's SIMS portal. The list and the exemptions change, so check your grade with your customs broker before ordering." },
+];
+
+export const chemicalFaqs: Faq[] = [
+  { q: "Does Milas Global make the chemicals it supplies?", a: "No. The chemicals come from producers. Our part is to find one who can meet your specification, collect the papers and manage the order until it ships." },
+  { q: "Which chemicals does Milas Global already handle?", a: "Microsilica, silica fume, specialty chemicals and industrial chemical substances are part of our trade today. For the other materials on this page, send the grade and we will look for a supplier." },
+  { q: "Can Milas Global find a chemical from its CAS number?", a: "Yes, and it is the best way to ask. A CAS number points to one substance, whatever the trade name. Add the purity, the quantity and what you will use it for." },
+  { q: "Will you ask what I plan to do with the chemical?", a: "Yes. The use decides the right grade, and some substances need a licence or an end-use statement. Tell us at the start, so the supplier and the papers are right first time." },
+  { q: "Are microsilica and silica fume the same thing?", a: "Yes. They are two names for one material: a very fine silica powder collected when silicon and ferrosilicon are made. Fumed silica is different. It is made on purpose, and used in much smaller amounts." },
+  { q: "How much silica should silica fume contain?", a: "The American standard ASTM C1240 asks for at least 85 percent silicon dioxide, with no more than 3 percent moisture and 6 percent loss on ignition. Some buyers set a higher silica figure." },
+  { q: "What is the difference between light and dense soda ash?", a: "They are the same chemical with a different grain. Light soda ash is a fine powder used in detergents and water treatment. Dense soda ash is coarser and heavier, and glass makers prefer it." },
+  { q: "What is a safety data sheet?", a: "A document of 16 sections that explains the hazards of a chemical and how to handle, store and move it. Ask for the current one for the exact product, in the language your workplace needs." },
+  { q: "Are all industrial chemicals shipped as dangerous goods?", a: "No. It depends on the substance and its form. Caustic soda is a class 8 corrosive with its own UN number, while ordinary salt is not classed as dangerous. Section 14 of the safety data sheet tells you." },
+  { q: "Do I need REACH registration to import chemicals into Europe?", a: "A substance brought into the European Union at one tonne or more a year generally has to be registered, by the importer or by an appointed representative. Confirm who holds the registration before you order." },
+];

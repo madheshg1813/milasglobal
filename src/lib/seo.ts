@@ -114,6 +114,24 @@ export const pages = {
     updated: "2026-12-25",
     priority: 0.8,
   },
+  metalsSteel: {
+    path: "/categories/metals-steel",
+    title: "Metals & Steel Supplier, Import & Export | Milas Global",
+    description:
+      "Metals and steel supplier for import and export: billets, coils, stainless, bars, beams and pipes, with the grade and mill certificate agreed first.",
+    crumb: "Metals & Steel",
+    updated: "2026-12-26",
+    priority: 0.8,
+  },
+  industrialChemicals: {
+    path: "/categories/industrial-chemicals",
+    title: "Industrial Chemicals Supplier & Exporter | Milas Global",
+    description:
+      "Industrial chemicals supplier for microsilica, soda ash, pigments and specialty chemicals, with purity, packing and safety papers agreed before you order.",
+    crumb: "Industrial Chemicals & Materials",
+    updated: "2026-12-26",
+    priority: 0.8,
+  },
   driedFruitsNuts: {
     path: "/categories/dried-fruits-nuts",
     title: "Dried Fruits & Nuts Wholesale Supplier | Milas Global",

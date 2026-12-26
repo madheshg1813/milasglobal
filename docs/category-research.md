@@ -43,6 +43,36 @@ is mandatory for exporting spices. The page does not say whether Milas Global ho
 | Almond moisture 6% or less; sizes in mm or kernels per ounce | [CBI, almonds](https://www.cbi.eu/node/5271) |
 | Raisin moisture 18% for seedless; ochratoxin A below 10 micrograms per kg in the EU; sulphur dioxide declared; cartons of 5 to 15 kg | [CBI, dried grapes](https://www.cbi.eu/node/5310) |
 
+## Metals & Steel (`/categories/metals-steel`), checked 26 December 2026
+
+The owner named iron, steel billets, steel coils, stainless steel and metal products. The other items are the usual range and
+still need Milas Global's confirmation.
+
+| Fact on the page | Source |
+| --- | --- |
+| EN 10204: 3.1 signed by the maker's independent inspector, 3.2 also by an outside one; what a certificate lists | [Projectmaterials](https://blog.projectmaterials.com/epc-projects/testing-inspection/mill-test-certificates-3-1-2) |
+| Hot and cold rolled: surface, tolerance, uses | [Metal Supermarkets](https://www.metalsupermarkets.com/difference-between-hot-rolled-steel-and-cold-rolled-steel/) |
+| 304: about 18% chromium, 8% nickel. 316: 2 to 3% molybdenum, for chlorides | [Metal Supermarkets](https://www.metalsupermarkets.com/the-differences-between-304-and-316-stainless-steel) |
+| Billets become bar and wire, slabs become plate and sheet | [Wikipedia](https://en.wikipedia.org/wiki/Semi-finished_casting_products) |
+| Z100 and Z275: zinc in g per square metre on both sides together; Z275 is about 20 microns a side | [SSAB](https://www.ssab.com/en/brands-and-products/steel-categories/coated-steel/zinc-coating) |
+| Bare steel at sea: oil, wrapping, moisture control | [Zerust](https://www.zerust.com/faq/whats-the-best-way-to-protect-bare-steel-parts-during-sea-freight/) |
+| India: SIMS registration and quality control orders, with changing exemptions | [Business Standard](https://www.business-standard.com/industry/news/steel-import-reforms-saral-sims-exemptions-qco-125112001109_1.html) |
+
+## Industrial Chemicals & Materials (`/categories/industrial-chemicals`), checked 26 December 2026
+
+The owner named microsilica, silica fume, specialty chemicals and industrial chemical substances. The other items are the usual
+range and still need Milas Global's confirmation.
+
+| Fact on the page | Source |
+| --- | --- |
+| Silica fume: 85% silica at least, 3% moisture, 6% loss on ignition (ASTM C1240); 225 to 320 and 690 to 770 kg per cubic metre | [Norchem data sheet](https://www.norchem.com/pdf/silica-fume-data-sheet-20160914.pdf) |
+| Microsilica is silica fume; fumed silica is different; less chloride reaches the steel in concrete | [Wikipedia](https://en.wikipedia.org/wiki/Silica_fume) |
+| Soda ash: light 700 to 860, dense 960 to 1,120 kg per cubic metre; dense for glass, light for detergents and water | [Elchemy](https://elchemy.com/blogs/intermediates-solvents/soda-ash-light-vs-dense-complete-comparison-for-industrial-applications) |
+| Safety data sheet: the 16 sections | [Wikipedia](https://en.wikipedia.org/wiki/Safety_data_sheet) |
+| Solid caustic soda is UN 1823, class 8 | [NOAA](https://cameochemicals.noaa.gov/unna/1823) |
+| Activated carbon: powder or granules, iodine number | [Wikipedia](https://en.wikipedia.org/wiki/Activated_carbon) |
+| REACH registration from one tonne a year | [HSA Ireland](https://hsa.ie/eng/Publications_and_Forms/Publications/Chemical_and_Hazardous_Substances/chemical_importers_info_sheet.pdf) |
+
 ## Main headings
 
 The H1, title and description of a category page use the phrase for the whole category ("Dried fruits and nuts wholesale"),

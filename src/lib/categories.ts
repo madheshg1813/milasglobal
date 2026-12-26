@@ -65,6 +65,7 @@ export const categories: Category[] = [
     short: "Silica fume, microsilica",
     image: images.chemicals,
     imported: true,
+    page: "/categories/industrial-chemicals",
     items: ["Microsilica", "Silica fume", "Specialty chemicals", "Industrial chemical substances"],
   },
   {
@@ -83,6 +84,7 @@ export const categories: Category[] = [
     short: "Billets, coils, stainless",
     image: images.metals,
     imported: true,
+    page: "/categories/metals-steel",
     items: ["Iron", "Steel billets", "Steel coils", "Stainless steel", "Metal products"],
   },
   {

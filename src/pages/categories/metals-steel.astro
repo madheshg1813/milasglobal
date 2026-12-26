@@ -1,0 +1,314 @@
+---
+/**
+ * Metals & Steel: the whole range, from billets and coils to bars, beams, pipes and wire.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no mill, stock,
+ * certificate or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, FileCheck, Globe, Layers } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import MoreArrow from "@/components/MoreArrow.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories } from "@/lib/categories";
+import { metalFaqs } from "@/lib/faqs";
+import { images } from "@/lib/images";
+import { flatMetalItems, longMetalItems, wireMetalItems } from "@/lib/items";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.metalsSteel;
+const trail = [pages.home, pages.categories, page];
+const category = categories.find((c) => c.slug === "metals-steel")!;
+
+const facts = [
+  { icon: Layers, top: "Billets to finished bars", bottom: "Flat, long and hollow" },
+  { icon: FileCheck, top: "Mill certificate agreed", bottom: "Before you order" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const why = [
+  { image: images.steelRack, title: "Not tied to one mill", text: "We look for the mill or stockist that makes your size, instead of selling what is on one shelf." },
+  { image: images.pipeBundle, title: "Mixed sizes, one contact", text: "Plates, bars and pipes come from different makers. One person follows them all for you." },
+  { image: images.steelWarehouse, title: "Checked before loading", text: "Sizes, markings and heat numbers are compared with your order while the metal is still there." },
+  { image: images.metals, title: "Packed against rust", text: "Oil, wrapping and straps are written into the order, because sea air is hard on bare steel." },
+];
+
+const steps = [
+  { title: "Send the list", text: "Shape, grade, size, tonnes and port." },
+  { title: "Compare offers", text: "Suitable mills, with origin and price." },
+  { title: "Fix the grade", text: "Standard, tolerance and certificate type." },
+  { title: "Check the metal", text: "Size, marks and heat numbers." },
+  { title: "Ship it dry", text: "Wrapped, secured and documented." },
+];
+
+const racks = [
+  { id: "rack-flat", title: "Iron, billets and flat steel", text: "Starting material for rolling mills and foundries, and sheet for everything that is cut, bent or pressed.", items: flatMetalItems },
+  { id: "rack-long", title: "Bars, sections and tubes", text: "Steel sold by the length, for buildings, frames, machines and pipelines.", items: longMetalItems },
+  { id: "rack-wire", title: "Wire, rope and mesh", text: "Drawn, twisted and woven steel, for lifting, fencing and screening.", items: wireMetalItems },
+];
+
+const pairs = [
+  {
+    ask: "How was it rolled?",
+    a: { name: "Hot rolled", text: "Rough, scaled face and looser size. For structures and pipes." },
+    b: { name: "Cold rolled", text: "Smooth face and close size. For panels and appliances." },
+  },
+  {
+    ask: "Which stainless?",
+    a: { name: "304", text: "About 18% chromium and 8% nickel. For kitchens and most indoor use." },
+    b: { name: "316", text: "Adds 2 to 3% molybdenum. For salt water and chemicals." },
+  },
+  {
+    ask: "How much zinc?",
+    a: { name: "Z100", text: "100 g of zinc per m², counting both sides. For dry, indoor use." },
+    b: { name: "Z275", text: "275 g per m², about 20 microns a side. For longer life outdoors." },
+  },
+];
+
+const uses = [
+  { image: images.rebarWorker, title: "Builders and contractors", text: "TMT bars, mesh and beams, cut to the lengths on your bar schedule." },
+  { image: images.metalGrinder, title: "Fabricators and workshops", text: "Plate, tube and flat bar in sizes that leave less scrap." },
+  { image: images.steelFrame, title: "Structural projects", text: "Columns, beams and channels, delivered in the order you put them up." },
+  { image: images.steelMill, title: "Rolling mills and factories", text: "Billets, coil and wire rod, with the chemistry your line is set for." },
+];
+
+const certificate = [
+  { name: "Heat number", text: "Links the paper to the steel. The same number is marked on the bundle." },
+  { name: "Chemistry", text: "Carbon, manganese and the other elements, against the limits of the grade." },
+  { name: "Strength", text: "Yield, tensile strength and elongation, from a test piece." },
+  { name: "Size and weight", text: "The dimensions and the quantity the certificate covers." },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- Three leaning steel plates, each a photo of the range -->
+  <section class="page-hero cat-hero hero-plates" aria-labelledby="mt-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.steelMill} alt="" sizes="100vw" priority />
+    </div>
+    <div class="plates" aria-hidden="true">
+      <span><Photo image={images.steelBillet} alt="" widths={[480, 640, 960]} sizes="24rem" /></span>
+      <span><Photo image={images.steelCoils} alt="" widths={[480, 640, 960]} sizes="24rem" /></span>
+      <span><Photo image={images.steelPipes} alt="" widths={[480, 640, 960]} sizes="24rem" /></span>
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Metals &amp; Steel</span>
+        <h1 id="mt-title">Metals and steel supplier, <em>import and export.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global sources metals and steel for mills, fabricators, builders and stockists, from billets and coils to bars, beams
+          and pipes.<span class="lead-more"
+            >&#32;Send the grade, the size and the tonnes. We find suitable mills in India or other countries, agree the
+            certificate with you and check the metal before it is loaded.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="#items" class="btn btn-outline">See Every Item</a>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: four cards hung from one beam -->
+  <section class="section" aria-labelledby="mt-why-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why Buy Steel Through Us</span>
+        <h2 id="mt-why-title" class="h2" data-reveal>A steel supplier who starts <em>with your size</em></h2>
+      </div>
+      <ul class="girder swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <div class="girder-photo">
+                <Photo image={w.image} alt="" widths={[360, 480, 640]} sizes="(max-width: 640px) 76vw, (max-width: 960px) 44vw, 22vw" />
+              </div>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Send Your Steel List" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- How it works: a bar rolled thinner at every pass -->
+  <section class="section route on-dark" aria-labelledby="mt-how-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How a Steel Order Runs</span>
+          <h2 id="mt-how-title" class="h2" data-reveal>Five passes, <em>from list to loaded</em></h2>
+        </div>
+        <p class="lead" data-reveal>Like steel in a rolling mill, your order gets more exact at each pass.</p>
+      </div>
+      <ol class="passes">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={`--pass:${5 - i};${delay(i * 0.06)}`}>
+              <span class="pass-bar" aria-hidden="true"></span>
+              <div>
+                <h3>
+                  <span aria-hidden="true">{i + 1}</span>
+                  {s.title}
+                </h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta href="#enquiry" label="Get Steel Offers" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Every item, sorted by shape like a stockyard rack -->
+  <section id="items" class="section tint" aria-labelledby="mt-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>The Full Range</span>
+        <h2 id="mt-items-title" class="h2" data-reveal>Steel billets, coils, bars and pipes <em>by shape</em></h2>
+        <p class="lead" data-reveal>Find the shape you need. Under each one is what a mill will ask you first.</p>
+      </div>
+      {
+        racks.map((rack) => (
+          <div class="rack">
+            <div class="rack-label" data-reveal>
+              <h3>{rack.title}</h3>
+              <p>{rack.text}</p>
+            </div>
+            <div>
+              <ul id={rack.id} class="rack-items fold-4">
+                {rack.items.map((m, i) => (
+                  <li data-reveal style={delay((i % 3) * 0.05)}>
+                    <span class="rack-photo">
+                      <Photo image={m.image} widths={[240, 360, 480, 640]} sizes="(max-width: 640px) 44vw, (max-width: 1099px) 30vw, 19rem" />
+                    </span>
+                    <h4>{m.name}</h4>
+                    <p>{m.note}</p>
+                  </li>
+                ))}
+              </ul>
+              {rack.items.length > 4 && <MoreArrow of={rack.id} label={rack.title.toLowerCase()} />}
+            </div>
+          </div>
+        ))
+      }
+      <p class="rack-note" data-reveal>Need aluminium, copper, brass or a finished metal part? Ask us with the alloy, the size or a drawing.</p>
+      <SectionCta href="#enquiry" label="Ask for a Steel Price" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Three choices that change the price -->
+  <section id="grades" class="section" aria-labelledby="mt-pairs-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Choosing a Grade</span>
+          <h2 id="mt-pairs-title" class="h2" data-reveal>Three choices that <em>change the price</em></h2>
+        </div>
+        <p class="lead" data-reveal>Not sure which one you need? Tell us where the metal will be used, and we ask the mill with you.</p>
+      </div>
+      <div class="pairs swipe-row" data-still>
+        {
+          pairs.map((p, i) => (
+            <article data-reveal style={delay(i * 0.06)}>
+              <h3>{p.ask}</h3>
+              <dl>
+                <div>
+                  <dt>{p.a.name}</dt>
+                  <dd>{p.a.text}</dd>
+                </div>
+                <span aria-hidden="true">or</span>
+                <div>
+                  <dt>{p.b.name}</dt>
+                  <dd>{p.b.text}</dd>
+                </div>
+              </dl>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Who buys it: ruled rows with a long photo -->
+  <section id="uses" class="section tint" aria-labelledby="mt-uses-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Who We Supply</span>
+        <h2 id="mt-uses-title" class="h2" data-reveal>Steel for building sites, <em>workshops and mills</em></h2>
+      </div>
+      <ul class="sites">
+        {
+          uses.map((u) => (
+            <li data-reveal>
+              <h3>{u.title}</h3>
+              <p>{u.text}</p>
+              <span class="sites-photo">
+                <Photo image={u.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 28vw, (max-width: 960px) 34vw, 30rem" />
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Tell Us the Job" enquire={category.title} more={{ href: "/services/import", label: "How We Import" }} />
+    </div>
+  </section>
+
+  <!-- What a mill certificate shows, on a plate held by four bolts -->
+  <section class="section" aria-labelledby="mt-cert-title">
+    <div class="container mill-grid">
+      <div class="mill-copy">
+        <span class="eyebrow" data-reveal>Papers for Steel</span>
+        <h2 id="mt-cert-title" class="h2" data-reveal>What to read on <em>a mill certificate</em></h2>
+        <p class="lead" data-reveal>
+          The certificate is how you know that the steel is the grade you paid for. Say which type you need before the order, because
+          the mill tests the metal while it is being made.
+        </p>
+        <dl class="cert-types">
+          <div data-reveal>
+            <dt>3.1</dt>
+            <dd>Signed by the maker’s own inspector, who is independent of production.</dd>
+          </div>
+          <div data-reveal>
+            <dt>3.2</dt>
+            <dd>Signed by an outside inspector as well. Ask early, because it adds time and cost.</dd>
+          </div>
+        </dl>
+        <p class="mill-more" data-reveal>
+          Buying for a building? See&#32;<a href="/categories/industrial-chemicals">silica fume and other industrial materials</a>&#32;too.
+        </p>
+      </div>
+      <div class="mill-plate" data-reveal>
+        <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+        <h3>Mill test certificate</h3>
+        <ol>
+          {
+            certificate.map((c) => (
+              <li>
+                <strong>{c.name}</strong>
+                <span>{c.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying metals and steel" faqs={metalFaqs} />
+
+  <EnquirySection />
+  <JsonLd graph={serviceGraph(trail, "Metals and steel sourcing, import and export", page.description, metalFaqs)} />
+</BaseLayout>

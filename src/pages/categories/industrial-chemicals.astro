@@ -1,0 +1,312 @@
+---
+/**
+ * Industrial Chemicals & Materials: the whole range, from microsilica and soda ash to pigments and specialty chemicals.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no licence,
+ * registration, stock or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, FileCheck, Globe, Layers } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import MoreArrow from "@/components/MoreArrow.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories } from "@/lib/categories";
+import { chemicalFaqs } from "@/lib/faqs";
+import { images } from "@/lib/images";
+import { chemicalItems, chemicalUseItems } from "@/lib/items";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.industrialChemicals;
+const trail = [pages.home, pages.categories, page];
+const category = categories.find((c) => c.slug === "industrial-chemicals")!;
+
+const facts = [
+  { icon: Layers, top: "Powders and liquids", bottom: "Bags, drums or bulk" },
+  { icon: FileCheck, top: "Safety papers first", bottom: "Before the goods move" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const why = [
+  { image: images.labFlasks, title: "Matched by CAS number", text: "One chemical can have ten trade names. We ask by CAS number, so you get the right one." },
+  { image: images.silicaFume, title: "Purity in figures", text: "Purity, moisture and particle size are written down as numbers, never as “good quality”." },
+  { image: images.labGlass, title: "A sample to test", text: "Try it in your own mix or laboratory before you commit to a full lot." },
+  { image: images.drumsRed, title: "Packing that is allowed", text: "Bag, drum and label are chosen to suit the substance and the rules for carrying it." },
+];
+
+const steps = [
+  { title: "Name the chemical", text: "CAS number, grade, quantity, use and country." },
+  { title: "Check the rules", text: "Whether it is restricted, or moves as dangerous goods." },
+  { title: "Test a sample", text: "With the safety data sheet and an analysis of the lot." },
+  { title: "Agree the limits", text: "Purity, moisture, packing, price and dates in writing." },
+  { title: "Load and send", text: "Checked, labelled and shipped with its papers." },
+];
+
+const trades = [
+  { image: images.concreteSite, title: "Concrete and precast", text: "Silica fume for dense, strong concrete that keeps salt away from the steel inside it." },
+  { image: images.glassFurnace, title: "Glass makers", text: "Dense soda ash, the coarser grade that glass makers prefer to melt with sand." },
+  { image: images.paintTin, title: "Paint and plastics", text: "Titanium dioxide for whiteness, iron oxides for colour, calcium carbonate as filler." },
+  { image: images.waterTreatment, title: "Water treatment plants", text: "Activated carbon, soda ash and caustic soda, to clean water and correct its pH." },
+];
+
+/** Weight of a cubic metre in kg, as a share of a scale that ends at 1,200. */
+const densities = [
+  { name: "Silica fume, undensified", low: 225, high: 320 },
+  { name: "Silica fume, densified", low: 690, high: 770 },
+  { name: "Soda ash, light", low: 700, high: 860 },
+  { name: "Soda ash, dense", low: 960, high: 1120 },
+];
+const share = (kg: number) => (kg / 1200) * 100;
+
+const sections = [
+  { name: "Identification", key: false },
+  { name: "Hazards", key: true },
+  { name: "Ingredients", key: true },
+  { name: "First aid", key: false },
+  { name: "Firefighting", key: false },
+  { name: "Spills", key: false },
+  { name: "Handling and storage", key: true },
+  { name: "Protection", key: false },
+  { name: "Properties", key: false },
+  { name: "Reactivity", key: false },
+  { name: "Toxicology", key: false },
+  { name: "Ecology", key: false },
+  { name: "Disposal", key: false },
+  { name: "Transport", key: true },
+  { name: "Regulations", key: true },
+  { name: "Other", key: false },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- Honeycomb of materials beside the words -->
+  <section class="page-hero cat-hero hero-hex" aria-labelledby="ch-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.chemicalPlant} alt="" sizes="100vw" priority />
+    </div>
+    <div class="hex" aria-hidden="true">
+      {
+        [images.pigments, images.saltCrystals, images.labFlasks, images.whiteGranules, images.paintPots].map((image) => (
+          <span>
+            <Photo image={image} alt="" widths={[360, 480, 640]} sizes="16rem" />
+          </span>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Industrial Chemicals &amp; Materials</span>
+        <h1 id="ch-title">Industrial chemicals supplier, <em>to your specification.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global sources industrial chemicals and materials for factories, builders and distributors, from microsilica and soda
+          ash to pigments and specialty chemicals.<span class="lead-more"
+            >&#32;Send the name or CAS number, the purity and the use. We find a producer in India or another country, and collect the
+            safety papers before anything moves.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="#items" class="btn btn-outline">See Every Item</a>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: photos in diamonds, like hazard labels -->
+  <section class="section" aria-labelledby="ch-why-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Why Source Chemicals Through Us</span>
+          <h2 id="ch-why-title" class="h2" data-reveal>The right substance, <em>with nothing left vague</em></h2>
+        </div>
+        <p class="lead" data-reveal>A small difference in grade can spoil a whole batch. We settle the details before the price.</p>
+      </div>
+      <ul class="diamonds swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span class="diamond">
+                <span>
+                  <Photo image={w.image} alt="" widths={[360, 480, 640]} sizes="14rem" />
+                </span>
+              </span>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Ask by CAS Number" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- How it works: five files, each stepping to the right -->
+  <section class="section route on-dark" aria-labelledby="ch-how-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>How a Chemical Order Runs</span>
+        <h2 id="ch-how-title" class="h2" data-reveal>Papers first, <em>then the product</em></h2>
+      </div>
+      <ol class="files">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={`--i:${i};${delay(i * 0.06)}`}>
+              <span aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta href="#enquiry" label="Start With the Name" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Every item: element tiles with the formula, then photo rows by use -->
+  <section id="items" class="section tint" aria-labelledby="ch-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>The Full Range</span>
+        <h2 id="ch-items-title" class="h2" data-reveal>Microsilica, soda ash, pigments <em>and more in bulk</em></h2>
+        <p class="lead" data-reveal>Each tile shows the main formula and what to tell us about the grade.</p>
+      </div>
+      <h3 class="elements-title" data-reveal>Powders and crystals</h3>
+      <ul id="chem-elements" class="elements fold-6">
+        {
+          chemicalItems.map((c, i) => (
+            <li data-reveal style={delay((i % 4) * 0.05)}>
+              <span class="element-photo">
+                <Photo image={c.image} widths={[240, 360, 480, 640]} sizes="(max-width: 640px) 44vw, (max-width: 960px) 44vw, 22vw" />
+                <span class="element-formula">{c.formula}</span>
+              </span>
+              <h4>{c.name}</h4>
+              <p>{c.note}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <MoreArrow of="chem-elements" label="powders and crystals" />
+      <h3 class="elements-title" data-reveal>Chemicals by use</h3>
+      <ul id="chem-uses" class="by-use fold-4">
+        {
+          chemicalUseItems.map((c, i) => (
+            <li data-reveal style={delay((i % 3) * 0.05)}>
+              <span class="by-use-photo"><Photo image={c.image} widths={[240, 360, 480]} sizes="9rem" /></span>
+              <div>
+                <h4>{c.name}</h4>
+                <p>{c.note}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <MoreArrow of="chem-uses" label="chemicals by use" />
+      <SectionCta href="#enquiry" label="Ask for a Chemical Price" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Who uses them: photos meeting in the middle, words outside -->
+  <section id="industries" class="section" aria-labelledby="ch-trades-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Choose by Industry</span>
+        <h2 id="ch-trades-title" class="h2" data-reveal>Raw materials for concrete, <em>glass, paint and water</em></h2>
+      </div>
+      <div class="quarters">
+        {
+          trades.map((t) => (
+            <article data-reveal>
+              <div>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </div>
+              <span class="quarter-photo">
+                <Photo image={t.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 40vw, (max-width: 960px) 45vw, 24vw" />
+              </span>
+            </article>
+          ))
+        }
+      </div>
+      <SectionCta href="#enquiry" label="Tell Us Your Process" enquire={category.title} more={{ href: "/services/import", label: "How We Import" }} />
+    </div>
+  </section>
+
+  <!-- How much a powder weighs: bars on a scale -->
+  <section class="section tint" aria-labelledby="ch-bulk-title">
+    <div class="container heap-grid">
+      <div class="heap-copy">
+        <span class="eyebrow" data-reveal>Packing and Freight</span>
+        <h2 id="ch-bulk-title" class="h2" data-reveal>The same weight can <em>fill twice the space</em></h2>
+        <p class="lead" data-reveal>
+          Light powders fill a container long before they reach its weight limit, so you pay to ship air. Ask for the denser form if your
+          process can take it.
+        </p>
+        <ul class="heap-packs" data-reveal>
+          <li>Paper or woven bags</li>
+          <li>Big bags of up to a tonne</li>
+          <li>Steel or plastic drums</li>
+          <li>Tank containers for liquids</li>
+        </ul>
+      </div>
+      <div class="heap-card" data-reveal>
+        <h3>Weight of one cubic metre</h3>
+        <dl class="heaps">
+          {
+            densities.map((d) => (
+              <div>
+                <dt>{d.name}</dt>
+                <dd>
+                  <span class="heap-bar" style={`--low:${share(d.low)}%;--high:${share(d.high)}%`} aria-hidden="true"></span>
+                  <strong>
+                    {d.low.toLocaleString("en-US")} to {d.high.toLocaleString("en-US")} kg
+                  </strong>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p>Typical figures. The producer’s data sheet gives the exact one for your lot.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The safety data sheet as sixteen numbered squares -->
+  <section class="section" aria-labelledby="ch-sds-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Safety Data Sheet</span>
+          <h2 id="ch-sds-title" class="h2" data-reveal>Sixteen sections, <em>five to read first</em></h2>
+        </div>
+        <p class="lead" data-reveal>The dark squares tell an importer how the chemical is classed, stored, shipped and regulated.</p>
+      </div>
+      <ol class="sixteen">
+        {
+          sections.map((s, i) => (
+            <li class:list={[s.key && "sixteen-key"]} data-reveal style={delay((i % 8) * 0.03)}>
+              <span aria-hidden="true">{i + 1}</span>
+              {s.name}
+            </li>
+          ))
+        }
+      </ol>
+      <p class="sixteen-note" data-reveal>
+        Section 14 gives the UN number and hazard class, if there is one. Your forwarder needs both before booking a ship. Building with
+        concrete? See&#32;<a href="/categories/metals-steel">steel bars, mesh and beams</a>.
+      </p>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying industrial chemicals" faqs={chemicalFaqs} />
+
+  <EnquirySection />
+  <JsonLd graph={serviceGraph(trail, "Industrial chemical sourcing, import and export", page.description, chemicalFaqs)} />
+</BaseLayout>

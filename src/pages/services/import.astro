@@ -112,7 +112,7 @@ const facts = [
           <li class="on-dark">
             <Photo image={c.image} sizes="100vw" />
             <div class="container">
-              <h3>{c.title}</h3>
+              <h3>{c.page ? <a href={c.page}>{c.title}</a> : c.title}</h3>
               <div>
                 <p>{(c.items ?? []).join(", ")}</p>
                 <a href="#enquiry" class="btn btn-outline" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>

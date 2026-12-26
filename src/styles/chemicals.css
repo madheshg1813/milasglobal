@@ -1,0 +1,583 @@
+/* ==========================================================================
+   Industrial Chemicals & Materials (/categories/industrial-chemicals): a
+   honeycomb in the hero, diamonds like hazard labels, files that step to the
+   right, element tiles, photos meeting in the middle, a weight scale and the
+   sixteen sections of a safety data sheet. Tokens only.
+   ========================================================================== */
+
+:is(.diamonds, .files, .quarters, .heap-card) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.diamonds, .quarters, .heap-card) h3 {
+  color: var(--forest);
+}
+
+:is(.diamonds, .elements, .by-use, .quarters) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Hero: a honeycomb of materials ---------- */
+
+.hex {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-hex.hero-hex::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.86) 46%, rgba(7, 31, 23, 0.4) 100%);
+  }
+
+  .cat-hero.hero-hex h1 {
+    font-size: clamp(2.4rem, min(4.1vw, 7.2vh), 3.9rem);
+  }
+
+  .hero-hex .cat-hero-copy {
+    max-width: 39rem;
+  }
+
+  .hex {
+    --w: min(13rem, calc((100vw - 2 * var(--gutter) - 42rem) / 2), 24vh);
+    --h: calc(var(--w) * 1.1547);
+    position: absolute;
+    top: calc(50% + var(--header-h) / 2);
+    right: max(var(--gutter), calc((100vw - var(--container)) / 2));
+    z-index: 0;
+    display: block;
+    width: calc(var(--w) * 2 + 0.6rem);
+    height: calc(var(--h) * 2.5 + 1.1rem);
+    transform: translateY(-50%);
+  }
+
+  .hex span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    width: var(--w);
+    height: var(--h);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+
+  .hex span:nth-child(2) {
+    left: calc(var(--w) + 0.6rem);
+  }
+
+  .hex span:nth-child(3) {
+    top: calc(var(--h) * 0.75 + 0.55rem);
+    left: calc(var(--w) / 2 + 0.3rem);
+  }
+
+  .hex span:nth-child(n + 4) {
+    top: calc(var(--h) * 1.5 + 1.1rem);
+  }
+
+  .hex span:nth-child(5) {
+    left: calc(var(--w) + 0.6rem);
+  }
+}
+
+/* ---------- Why: diamonds, like the labels on a drum ---------- */
+
+.diamonds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  text-align: center;
+}
+
+.diamond {
+  display: grid;
+  place-items: center;
+  width: min(100%, 15rem);
+  aspect-ratio: 1;
+  margin: 0 auto 1rem;
+}
+
+.diamond > span {
+  position: relative;
+  overflow: hidden;
+  width: 68%;
+  aspect-ratio: 1;
+  border: 0.45rem solid var(--white);
+  border-radius: 1rem;
+  outline: 2px solid var(--emerald);
+  background: var(--forest);
+  box-shadow: var(--shadow-card);
+  transform: rotate(45deg);
+}
+
+.diamond img {
+  transform: rotate(-45deg) scale(1.45);
+}
+
+/* ---------- How: five files, each a step to the right ---------- */
+
+.files {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.files li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: 1.25rem;
+  width: 64%;
+  margin-left: calc(var(--i) * 9%);
+  padding: 1.05rem 1.75rem 1.05rem 1.05rem;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  background: rgba(250, 250, 247, 0.07);
+}
+
+.files li > span {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-sm);
+  background: var(--mint);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--forest-ink);
+}
+
+.files p {
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+/* ---------- The range: element tiles, then rows by use ---------- */
+
+.elements-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--forest);
+}
+
+.elements-title ~ .elements-title {
+  margin-top: 3rem;
+}
+
+.elements {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.elements li {
+  padding: 0.6rem 0.6rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.element-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--forest);
+}
+
+:is(.element-photo, .by-use-photo, .quarter-photo) img {
+  transition: transform 0.9s var(--ease);
+}
+
+:is(.elements li, .by-use li, .quarters article):hover img {
+  transform: scale(1.05);
+}
+
+.element-formula {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 6px;
+  background: var(--forest-ink);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--pearl);
+}
+
+:is(.elements, .by-use) h4 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--forest);
+}
+
+.elements :is(h4, p) {
+  padding-inline: 0.5rem;
+}
+
+:is(.elements, .by-use) p {
+  margin-top: 0.25rem;
+  font-size: 0.97rem;
+  line-height: 1.4;
+}
+
+.by-use {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.by-use li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.by-use-photo {
+  position: relative;
+  overflow: hidden;
+  height: 6.5rem;
+  border-radius: var(--radius);
+  background: var(--forest);
+}
+
+/* ---------- Industries: photos meet in the middle ---------- */
+
+.quarters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.quarters article {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+.quarters article:nth-child(odd) {
+  text-align: right;
+}
+
+.quarters article:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+}
+
+.quarters article:nth-child(even) .quarter-photo {
+  order: -1;
+}
+
+.quarter-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: var(--forest);
+}
+
+.quarters article:nth-child(1) .quarter-photo {
+  border-top-left-radius: 50%;
+}
+
+.quarters article:nth-child(2) .quarter-photo {
+  border-top-right-radius: 50%;
+}
+
+.quarters article:nth-child(3) .quarter-photo {
+  border-bottom-left-radius: 50%;
+}
+
+.quarters article:nth-child(4) .quarter-photo {
+  border-bottom-right-radius: 50%;
+}
+
+.quarters h3 {
+  font-size: 1.6rem;
+}
+
+/* ---------- Weight of a cubic metre ---------- */
+
+.heap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.heap-copy {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.heap-packs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.heap-packs li {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--white);
+}
+
+.heap-card {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--white);
+  box-shadow: var(--shadow-float);
+}
+
+.heaps {
+  display: grid;
+  gap: 1.35rem;
+  margin: 1.5rem 0;
+}
+
+.heaps dt {
+  font-weight: 600;
+}
+
+.heaps dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9.5rem;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0.45rem 0 0;
+}
+
+.heaps strong {
+  color: var(--emerald);
+}
+
+/* Solid up to the lowest usual weight, lighter up to the highest. */
+.heap-bar {
+  height: 1.1rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--emerald) var(--low), var(--mint) var(--low), var(--mint) var(--high), var(--ivory) var(--high));
+}
+
+.heap-card > p {
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- The sixteen sections ---------- */
+
+.sixteen {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.sixteen li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 8.5rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-size: 0.97rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.sixteen li > span {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--emerald);
+}
+
+.sixteen .sixteen-key {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--pearl);
+}
+
+.sixteen .sixteen-key > span {
+  color: var(--mint);
+}
+
+.sixteen-note {
+  max-width: 50rem;
+  margin: 2rem auto 0;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.sixteen-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 1099px) {
+  .sixteen {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sixteen li {
+    min-height: 6.5rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .diamonds,
+  .elements,
+  .by-use {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .files li {
+    width: 88%;
+    margin-left: calc(var(--i) * 3%);
+  }
+
+  .quarters article:nth-child(n) {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    text-align: left;
+  }
+
+  .quarters article:nth-child(n) .quarter-photo {
+    order: -1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .heap-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .diamond {
+    width: 11.5rem;
+  }
+
+  .files li {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.1rem 1rem;
+    width: auto;
+    margin-left: 0;
+    padding: 0.9rem 1rem 0.9rem 0.9rem;
+  }
+
+  .files li > span {
+    grid-row: 1 / 3;
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .files h3 {
+    font-size: 1.15rem;
+  }
+
+  .elements-title {
+    margin-bottom: 0.9rem;
+    font-size: 1.35rem;
+  }
+
+  .elements-title ~ .elements-title {
+    margin-top: 1.75rem;
+  }
+
+  .elements {
+    gap: 0.75rem;
+  }
+
+  .elements li {
+    padding: 0.45rem 0.45rem 0.9rem;
+  }
+
+  .element-formula {
+    font-size: 1rem;
+  }
+
+  .elements h4 {
+    font-size: 1.05rem;
+  }
+
+  .elements :is(h4, p) {
+    padding-inline: 0.3rem;
+  }
+
+  .by-use {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .by-use li {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .by-use-photo {
+    height: 5rem;
+  }
+
+  .quarters {
+    gap: 0.9rem;
+  }
+
+  .quarters article:nth-child(n) .quarter-photo {
+    border-radius: var(--radius);
+  }
+
+  .quarters article:nth-child(n) {
+    gap: 0.7rem;
+    padding-bottom: 0;
+  }
+
+  .quarters h3 {
+    font-size: 1.15rem;
+  }
+
+  .quarters p {
+    font-size: 0.97rem;
+    line-height: 1.4;
+  }
+
+  .heaps dd {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .sixteen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .sixteen li {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.7rem;
+    min-height: 3.1rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .sixteen li > span {
+    min-width: 1.4rem;
+    font-size: 1.15rem;
+  }
+}
