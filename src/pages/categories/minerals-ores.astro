@@ -12,7 +12,6 @@ import JsonLd from "@/components/JsonLd.astro";
 import MoreArrow from "@/components/MoreArrow.astro";
 import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
-import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { categories } from "@/lib/categories";
 import { mineralFaqs } from "@/lib/faqs";
@@ -109,7 +108,7 @@ const cargo = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="#items" class="btn btn-outline">See Every Item</a>
         </div>
         <HeroFacts facts={facts} />
@@ -137,7 +136,7 @@ const cargo = [
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" label="Send Your Specification" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Send Your Specification" enquire={category.title} />
     </div>
   </section>
 
@@ -166,7 +165,7 @@ const cargo = [
           ))
         }
       </ol>
-      <SectionCta href="#enquiry" label="Find a Source" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Find a Source" enquire={category.title} />
     </div>
   </section>
 
@@ -201,7 +200,7 @@ const cargo = [
         ))
       }
       <p class="seam-note" data-reveal>Need manganese, chrome, gypsum, barytes or kaolin? Ask us with the analysis you need.</p>
-      <SectionCta href="#enquiry" label="Ask for a Mineral" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Ask for a Mineral" enquire={category.title} />
     </div>
   </section>
 
@@ -260,7 +259,7 @@ const cargo = [
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" label="Tell Us the Use" enquire={category.title} more={{ href: "/services/import", label: "How We Import" }} />
+      <SectionCta href="/contact#enquiry" label="Tell Us the Use" enquire={category.title} more={{ href: "/services/import", label: "How We Import" }} />
     </div>
   </section>
 
@@ -305,7 +304,5 @@ const cargo = [
   </section>
 
   <Faq title="Questions about buying minerals and ores" faqs={mineralFaqs} />
-
-  <EnquirySection />
   <JsonLd graph={serviceGraph(trail, "Minerals and ores sourcing, import and export", page.description, mineralFaqs)} />
 </BaseLayout>

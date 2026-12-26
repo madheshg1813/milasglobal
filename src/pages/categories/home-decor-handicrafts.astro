@@ -11,7 +11,6 @@ import { ArrowRight, Check, Close, Globe, Layers, PackageCheck } from "@/compone
 import JsonLd from "@/components/JsonLd.astro";
 import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
-import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { categories } from "@/lib/categories";
 import { decorFaqs } from "@/lib/faqs";
@@ -105,7 +104,7 @@ const rules = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="#items" class="btn btn-outline">See Every Item</a>
         </div>
         <HeroFacts facts={facts} />
@@ -135,7 +134,7 @@ const rules = [
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" label="Show Us a Piece" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Show Us a Piece" enquire={category.title} />
     </div>
   </section>
 
@@ -161,7 +160,7 @@ const rules = [
             ))
           }
         </ol>
-        <SectionCta href="#enquiry" label="Ask for a Sample" enquire={category.title} align="start" />
+        <SectionCta href="/contact#enquiry" label="Ask for a Sample" enquire={category.title} align="start" />
       </div>
     </div>
   </section>
@@ -195,7 +194,7 @@ const rules = [
           </div>
         ))
       }
-      <SectionCta href="#enquiry" label="Ask for a Home Decor Price" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Ask for a Home Decor Price" enquire={category.title} />
     </div>
   </section>
 
@@ -245,7 +244,7 @@ const rules = [
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" label="Plan Your Range" enquire={category.title} more={{ href: "/services/export", label: "How We Export" }} />
+      <SectionCta href="/contact#enquiry" label="Plan Your Range" enquire={category.title} more={{ href: "/services/export", label: "How We Export" }} />
     </div>
   </section>
 
@@ -279,7 +278,5 @@ const rules = [
   </section>
 
   <Faq title="Questions about buying handicrafts and home decor" faqs={decorFaqs} />
-
-  <EnquirySection />
   <JsonLd graph={serviceGraph(trail, "Handicrafts and home décor sourcing, import and export", page.description, decorFaqs)} />
 </BaseLayout>
