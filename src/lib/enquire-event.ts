@@ -8,5 +8,8 @@ export type EnquireDetail = { product?: string };
 declare global {
   interface Window {
     milasPendingEnquiry?: EnquireDetail;
+    /** Set once the popup handles the enquiry links; until then BaseLayout keeps the last one pressed. */
+    milasPopupReady?: boolean;
+    milasEarlyPress?: HTMLAnchorElement;
   }
 }

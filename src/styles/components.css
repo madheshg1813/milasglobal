@@ -436,13 +436,14 @@
     width: auto;
     padding: 0 0 0.9rem;
     opacity: 1;
-    visibility: visible;
+    visibility: inherit; /* never "visible": the closed menu would lie unseen over the page and take its taps */
     transform: none;
     transition: none;
   }
 
   .main-nav .has-sub:hover .sub-menu,
   .main-nav .has-sub:focus-within .sub-menu {
+    visibility: inherit;
     transform: none;
   }
 
