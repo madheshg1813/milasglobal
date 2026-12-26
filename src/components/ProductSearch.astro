@@ -1,0 +1,167 @@
+---
+/**
+ * Product search in the homepage hero. Suggestions appear while the visitor types and lead to the product's place on
+ * its category page. A product without a page, or one that is not listed at all, opens the enquiry popup with its name
+ * filled in. Without JavaScript the button leads to the list of categories.
+ */
+import { searchEntries } from "@/lib/product-search";
+import { Search } from "./Icons";
+
+const data = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
+---
+
+<form class="find" role="search" action="/categories">
+  <label for="find-input" class="sr-only">Search for a product</label>
+  <div class="find-box">
+    <Search className="find-icon" />
+    <input
+      id="find-input"
+      type="search"
+      placeholder="Search a product"
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+      enterkeyhint="search"
+      maxlength="80"
+      role="combobox"
+      aria-expanded="false"
+      aria-controls="find-list"
+      aria-autocomplete="list"
+    />
+    <button type="submit">Search</button>
+  </div>
+  <div id="find-list" class="find-list" role="listbox" aria-label="Products found" hidden></div>
+  <p class="sr-only" role="status"></p>
+  <script is:inline type="application/json" set:html={data} />
+</form>
+
+<script>
+  import type { SearchEntry } from "@/lib/product-search";
+
+  const form = document.querySelector<HTMLFormElement>(".find")!;
+  const input = form.querySelector("input")!;
+  const list = form.querySelector<HTMLElement>(".find-list")!;
+  const status = form.querySelector<HTMLElement>("[role=status]")!;
+  const MOST = 6;
+
+  /** Lower case, without accents, and each word without its plural s: "Almonds" finds "almond". */
+  const words = (text: string) =>
+    text
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w && w !== "and")
+      .map((w) => (w.length > 3 ? w.replace(/s$/, "") : w));
+
+  const entries = (JSON.parse(form.querySelector("script[type='application/json']")!.textContent!) as SearchEntry[]).map((e) => ({
+    ...e,
+    nameWords: words(e.name),
+    otherWords: words(`${e.also ?? ""} ${e.category ?? ""}`),
+  }));
+
+  /** One letter wrong, missing, extra or swapped with its neighbour, for words long enough to tell. */
+  const nearly = (typed: string, word: string) => {
+    if (typed.length < 5 || Math.abs(typed.length - word.length) > 1) return false;
+    let i = 0;
+    while (i < typed.length && typed[i] === word[i]) i++;
+    const a = typed.slice(i);
+    const b = word.slice(i);
+    return a.slice(1) === b.slice(1) || a.slice(1) === b || a === b.slice(1) || (a[0] === b[1] && a[1] === b[0] && a.slice(2) === b.slice(2));
+  };
+
+  function find(query: string) {
+    const typed = words(query);
+    if (!typed.length) return [];
+    const rank = (loose: boolean) =>
+      entries
+        .map((entry) => {
+          let score = 0;
+          for (const t of typed) {
+            const at = entry.nameWords.findIndex((w) => w.startsWith(t) || (loose && nearly(t, w)));
+            if (at >= 0) score += at ? 1 : 0;
+            else if (entry.otherWords.some((w) => w.startsWith(t) || (loose && nearly(t, w)))) score += 4;
+            else return null;
+          }
+          return { entry, score };
+        })
+        .filter((r) => r !== null)
+        .sort((a, b) => a.score - b.score)
+        .slice(0, MOST)
+        .map((r) => r.entry);
+    const exact = rank(false);
+    return exact.length ? exact : rank(true);
+  }
+
+  let active = -1;
+  const options = () => [...list.querySelectorAll<HTMLAnchorElement>("a")];
+
+  const close = () => {
+    list.hidden = true;
+    active = -1;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+  };
+
+  const mark = (next: number) => {
+    const all = options();
+    active = (next + all.length) % all.length;
+    all.forEach((o, i) => o.setAttribute("aria-selected", String(i === active)));
+    all[active].scrollIntoView({ block: "nearest" });
+    input.setAttribute("aria-activedescendant", all[active].id);
+  };
+
+  const option = (i: number, title: string, note: string, url: string | undefined, enquire: string) => {
+    const a = document.createElement("a");
+    a.id = `find-${i}`;
+    a.role = "option";
+    a.tabIndex = -1;
+    a.setAttribute("aria-selected", "false");
+    a.href = url ?? "/contact#enquiry";
+    if (!url) a.dataset.enquire = enquire;
+    a.append(Object.assign(document.createElement("strong"), { textContent: title }), Object.assign(document.createElement("span"), { textContent: note }));
+    return a;
+  };
+
+  const show = () => {
+    const query = input.value.trim();
+    if (!words(query).length) return close();
+    const found = find(query);
+    const rows = found.map((e, i) =>
+      option(i, e.name, e.url ? (e.category ?? "See the whole category") : "Send an enquiry for this", e.url, e.name),
+    );
+    if (!rows.length) rows.push(option(0, `Ask us for “${query}”`, "Not listed here, but we can look for it", undefined, query));
+    list.replaceChildren(...rows);
+    list.hidden = false;
+    active = -1;
+    input.removeAttribute("aria-activedescendant");
+    input.setAttribute("aria-expanded", "true");
+    status.textContent = found.length ? `${found.length} found` : "Not listed. You can send an enquiry for it.";
+  };
+
+  input.addEventListener("input", show);
+  // Touch screens: bring the box to the top, so the keyboard leaves room for the suggestions.
+  input.addEventListener("focus", () => window.matchMedia("(hover: none)").matches && form.scrollIntoView({ block: "start" }));
+  input.addEventListener("click", () => list.hidden && show());
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !list.hidden) {
+      e.preventDefault();
+      close();
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (list.hidden) show();
+      if (list.hidden) return;
+      e.preventDefault();
+      mark(e.key === "ArrowDown" ? active + 1 : active < 0 ? -1 : active - 1);
+    }
+  });
+  // Enter or the button: the marked suggestion, or else the first one. An empty box leads to all categories.
+  form.addEventListener("submit", (e) => {
+    if (!words(input.value).length) return;
+    e.preventDefault();
+    if (list.hidden) show();
+    options()[Math.max(active, 0)]?.click();
+  });
+  list.addEventListener("click", close);
+  document.addEventListener("pointerdown", (e) => !form.contains(e.target as Node) && close());
+  form.addEventListener("focusout", (e) => e.relatedTarget && !form.contains(e.relatedTarget as Node) && close());
+</script>

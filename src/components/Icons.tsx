@@ -1,5 +1,5 @@
 import * as Lucide from "lucide-react";
-import type { ComponentType, SVGProps } from "react";
+import type { ComponentType } from "react";
 
 /**
  * The one icon set: Lucide (https://lucide.dev), drawn with a 1.5px line. Pages import icons from here, never from
@@ -39,25 +39,3 @@ export const ClipboardList = /* @__PURE__ */ icon(Lucide.ClipboardList);
 export const PackageCheck = /* @__PURE__ */ icon(Lucide.PackageCheck);
 export const FileCheck = /* @__PURE__ */ icon(Lucide.FileCheck);
 export const PackageSearch = /* @__PURE__ */ icon(Lucide.PackageSearch);
-
-/** WhatsApp (a brand mark, not in Lucide): a speech bubble with a handset, filled so it reads at a glance. */
-export const WhatsApp = (p: SVGProps<SVGSVGElement>) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={1.6}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    focusable="false"
-    {...p}
-  >
-    <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" />
-    <path
-      fill="currentColor"
-      stroke="none"
-      d="M9.1 7.6c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2Z"
-    />
-  </svg>
-);

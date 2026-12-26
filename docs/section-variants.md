@@ -39,7 +39,7 @@ At the owner's request (23 December 2026) phones have their own layouts, in `src
   round arrow with no words on it (`MoreArrow.astro` with `fold-3`, `fold-4`, `fold-6` or `fold-all`). Everything stays in the HTML.
 - First screen: title, a short lead (`lead-more` holds the part phones leave out), two buttons and the three facts
   directly under them, all over the photo. No empty stretch between the buttons and the facts.
-- One bar at the bottom: Start an Enquiry, call, WhatsApp. It steps aside over the hero, the enquiry form and the footer.
+- One bar at the bottom: Start an Enquiry and call (no WhatsApp anywhere: owner, 26 December 2026). It steps aside over the hero, the enquiry form and the footer.
   Because of it, sections show no enquiry button of their own on phones, only the second link.
 - `Creed`: full-width photo with white cards that swipe over its foot. `Voyage`: the sea route swipes sideways.
 - Product cards: two columns, four shown (six on `/categories`), the `short` text from `src/lib/categories.ts`.
@@ -49,3 +49,5 @@ At the owner's request (23 December 2026) phones have their own layouts, in `src
 
 The owner turned down flat coloured boxes with thick dark lines between them (23 December 2026). Points and steps go in
 separate rounded cards with a gap and a 1px light border: white on light sections, dark glass on dark ones.
+- Homepage hero: product search (`ProductSearch.astro`) between the lead and the buttons. It reads `src/lib/product-search.ts`; a new
+  category page adds its items there. A product without a page, or not listed, opens the enquiry popup with its name.

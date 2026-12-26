@@ -8,7 +8,7 @@
  * script below writes them in as text. Without them the page still reads correctly.
  */
 import Photo from "@/components/Photo.astro";
-import { ArrowRight, Check, Phone, WhatsApp } from "@/components/Icons";
+import { ArrowRight, Check, Phone, Send } from "@/components/Icons";
 import { images } from "@/lib/images";
 import { digits, phones } from "@/lib/site";
 
@@ -26,9 +26,6 @@ const next = [
 ];
 
 const call = phones[0];
-const whatsapp = `https://wa.me/${digits(call.number).replace("+", "")}?text=${encodeURIComponent(
-  "Hello Milas Global, I've just sent an enquiry through your website.",
-)}`;
 ---
 
 <section class="ty on-dark" data-thank-you={source} aria-labelledby="ty-title">
@@ -73,7 +70,7 @@ const whatsapp = `https://wa.me/${digits(call.number).replace("+", "")}?text=${e
         <p>Need to add something, or need it sooner?</p>
         <div>
           <a href={`tel:${digits(call.number)}`} class="ty-reach-link"><Phone /> Call {call.name}</a>
-          <a href={whatsapp} class="ty-reach-link" target="_blank" rel="noopener noreferrer"><WhatsApp /> WhatsApp</a>
+          <a href="/contact#enquiry" class="ty-reach-link"><Send /> Send another enquiry</a>
         </div>
       </div>
     </aside>
