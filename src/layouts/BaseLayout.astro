@@ -119,6 +119,21 @@ function organizationGraph() {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Marks JS as available before first paint, so reveal styles never hide content without JS. -->
     <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline>
+      // An enquiry button pressed while the page is still loading waits for the popup (src/scripts/site.ts)
+      // instead of leaving the page. If the popup never loads, the button's own link is followed.
+      if (window.HTMLDialogElement) {
+        document.addEventListener("click", (e) => {
+          const link = !window.milasPopupReady && e.target.closest?.("a[href$='#enquiry']");
+          if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          window.milasEarlyPress = link;
+        });
+        window.addEventListener("load", () => {
+          if (!window.milasPopupReady && window.milasEarlyPress) location.href = window.milasEarlyPress.href;
+        });
+      }
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}

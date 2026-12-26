@@ -57,16 +57,18 @@
 
   .main-nav {
     position: fixed;
-    inset: 0;
+    inset: var(--header-h) 0 0; /* below the logo, so a long menu never scrolls behind it */
     z-index: -1;
     flex-direction: column;
     align-items: stretch;
-    justify-content: center;
-    gap: 2.5rem;
-    padding: calc(var(--header-h) + 2rem) var(--gutter) 3rem;
+    justify-content: safe center; /* a menu taller than the screen starts at its first item */
+    gap: 1.5rem;
+    padding: 1rem var(--gutter) 0;
+    overscroll-behavior: contain;
     background: var(--forest-ink);
     opacity: 0;
     visibility: hidden;
+    pointer-events: none; /* taps reach the page while the menu fades out */
     transition:
       opacity 0.35s var(--ease),
       visibility 0s linear 0.35s;
@@ -75,6 +77,7 @@
   .main-nav[data-open="true"] {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transition: opacity 0.35s var(--ease);
   }
 
@@ -114,9 +117,18 @@
     color: var(--mint);
   }
 
-  .main-nav .btn {
+  /* The enquiry button stays at the foot of the menu, in view however long the list is. */
+  .main-nav > .btn,
+  .main-nav > .btn:hover {
+    position: sticky;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 1;
+    flex: none;
     min-height: 3.5rem;
+    margin-bottom: calc(1rem + env(safe-area-inset-bottom));
     font-size: 1rem;
+    box-shadow: 0 0.75rem 0 1rem var(--forest-ink);
+    transform: none;
   }
 }
 

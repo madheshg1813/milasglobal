@@ -66,6 +66,9 @@ function enquiryPopup() {
   });
   // Old links to the form on a page (/#enquiry) still reach it.
   if (location.hash === "#enquiry" && !document.getElementById("enquiry")) open();
+  // A button pressed while the page was loading.
+  window.milasPopupReady = true;
+  if (window.milasEarlyPress) open(window.milasEarlyPress.dataset.enquire || undefined);
 }
 
 /**
