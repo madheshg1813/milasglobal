@@ -6,7 +6,7 @@
  * it never moves the layout. It stays available (no close button) and only
  * steps aside over the hero, the enquiry form and the footer.
  */
-import { digits, enquiryHref, phones } from "@/lib/site";
+import { digits, phones } from "@/lib/site";
 import { ArrowRight, Phone, WhatsApp } from "./Icons";
 
 // The first named line from docs/BRAND.md.
@@ -18,7 +18,7 @@ const chat = `https://wa.me/${digits(call.number).replace("+", "")}?text=${text}
 <aside class="sticky-enquiry" data-shown="false" aria-label="Quick enquiry" aria-hidden="true" inert>
   <p>Looking for a product? Tell us what you need.</p>
   <div class="sticky-enquiry-actions">
-    <a href={enquiryHref(Astro.url.pathname)} class="btn">
+    <a href="/contact#enquiry" class="btn">
       Start an Enquiry
       <ArrowRight className="arrow" />
     </a>

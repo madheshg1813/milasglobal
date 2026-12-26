@@ -11,7 +11,6 @@ import SectionCta from "@/components/SectionCta.astro";
 import ServiceHero from "@/components/ServiceHero.astro";
 import { ArrowRight, CheckCircle, Document, FileCheck, Globe, Search, Users } from "@/components/Icons";
 import Faq from "@/components/Faq.astro";
-import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { globalFaqs } from "@/lib/faqs";
 import { images } from "@/lib/images";
@@ -88,7 +87,7 @@ const routes = [
           ))
         }
       </div>
-      <SectionCta href="#enquiry" enquire="" />
+      <SectionCta href="/contact#enquiry" enquire="" />
     </div>
   </section>
 
@@ -115,7 +114,7 @@ const routes = [
           ))
         }
       </ol>
-      <SectionCta href="#enquiry" label="Tell Us the Product" enquire="" />
+      <SectionCta href="/contact#enquiry" label="Tell Us the Product" enquire="" />
     </div>
   </section>
 
@@ -155,7 +154,7 @@ const routes = [
           ))
         }
       </div>
-      <SectionCta href="#enquiry" label="Ask About an Origin" enquire="" />
+      <SectionCta href="/contact#enquiry" label="Ask About an Origin" enquire="" />
     </div>
   </section>
 
@@ -170,7 +169,7 @@ const routes = [
         {
           routes.map((r) => (
             <li data-reveal>
-              <a class="on-dark" href={r.href ?? "#enquiry"} data-enquire={r.href ? undefined : ""}>
+              <a class="on-dark" href={r.href ?? "/contact#enquiry"} data-enquire={r.href ? undefined : ""}>
                 <Photo image={r.image} alt="" widths={[480, 640, 960]} sizes="(max-width: 760px) 92vw, 32vw" />
                 <h3>
                   {r.from} <ArrowRight /> <span class="sr-only">to</span> {r.to}
@@ -184,14 +183,12 @@ const routes = [
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" enquire="" more={{ href: "/services", label: "All Services" }} />
+      <SectionCta href="/contact#enquiry" enquire="" more={{ href: "/services", label: "All Services" }} />
     </div>
   </section>
 
   <Faq title="Questions about global sourcing" faqs={globalFaqs} />
 
   <OtherServices current={service.slug} title="Buying from India, or into India?" />
-
-  <EnquirySection />
   <JsonLd graph={serviceGraph(trail, "Country-to-country product sourcing", service.text, globalFaqs)} />
 </BaseLayout>

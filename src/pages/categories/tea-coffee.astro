@@ -12,7 +12,6 @@ import JsonLd from "@/components/JsonLd.astro";
 import MoreArrow from "@/components/MoreArrow.astro";
 import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
-import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { categories } from "@/lib/categories";
 import { teaCoffeeFaqs } from "@/lib/faqs";
@@ -97,7 +96,7 @@ const leaves = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="#items" class="btn btn-outline">See Every Item</a>
         </div>
         <HeroFacts facts={facts} />
@@ -127,7 +126,7 @@ const leaves = [
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" label="Ask for a Sample" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Ask for a Sample" enquire={category.title} />
     </div>
   </section>
 
@@ -156,7 +155,7 @@ const leaves = [
           ))
         }
       </ol>
-      <SectionCta href="#enquiry" label="Describe Your Coffee or Tea" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Describe Your Coffee or Tea" enquire={category.title} />
     </div>
   </section>
 
@@ -182,7 +181,7 @@ const leaves = [
         }
       </ul>
       <MoreArrow of="drink-items" label="drinks" />
-      <SectionCta href="#enquiry" label="Send Your Drinks List" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Send Your Drinks List" enquire={category.title} />
     </div>
   </section>
 
@@ -235,7 +234,7 @@ const leaves = [
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" label="Ask About a Coffee" enquire="Green coffee beans" more={{ href: "/services/export", label: "How We Export" }} />
+      <SectionCta href="/contact#enquiry" label="Ask About a Coffee" enquire="Green coffee beans" more={{ href: "/services/export", label: "How We Export" }} />
     </div>
   </section>
 
@@ -291,7 +290,7 @@ const leaves = [
         <p class="leaves-more" data-reveal>
           Green tea, herbal tea and tea bags are on the menu above. For masala tea, see our&#32;<a href="/categories/spices-herbs">whole and ground spices</a>.
         </p>
-        <SectionCta href="#enquiry" label="Ask About Tea" enquire="Indian tea" more={{ href: "/categories/dried-fruits-nuts", label: "Nuts and Dried Fruits" }} align="start" />
+        <SectionCta href="/contact#enquiry" label="Ask About Tea" enquire="Indian tea" more={{ href: "/categories/dried-fruits-nuts", label: "Nuts and Dried Fruits" }} align="start" />
       </div>
       <div class="leaves-photos">
         <div data-reveal-img><Photo image={images.teaPicker} widths={[480, 640, 960]} sizes="(max-width: 960px) 60vw, 28vw" /></div>
@@ -301,7 +300,5 @@ const leaves = [
   </section>
 
   <Faq title="Questions about Indian coffee and tea" faqs={teaCoffeeFaqs} />
-
-  <EnquirySection />
   <JsonLd graph={serviceGraph(trail, "Coffee and tea sourcing and export", page.description, teaCoffeeFaqs)} />
 </BaseLayout>

@@ -68,11 +68,6 @@ export const nav: NavItem[] = [
   { href: "/contact", label: "Contact", id: "enquiry" },
 ];
 
-/** Where "Start an Enquiry" goes: the form on the page itself where there is one, otherwise the homepage's. */
-export function enquiryHref(pathname: string): string {
-  return /^\/(contact|categories|services)(\/|$)/.test(pathname.replace(/\.html$/, "")) ? "#enquiry" : "/#enquiry";
-}
-
 /** Digits only, for tel: and wa.me links. */
 export function digits(value: string): string {
   return value.replace(/[^\d+]/g, "");

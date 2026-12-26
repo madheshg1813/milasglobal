@@ -1,0 +1,254 @@
+/* ==========================================================================
+   The enquiry popup (src/components/EnquiryDialog.astro): what happens next on
+   the left and the form on the right; on phones, the form alone in a sheet that
+   rises from the foot of the screen. Tokens only.
+   ========================================================================== */
+
+.ask {
+  width: min(62rem, calc(100vw - 3rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--white);
+  color: var(--charcoal);
+  box-shadow: var(--shadow-float);
+}
+
+.ask[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  animation: ask-in 0.3s var(--ease);
+}
+
+.ask::backdrop {
+  background: rgba(7, 31, 23, 0.72);
+}
+
+/* The page behind stays still. site.ts measures the scroll bar, so the page keeps its width without it. */
+html:has(.ask[open]) {
+  padding-right: var(--scrollbar, 0);
+  overflow: hidden;
+}
+
+@keyframes ask-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+.ask-side {
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 2.25rem;
+  background: radial-gradient(90% 60% at 0% 0%, var(--emerald), transparent 75%), var(--forest-ink);
+  color: var(--pearl);
+}
+
+.ask-line {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.ask-line em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.ask-side ol {
+  display: grid;
+  gap: 1.35rem;
+  margin-top: 2rem;
+}
+
+.ask-side li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.ask-side li > span {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--mint);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.ask-side li p {
+  margin-top: 0.2rem;
+  font-size: 0.97rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.8);
+}
+
+.ask-talk {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 1.75rem;
+  font-size: 0.97rem;
+}
+
+.ask-talk a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2rem;
+  font-weight: 600;
+  color: var(--mint);
+}
+
+.ask-talk a:hover {
+  text-decoration: underline;
+}
+
+.ask-talk svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.ask-main {
+  min-height: 0;
+  max-height: calc(100dvh - 2rem);
+  padding: 0 2.25rem 1.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The title and the close button stay in reach while the form scrolls. */
+.ask-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+  padding-block: 1.4rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.ask-head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  color: var(--forest);
+}
+
+.ask-head h2:focus {
+  outline: none;
+}
+
+.ask-head p {
+  font-size: 0.97rem;
+  color: var(--muted);
+}
+
+.ask-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--forest);
+  cursor: pointer;
+}
+
+.ask-close:hover {
+  background: var(--ivory);
+}
+
+.ask-close:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 2px;
+}
+
+.ask-close svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+/* Short laptop screens: the left side tightens so nothing is cut off. */
+@media (max-height: 740px) {
+  .ask-side {
+    padding-block: 1.5rem;
+  }
+
+  .ask-side ol {
+    gap: 0.9rem;
+    margin-top: 1.25rem;
+  }
+
+  .ask-line {
+    font-size: 1.6rem;
+  }
+
+  .ask-talk {
+    padding-top: 1rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .ask[open] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ask {
+    width: min(38rem, calc(100vw - 2rem));
+  }
+
+  .ask-side {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ask {
+    width: 100%;
+    max-height: calc(100dvh - 1.5rem);
+    margin: auto 0 0;
+    border-radius: calc(var(--radius) + 6px) calc(var(--radius) + 6px) 0 0;
+  }
+
+  .ask-main {
+    max-height: calc(100dvh - 1.5rem);
+    padding: 0 var(--gutter) calc(1.25rem + env(safe-area-inset-bottom));
+  }
+
+  .ask-head {
+    margin-bottom: 0.8rem;
+    padding-block: 0.9rem 0.7rem;
+  }
+
+  .ask-head h2 {
+    font-size: 1.4rem;
+  }
+
+  .ask textarea.input {
+    height: 4.5rem;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask[open] {
+    animation: none;
+  }
+}

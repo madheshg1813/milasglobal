@@ -38,7 +38,9 @@ import "@/styles/metals.css";
 import "@/styles/chemicals.css";
 import "@/styles/phone.css";
 import "@/styles/phone-short.css";
+import "@/styles/enquiry-dialog.css";
 
+import EnquiryDialog from "@/components/EnquiryDialog.astro";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import StickyEnquiryBar from "@/components/StickyEnquiryBar.astro";
@@ -152,6 +154,7 @@ function organizationGraph() {
     </main>
     {page && page !== pages.privacy ? <StickyEnquiryBar /> : <WhatsAppFloat />}
     <Footer />
+    <EnquiryDialog />
     <JsonLd graph={organizationGraph()} />
     <script>
       import "@/scripts/site";

@@ -12,7 +12,6 @@ import { ArrowRight, Boxes, CheckCircle, ClipboardList, Document, FileCheck, Lay
 import PhotoCards from "@/components/PhotoCards.astro";
 import Voyage from "@/components/Voyage.astro";
 import Faq from "@/components/Faq.astro";
-import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { importedCategories } from "@/lib/categories";
 import { importFaqs } from "@/lib/faqs";
@@ -84,7 +83,7 @@ const facts = [
         </p>
       </div>
       <PhotoCards items={why} />
-      <SectionCta href="#enquiry" enquire={service.label} more={{ href: "/about", label: "About Milas Global" }} />
+      <SectionCta href="/contact#enquiry" enquire={service.label} more={{ href: "/about", label: "About Milas Global" }} />
     </div>
   </section>
 
@@ -96,7 +95,7 @@ const facts = [
         <h2 id="how-title" class="h2" data-reveal>How we import <em>into India, step by step</em></h2>
       </div>
       <Voyage steps={steps} />
-      <SectionCta href="#enquiry" label="Ask for a Material" enquire="" />
+      <SectionCta href="/contact#enquiry" label="Ask for a Material" enquire="" />
     </div>
   </section>
 
@@ -115,7 +114,7 @@ const facts = [
               <h3>{c.page ? <a href={c.page}>{c.title}</a> : c.title}</h3>
               <div>
                 <p>{(c.items ?? []).join(", ")}</p>
-                <a href="#enquiry" class="btn btn-outline" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
+                <a href="/contact#enquiry" class="btn btn-outline" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
                   Enquire <ArrowRight className="arrow" />
                 </a>
               </div>
@@ -125,7 +124,7 @@ const facts = [
       }
     </ul>
     <div class="container">
-      <SectionCta href="#enquiry" enquire="" more={{ href: "/categories", label: "All Product Categories" }} />
+      <SectionCta href="/contact#enquiry" enquire="" more={{ href: "/categories", label: "All Product Categories" }} />
     </div>
   </section>
 
@@ -154,7 +153,7 @@ const facts = [
       </ul>
     </div>
     <div class="container">
-      <SectionCta href="#enquiry" label="Send Your Material Details" enquire="" />
+      <SectionCta href="/contact#enquiry" label="Send Your Material Details" enquire="" />
     </div>
   </section>
 
@@ -191,14 +190,12 @@ const facts = [
           ))
         }
       </div>
-      <SectionCta href="#enquiry" label="Ask About Your Material" enquire="" />
+      <SectionCta href="/contact#enquiry" label="Ask About Your Material" enquire="" />
     </div>
   </section>
 
   <Faq title="Questions about importing into India" faqs={importFaqs} />
 
   <OtherServices current={service.slug} title="Buying from outside India?" />
-
-  <EnquirySection />
   <JsonLd graph={serviceGraph(trail, "Import into India and domestic distribution", service.text, importFaqs)} />
 </BaseLayout>

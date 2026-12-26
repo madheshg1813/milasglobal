@@ -29,7 +29,7 @@ See `.env.example` for the full list.
 
 ### Enquiry delivery
 
-The enquiry form (in the enquiry section, `/#enquiry`) posts to `POST /api/enquiry`. The route:
+The enquiry form (a popup on every page, `EnquiryDialog.astro`, and on the Contact page) posts to `POST /api/enquiry`. The route:
 
 - validates every field with the same rules the browser uses (`src/lib/enquiry.ts`);
 - drops bot submissions caught by a hidden honeypot field;
@@ -55,7 +55,7 @@ src/
     sitemap.xml.ts, robots.txt.ts, og-image.png.ts (share image, drawn at build time)
   components/
     sections/           homepage sections, in page order: Hero, WhyChoose, Process, Capabilities,
-                        About, Markets, Partnership, EnquirySection (.astro)
+                        About, Markets, Partnership (.astro)
     SectionCta, CategoryCard, RequestBand (.astro): shared blocks, styled in styles/blocks.css
     EnquiryForm.tsx     shared form, a React island (quick + full variants)
     Header, Footer, Logo, Photo, JsonLd, Breadcrumbs, CopyButton, StickyEnquiryBar (.astro)

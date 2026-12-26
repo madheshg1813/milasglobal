@@ -77,7 +77,6 @@ export function EnquiryForm({ variant = "full", listen = false, idPrefix, contac
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
-  const productRef = useRef<HTMLInputElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
 
   const id = (f: string) => `${uid}-${f}`;
@@ -89,7 +88,7 @@ export function EnquiryForm({ variant = "full", listen = false, idPrefix, contac
     if (!countriesReady) setCountriesReady(true);
   };
 
-  // The main form can be prefilled from product cards and "Request a Product" buttons.
+  // The popup form can be prefilled from product cards and "Request a Product" buttons.
   useEffect(() => {
     if (!listen) return;
     const onEnquire = (e: Event) => {
@@ -100,15 +99,9 @@ export function EnquiryForm({ variant = "full", listen = false, idPrefix, contac
         setValues((v) => ({ ...v, product }));
         setErrors((er) => ({ ...er, product: undefined }));
       }
-      // Focus without scrolling (the link's own smooth scroll handles that).
-      // Skip on touch screens, where focusing would pop the keyboard mid-scroll.
+      // Start in the first field. Skip on touch screens, where focusing would pop the keyboard over the form.
       if (window.matchMedia("(hover: hover)").matches) {
-        window.setTimeout(() => {
-          const el = productRef.current;
-          if (!el) return;
-          el.focus({ preventScroll: true });
-          if (product) el.setSelectionRange(el.value.length, el.value.length);
-        }, 50);
+        window.setTimeout(() => formRef.current?.querySelector<HTMLElement>('[name="fullName"]')?.focus(), 50);
       }
     };
     window.addEventListener(ENQUIRE_EVENT, onEnquire);
@@ -279,7 +272,6 @@ export function EnquiryForm({ variant = "full", listen = false, idPrefix, contac
       {label("product", "Product Required")}
       <input
         {...field("product")}
-        ref={productRef}
         type="text"
         placeholder="e.g. basmati rice"
         autoComplete="off"

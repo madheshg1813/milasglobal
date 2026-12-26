@@ -12,7 +12,6 @@ import { CheckCircle, FileCheck, PackageSearch, Users } from "@/components/Icons
 import CategoryCard from "@/components/CategoryCard.astro";
 import MoreArrow from "@/components/MoreArrow.astro";
 import Faq from "@/components/Faq.astro";
-import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { sourcedCategories } from "@/lib/categories";
 import { exportFaqs } from "@/lib/faqs";
@@ -105,7 +104,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
             ))
           }
         </ul>
-        <SectionCta href="#enquiry" enquire={service.label} align="start" />
+        <SectionCta href="/contact#enquiry" enquire={service.label} align="start" />
       </div>
     </div>
   </section>
@@ -133,7 +132,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
           ))
         }
       </ol>
-      <SectionCta href="#enquiry" label="Share Your Requirement" enquire={service.label} />
+      <SectionCta href="/contact#enquiry" label="Share Your Requirement" enquire={service.label} />
     </div>
   </section>
 
@@ -153,7 +152,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
         {sourcedCategories.map((c, i) => <CategoryCard category={c} index={i} sizes="(max-width: 960px) 46vw, (max-width: 1400px) 48vw, 620px" />)}
       </div>
       <MoreArrow of="category-list" label="products" />
-      <SectionCta href="#enquiry" label="Request a Product" enquire="" more={{ href: "/services/global-sourcing", label: "Not Made in India?" }} />
+      <SectionCta href="/contact#enquiry" label="Request a Product" enquire="" more={{ href: "/services/global-sourcing", label: "Not Made in India?" }} />
     </div>
   </section>
 
@@ -166,7 +165,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
         <p class="lead" data-reveal>
           Vague specifications cause most trouble later. Six details are enough to start, and you can send what you have.
         </p>
-        <SectionCta href="#enquiry" label="Send These Details" enquire={service.label} align="start" />
+        <SectionCta href="/contact#enquiry" label="Send These Details" enquire={service.label} align="start" />
       </div>
       <div class="sheet-scene">
       <div class="sheet-photo" data-reveal-img>
@@ -229,14 +228,12 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
       </table>
       </div>
       <MoreArrow of="papers-list" label="documents" />
-      <SectionCta href="#enquiry" label="Ask About Documents" enquire={service.label} />
+      <SectionCta href="/contact#enquiry" label="Ask About Documents" enquire={service.label} />
     </div>
   </section>
 
   <Faq title="Questions about exporting from India" faqs={exportFaqs} />
 
   <OtherServices current={service.slug} title="Not buying from India?" />
-
-  <EnquirySection />
   <JsonLd graph={serviceGraph(trail, "Export from India", service.text, exportFaqs)} />
 </BaseLayout>

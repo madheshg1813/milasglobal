@@ -1,6 +1,6 @@
 ---
 import { services } from "@/lib/services";
-import { digits, enquiryHref, phones, site } from "@/lib/site";
+import { digits, phones, site } from "@/lib/site";
 import CopyButton from "./CopyButton.astro";
 import { ArrowRight, Mail, Phone, Pin, WhatsApp } from "./Icons";
 import Logo from "./Logo.astro";
@@ -28,7 +28,7 @@ const year = new Date().getFullYear();
     <div class="footer-brand">
       <Logo />
       <p>{site.tagline}</p>
-      <a href={enquiryHref(Astro.url.pathname)} class="btn">
+      <a href="/contact#enquiry" class="btn">
         Start an Enquiry
         <ArrowRight className="arrow" />
       </a>

@@ -23,7 +23,7 @@ const { category: c, index, id, title = Astro.props.category.title, sizes = "(ma
 
 <article id={id} class={`category-card cat-${c.slug}`} data-reveal style={delay((index % 4) * 0.06)}>
   <a
-    href={c.page ?? "#enquiry"}
+    href={c.page ?? "/contact#enquiry"}
     data-enquire={c.page ? undefined : c.title}
     aria-label={c.page ? `View ${title}` : `Enquire about ${c.title}`}
   >

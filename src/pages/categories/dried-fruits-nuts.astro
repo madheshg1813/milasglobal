@@ -12,7 +12,6 @@ import JsonLd from "@/components/JsonLd.astro";
 import MoreArrow from "@/components/MoreArrow.astro";
 import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
-import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { categories } from "@/lib/categories";
 import { nutFaqs } from "@/lib/faqs";
@@ -105,7 +104,7 @@ const checks = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="#items" class="btn btn-outline">See Every Item</a>
         </div>
         <HeroFacts facts={facts} />
@@ -138,7 +137,7 @@ const checks = [
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" label="Tell Us the Mix" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Tell Us the Mix" enquire={category.title} />
     </div>
   </section>
 
@@ -160,7 +159,7 @@ const checks = [
           ))
         }
       </ol>
-      <SectionCta href="#enquiry" label="Send Your Nut List" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Send Your Nut List" enquire={category.title} />
     </div>
   </section>
 
@@ -192,7 +191,7 @@ const checks = [
         ))
       }
       <p class="bins-note" data-reveal>Not on a tag? Ask us about Brazil nuts, pumpkin seeds, dried mango or anything else your list needs.</p>
-      <SectionCta href="#enquiry" label="Ask for a Price" enquire={category.title} more={{ href: "/categories/tea-coffee", label: "Coffee and Tea" }} />
+      <SectionCta href="/contact#enquiry" label="Ask for a Price" enquire={category.title} more={{ href: "/categories/tea-coffee", label: "Coffee and Tea" }} />
     </div>
   </section>
 
@@ -256,7 +255,5 @@ const checks = [
   </section>
 
   <Faq title="Questions about buying nuts and dried fruits" faqs={nutFaqs} />
-
-  <EnquirySection />
   <JsonLd graph={serviceGraph(trail, "Dried fruit and nut sourcing and supply", page.description, nutFaqs)} />
 </BaseLayout>

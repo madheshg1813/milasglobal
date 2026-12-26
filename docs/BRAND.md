@@ -83,7 +83,8 @@ confidentiality of product, pricing and supplier details.
 
 ## The one conversion
 
-- Path: the enquiry form (`/#enquiry`). It posts to `/api/enquiry`.
+- Path: the enquiry form, which opens as a popup on every page (owner, 26 December 2026). No page has a form section
+  above the footer; only the Contact page also keeps its own. It posts to `/api/enquiry`.
 - Primary button label: **Start an Enquiry**.
 - Reason line: "Enter any product. Our team will review your requirement and get back to you."
 

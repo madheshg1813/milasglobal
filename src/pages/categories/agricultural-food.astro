@@ -12,7 +12,6 @@ import { ArrowRight, CheckCircle, ClipboardList, Document, FileCheck, Globe, Lay
 import Creed from "@/components/Creed.astro";
 import HeroFacts from "@/components/HeroFacts.astro";
 import Voyage from "@/components/Voyage.astro";
-import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { categories } from "@/lib/categories";
 import { images } from "@/lib/images";
@@ -113,7 +112,7 @@ const graph = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="#products" class="btn btn-outline">See Product Groups</a>
         </div>
         <HeroFacts facts={facts} />
@@ -133,7 +132,7 @@ const graph = [
       Food buying, <em>without the surprises.</em>
     </Creed>
     <div class="container">
-      <SectionCta href="#enquiry" enquire={category.title} more={{ href: "/about", label: "About Milas Global" }} />
+      <SectionCta href="/contact#enquiry" enquire={category.title} more={{ href: "/about", label: "About Milas Global" }} />
     </div>
   </section>
 
@@ -148,7 +147,7 @@ const graph = [
         <p class="lead" data-reveal>Fresh and seasonal goods can need extra steps, which are explained before you confirm.</p>
       </div>
       <Voyage steps={steps} />
-      <SectionCta href="#enquiry" label="Send Your Grade" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Send Your Grade" enquire={category.title} />
     </div>
   </section>
 
@@ -192,7 +191,7 @@ const graph = [
         }
       </div>
 
-      <SectionCta href="#enquiry" enquire={category.title} more={{ href: "/categories", label: "All Product Categories" }} />
+      <SectionCta href="/contact#enquiry" enquire={category.title} more={{ href: "/categories", label: "All Product Categories" }} />
     </div>
   </section>
 
@@ -230,13 +229,11 @@ const graph = [
           }
         </ul>
         <div class="svc-actions">
-          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="/services/export" class="link-arrow">See how we export <ArrowRight /></a>
         </div>
       </div>
     </div>
   </section>
-
-  <EnquirySection />
   <JsonLd graph={graph} />
 </BaseLayout>
