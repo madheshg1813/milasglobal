@@ -545,3 +545,28 @@
     padding-block: 0.9rem;
   }
 }
+
+/* The narrowest phones: the two hero buttons still share one row. */
+@media (max-width: 350px) {
+  .hero-actions.hero-actions,
+  .cat-hero-actions.cat-hero-actions,
+  .about-hero-actions.about-hero-actions {
+    flex-flow: row nowrap;
+    gap: 0.4rem;
+  }
+
+  .hero-actions.hero-actions .btn,
+  .cat-hero-actions.cat-hero-actions .btn,
+  .about-hero-actions.about-hero-actions .btn {
+    flex: 1 1 auto;
+    width: auto;
+    padding-inline: 0.3rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .cat-hero-actions .btn .arrow,
+  .about-hero-actions .btn .arrow {
+    display: none;
+  }
+}
