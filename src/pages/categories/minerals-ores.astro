@@ -1,0 +1,311 @@
+---
+/**
+ * Minerals & Ores: metal ores, glass and ceramic minerals, and stone.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no mine, stock,
+ * reserve or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, FileCheck, Globe, Layers } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import MoreArrow from "@/components/MoreArrow.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories } from "@/lib/categories";
+import { mineralFaqs } from "@/lib/faqs";
+import { images } from "@/lib/images";
+import { glassMineralItems, oreItems, stoneItems } from "@/lib/items";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.mineralsOres;
+const trail = [pages.home, pages.categories, page];
+const category = categories.find((c) => c.slug === "minerals-ores")!;
+
+const facts = [
+  { icon: Layers, top: "Ores, minerals and stone", bottom: "Lumps, grains or powder" },
+  { icon: FileCheck, top: "Assay limits agreed", bottom: "Before you order" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const core = [images.crushedStone, images.bauxite, images.quartz, images.copperOre];
+
+const why = [
+  { image: images.openPit, title: "Free to compare mines", text: "We own no mine, so nothing pushes us to sell you one deposit. Your analysis comes first." },
+  { image: images.mineralSamples, title: "Tested before it moves", text: "The sample, the laboratory and the limits are agreed while the material is still at origin." },
+  { image: images.stockpile, title: "The right size, too", text: "Good chemistry in the wrong size still stops a furnace. We put both in the order." },
+  { image: images.bulkCarrier, title: "Bulk or bags", text: "A ship’s hold for big tonnage, or jumbo bags in a container for smaller lots." },
+];
+
+const steps = [
+  { title: "Send the analysis", text: "Main content, limits, size and tonnes." },
+  { title: "Match a source", text: "Miners and processors who can meet it." },
+  { title: "Test a sample", text: "By the laboratory you both accept." },
+  { title: "Load and weigh", text: "Moisture and weight checked at the port." },
+  { title: "Settle on results", text: "Papers and final assay, as agreed." },
+];
+
+const groups = [
+  { id: "seam-ores", title: "Metal ores", text: "For smelters, refineries and steel plants.", items: oreItems },
+  { id: "seam-glass", title: "Glass, ceramic and foundry minerals", text: "For furnaces, kilns and moulds.", items: glassMineralItems },
+  { id: "seam-stone", title: "Stone and aggregates", text: "For cement, building and carving.", items: stoneItems },
+];
+
+const assay = [
+  { name: "Iron ore", pay: "Iron", detail: "Often 62 to 64% in ore shipped as mined", watch: ["Silica", "Alumina", "Phosphorus", "Sulphur"] },
+  { name: "Bauxite", pay: "Alumina", detail: "The grade depends on the use", watch: ["Silica", "Iron oxide", "Moisture"] },
+  { name: "Quartz and silica sand", pay: "Silica", detail: "Above 95% in most industrial sand", watch: ["Iron oxide", "Clay", "Odd grain size"] },
+  { name: "Feldspar", pay: "Alumina, potash, soda", detail: "Helps glass and clay bodies melt", watch: ["Iron oxide", "Free quartz"] },
+  { name: "Limestone", pay: "Calcium carbonate", detail: "Up to 95% in chemical grades", watch: ["Magnesia", "Silica"] },
+];
+
+const uses = [
+  { image: images.steelPour, title: "Steel plants and foundries", text: "Iron ore, limestone and moulding sand." },
+  { image: images.glassFurnace, title: "Glass and ceramic makers", text: "Silica sand, quartz and feldspar, low in iron." },
+  { image: images.concreteSite, title: "Cement and construction", text: "Limestone, bauxite and crushed stone." },
+  { image: images.marbleLoader, title: "Stone cutters", text: "Marble blocks, chosen by colour and size." },
+];
+
+const cargo = [
+  { group: "A", title: "May turn to liquid", text: "Fine, damp ores. The shipper must show the moisture and the safe limit for that cargo." },
+  { group: "B", title: "Chemical hazard", text: "Cargo that can heat, burn or give off gas. It needs its own handling plan." },
+  { group: "C", title: "Neither risk", text: "Many clean, dry stones and lumps. Still trimmed level, so the ship stays steady." },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- Two drill cores, with a different rock at each depth -->
+  <section class="page-hero cat-hero hero-core" aria-labelledby="mn-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.oreConveyor} alt="" sizes="100vw" priority />
+    </div>
+    <div class="cores" aria-hidden="true">
+      {
+        [core, [images.feldspar, images.ironOre, images.silicaSand, images.mica]].map((rocks) => (
+          <div>
+            {rocks.map((rock) => (
+              <span>
+                <Photo image={rock} alt="" widths={[360, 480, 640]} sizes="18rem" />
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Minerals &amp; Ores</span>
+        <h1 id="mn-title">Minerals and ores supplier, <em>import and export.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global sources minerals and ores for steel, glass, ceramic, cement and stone buyers, from iron ore and bauxite to
+          quartz and silica sand.<span class="lead-more"
+            >&#32;Send the analysis, the size and the tonnes. We find a source in India or another country, and agree the tests
+            before the cargo is loaded.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="#items" class="btn btn-outline">See Every Item</a>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: photos cut like crystal faces -->
+  <section class="section" aria-labelledby="mn-why-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why Buy Minerals Through Us</span>
+        <h2 id="mn-why-title" class="h2" data-reveal>A minerals supplier who <em>reads the assay</em></h2>
+      </div>
+      <ul class="facets swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <div class="facet-photo">
+                <Photo image={w.image} alt="" widths={[360, 480, 640]} sizes="(max-width: 640px) 76vw, (max-width: 960px) 44vw, 22vw" />
+              </div>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Send Your Specification" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- How it works: five test sieves, each finer than the last -->
+  <section class="section route on-dark" aria-labelledby="mn-how-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How a Minerals Order Runs</span>
+          <h2 id="mn-how-title" class="h2" data-reveal>Five sieves, <em>from pit to port</em></h2>
+        </div>
+        <p class="lead" data-reveal>Each step is finer than the one before, until only the right cargo is left.</p>
+      </div>
+      <ol class="sieves">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={`--mesh:${[1.5, 1.15, 0.85, 0.6, 0.42][i]}rem;${delay(i * 0.06)}`}>
+              <span class="sieve" aria-hidden="true">
+                <b>{i + 1}</b>
+              </span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta href="#enquiry" label="Find a Source" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Every item, on specimen cards -->
+  <section id="items" class="section tint" aria-labelledby="mn-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>The Full Range</span>
+        <h2 id="mn-items-title" class="h2" data-reveal>Iron ore, bauxite, quartz, <em>silica sand and stone</em></h2>
+        <p class="lead" data-reveal>Under each one is what a supplier will ask you first.</p>
+      </div>
+      {
+        groups.map((g) => (
+          <div class="seam">
+            <div class="seam-head" data-reveal>
+              <h3>{g.title}</h3>
+              <p>{g.text}</p>
+            </div>
+            <ul id={g.id} class:list={["specimens", `specimens-${g.items.length}`]}>
+              {g.items.map((m, i) => (
+                <li data-reveal style={delay(i * 0.05)}>
+                  <Photo image={m.image} widths={[240, 360, 480, 640]} sizes="(max-width: 640px) 44vw, (max-width: 960px) 46vw, 26rem" />
+                  <div>
+                    <span>{m.use}</span>
+                    <h4>{m.name}</h4>
+                    <p>{m.note}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <p class="seam-note" data-reveal>Need manganese, chrome, gypsum, barytes or kaolin? Ask us with the analysis you need.</p>
+      <SectionCta href="#enquiry" label="Ask for a Mineral" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- What to read in an analysis -->
+  <section id="assay" class="section" aria-labelledby="mn-assay-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Reading the Analysis</span>
+          <h2 id="mn-assay-title" class="h2" data-reveal>What you pay for, <em>and what to limit</em></h2>
+        </div>
+        <p class="lead" data-reveal>One number sets the price. The others decide if the mineral works in your plant.</p>
+      </div>
+      <div class="assay-key" aria-hidden="true"><span>Mineral</span><span>You pay for</span><span>Set a limit for</span></div>
+      <ul id="assay-list" class="assay fold-3">
+        {
+          assay.map((a) => (
+            <li data-reveal>
+              <h3>{a.name}</h3>
+              <p class="assay-pay">
+                <span class="sr-only">You pay for:&#32;</span>
+                <strong>{a.pay}</strong>
+                <small>{a.detail}</small>
+              </p>
+              <p class="assay-watch">
+                <span class="sr-only">Set a limit for:&#32;</span>
+                {a.watch.map((w) => (
+                  <span>{w}</span>
+                ))}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <MoreArrow of="assay-list" label="minerals" />
+    </div>
+  </section>
+
+  <!-- Who buys them: four photos with a slanted cut between -->
+  <section id="uses" class="section tint" aria-labelledby="mn-uses-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Who We Supply</span>
+        <h2 id="mn-uses-title" class="h2" data-reveal>Industrial minerals for <em>furnaces, kilns and sites</em></h2>
+      </div>
+      <ul class="cuts">
+        {
+          uses.map((u, i) => (
+            <li data-reveal style={delay(i * 0.05)}>
+              <Photo image={u.image} widths={[360, 480, 640, 960]} sizes="(max-width: 960px) 48vw, 26vw" />
+              <div>
+                <h3>{u.title}</h3>
+                <p>{u.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Tell Us the Use" enquire={category.title} more={{ href: "/services/import", label: "How We Import" }} />
+    </div>
+  </section>
+
+  <!-- Shipping in bulk: three holds under a ship -->
+  <section class="section" aria-labelledby="mn-ship-title">
+    <div class="container">
+      <div class="holds-photo" data-reveal-img>
+        <Photo image={images.bulkCarrier} widths={[480, 640, 960, 1280, 1600]} sizes="(max-width: 1240px) 94vw, 1240px" />
+      </div>
+      <ul class="holds">
+        {
+          cargo.map((c, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <h3>
+                <span>Group {c.group}</span>
+                {c.title}
+              </h3>
+              <p>{c.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="holds-copy">
+        <div>
+          <span class="eyebrow" data-reveal>Ore by Sea</span>
+          <h2 id="mn-ship-title" class="h2" data-reveal>Know the cargo group <em>before you book</em></h2>
+        </div>
+        <div>
+          <p class="lead" data-reveal>
+            The IMSBC Code is the shipping rule book for solid bulk cargo. It puts each mineral in one or more of these three
+            groups, and the group decides which papers the ship asks for.
+          </p>
+          <p data-reveal>
+            Weight is usually found by draft survey: how deep the ship sits before and after loading. Buying finished metal
+            instead? See&#32;<a href="/categories/metals-steel">steel billets, coils and bars</a>, or&#32;<a
+              href="/categories/industrial-chemicals">soda ash, silica fume and other chemicals</a
+            >.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying minerals and ores" faqs={mineralFaqs} />
+
+  <EnquirySection />
+  <JsonLd graph={serviceGraph(trail, "Minerals and ores sourcing, import and export", page.description, mineralFaqs)} />
+</BaseLayout>

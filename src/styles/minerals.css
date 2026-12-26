@@ -1,0 +1,626 @@
+/* ==========================================================================
+   Minerals & Ores (/categories/minerals-ores): drill cores in the hero, photos
+   cut like crystal faces, five sieves from coarse to fine, specimen cards, an
+   assay list, slanted photo cuts and three cargo holds under a ship.
+   Tokens only.
+   ========================================================================== */
+
+:is(.facets, .sieves, .seam-head, .assay, .cuts, .holds) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.facets, .seam-head, .assay, .holds) h3 {
+  color: var(--forest);
+}
+
+:is(.facets, .seam, .holds) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Hero: two drill cores ---------- */
+
+.cores {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-core.hero-core::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.86) 48%, rgba(7, 31, 23, 0.4) 100%);
+  }
+
+  .cat-hero.hero-core h1 {
+    font-size: clamp(2.5rem, min(4.2vw, 7.4vh), 4rem);
+  }
+
+  .hero-core .cat-hero-copy {
+    max-width: 38rem;
+  }
+
+  .cores {
+    position: absolute;
+    top: var(--header-h);
+    right: max(calc(var(--gutter) + 2rem), calc((100vw - var(--container)) / 2 + 2rem));
+    bottom: 0;
+    z-index: 0;
+    display: flex;
+    gap: 2.25rem;
+    width: min(27rem, calc(100vw - 2 * var(--gutter) - 46rem));
+  }
+
+  .cores div {
+    position: relative;
+    display: grid;
+    flex: 1;
+    grid-template-rows: 0.7fr 1.2fr 0.9fr 1.1fr;
+    gap: 5px;
+    overflow: hidden;
+    margin-bottom: 5rem;
+    border-radius: 0 0 999px 999px;
+    box-shadow: var(--shadow-float);
+  }
+
+  .cores div:last-child {
+    grid-template-rows: 1.1fr 0.8fr 1.2fr 0.9fr;
+    margin: 5rem 0 0;
+    border-radius: 999px 999px 0 0;
+  }
+
+  .cores span {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* The round of the core: dark at both sides, a soft light down the middle. */
+  .cores div::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.7), transparent 30%, rgba(250, 250, 247, 0.16) 42%, transparent 58%, rgba(7, 31, 23, 0.75));
+  }
+}
+
+/* ---------- Why: photos cut like crystal faces ---------- */
+
+.facets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.facet-photo {
+  position: relative;
+  aspect-ratio: 1;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  background: var(--forest);
+  clip-path: polygon(28% 0, 82% 6%, 100% 44%, 84% 94%, 34% 100%, 0 62%, 6% 22%);
+}
+
+.facets li:nth-child(2) .facet-photo {
+  clip-path: polygon(16% 8%, 66% 0, 96% 24%, 100% 72%, 62% 100%, 12% 90%, 0 46%);
+}
+
+.facets li:nth-child(3) .facet-photo {
+  clip-path: polygon(38% 0, 90% 12%, 100% 58%, 72% 98%, 22% 94%, 0 54%, 10% 14%);
+}
+
+.facets li:nth-child(4) .facet-photo {
+  clip-path: polygon(12% 4%, 58% 0, 94% 16%, 100% 62%, 78% 100%, 26% 96%, 0 68%);
+}
+
+.facet-photo img {
+  transition: transform 0.9s var(--ease);
+}
+
+.facets li:hover img {
+  transform: scale(1.05);
+}
+
+.facets li {
+  text-align: center;
+}
+
+/* ---------- How: five sieves, coarse to fine ---------- */
+
+.sieves {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.sieve {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 11.5rem);
+  aspect-ratio: 1;
+  margin: 0 auto 1.5rem;
+  border: 0.6rem solid var(--emerald);
+  border-radius: 999px;
+  background: radial-gradient(circle at center, var(--mint) 34%, transparent 38%) center / var(--mesh) var(--mesh), var(--forest-ink);
+  box-shadow: var(--shadow-float);
+}
+
+.sieve b {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 999px;
+  background: var(--forest-ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--mint);
+}
+
+.sieves p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+/* ---------- The range: specimen cards ---------- */
+
+.seam + .seam {
+  margin-top: 3.5rem;
+}
+
+.seam-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.seam-head h3 {
+  font-size: 1.7rem;
+}
+
+.seam-head p {
+  margin: 0;
+}
+
+.specimens {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.specimens li {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  grid-column: span 4;
+  min-height: 21rem;
+  padding: 0.75rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--forest);
+}
+
+.specimens-4 li {
+  grid-column: span 3;
+}
+
+.specimens img {
+  transition: transform 0.9s var(--ease);
+}
+
+.specimens li:hover img {
+  transform: scale(1.05);
+}
+
+.specimens li > div {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 8.6rem;
+  padding: 0.95rem 1.1rem 1.05rem;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.specimens div > span {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+.specimens h4 {
+  margin-top: 0.1rem;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--forest);
+}
+
+.seam .specimens p {
+  font-size: 0.97rem;
+  line-height: 1.4;
+}
+
+.seam-note {
+  max-width: 44rem;
+  margin: 2.25rem auto 0;
+  text-align: center;
+  line-height: 1.55;
+}
+
+/* ---------- The analysis ---------- */
+
+.assay-key,
+.assay li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 2rem;
+  padding-inline: 1.75rem;
+}
+
+.assay-key {
+  padding-bottom: 0.75rem;
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+.assay {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.assay li {
+  padding-block: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.assay strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--charcoal);
+}
+
+.assay small {
+  font-size: 0.97rem;
+  color: var(--muted);
+}
+
+.assay-watch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.assay-watch > span:not(.sr-only) {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--ivory);
+}
+
+/* ---------- Who buys them: slanted cuts ---------- */
+
+.cuts {
+  --slant: 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 6px);
+}
+
+.cuts li {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 29rem;
+  margin-right: calc(var(--slant) * -1 + 6px);
+  overflow: hidden;
+  background: var(--forest);
+  color: var(--pearl);
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+.cuts li:first-child {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+.cuts li:last-child {
+  margin-right: 0;
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.cuts li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(7, 31, 23, 0.94) 12%, rgba(7, 31, 23, 0.6) 42%, transparent 72%);
+}
+
+.cuts li > div {
+  position: relative;
+  z-index: 1;
+  min-height: 9.5rem;
+  padding: 0 calc(var(--slant) + 1rem) 1.5rem 1.75rem;
+}
+
+.cuts p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+}
+
+/* ---------- Three holds under a ship ---------- */
+
+.holds-photo {
+  position: relative;
+  height: clamp(16rem, 34vw, 27rem);
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+  background: var(--forest);
+}
+
+.holds-photo img {
+  object-position: 50% 42%;
+}
+
+.holds {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: -4.5rem clamp(1rem, 4vw, 3.5rem) 0;
+}
+
+/* The slanted sides of a ship's hold. */
+.holds li {
+  padding: 1.5rem 1.6rem 1.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 3.5rem 3.5rem;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.holds h3 span {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.holds-copy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  margin-top: 3.5rem;
+}
+
+.holds-copy .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.holds-copy p + p {
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+.holds-copy a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 1099px) {
+  .specimens-4 li {
+    grid-column: span 6;
+  }
+
+  .specimens-3 li {
+    min-height: 23rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .facets:not(.swipe-row) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sieves {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    text-align: left;
+  }
+
+  .sieves li {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .sieve {
+    width: 100%;
+    margin: 0;
+    border-width: 0.35rem;
+  }
+
+  .sieve b {
+    width: 2.4rem;
+    height: 2.4rem;
+    font-size: 1.15rem;
+  }
+
+  .assay-key {
+    display: none;
+  }
+
+  .assay li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.6rem 1.5rem;
+  }
+
+  .assay-watch {
+    grid-column: 1 / -1;
+  }
+
+  .assay-watch::before {
+    content: "Limit";
+    align-self: center;
+    margin-right: 0.3rem;
+    font-weight: 600;
+    color: var(--emerald);
+  }
+
+  .cuts {
+    --slant: 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 6px;
+  }
+
+  .cuts li {
+    min-height: 19rem;
+  }
+
+  .cuts li:nth-child(odd) {
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  }
+
+  .cuts li:nth-child(even) {
+    margin-right: 0;
+    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .cuts li > div {
+    min-height: 0;
+  }
+
+  .holds-copy {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 2.5rem;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .facet-photo {
+    aspect-ratio: 6 / 5;
+  }
+
+  .sieves li {
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .seam + .seam {
+    margin-top: 2rem;
+  }
+
+  .seam-head {
+    margin-bottom: 0.9rem;
+  }
+
+  .seam-head h3 {
+    font-size: 1.35rem;
+  }
+
+  /* The photo above its words, two in a row. */
+  .specimens {
+    gap: 0.9rem;
+  }
+
+  .specimens li:nth-child(n) {
+    display: block;
+    grid-column: span 6;
+    min-height: 0;
+    padding: 8.4rem 0 0;
+    border: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .specimens img {
+    height: 8.4rem;
+  }
+
+  .specimens li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .specimens li > div {
+    min-height: 0;
+    padding: 0.75rem 0.85rem 0.95rem;
+  }
+
+  .specimens h4 {
+    font-size: 1.1rem;
+  }
+
+  .specimens div > span,
+  .seam .specimens p {
+    font-size: 0.93rem;
+  }
+
+  .assay li {
+    padding: 1rem 1.1rem;
+  }
+
+  .assay strong {
+    font-size: 1.05rem;
+  }
+
+  .assay small {
+    font-size: 0.93rem;
+  }
+
+  .cuts {
+    --slant: 1.1rem;
+  }
+
+  .cuts li {
+    min-height: 14.5rem;
+  }
+
+  .cuts li > div {
+    padding: 0 1.4rem 0.9rem 0.9rem;
+  }
+
+  .cuts li:nth-child(even) > div {
+    padding: 0 0.6rem 0.9rem 1.5rem;
+  }
+
+  .cuts h3 {
+    font-size: 1.08rem;
+  }
+
+  .cuts p {
+    font-size: 0.93rem;
+    line-height: 1.4;
+  }
+
+  .holds {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin: -2.5rem 0.85rem 0;
+  }
+
+  .holds li {
+    padding: 1rem 1.25rem 1.2rem;
+    border-radius: var(--radius);
+  }
+
+  .holds-photo {
+    height: 13rem;
+  }
+}

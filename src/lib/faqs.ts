@@ -121,3 +121,29 @@ export const chemicalFaqs: Faq[] = [
   { q: "Are all industrial chemicals shipped as dangerous goods?", a: "No. It depends on the substance and its form. Caustic soda is a class 8 corrosive with its own UN number, while ordinary salt is not classed as dangerous. Section 14 of the safety data sheet tells you." },
   { q: "Do I need REACH registration to import chemicals into Europe?", a: "A substance brought into the European Union at one tonne or more a year generally has to be registered, by the importer or by an appointed representative. Confirm who holds the registration before you order." },
 ];
+
+export const mineralFaqs: Faq[] = [
+  { q: "Is Milas Global a mine owner?", a: "No. We are a trade company with no mine of our own. We look for miners and processors whose material fits your specification, and handle the order between them and you." },
+  { q: "Can Milas Global bring ores into India for a factory?", a: "Yes. Minerals and ores are part of our import work, and we also supply them from India to buyers abroad or move them between two other countries." },
+  { q: "Which minerals can I ask Milas Global for?", a: "Iron ore, bauxite, quartz and silica sand are named in our range, along with other mineral resources. If yours is not on this page, send its name, the analysis you need and the tonnes." },
+  { q: "Will Milas Global send a sample before a bulk order?", a: "We can ask the supplier for one. For minerals, agree who takes the sample and which laboratory tests it, because a single lump picked by hand says little about a whole stockpile." },
+  { q: "What should be in a minerals and ores enquiry?", a: "The mineral, the main content you need, the limits for impurities, the size range, the moisture limit, the tonnes and the port. Add what you will use it for, because that often decides the grade." },
+  { q: "What iron content does export iron ore usually have?", a: "Ore that ships without further processing is typically 62 to 64 percent iron. Silica, alumina, phosphorus, sulphur and moisture matter too, so compare the whole analysis and not only the iron figure." },
+  { q: "What are the main grades of bauxite?", a: "Bauxite is sold in metallurgical, abrasive, cement, chemical and refractory grades. Most of it is refined into alumina and then made into aluminium. Tell us the use, and we ask for that grade." },
+  { q: "How pure is the silica sand used in foundries?", a: "The Indian standard IS 1987 sets three grades. Grade A has more than 98 percent silica, Grade B has 95 to 98 percent, and Grade C has 90 to 95 percent. Clay and sieve size have limits too." },
+  { q: "Why does moisture matter when ore goes by sea?", a: "Fine, wet ore can turn to liquid in the hold and make a ship unstable. Cargo of this kind may only load when its moisture is below the transportable moisture limit, shown on a certificate." },
+  { q: "How is a bulk mineral cargo weighed?", a: "Often by draft survey. A surveyor reads how deep the ship sits before and after loading, and works out the cargo weight from the difference, with corrections for the water, the fuel and the trim." },
+];
+
+export const decorFaqs: Faq[] = [
+  { q: "Does Milas Global have its own craft workshop?", a: "No. Handmade goods come from the workshops and makers we find for each order. We carry your sample, sizes and packing rules to them, and check the finished pieces." },
+  { q: "Can one Milas Global order mix brass, wood and ceramics?", a: "Yes. The pieces come from different makers, so each has its own sample and finish date. We plan them together, so the goods can travel as one shipment where that suits you." },
+  { q: "Can Milas Global make home decor to my own design?", a: "Send a drawing, a photo or a piece you like, with the size and material. We ask makers what they can do and have a sample made for you to approve before the full order." },
+  { q: "Does Milas Global also import home decor into India?", a: "Yes. Home décor moves both ways for us. Shops, hotels and distributors in India can ask for goods from other countries, just as overseas buyers can ask for Indian handicrafts." },
+  { q: "Which handicrafts is India known for?", a: "Brass from Moradabad, glass from Firozabad, carpets from Bhadohi, durries from Panipat, terracotta from Bankura, and wood carving from Kashmir, Rajasthan and Karnataka are among the best known." },
+  { q: "Why do handmade pieces differ from the sample?", a: "Every piece is shaped, fired or carved by hand, so shade, size and pattern move a little. Agree how much is acceptable, in millimetres and with a light and a dark sample, before work starts." },
+  { q: "Can handmade ceramics be used for food?", a: "Only when the glaze is made and tested for food contact. Ask for a test for lead and cadmium. In the United States, decorative ware that looks like tableware must be marked as not for food use." },
+  { q: "Can sheesham wood handicrafts be exported?", a: "Yes. Sheesham is covered by CITES, but a finished item with less than 10 kg of the timber can ship without a CITES permit, in any number. Heavier items need the paperwork first." },
+  { q: "What does the stamp on a wooden crate mean?", a: "It shows that the wood was treated under the ISPM 15 rules, for example heated to 56°C for 30 minutes, so it carries no pests. Plywood and wood of 6 mm or less do not need it." },
+  { q: "How should fragile home decor be packed for export?", a: "Wrap each piece, stop it moving inside its own box, then place the boxes in a stronger outer carton. Ask the maker to drop-test one packed carton before the whole order is closed." },
+];

@@ -73,6 +73,34 @@ range and still need Milas Global's confirmation.
 | Activated carbon: powder or granules, iodine number | [Wikipedia](https://en.wikipedia.org/wiki/Activated_carbon) |
 | REACH registration from one tonne a year | [HSA Ireland](https://hsa.ie/eng/Publications_and_Forms/Publications/Chemical_and_Hazardous_Substances/chemical_importers_info_sheet.pdf) |
 
+## Minerals & Ores (`/categories/minerals-ores`), checked 26 December 2026
+
+The owner named iron ore, bauxite, quartz, silica sand and other mineral resources. The other items are the usual range and
+still need Milas Global's confirmation.
+
+| Fact on the page | Source |
+| --- | --- |
+| Direct shipping iron ore is typically 62 to 64% iron; what silica, alumina, phosphorus and sulphur do | [Wikipedia](https://en.wikipedia.org/wiki/Iron_ore) |
+| Bauxite grades: metallurgical, abrasive, cement, chemical, refractory; most becomes alumina, then aluminium | [Wikipedia](https://en.wikipedia.org/wiki/Bauxite) |
+| Foundry sand IS 1987: Grade A above 98% silica, B 95 to 98%, C 90 to 95%, with clay and sieve limits | [IS 1987:2002](https://law.resource.org/pub/in/bis/S10/is.1987.2002.pdf) |
+| Industrial sand is normally above 95% silica; iron is removed in processing | [Mineral Products Association](https://mineralproducts.org/Mineral-Products/Silica-Sand.aspx) |
+| Feldspar brings alumina to glass and is a flux in ceramics | [USGS](https://www.usgs.gov/centers/national-minerals-information-center/feldspar-statistics-and-information) |
+| Limestone: chemical grades as high as 95% calcium carbonate; cement, aggregate, cleaning molten steel | [Geology.com, from USGS](https://geology.com/usgs/limestone/) |
+| IMSBC Code groups A, B and C; moisture certificate and transportable moisture limit | [Hill Dickinson](https://www.hilldickinson.com/our-view/articles/cargo-liquefaction-and-cargo-classification-group-a-or-group-c-cargo/) |
+| Draft survey | [Wikipedia](https://en.wikipedia.org/wiki/Draft_survey) |
+
+## Home Décor & Handicrafts (`/categories/home-decor-handicrafts`), checked 26 December 2026
+
+The owner named ceramics, brassware, woodwork and artisan pieces. The other items are the usual range and still need Milas
+Global's confirmation.
+
+| Fact on the page | Source |
+| --- | --- |
+| Craft places in India: Moradabad, Firozabad, Bhadohi, Panipat, Bankura, Kashmir, Rajasthan, Karnataka, Assam | [IIT Kanpur, Sathee](https://sathee.iitk.ac.in/sathee-railway-exams/student-corner/general-knowledge/indian-culture/indian-handicrafts) |
+| Sheesham items under 10 kg of timber each ship without a CITES permit, in any number | [Government of India, PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=1877691) |
+| US: ornamental ceramics that look usable for food are marked "Not for Food Use" (21 CFR 109.16) | [GovInfo](https://www.govinfo.gov/content/pkg/CFR-2012-title21-vol2/pdf/CFR-2012-title21-vol2-sec109-15.pdf) |
+| ISPM 15: 56°C for 30 minutes and the stamp; plywood and wood of 6 mm or less exempt | [GOV.UK](https://www.gov.uk/guidance/wood-packaging-material-for-import-and-export) |
+
 ## Main headings
 
 The H1, title and description of a category page use the phrase for the whole category ("Dried fruits and nuts wholesale"),

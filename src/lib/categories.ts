@@ -75,6 +75,7 @@ export const categories: Category[] = [
     short: "Iron ore, bauxite, quartz",
     image: images.minerals,
     imported: true,
+    page: "/categories/minerals-ores",
     items: ["Iron ore", "Bauxite", "Quartz", "Silica sand", "Other mineral resources"],
   },
   {
@@ -101,6 +102,7 @@ export const categories: Category[] = [
     text: "Ceramics, brassware, woodwork and artisan pieces.",
     short: "Ceramics and brassware",
     image: images.crafts,
+    page: "/categories/home-decor-handicrafts",
   },
   {
     slug: "industrial-engineering",

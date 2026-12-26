@@ -1,0 +1,624 @@
+/* ==========================================================================
+   Home Décor & Handicrafts (/categories/home-decor-handicrafts): a wall of
+   frames in the hero, photos on plinths, steps around a potter's wheel, four
+   shelves, natural-or-fault cards, shop awnings and slips in an open box.
+   Tokens only.
+   ========================================================================== */
+
+:is(.plinths, .turns, .shelf-head, .flaws, .awnings, .parcel) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.plinths, .shelf-head, .flaws, .awnings, .parcel) h3 {
+  color: var(--forest);
+}
+
+:is(.plinths, .shelf, .awnings, .parcel li) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Hero: a wall of frames ---------- */
+
+.salon {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-salon.hero-salon::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.9) 48%, rgba(7, 31, 23, 0.62) 100%);
+  }
+
+  .cat-hero.hero-salon h1 {
+    font-size: clamp(2.5rem, min(4.2vw, 7.4vh), 4rem);
+  }
+
+  .hero-salon .cat-hero-copy {
+    max-width: 38rem;
+  }
+
+  .salon {
+    position: absolute;
+    top: calc(var(--header-h) + 2.5rem);
+    right: max(calc(var(--gutter) + 1rem), calc((100vw - var(--container)) / 2 + 1rem));
+    bottom: 3rem;
+    z-index: 0;
+    display: grid;
+    grid-template-rows: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.9rem;
+    width: min(33rem, calc(100vw - 2 * var(--gutter) - 43rem));
+  }
+
+  /* Frame, white mount, picture. */
+  .salon span {
+    padding: clamp(0.6rem, 1vw, 0.95rem);
+    border: 5px solid var(--forest-ink);
+    outline: 1px solid var(--line-light);
+    border-radius: 4px;
+    background: var(--pearl);
+    box-shadow: var(--shadow-float);
+  }
+
+  .salon i {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .salon span:nth-child(1) {
+    grid-area: 2 / 1 / 7 / 4;
+  }
+
+  .salon span:nth-child(2) {
+    grid-area: 1 / 4 / 5 / 7;
+  }
+
+  .salon span:nth-child(3) {
+    grid-area: 5 / 4 / 9 / 7;
+  }
+
+  .salon span:nth-child(4) {
+    grid-area: 7 / 1 / 13 / 4;
+  }
+
+  .salon span:nth-child(5) {
+    grid-area: 9 / 4 / 12 / 7;
+  }
+}
+
+/* ---------- Why: pieces on plinths ---------- */
+
+.plinths {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 1.5rem;
+}
+
+.plinth-photo {
+  position: relative;
+  width: 82%;
+  height: 15rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  background: var(--forest);
+}
+
+.plinths li:nth-child(even) .plinth-photo {
+  height: 11.5rem;
+  border-radius: 2.5rem 2.5rem 0 0;
+}
+
+.plinth-photo img {
+  transition: transform 0.9s var(--ease);
+}
+
+.plinths li:hover img {
+  transform: scale(1.05);
+}
+
+.plinth {
+  position: relative;
+  min-height: 12rem;
+  padding: 1.75rem 1.4rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px 6px var(--radius) var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+/* The top slab of the plinth. */
+.plinth::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -0.5rem;
+  left: -0.5rem;
+  height: 0.75rem;
+  border-radius: 4px;
+  background: var(--forest);
+}
+
+/* ---------- How: around a potter's wheel ---------- */
+
+.wheel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.wheel {
+  position: relative;
+  aspect-ratio: 1;
+  margin-left: -6rem;
+  padding: 3.25rem;
+  border-radius: 999px;
+  background: repeating-radial-gradient(circle, transparent 0 1.1rem, var(--line-light) 1.1rem calc(1.1rem + 1px));
+}
+
+.wheel span {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.wheel img {
+  object-position: 92% 50%;
+}
+
+.turns {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 2rem;
+}
+
+.turns li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1.1rem;
+}
+
+.wheel-grid .section-cta {
+  margin-top: 2.25rem;
+}
+
+:is(.wheel-grid, .flaws-grid) .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+/* The steps follow the edge of the wheel. */
+@media (min-width: 961px) {
+  .turns li:is(:first-child, :last-child) {
+    margin-left: -1.75rem;
+  }
+
+  .turns li:nth-child(3) {
+    margin-left: 0.75rem;
+  }
+}
+
+.turns li > span {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--mint);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.turns p {
+  margin-top: 0.15rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+/* ---------- The range: four shelves ---------- */
+
+.shelf + .shelf {
+  margin-top: 3.25rem;
+}
+
+.shelf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.shelf-head h3 {
+  font-size: 1.7rem;
+}
+
+.shelf-head p {
+  margin: 0;
+}
+
+.shelf ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.shelf li {
+  padding-inline: 0.75rem;
+}
+
+.shelf-photo {
+  position: relative;
+  display: block;
+  height: 13rem;
+  margin-bottom: 1.75rem;
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--forest);
+}
+
+/* The board under the pieces. */
+.shelf ul::before {
+  content: "";
+  position: absolute;
+  top: 13rem;
+  right: 0;
+  left: 0;
+  height: 0.8rem;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--emerald) 55%, var(--forest) 55%);
+  box-shadow: 0 0.9rem 1rem -0.6rem rgba(7, 31, 23, 0.35);
+}
+
+.shelf-photo img {
+  transition: transform 0.9s var(--ease);
+}
+
+.shelf li:hover img {
+  transform: scale(1.05);
+}
+
+.shelf h4 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: var(--forest);
+}
+
+.shelf li p {
+  margin-top: 0.25rem;
+  font-size: 0.97rem;
+  line-height: 1.4;
+}
+
+/* ---------- Natural, or a fault ---------- */
+
+.flaws-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.flaws-photo {
+  position: relative;
+  min-height: 30rem;
+  overflow: hidden;
+  border-radius: 12rem 12rem var(--radius) var(--radius);
+  background: var(--forest);
+}
+
+.flaws-photo img {
+  object-position: 60% 50%;
+}
+
+.flaws-grid .lead {
+  margin-top: 1rem;
+}
+
+.flaws {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.flaws li {
+  padding: 1.25rem 1.3rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.flaws p {
+  position: relative;
+  margin-top: 0.6rem;
+  padding-left: 1.9rem;
+  line-height: 1.45;
+}
+
+.flaws svg {
+  position: absolute;
+  top: 0.12rem;
+  left: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--emerald);
+}
+
+.flaw-bad svg {
+  color: var(--danger);
+}
+
+/* ---------- Who buys them: awnings ---------- */
+
+.awnings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.awning {
+  --stripe: 2.4rem;
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 3.4rem;
+  margin-inline: -0.35rem;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: repeating-linear-gradient(90deg, var(--forest) 0 var(--stripe), var(--white) var(--stripe) calc(2 * var(--stripe)));
+  filter: drop-shadow(0 6px 8px rgba(7, 31, 23, 0.22));
+  /* Straight at the top, a round scallop under each stripe. */
+  mask:
+    linear-gradient(#000 0 0) top / 100% 2.2rem no-repeat,
+    radial-gradient(circle at 50% 0, #000 1.2rem, transparent calc(1.2rem + 0.5px)) 0 2.2rem / var(--stripe) 1.2rem repeat-x;
+}
+
+.awning-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin: -1.2rem 0 1.1rem;
+  overflow: hidden;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--forest);
+}
+
+.awning-photo img {
+  transition: transform 0.9s var(--ease);
+}
+
+.awnings li:hover img {
+  transform: scale(1.05);
+}
+
+/* ---------- Three slips in an open box ---------- */
+
+.parcel ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-inline: 2.25rem;
+}
+
+.parcel li {
+  padding: 1.6rem 1.5rem 3.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.parcel li:nth-child(even) {
+  margin-top: 1.75rem;
+}
+
+.parcel-box {
+  position: relative;
+  margin-top: -1.75rem;
+  padding: 1.6rem 2.25rem;
+  border-radius: 6px 6px var(--radius) var(--radius);
+  background: var(--forest);
+  color: var(--pearl);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.parcel-box a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 960px) {
+  .plinths:not(.swipe-row) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wheel-grid,
+  .flaws-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .wheel {
+    width: min(70%, 24rem);
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .shelf ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shelf ul::before {
+    display: none;
+  }
+
+  /* Each piece gets its own length of board. */
+  .shelf li {
+    padding-inline: 0;
+  }
+
+  .shelf-photo {
+    margin-bottom: 0.9rem;
+    border-bottom: 0.6rem solid var(--emerald);
+  }
+
+  .flaws-photo {
+    min-height: 20rem;
+    border-radius: var(--radius);
+  }
+
+  .awnings {
+    gap: 1.1rem;
+  }
+
+  .awning {
+    --stripe: 1.6rem;
+    height: 2.6rem;
+    mask:
+      linear-gradient(#000 0 0) top / 100% 1.8rem no-repeat,
+      radial-gradient(circle at 50% 0, #000 0.8rem, transparent calc(0.8rem + 0.5px)) 0 1.8rem / var(--stripe) 0.8rem repeat-x;
+  }
+
+  .awning-photo {
+    margin-top: -0.8rem;
+  }
+
+  .parcel ol {
+    padding-inline: 1rem;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .plinths.swipe-row {
+    align-items: flex-end;
+    padding-inline: calc(var(--gutter) + 0.5rem);
+  }
+
+  .plinth-photo,
+  .plinths li:nth-child(even) .plinth-photo {
+    height: 11rem;
+  }
+
+  .plinth {
+    min-height: 11.5rem;
+  }
+
+  .wheel {
+    width: 62%;
+    padding: 1.4rem;
+  }
+
+  .turns {
+    margin-top: 1.25rem;
+  }
+
+  .turns li,
+  .turns li > span {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .turns li > span {
+    grid-template-columns: none;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .shelf + .shelf {
+    margin-top: 2rem;
+  }
+
+  .shelf-head {
+    margin-bottom: 1rem;
+  }
+
+  .shelf-head h3 {
+    font-size: 1.35rem;
+  }
+
+  .shelf ul {
+    gap: 1.25rem 0.9rem;
+  }
+
+  .shelf-photo {
+    height: 7.5rem;
+    margin-bottom: 0.6rem;
+    border-bottom-width: 0.45rem;
+  }
+
+  .shelf h4 {
+    font-size: 1.05rem;
+  }
+
+  .shelf li p {
+    font-size: 0.93rem;
+  }
+
+  .flaws-photo {
+    min-height: 12rem;
+  }
+
+  .flaws {
+    gap: 0.75rem;
+  }
+
+  .flaws li {
+    padding: 0.9rem 0.85rem 1rem;
+  }
+
+  .flaws h3 {
+    font-size: 1.1rem;
+  }
+
+  .flaws p {
+    padding-left: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .flaws svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .parcel ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-inline: 0.75rem;
+  }
+
+  .parcel li,
+  .parcel li:nth-child(even) {
+    margin: 0;
+    padding: 1.1rem 1.2rem 1.2rem;
+    border-radius: var(--radius);
+  }
+
+  .parcel li:last-child {
+    padding-bottom: 2.75rem;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .parcel-box {
+    padding: 1.25rem;
+  }
+}

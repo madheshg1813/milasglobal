@@ -1,0 +1,285 @@
+---
+/**
+ * Home Décor & Handicrafts: clay, glass, metal, stone, wood and woven goods.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no workshop, stock,
+ * certificate or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, Check, Close, Globe, Layers, PackageCheck } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories } from "@/lib/categories";
+import { decorFaqs } from "@/lib/faqs";
+import { images } from "@/lib/images";
+import { clayItems, metalwareItems, woodItems, wovenItems } from "@/lib/items";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.homeDecor;
+const trail = [pages.home, pages.categories, page];
+const category = categories.find((c) => c.slug === "home-decor-handicrafts")!;
+
+const facts = [
+  { icon: Layers, top: "Clay, metal, wood, woven", bottom: "Mixed in one enquiry" },
+  { icon: PackageCheck, top: "Sample approved first", bottom: "Then the full order" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const frames = [images.brassware, images.blueBowl, images.carvedWood, images.rugs, images.glassVases];
+
+const why = [
+  { image: images.potterHands, title: "Matched to the maker", text: "Clay, brass and cane need different hands. We look for a workshop that already does your kind of work." },
+  { image: images.woodCarver, title: "Your sample leads", text: "The piece you approve is kept, and the finished goods are compared with it." },
+  { image: images.marbleInlay, title: "Small pieces, one contact", text: "Ten kinds of product can mean ten makers. You still speak to one person." },
+  { image: images.fragileBox, title: "Packed to survive", text: "Wrapping, inner box and outer carton are agreed before the goods are packed." },
+];
+
+const steps = [
+  { title: "Share the idea", text: "A photo, drawing or piece you like, with size and quantity." },
+  { title: "Choose the maker", text: "We compare workshops that work in that material." },
+  { title: "Approve a sample", text: "You hold it, change it and sign it off." },
+  { title: "Make and check", text: "Finished pieces are compared with your sample." },
+  { title: "Pack and ship", text: "Boxed, labelled and sent with the papers." },
+];
+
+const shelves = [
+  { title: "Clay and glass", text: "In India, Firozabad is known for glass and Bankura for terracotta.", items: clayItems },
+  { title: "Metal and marble", text: "Moradabad is often called India’s Brass City.", items: metalwareItems },
+  { title: "Wood", text: "In India, Kashmir, Rajasthan and Karnataka are known for carving.", items: woodItems },
+  { title: "Woven and knotted", text: "Indian carpets come from Bhadohi, durries from Panipat and bamboo from Assam.", items: wovenItems },
+];
+
+const flaws = [
+  { name: "Colour and glaze", fine: "A slightly lighter or darker piece", bad: "Bare patches, or a different shade" },
+  { name: "Shape and size", fine: "A few millimetres either way", bad: "A lid that does not fit, or a wobble" },
+  { name: "Wood", fine: "Grain and small knots", bad: "Cracks, live insects or raw edges" },
+  { name: "Metal", fine: "Soft tool marks", bad: "Sharp edges, dents or loose joints" },
+];
+
+const buyers = [
+  { image: images.decorShop, title: "Shops and importers", text: "Ranges that sit well together on a shelf, with barcodes and labels in place." },
+  { image: images.hotelLobby, title: "Hotels and interiors", text: "Lamps, mirrors, vases and rugs in matching sets, to the designer’s drawing." },
+  { image: images.plainCarton, title: "Online brands", text: "Your own label and a box strong enough to be posted one at a time." },
+];
+
+const rules = [
+  { title: "Is it for food?", text: "Glazed ware for food needs a lead and cadmium test. For the US, decorative pieces that look usable must be marked “Not for Food Use”." },
+  { title: "Which timber?", text: "Sheesham is covered by CITES. A finished item with under 10 kg of it ships without a CITES permit. Heavier ones need papers first." },
+  { title: "Is the crate treated?", text: "Solid wood crates and pallets need the ISPM 15 stamp. Plywood does not." },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- A wall of framed pieces -->
+  <section class="page-hero cat-hero hero-salon" aria-labelledby="hd-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.potteryShelves} alt="" sizes="100vw" priority />
+    </div>
+    <div class="salon" aria-hidden="true">
+      {
+        frames.map((f) => (
+          <span>
+            <i>
+              <Photo image={f} alt="" widths={[360, 480, 640]} sizes="20rem" />
+            </i>
+          </span>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Home Décor &amp; Handicrafts</span>
+        <h1 id="hd-title">Handicrafts and home decor, <em>wholesale and export.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global sources handicrafts and home décor for shops, hotels and importers, from ceramics and brassware to carved wood,
+          baskets and rugs.<span class="lead-more"
+            >&#32;Send a photo, a size and a quantity. We find makers in India or other countries, have a sample made and check the
+            finished pieces against it.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="#items" class="btn btn-outline">See Every Item</a>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: photos standing on plinths of different heights -->
+  <section class="section" aria-labelledby="hd-why-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why Buy Handicrafts Through Us</span>
+        <h2 id="hd-why-title" class="h2" data-reveal>A handicrafts exporter who <em>keeps your sample</em></h2>
+      </div>
+      <ul class="plinths swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <div class="plinth-photo">
+                <Photo image={w.image} alt="" widths={[360, 480, 640]} sizes="(max-width: 640px) 60vw, (max-width: 960px) 40vw, 19vw" />
+              </div>
+              <div class="plinth">
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Show Us a Piece" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- How it works: five steps around a potter's wheel -->
+  <section class="section route on-dark" aria-labelledby="hd-how-title">
+    <div class="container wheel-grid">
+      <div class="wheel" data-reveal-img>
+        <span><Photo image={images.potterWheel} widths={[360, 480, 640, 960]} sizes="(max-width: 960px) 60vw, 34rem" /></span>
+      </div>
+      <div>
+        <span class="eyebrow" data-reveal>How a Handmade Order Runs</span>
+        <h2 id="hd-how-title" class="h2" data-reveal>Five turns, <em>from idea to carton</em></h2>
+        <ol class="turns">
+          {
+            steps.map((s, i) => (
+              <li data-reveal style={delay(i * 0.06)}>
+                <span aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <SectionCta href="#enquiry" label="Ask for a Sample" enquire={category.title} align="start" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Every item, standing on four shelves -->
+  <section id="items" class="section tint" aria-labelledby="hd-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>The Full Range</span>
+        <h2 id="hd-items-title" class="h2" data-reveal>Ceramics, brassware, woodwork <em>and woven pieces</em></h2>
+        <p class="lead" data-reveal>Four shelves, sorted by material. Under each piece is what a maker will ask you first.</p>
+      </div>
+      {
+        shelves.map((shelf) => (
+          <div class="shelf">
+            <div class="shelf-head" data-reveal>
+              <h3>{shelf.title}</h3>
+              <p>{shelf.text}</p>
+            </div>
+            <ul>
+              {shelf.items.map((m, i) => (
+                <li data-reveal style={delay(i * 0.05)}>
+                  <span class="shelf-photo">
+                    <Photo image={m.image} widths={[240, 360, 480, 640]} sizes="(max-width: 960px) 44vw, 18rem" />
+                  </span>
+                  <h4>{m.name}</h4>
+                  <p>{m.note}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <SectionCta href="#enquiry" label="Ask for a Home Decor Price" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- What is normal in handmade goods, and what is a fault -->
+  <section id="handmade" class="section" aria-labelledby="hd-flaws-title">
+    <div class="container flaws-grid">
+      <div class="flaws-photo" data-reveal-img>
+        <Photo image={images.carvingTools} widths={[480, 640, 960]} sizes="(max-width: 960px) 94vw, 30rem" />
+      </div>
+      <div>
+        <span class="eyebrow" data-reveal>Handmade, Within Limits</span>
+        <h2 id="hd-flaws-title" class="h2" data-reveal>What is natural, <em>and what is a fault</em></h2>
+        <p class="lead" data-reveal>No two handmade pieces are the same. Agree the line between charm and damage before work starts.</p>
+        <ul class="flaws">
+          {
+            flaws.map((f) => (
+              <li data-reveal>
+                <h3>{f.name}</h3>
+                <p class="flaw-fine"><Check /><span class="sr-only">Natural:&#32;</span>{f.fine}</p>
+                <p class="flaw-bad"><Close /><span class="sr-only">Fault:&#32;</span>{f.bad}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who buys them: three shop windows under awnings -->
+  <section id="buyers" class="section tint" aria-labelledby="hd-buyers-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Who We Supply</span>
+        <h2 id="hd-buyers-title" class="h2" data-reveal>Wholesale home decor for <em>shops, hotels and brands</em></h2>
+      </div>
+      <ul class="awnings swipe-row">
+        {
+          buyers.map((b, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span class="awning" aria-hidden="true"></span>
+              <div class="awning-photo">
+                <Photo image={b.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 76vw, 31vw" />
+              </div>
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Plan Your Range" enquire={category.title} more={{ href: "/services/export", label: "How We Export" }} />
+    </div>
+  </section>
+
+  <!-- Three rules, as slips tucked into an open box -->
+  <section class="section" aria-labelledby="hd-rules-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Before It Ships</span>
+          <h2 id="hd-rules-title" class="h2" data-reveal>Three questions <em>customs may ask</em></h2>
+        </div>
+        <p class="lead" data-reveal>Rules change by country, so confirm the final list with your customs broker.</p>
+      </div>
+      <div class="parcel" data-reveal>
+        <ol>
+          {
+            rules.map((r) => (
+              <li>
+                <h3>{r.title}</h3>
+                <p>{r.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="parcel-box">
+          Looking for bed linen, towels or table cloth? They are on our&#32;<a href="/categories/textiles-apparel">textiles and home
+          linen page</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying handicrafts and home decor" faqs={decorFaqs} />
+
+  <EnquirySection />
+  <JsonLd graph={serviceGraph(trail, "Handicrafts and home décor sourcing, import and export", page.description, decorFaqs)} />
+</BaseLayout>

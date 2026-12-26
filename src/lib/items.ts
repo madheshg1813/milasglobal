@@ -98,3 +98,52 @@ export const chemicalUseItems: Item[] = [
   { name: "Solvents and liquids in drums", image: images.drumsRed, note: "Purity, water content and drum type." },
   { name: "Specialty chemicals", image: images.labFlasks, note: "CAS number, grade and end use." },
 ];
+
+/** `use` is what most buyers want the mineral for. */
+export const oreItems: (Item & { use: string })[] = [
+  { use: "Iron and steel", name: "Iron ore", image: images.ironOre, note: "Lumps, fines or pellets, iron content and moisture." },
+  { use: "Alumina and aluminium", name: "Bauxite", image: images.bauxite, note: "Metallurgical, refractory or cement grade, and the alumina content." },
+  { use: "Copper smelting", name: "Copper ore", image: images.copperOre, note: "Ore or concentrate, copper content and other metals present." },
+];
+
+export const glassMineralItems: (Item & { use: string })[] = [
+  { use: "Glass and silicon", name: "Quartz", image: images.quartz, note: "Lumps, grains or powder, silica content and colour." },
+  { use: "Glass and foundries", name: "Silica sand", image: images.silicaSand, note: "Silica and iron content, sieve size, washed or dried." },
+  { use: "Glass and ceramics", name: "Feldspar", image: images.feldspar, note: "Potash or soda type, lumps or powder." },
+  { use: "Insulation and fillers", name: "Mica", image: images.mica, note: "Sheet, flakes or ground, with the mesh size." },
+];
+
+export const stoneItems: (Item & { use: string })[] = [
+  { use: "Cement, lime and steel", name: "Limestone", image: images.limestone, note: "Calcium carbonate content, and the lump size." },
+  { use: "Slabs, tiles and carving", name: "Marble blocks", image: images.marbleBlocks, note: "Colour, block size, and natural or squared faces." },
+  { use: "Concrete and roads", name: "Crushed stone", image: images.crushedStone, note: "Rock type, size range and strength test." },
+];
+
+/** Four shelves of four on the home décor page. */
+export const clayItems: Item[] = [
+  { name: "Ceramic cups and bowls", image: images.ceramicCups, note: "Size, glaze, and for food or display." },
+  { name: "Terracotta pots", image: images.terracottaPots, note: "Diameter, drain hole, plain or painted." },
+  { name: "Decorative vases", image: images.clayVases, note: "Height, shape, and glazed or raw." },
+  { name: "Coloured glassware", image: images.colouredGlass, note: "Blown or moulded, colour and size." },
+];
+
+export const metalwareItems: Item[] = [
+  { name: "Brassware", image: images.brassware, note: "Solid or plated, polish or antique finish." },
+  { name: "Copperware", image: images.copperware, note: "Gauge, lining, and plain or hammered." },
+  { name: "Lanterns and candle holders", image: images.lanterns, note: "Metal, glass type, height and finish." },
+  { name: "Marble inlay pieces", image: images.marbleInlay, note: "Plates, boxes or table tops, and pattern." },
+];
+
+export const woodItems: Item[] = [
+  { name: "Carved wood panels", image: images.carvedWood, note: "Timber, panel size, depth and polish." },
+  { name: "Wooden bowls and plates", image: images.woodenBowls, note: "Timber, diameter and food-safe oil." },
+  { name: "Small wooden furniture", image: images.nestingTables, note: "Drawing or photo, timber and joints." },
+  { name: "Mirrors and frames", image: images.framedMirrors, note: "Frame material, glass size and fixings." },
+];
+
+export const wovenItems: Item[] = [
+  { name: "Cane and bamboo baskets", image: images.baskets, note: "Fibre, size, handles and lining." },
+  { name: "Rugs and durries", image: images.rugs, note: "Wool or cotton, weave, size and backing." },
+  { name: "Cushion covers", image: images.embroideredCushion, note: "Fabric, embroidery, size and closure." },
+  { name: "Macramé wall hangings", image: images.macrame, note: "Cord, width, length and rod." },
+];

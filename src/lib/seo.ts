@@ -130,6 +130,24 @@ export const pages = {
     updated: "2026-12-26",
     priority: 0.8,
   },
+  mineralsOres: {
+    path: "/categories/minerals-ores",
+    title: "Minerals & Ores Supplier, Import & Export | Milas Global",
+    description:
+      "Minerals and ores supplier for iron ore, bauxite, quartz, silica sand, feldspar and stone, with the assay, size and moisture limit agreed before loading.",
+    crumb: "Minerals & Ores",
+    updated: "2026-12-26",
+    priority: 0.8,
+  },
+  homeDecor: {
+    path: "/categories/home-decor-handicrafts",
+    title: "Handicrafts & Home Decor Exporter, India | Milas Global",
+    description:
+      "Handicrafts and home decor wholesale from India and other origins: ceramics, brassware, woodwork, baskets and rugs, made to a sample you approve first.",
+    crumb: "Home Décor & Handicrafts",
+    updated: "2026-12-26",
+    priority: 0.8,
+  },
   driedFruitsNuts: {
     path: "/categories/dried-fruits-nuts",
     title: "Dried Fruits & Nuts Wholesale Supplier | Milas Global",
