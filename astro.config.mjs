@@ -17,7 +17,7 @@ const onCloudflare = Boolean(process.env.WORKERS_CI) || process.env.DEPLOY_TARGE
 // Until PUBLIC_SITE_URL is set, a Vercel build uses the project's production address and a Cloudflare build the
 // site's own domain, never localhost.
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "";
-const cloudflareUrl = onCloudflare ? "https://milasglobal.com" : "";
+const cloudflareUrl = onCloudflare ? "https://www.milasglobal.com" : "";
 
 // Photos are resized during the build, and pages are prerendered in Node (the share image reads font files).
 const adapter = () => {
