@@ -96,32 +96,6 @@ export const nutFaqs: Faq[] = [
   { q: "How are cashews packed in bulk?", a: "Usually in airtight tins or flexible bags of 10 to 25 kilograms, with the air removed or replaced by nitrogen or carbon dioxide. That keeps the kernels fresh and slows down insects." },
 ];
 
-export const usaFaqs: Faq[] = [
-  { q: "Will I be dealing with someone in the US or in India?", a: "In India, where Milas Global is headquartered. One contact follows your order by email, phone or WhatsApp, and we typically reply within 1 to 2 business days." },
-  { q: "Can Milas Global work with my own customs broker?", a: "Yes. Give us your broker's list of the data and papers they need. We prepare the export side, and your broker files the entry in the United States." },
-  { q: "Do you only supply US buyers with goods made in India?", a: "No. India is where we look first. If a product is not made there, or another origin suits you better, we source it in another country." },
-  { q: "What kinds of US companies can send an enquiry?", a: "Importers, distributors, wholesalers, retail chains, private-label brands, restaurants and hotels, and procurement teams. Tell us which you are, because it changes the packing and labels." },
-  { q: "Do I need a customs bond to import from India?", a: "For commercial goods worth more than $2,500, generally yes. A single-entry bond covers one shipment and a continuous bond covers a year of them. Your customs broker can arrange either." },
-  { q: "What is the ISF, or 10+2 filing?", a: "The Importer Security Filing is a set of shipment details sent to US Customs at least 24 hours before ocean cargo is loaded on the ship abroad. The importer is responsible for it, and a broker usually files it." },
-  { q: "How much duty will I pay on goods from India?", a: "It depends on the HTS code and on the rules in force when the goods enter. Rates on Indian goods have changed several times recently, so ask your broker for a current figure before you confirm an order." },
-  { q: "Who is the FSVP importer for food from India?", a: "The US owner or consignee of the food at the time of entry. That company must check that the foreign supplier meets US food safety rules, so decide who it is before the order." },
-  { q: "Must every product be marked “Made in India”?", a: "Foreign goods sold in the US generally need their country of origin marked in English, where the final buyer can see it. Some items are exempt or have rules of their own, so confirm the wording with your broker." },
-  { q: "Can the labels use US units and spelling?", a: "Yes. Send the approved label text or artwork with your enquiry, with ounces and pounds if you need them. The label becomes part of the written specification." },
-];
-
-export const usaSpiceFaqs: Faq[] = [
-  { q: "Can I see how the spice tastes before I buy a full lot?", a: "Yes, where a sample is needed. We arrange one from the supplier, you test it in your kitchen or laboratory, and the one you approve becomes the reference for the order." },
-  { q: "Can one shipment carry several spices?", a: "Often, yes. List each spice with its form and quantity. We tell you what can share a shipment, because strong aromas and different pack types need care." },
-  { q: "Can Milas Global quote in pounds?", a: "Yes. Tell us the weight you need in pounds. Indian suppliers usually pack in kilograms, so the quote and labels can show both." },
-  { q: "Can the spices be packed under our own brand?", a: "Ask us. Send the approved label artwork, the net weight and the pack type. Your label must follow US rules, so have it reviewed before printing." },
-  { q: "How many pounds are in a 25 kg bag of spices?", a: "About 55.1 pounds. A 12.5 kg bag is about 27.6 pounds, and a metric ton is about 2,205 pounds." },
-  { q: "Does the FDA approve spices before they are imported?", a: "No. The FDA does not approve a shipment in advance. The food facility must be registered, prior notice must be sent, and the FDA can examine, sample or detain goods when they arrive." },
-  { q: "When must prior notice reach the FDA?", a: "At least 8 hours before arrival by sea, 4 hours by air or rail, and 2 hours by road. A customs broker often files it with the entry." },
-  { q: "Who has to run the FSVP for imported spices?", a: "The FSVP importer, which is usually the US owner or consignee of the food at entry. That company checks that the foreign supplier meets US food safety rules, and keeps the records." },
-  { q: "Why is Salmonella such a concern in spices?", a: "Spices are dried outdoors in many places and are often added to food that is not cooked again. The FDA can detain goods from a firm with a record of Salmonella without examining them first." },
-  { q: "Do I need heat-treated or steam-treated spices?", a: "It depends on how you use them. If your process has no step that kills bacteria, you will probably want a treated lot. Decide with your food safety lead and tell us before we ask for prices." },
-];
-
 export const metalFaqs: Faq[] = [
   { q: "Does Milas Global own a steel mill?", a: "No. We are a trade company, so we are not tied to one mill. We look for a mill or stockist that makes your grade and size, and manage the order for you." },
   { q: "Can Milas Global supply steel into India as well as out of it?", a: "Yes. Metals move both ways: we bring them into India, export them from India, and supply buyers in one country with metal made in another." },

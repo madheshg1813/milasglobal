@@ -151,16 +151,6 @@ export const images = {
   herbalPot: { src: photo("herbal-pot"), alt: "Glass teapot of herbal tea with dried flowers in front" },
   hotChocolate: { src: photo("hot-chocolate"), alt: "Mug of hot chocolate with marshmallows" },
 
-  // United States page, and spices for US buyers.
-  riceScoop: { src: photo("rice-scoop"), alt: "Steel scoop lifting long white rice grains" },
-  usaBay: { src: photo("usa-bay"), alt: "Container ship passing the Golden Gate Bridge with San Francisco behind" },
-  usaBridge: { src: photo("usa-bridge"), alt: "Loaded container ship sailing under the Golden Gate Bridge" },
-  usaLiberty: { src: photo("usa-liberty"), alt: "Statue of Liberty with port cranes along the harbor behind it" },
-  usaRoad: { src: photo("usa-road"), alt: "White truck on a desert highway below red cliffs" },
-  spiceBowls: { src: photo("spice-bowls"), alt: "Tiers of brass-rimmed bowls piled with ground and whole spices" },
-  spiceShelf: { src: photo("spice-shelf"), alt: "Glass jars of ground and whole spices in a row on a shelf" },
-  chilliPile: { src: photo("chilli-pile"), alt: "Whole dried red chilies seen from above" },
-
   // Metals & Steel.
   steelPour: { src: photo("steel-pour"), alt: "Molten metal pouring from a furnace into a ladle" },
   steelBillet: { src: photo("steel-billet"), alt: "Ladle of molten steel being poured, with sparks flying" },

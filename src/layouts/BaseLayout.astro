@@ -36,8 +36,6 @@ import "@/styles/dried-fruits-nuts.css";
 import "@/styles/items.css";
 import "@/styles/metals.css";
 import "@/styles/chemicals.css";
-import "@/styles/usa.css";
-import "@/styles/usa-spices.css";
 import "@/styles/phone.css";
 import "@/styles/phone-short.css";
 
@@ -46,7 +44,7 @@ import Header from "@/components/Header.astro";
 import StickyEnquiryBar from "@/components/StickyEnquiryBar.astro";
 import WhatsAppFloat from "@/components/WhatsAppFloat.astro";
 import JsonLd from "@/components/JsonLd.astro";
-import { absoluteUrl, alternatesOf, ids, pages, shareImage, type PageRecord } from "@/lib/seo";
+import { absoluteUrl, ids, pages, shareImage, type PageRecord } from "@/lib/seo";
 import { digits, phones, site } from "@/lib/site";
 
 interface Props {
@@ -111,7 +109,7 @@ function organizationGraph() {
 ---
 
 <!doctype html>
-<html lang={page?.lang ?? "en"}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -120,7 +118,6 @@ function organizationGraph() {
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
-    {page && alternatesOf(page).map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="application-name" content={site.name} />
     <meta name="theme-color" content="#0c3526" />
@@ -131,7 +128,7 @@ function organizationGraph() {
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.legalName} />
-    <meta property="og:locale" content={page?.lang?.replace("-", "_") ?? "en_GB"} />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}

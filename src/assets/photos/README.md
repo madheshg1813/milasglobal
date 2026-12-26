@@ -111,14 +111,6 @@ From [Unsplash](https://unsplash.com/license), free for commercial use. The addr
 | tea-room.jpg | 1774175927647-6b0922d00755 |
 | herbal-pot.jpg | 1602603412313-ab713536e288 |
 | hot-chocolate.jpg | 1637572815755-c4b80092dce1 |
-| rice-scoop.jpg | 1643622357625-c013987d90e7 |
-| usa-liberty.jpg | 1775996959877-2d7ed0796a01 |
-| usa-bay.jpg | 1762806354274-020ed3bf8f5d |
-| usa-road.jpg | 1771262283823-3a9774ad3a7e |
-| usa-bridge.jpg | 1790206946307-db8df1d7e5b9 |
-| spice-bowls.jpg | 1784382265423-d5b445f04405 |
-| spice-shelf.jpg | 1697294872375-9942fd94d2a7 |
-| chilli-pile.jpg | 1602237514002-c2d8ae2da393 |
 | steel-pour.jpg | 1613970351372-9804e380bd09 |
 | steel-billet.jpg | 1697281435920-96ae28dbee14 |
 | steel-coils.jpg | 1697698532602-ccf880036281 |

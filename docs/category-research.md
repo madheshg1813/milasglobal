@@ -78,25 +78,3 @@ range and still need Milas Global's confirmation.
 The H1, title and description of a category page use the phrase for the whole category ("Dried fruits and nuts wholesale"),
 never one of its products. Product phrases such as "bulk cashews" or "cotton fabric wholesale" belong to the item, in the
 sections below, until the product has its own page. The search volumes of the category phrases have not been checked.
-
-## United States (`/en-us`), checked 25 December 2026
-
-| Fact on the page | Source |
-| --- | --- |
-| Customs bond generally above $2,500; single or continuous | [Shapiro](https://www.shapiro.com/customs-bonds/) |
-| Importer Security Filing at least 24 hours before loading | [GHY](https://www.ghy.com/trade-talk/us-importer-security-filing-isf/) |
-| Origin marked in English | [19 CFR 134.11](https://www.ecfr.gov/current/title-19/chapter-I/part-134/subpart-B/section-134.11) |
-| Food: facility registration, prior notice, FSVP, English labels, pesticide limits | [FDA](https://www.fda.gov/industry/importing-fda-regulated-products/importing-human-foods) |
-| The FSVP importer is the US owner or consignee at entry | [FDA](https://www.fda.gov/food/food-safety-modernization-act-fsma/final-rule-foreign-supplier-verification-programs-fsvp-glance) |
-| Merchandise processing fee; harbor maintenance fee on ocean cargo | [19 CFR 24.23](https://www.ecfr.gov/current/title-19/chapter-I/part-24/section-24.23) and 24.24 |
-| Duty on Indian goods changed several times. The page gives no rate, because it keeps changing | [Business Standard](https://www.business-standard.com/economy/news/from-penalties-to-proposed-17-rate-a-timeline-of-us-tariffs-on-india-126121500208_1.html) |
-
-## Bulk spices for US buyers (`/en-us/spices-herbs`), checked 25 December 2026
-
-| Fact on the page | Source |
-| --- | --- |
-| Defect levels: whole pepper 1%, capsicum pods 3%, whole ginger 3% (infested or moldy, by weight), cumin acid-insoluble ash 1.5% | [FDA, Food Defect Levels Handbook](https://www.fda.gov/food/current-good-manufacturing-practices-cgmps-food-and-dietary-supplements/food-defect-levels-handbook) |
-| Prior notice: 8 hours before arrival by sea, 4 by air or rail, 2 by road | [21 CFR 1.279](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-I) |
-| The FDA can detain goods of firms listed for Salmonella without examining them | [Import Alert 99-19](https://www.accessdata.fda.gov/cms_IA/importalert_263.html) |
-| Security filing, FSVP importer | See "United States" above |
-| 25 kg is 55.1 lb, 12.5 kg is 27.6 lb, a metric ton is 2,205 lb | Arithmetic (1 kg = 2.20462 lb); bag sizes from CBI, see "Spices & Herbs" above |
