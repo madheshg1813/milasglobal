@@ -95,10 +95,9 @@
   }
 }
 
-/* Stacked enquiry blocks (homepage and Contact page): heading and intro, then the form, then the steps and
+/* The stacked enquiry block on the Contact page: heading and intro, then the form, then the
    contact details. The text column is unwrapped so the form can sit between its parts. */
 @media (max-width: 960px) {
-  .enquiry-copy,
   .contact-copy {
     display: contents;
   }
@@ -118,8 +117,7 @@
   }
 
   .enquiry-grid .contact-sub,
-  .enquiry-grid .contact-cards,
-  .enquiry-grid .next-steps {
+  .enquiry-grid .contact-cards {
     order: 2;
   }
 }

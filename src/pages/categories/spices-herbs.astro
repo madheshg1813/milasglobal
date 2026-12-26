@@ -12,7 +12,6 @@ import JsonLd from "@/components/JsonLd.astro";
 import MoreArrow from "@/components/MoreArrow.astro";
 import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
-import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { categories } from "@/lib/categories";
 import { spiceFaqs } from "@/lib/faqs";
@@ -100,7 +99,7 @@ const tests = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="#spices" class="btn btn-outline">See the Spices</a>
         </div>
         <HeroFacts facts={facts} />
@@ -130,7 +129,7 @@ const tests = [
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" label="Ask About a Spice" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Ask About a Spice" enquire={category.title} />
     </div>
   </section>
 
@@ -158,7 +157,7 @@ const tests = [
           ))
         }
       </ol>
-      <SectionCta href="#enquiry" label="Send Your Spice List" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Send Your Spice List" enquire={category.title} />
     </div>
   </section>
 
@@ -199,7 +198,7 @@ const tests = [
           {also.map((a) => <li>{a}</li>)}
         </ul>
       </div>
-      <SectionCta href="#enquiry" enquire={category.title} more={{ href: "/categories/agricultural-food", label: "Rice, Grains and Pulses" }} />
+      <SectionCta href="/contact#enquiry" enquire={category.title} more={{ href: "/categories/agricultural-food", label: "Rice, Grains and Pulses" }} />
     </div>
   </section>
 
@@ -256,7 +255,5 @@ const tests = [
   </section>
 
   <Faq title="Questions about buying Indian spices" faqs={spiceFaqs} />
-
-  <EnquirySection />
   <JsonLd graph={serviceGraph(trail, "Spice sourcing and export", category.text, spiceFaqs)} />
 </BaseLayout>

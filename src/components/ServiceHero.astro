@@ -34,7 +34,7 @@ const { trail, image, enquire, more, facts, look = "side" } = Astro.props;
       <div class="cat-hero-more">
         <p class="cat-hero-lead"><slot /></p>
         <div class="cat-hero-actions">
-          <a href="#enquiry" class="btn" data-enquire={enquire}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact#enquiry" class="btn" data-enquire={enquire}>Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href={more.href} class="btn btn-outline">{more.label}</a>
         </div>
       </div>

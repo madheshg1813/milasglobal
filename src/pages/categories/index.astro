@@ -16,7 +16,6 @@ import { ArrowRight, Boxes, ClipboardList, FileCheck, Globe, Layers, PackageChec
 import Creed from "@/components/Creed.astro";
 import HeroFacts from "@/components/HeroFacts.astro";
 import Voyage from "@/components/Voyage.astro";
-import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { categories } from "@/lib/categories";
 import { images } from "@/lib/images";
@@ -96,7 +95,7 @@ const graph = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="#enquiry" class="btn" data-enquire="">Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact#enquiry" class="btn" data-enquire="">Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="#sourcing" class="btn btn-outline">See All Categories</a>
         </div>
         <HeroFacts facts={facts} />
@@ -116,7 +115,7 @@ const graph = [
       Many products, <em>one conversation.</em>
     </Creed>
     <div class="container">
-      <SectionCta href="#enquiry" label="Request a Product" enquire="" more={{ href: "/services", label: "How We Trade" }} />
+      <SectionCta href="/contact#enquiry" label="Request a Product" enquire="" more={{ href: "/services", label: "How We Trade" }} />
     </div>
   </section>
 
@@ -152,7 +151,7 @@ const graph = [
         <p class="lead" data-reveal>The same four steps apply to a sack of rice, a roll of fabric or a coil of steel.</p>
       </div>
       <Voyage steps={steps} />
-      <SectionCta href="#enquiry" label="Send Your Details" enquire="" />
+      <SectionCta href="/contact#enquiry" label="Send Your Details" enquire="" />
     </div>
   </section>
 
@@ -165,7 +164,5 @@ const graph = [
       />
     </div>
   </section>
-
-  <EnquirySection />
   <JsonLd graph={graph} />
 </BaseLayout>

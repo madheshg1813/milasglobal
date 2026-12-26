@@ -12,7 +12,6 @@ import JsonLd from "@/components/JsonLd.astro";
 import MoreArrow from "@/components/MoreArrow.astro";
 import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
-import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { categories } from "@/lib/categories";
 import { metalFaqs } from "@/lib/faqs";
@@ -110,7 +109,7 @@ const certificate = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="#items" class="btn btn-outline">See Every Item</a>
         </div>
         <HeroFacts facts={facts} />
@@ -138,7 +137,7 @@ const certificate = [
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" label="Send Your Steel List" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Send Your Steel List" enquire={category.title} />
     </div>
   </section>
 
@@ -168,7 +167,7 @@ const certificate = [
           ))
         }
       </ol>
-      <SectionCta href="#enquiry" label="Get Steel Offers" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Get Steel Offers" enquire={category.title} />
     </div>
   </section>
 
@@ -205,7 +204,7 @@ const certificate = [
         ))
       }
       <p class="rack-note" data-reveal>Need aluminium, copper, brass or a finished metal part? Ask us with the alloy, the size or a drawing.</p>
-      <SectionCta href="#enquiry" label="Ask for a Steel Price" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Ask for a Steel Price" enquire={category.title} />
     </div>
   </section>
 
@@ -262,7 +261,7 @@ const certificate = [
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" label="Tell Us the Job" enquire={category.title} more={{ href: "/services/import", label: "How We Import" }} />
+      <SectionCta href="/contact#enquiry" label="Tell Us the Job" enquire={category.title} more={{ href: "/services/import", label: "How We Import" }} />
     </div>
   </section>
 
@@ -309,7 +308,5 @@ const certificate = [
   </section>
 
   <Faq title="Questions about buying metals and steel" faqs={metalFaqs} />
-
-  <EnquirySection />
   <JsonLd graph={serviceGraph(trail, "Metals and steel sourcing, import and export", page.description, metalFaqs)} />
 </BaseLayout>

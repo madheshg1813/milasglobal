@@ -1,0 +1,48 @@
+---
+/**
+ * The enquiry form as a popup, on every page. Every link that ends in #enquiry opens it (src/scripts/site.ts).
+ * Without JavaScript those links go to the form on the Contact page instead.
+ */
+import { digits, phones, site } from "@/lib/site";
+import { EnquiryForm } from "./EnquiryForm";
+import { Close, Phone } from "./Icons";
+
+const next = [
+  { title: "We review your requirement", text: "Our team studies your product, specifications, quantity and destination." },
+  { title: "We source and quote", text: "We approach suitable suppliers in India and worldwide and come back with options and pricing." },
+  { title: "You decide, with full clarity", text: "Samples, terms and timelines are agreed before any order is placed." },
+];
+---
+
+<dialog id="enquiry-dialog" class="ask" aria-labelledby="ask-title">
+  <div class="ask-side on-dark">
+    <p class="ask-line">Tell us what you need. <em>We&rsquo;ll source it worldwide.</em></p>
+    <ol>
+      {
+        next.map((s, i) => (
+          <li>
+            <span aria-hidden="true">{i + 1}</span>
+            <div>
+              <strong>{s.title}</strong>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="ask-talk">
+      Prefer to talk?
+      {phones.map((p) => <a href={`tel:${digits(p.number)}`} aria-label={`Call ${p.name}, ${p.number}`}><Phone /> {p.number}</a>)}
+    </p>
+  </div>
+  <div class="ask-main">
+    <div class="ask-head">
+      <div>
+        <h2 id="ask-title" tabindex="-1" autofocus>Business Enquiry</h2>
+        <p>Fields marked * are required.</p>
+      </div>
+      <button type="button" class="ask-close" aria-label="Close the enquiry form"><Close /></button>
+    </div>
+    <EnquiryForm client:idle variant="full" idPrefix="popup" listen contactEmail={site.contact.email} />
+  </div>
+</dialog>

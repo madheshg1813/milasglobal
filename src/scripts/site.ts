@@ -30,22 +30,46 @@ function revealOnScroll() {
 }
 
 /**
- * "Enquire" and "Request a Product" links: plain #enquiry links that work without JS.
- * With JS they also prefill the main form's "Product Required" field.
+ * Every link to the enquiry form opens it as a popup on the page the visitor is on (src/components/EnquiryDialog.astro).
+ * `data-enquire` also fills in the form's "Product Required" field.
  */
-function enquireLinks() {
-  document.addEventListener("click", (e) => {
-    const link = (e.target as Element).closest<HTMLElement>("[data-enquire]");
-    if (!link) return;
-    const detail: EnquireDetail = { product: link.dataset.enquire || undefined };
+function enquiryPopup() {
+  const dialog = document.querySelector<HTMLDialogElement>("#enquiry-dialog");
+  if (!dialog?.showModal) return;
+  const open = (product?: string) => {
+    if (!dialog.open) {
+      const root = document.documentElement;
+      root.style.setProperty("--scrollbar", `${window.innerWidth - root.clientWidth}px`);
+      dialog.showModal();
+    }
+    const detail: EnquireDetail = { product };
+    // The form clears the pending value when it applies it, so a click made before the form has loaded is kept.
     window.milasPendingEnquiry = detail;
     window.dispatchEvent(new CustomEvent<EnquireDetail>(ENQUIRE_EVENT, { detail }));
+  };
+
+  document.addEventListener("click", (e) => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = (e.target as Element).closest<HTMLAnchorElement>("a[href$='#enquiry']");
+    if (!link) return;
+    e.preventDefault();
+    open(link.dataset.enquire || undefined);
   });
-  // The form clears the pending value when it applies it, so a click made before the form has loaded is kept.
+  dialog.querySelector(".ask-close")!.addEventListener("click", () => dialog.close());
+  // A press that starts outside the card closes it. One that starts inside (selecting text) does not.
+  dialog.addEventListener("pointerdown", (e) => {
+    if (e.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) {
+      dialog.addEventListener("click", () => dialog.close(), { once: true });
+    }
+  });
+  // Old links to the form on a page (/#enquiry) still reach it.
+  if (location.hash === "#enquiry" && !document.getElementById("enquiry")) open();
 }
 
 /**
- * Links to a section of the same page (the enquiry form, mostly) scroll there without leaving a # in the address
+ * Links to a section of the same page scroll there without leaving a # in the address
  * bar, so the address people copy and share is always the page's own. Arriving from another page works the same.
  */
 function cleanAddresses() {
@@ -105,7 +129,7 @@ function rememberAdVisit() {
 
 rememberAdVisit();
 revealOnScroll();
-enquireLinks();
+enquiryPopup();
 cleanAddresses();
 copyButtons();
 swipeRows();

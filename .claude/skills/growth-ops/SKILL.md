@@ -52,7 +52,7 @@ If a page and `docs/BRAND.md` disagree on a fact, BRAND wins. A new claim goes t
 - [ ] External links with `target="_blank"` carry `rel="noopener noreferrer"` (91).
 - [ ] New indexable pages are linked from at least two other pages' content (88).
 - [ ] Menus, cards and the footer link to real pages, never to a `#` section standing in for one. A page that is not
-      built is not linked (owner, 23 December 2026). `#enquiry` stays as the jump to the form; `site.ts` keeps it out of
+      built is not linked (owner, 23 December 2026). `/contact#enquiry` opens the form as a popup; `site.ts` keeps it out of
       the address bar.
 - [ ] Section layouts differ from page to page: see `docs/section-variants.md`, and add new pages to it.
 - [ ] URLs are frozen: renaming a route needs a 301 in `redirects` in `astro.config.mjs` (73, 75).
@@ -65,7 +65,8 @@ If a page and `docs/BRAND.md` disagree on a fact, BRAND wins. A new claim goes t
       sections and `--mint` on dark green.
 - [ ] One primary button style: the `.btn` in the logo's gold (the I), coloured only by the `--cta*` tokens in
       `globals.css`; every enquiry button and form submit uses it. Secondary actions use `.btn-outline` (32, 32b).
-      Every CTA goes to `/#enquiry` (32).
+      Every CTA links to `/contact#enquiry`, which `site.ts` opens as a popup on the same page, on phones and computers
+      (owner, 26 December 2026); no enquiry section above the footer (32).
 - [ ] **No gold anywhere except the primary button**: no gold text, labels, icons, lines, borders, focus rings,
       backgrounds, share image or email colours. The `--cta*` tokens are used by `.btn` only; accents are `--mint`
       (on dark) or `--emerald` (on light). The logo image itself is the one exception.
@@ -95,7 +96,7 @@ If a page and `docs/BRAND.md` disagree on a fact, BRAND wins. A new claim goes t
 | Rule | Reason |
 | --- | --- |
 | 0a, 36h, 36i, 109 (preflight, fold plans, page archive, model review) | Tied to the kit's `growth` CLI, which does not run on Windows. |
-| 35b exit offer, 132 booking dialog, 36a interaction hints | Waits for the owner: the site's one conversion is the enquiry form, not a booked call. |
+| 35b exit offer, 132 booking dialog, 36a interaction hints | Waits for the owner: the site's one conversion is the enquiry form (in its own popup), not a booked call. |
 | 36c "+" link previews | The site is one long page with one legal page; there is nothing to preview yet. Revisit when product pages exist. |
 | 36l named author, 149 author page | Waits for the owner (see `docs/BRAND.md` open questions). |
 | 53, 54, 137 to 145 (posts, hubs) | The site has no blog or hub pages yet. |

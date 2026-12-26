@@ -13,7 +13,6 @@ import MoreArrow from "@/components/MoreArrow.astro";
 import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
 import WeaveSwatch from "@/components/WeaveSwatch.astro";
-import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { categories } from "@/lib/categories";
 import { textileFaqs } from "@/lib/faqs";
@@ -118,7 +117,7 @@ const details = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="#range" class="btn btn-outline">See What We Source</a>
         </div>
         <HeroFacts facts={facts} />
@@ -154,7 +153,7 @@ const details = [
           }
         </ul>
       </div>
-      <SectionCta href="#enquiry" label="Send Your Fabric Spec" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Send Your Fabric Spec" enquire={category.title} />
     </div>
   </section>
 
@@ -277,7 +276,7 @@ const details = [
           Two mills can only be compared if both price the same cloth. Fill in what you know, and we will ask about the
           rest.
         </p>
-        <SectionCta href="#enquiry" enquire={category.title} align="start" more={{ href: "/contact", label: "Request a Textiles Quote" }} />
+        <SectionCta href="/contact#enquiry" enquire={category.title} align="start" more={{ href: "/contact", label: "Request a Textiles Quote" }} />
       </div>
       <div class="tag-scene">
         <div class="tag-photo" data-reveal-img>
@@ -304,7 +303,5 @@ const details = [
   </section>
 
   <Faq title="Questions about buying textiles in bulk" faqs={textileFaqs} />
-
-  <EnquirySection />
   <JsonLd graph={serviceGraph(trail, "Textile sourcing and supply", category.text, textileFaqs)} />
 </BaseLayout>

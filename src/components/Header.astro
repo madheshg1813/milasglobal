@@ -1,5 +1,5 @@
 ---
-import { enquiryHref, nav } from "@/lib/site";
+import { nav } from "@/lib/site";
 import { ArrowRight, ChevronDown, Send } from "./Icons";
 import Logo from "./Logo.astro";
 
@@ -49,7 +49,7 @@ const path = Astro.url.pathname.replace(/\.html$/, "");
           ))
         }
       </ul>
-      <a class="btn" href={enquiryHref(path)}>
+      <a class="btn" href="/contact#enquiry">
         <Send className="send" />
         Start an Enquiry
         <ArrowRight className="arrow" />

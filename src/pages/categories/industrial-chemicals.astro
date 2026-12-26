@@ -12,7 +12,6 @@ import JsonLd from "@/components/JsonLd.astro";
 import MoreArrow from "@/components/MoreArrow.astro";
 import Photo from "@/components/Photo.astro";
 import SectionCta from "@/components/SectionCta.astro";
-import EnquirySection from "@/components/sections/EnquirySection.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { categories } from "@/lib/categories";
 import { chemicalFaqs } from "@/lib/faqs";
@@ -111,7 +110,7 @@ const sections = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="#items" class="btn btn-outline">See Every Item</a>
         </div>
         <HeroFacts facts={facts} />
@@ -144,7 +143,7 @@ const sections = [
           ))
         }
       </ul>
-      <SectionCta href="#enquiry" label="Ask by CAS Number" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Ask by CAS Number" enquire={category.title} />
     </div>
   </section>
 
@@ -166,7 +165,7 @@ const sections = [
           ))
         }
       </ol>
-      <SectionCta href="#enquiry" label="Start With the Name" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Start With the Name" enquire={category.title} />
     </div>
   </section>
 
@@ -209,7 +208,7 @@ const sections = [
         }
       </ul>
       <MoreArrow of="chem-uses" label="chemicals by use" />
-      <SectionCta href="#enquiry" label="Ask for a Chemical Price" enquire={category.title} />
+      <SectionCta href="/contact#enquiry" label="Ask for a Chemical Price" enquire={category.title} />
     </div>
   </section>
 
@@ -235,7 +234,7 @@ const sections = [
           ))
         }
       </div>
-      <SectionCta href="#enquiry" label="Tell Us Your Process" enquire={category.title} more={{ href: "/services/import", label: "How We Import" }} />
+      <SectionCta href="/contact#enquiry" label="Tell Us Your Process" enquire={category.title} more={{ href: "/services/import", label: "How We Import" }} />
     </div>
   </section>
 
@@ -306,7 +305,5 @@ const sections = [
   </section>
 
   <Faq title="Questions about buying industrial chemicals" faqs={chemicalFaqs} />
-
-  <EnquirySection />
   <JsonLd graph={serviceGraph(trail, "Industrial chemical sourcing, import and export", page.description, chemicalFaqs)} />
 </BaseLayout>
