@@ -1,5 +1,21 @@
 import { categories } from "./categories";
-import { chemicalItems, chemicalUseItems, driedFruitItems, drinkItems, flatMetalItems, longMetalItems, nutItems, wireMetalItems } from "./items";
+import {
+  chemicalItems,
+  chemicalUseItems,
+  clayItems,
+  driedFruitItems,
+  drinkItems,
+  flatMetalItems,
+  glassMineralItems,
+  longMetalItems,
+  metalwareItems,
+  nutItems,
+  oreItems,
+  stoneItems,
+  wireMetalItems,
+  woodItems,
+  wovenItems,
+} from "./items";
 
 /**
  * Everything the homepage search finds (src/components/ProductSearch.astro): the categories and the items on their
@@ -68,6 +84,8 @@ const shelves: Record<string, { at: string; items: { name: string; also?: string
     { at: "rack-wire", items: wireMetalItems },
   ],
   "industrial-chemicals": [{ at: "items", items: [...chemicalItems, ...chemicalUseItems] }],
+  "minerals-ores": [{ at: "items", items: [...oreItems, ...glassMineralItems, ...stoneItems] }],
+  "home-decor-handicrafts": [{ at: "items", items: [...clayItems, ...metalwareItems, ...woodItems, ...wovenItems] }],
 };
 
 export const searchEntries: SearchEntry[] = categories.flatMap((c) => {
