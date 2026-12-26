@@ -14,6 +14,9 @@ finished.
 
 - **Enquiry form:** set the keys from `.env.example` in Settings, Variables and Secrets, as type *Secret*. Until at least
   one delivery channel is set, the form tells visitors that it could not send. Deploys keep these secrets.
+- **Leads sheet:** `scripts/leads-sheet.gs` lives in the Google Sheet "Milas Global - Website Leads". It adds each enquiry
+  as a row and emails it to info@milasglobal.com. Its web address goes in `ENQUIRY_WEBHOOK_URL`, its secret in
+  `ENQUIRY_WEBHOOK_SECRET`. No Resend key is needed.
 - **Address:** a Cloudflare build uses `https://www.milasglobal.com` for canonicals, the sitemap and the share image. A build
   variable `PUBLIC_SITE_URL` overrides it.
 - **Headers:** `public/_headers` (Cloudflare), `vercel.json` (Vercel) and `server.mjs` (Node) hold the same security

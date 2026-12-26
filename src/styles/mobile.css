@@ -221,19 +221,25 @@
     line-height: 1.5;
   }
 
-  /* The two buttons stacked, half the width, beside the ship. */
+  /* The two buttons side by side in one row; the arrows make way for the words. */
   .hero-actions {
-    flex-direction: column;
-    gap: 0.7rem;
-    width: min(100%, 13.75rem);
-    margin: 1.4rem 0 0;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+    margin: 1.1rem 0 0;
   }
 
   .hero-actions .btn {
-    width: 100%;
+    flex: 1 1 auto;
+    width: auto;
     min-height: 3.05rem;
-    padding: 0 1.1rem;
-    font-size: 0.95rem;
+    padding: 0 0.5rem;
+    font-size: clamp(0.84rem, 3.9vw, 0.98rem);
+    white-space: nowrap;
+  }
+
+  .hero-actions .btn .arrow {
+    display: none;
   }
 
   /* The three promises in a glass card, three columns. */

@@ -9,7 +9,8 @@ import { site } from "@/lib/site";
  * Validates a buyer enquiry and delivers it through every channel that is
  * configured in the environment:
  *   - Email via Resend  (RESEND_API_KEY + ENQUIRY_TO_EMAIL [+ ENQUIRY_FROM_EMAIL])
- *   - JSON webhook      (ENQUIRY_WEBHOOK_URL), e.g. a CRM, Google Apps Script, Zapier or Make
+ *   - JSON webhook      (ENQUIRY_WEBHOOK_URL + ENQUIRY_WEBHOOK_SECRET). For Milas: the leads sheet's own script
+ *     (scripts/leads-sheet.gs), which adds the row and sends the email.
  *
  * Success is only reported when at least one channel actually accepted the
  * enquiry. If nothing is configured the API says so (503) rather than
@@ -124,19 +125,28 @@ async function sendViaResend(e: EnquiryInput, reference: string, receivedAt: str
 }
 
 async function sendViaWebhook(e: EnquiryInput, reference: string, receivedAt: string): Promise<void> {
-  const url = getSecret("ENQUIRY_WEBHOOK_URL")!;
+  const url = getSecret("ENQUIRY_WEBHOOK_URL")!.trim();
+  const isAppsScript = new URL(url).hostname === "script.google.com";
   const headers: Record<string, string> = { "Content-Type": "application/json" };
-  const secret = getSecret("ENQUIRY_WEBHOOK_SECRET");
+  const secret = getSecret("ENQUIRY_WEBHOOK_SECRET")?.trim();
   if (secret) headers["X-Webhook-Secret"] = secret;
   const { website: _hp, ...data } = e;
   const res = await fetch(url, {
     method: "POST",
     headers,
-    body: JSON.stringify({ reference, receivedAt, site: site.url, ...data }),
-    signal: AbortSignal.timeout(10_000),
+    // Google Apps Script cannot read request headers, so its secret travels in the body.
+    body: JSON.stringify({ reference, receivedAt, site: site.url, ...data, ...(secret && isAppsScript ? { secret } : {}) }),
+    // A sheet that has not been used for a while takes several seconds to wake up.
+    signal: AbortSignal.timeout(25_000),
     redirect: "follow",
   });
   if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
+  // Apps Script answers 200 even when it fails, so only its own { ok: true } counts as delivered.
+  if (isAppsScript) {
+    const answer = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; warning?: string } | null;
+    if (answer?.ok !== true) throw new Error(`Leads sheet did not accept it: ${answer?.error ?? "unexpected answer"}`);
+    if (answer.warning) console.error(`[enquiry] ${reference}: ${answer.warning}`);
+  }
 }
 
 export const POST: APIRoute = async ({ request: req, clientAddress }) => {
