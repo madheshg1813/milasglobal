@@ -17,6 +17,8 @@ export type PageRecord = {
   /** Label used in breadcrumbs. */
   crumb: string;
   updated: string;
+  /** The page's language, where it is not the site's own English. */
+  lang?: "en-US";
   /** Sitemap priority (Google ignores it, other crawlers may not). */
   priority: number;
 };
@@ -55,7 +57,7 @@ export const pages = {
     description:
       "Buying from India? Milas Global finds the supplier, arranges samples, checks the goods against your written specification and prepares the export papers.",
     crumb: "Export Services",
-    updated: "2026-12-23",
+    updated: "2026-12-26",
     priority: 0.8,
   },
   import: {
@@ -100,7 +102,7 @@ export const pages = {
     description:
       "Wholesale turmeric, red chilli, cumin and other spices from India and other origins. Milas Global sources whole, ground and blended spices to your spec.",
     crumb: "Spices & Herbs",
-    updated: "2026-12-24",
+    updated: "2026-12-26",
     priority: 0.8,
   },
   teaCoffee: {
@@ -130,6 +132,26 @@ export const pages = {
     updated: "2026-12-24",
     priority: 0.8,
   },
+  usa: {
+    path: "/en-us",
+    title: "Import from India to the USA: Sourcing | Milas Global",
+    description:
+      "Import from India to the United States with one contact. Milas Global finds suppliers, arranges samples, checks goods and prepares the export papers.",
+    crumb: "United States",
+    updated: "2026-12-26",
+    priority: 0.9,
+    lang: "en-US",
+  },
+  usaSpices: {
+    path: "/en-us/spices-herbs",
+    title: "Bulk Spices for US Buyers: Wholesale | Milas Global",
+    description:
+      "Buy bulk spices from India for the US market: turmeric, cumin, chili and pepper. Milas Global agrees specs, tests and packing, and prepares export papers.",
+    crumb: "Bulk Spices",
+    updated: "2026-12-26",
+    priority: 0.8,
+    lang: "en-US",
+  },
   contact: {
     path: "/contact",
     title: "Contact Milas Global: Import & Export Enquiries",
@@ -151,6 +173,26 @@ export const pages = {
 } satisfies Record<string, PageRecord>;
 
 export const allPages: PageRecord[] = Object.values(pages);
+
+/**
+ * Sets of pages that are each other's version for another market (hreflang). Only built pages: add each country's page
+ * here when it exists. Every page in a set names all of them, itself included.
+ */
+const marketSets: { hreflang: string; page: PageRecord }[][] = [
+  [
+    { hreflang: "x-default", page: pages.home },
+    { hreflang: "en-us", page: pages.usa },
+  ],
+  [
+    { hreflang: "x-default", page: pages.spicesHerbs },
+    { hreflang: "en-us", page: pages.usaSpices },
+  ],
+];
+
+export function alternatesOf(page: PageRecord) {
+  const set = marketSets.find((s) => s.some((m) => m.page.path === page.path)) ?? [];
+  return set.map((m) => ({ hreflang: m.hreflang, href: absoluteUrl(m.page.path) }));
+}
 
 /** Absolute address in the same style Next.js writes canonicals in (the home page has no trailing slash). */
 export function absoluteUrl(path: string): string {
@@ -200,7 +242,7 @@ export function webPageNode(page: PageRecord, extra: Record<string, unknown> = {
     url: absoluteUrl(page.path),
     name: page.title,
     description: page.description,
-    inLanguage: "en",
+    inLanguage: page.lang ?? "en",
     isPartOf: { "@id": ids.website },
     publisher: { "@id": ids.organization },
     dateModified: page.updated,

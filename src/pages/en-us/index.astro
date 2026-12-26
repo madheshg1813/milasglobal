@@ -1,0 +1,301 @@
+---
+/**
+ * The page for buyers in the United States, in US English. Company facts from docs/BRAND.md, US rules from
+ * docs/category-research.md (checked 25 December 2026). It names no duty rate, because the rate on Indian goods keeps
+ * changing, and it claims no US office, customer, shipment or registration.
+ */
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, Chat, CheckCircle, ClipboardList, Document, FileCheck, Globe, Handshake, PackageCheck, Search, Ship } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import MoreArrow from "@/components/MoreArrow.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import EnquirySection from "@/components/sections/EnquirySection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { usaFaqs } from "@/lib/faqs";
+import { images } from "@/lib/images";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.usa;
+const trail = [pages.home, page];
+
+const facts = [
+  { icon: Chat, top: "One contact", bottom: "From quote to shipment" },
+  { icon: FileCheck, top: "Specs in writing", bottom: "Agreed before you order" },
+  { icon: Globe, top: "India and beyond", bottom: "Other origins if needed" },
+];
+
+/** The shipping label in the hero: what an enquiry from the US should say. */
+const label = [
+  { term: "From", value: "India, or another origin" },
+  { term: "To", value: "Your US port or ZIP Code" },
+  { term: "Goods", value: "Product, spec and quantity" },
+  { term: "HTS code", value: "From your customs broker" },
+];
+
+const why = [
+  { title: "Your broker gets the facts early", text: "Product details, origin and packing data go to your customs broker while there is still time to fix them." },
+  { title: "A sample on your desk first", text: "Where a product needs one, you approve a sample before the order, and it stays the reference." },
+  { title: "Not tied to one country", text: "If India is not the right source, we look elsewhere and you keep the same contact." },
+  { title: "Private by default", text: "Your product, pricing and supplier details stay confidential." },
+];
+
+const steps = [
+  { who: "You", icon: ClipboardList, title: "Send the product", text: "Spec, quantity, target use and US destination." },
+  { who: "Milas Global", icon: Search, title: "Find and quote", text: "Options from suitable suppliers, with pricing." },
+  { who: "You and your broker", icon: Document, title: "Confirm the US side", text: "HTS code, duty, bond and any agency rules." },
+  { who: "Milas Global", icon: PackageCheck, title: "Check and pack", text: "Goods checked against the spec, labels and marks applied." },
+  { who: "Milas Global", icon: Ship, title: "Ship with papers", text: "Export documents prepared and shipment details shared." },
+  { who: "You and your broker", icon: Handshake, title: "File the entry", text: "Your broker clears the goods with US Customs." },
+];
+
+/** A product without a page of its own yet is a plain card: add `href` when its page is live. */
+const products: { title: string; text: string; image: (typeof images)[keyof typeof images]; href?: string }[] = [
+  { title: "Bulk spices", text: "Turmeric, chili and cumin", image: images.spiceBox, href: "/en-us/spices-herbs" },
+  { title: "1121 basmati rice", text: "Raw, steam or sella", image: images.riceScoop },
+  { title: "Cotton and home textiles", text: "Fabric, towels and bedding", image: images.towels, href: "/categories/textiles-apparel" },
+  { title: "Grains and pulses", text: "Lentils, beans and chickpeas", image: images.pulses, href: "/categories/agricultural-food" },
+];
+
+const clips = [
+  {
+    title: "Every shipment",
+    items: [
+      "Customs bond for commercial goods, generally above $2,500",
+      "Importer Security Filing at least 24 hours before ocean cargo is loaded",
+      "Country of origin marked in English",
+      "HTS code confirmed by your broker",
+    ],
+  },
+  {
+    title: "Food and spices",
+    items: [
+      "Food facility registered with the FDA",
+      "Prior notice sent before the food arrives",
+      "A US importer named for supplier verification (FSVP)",
+      "Labels in English, and pesticide limits met",
+    ],
+  },
+  {
+    title: "Textiles",
+    items: [
+      "Fibers listed with their percentages",
+      "Country of origin on the label",
+      "Name of the company responsible",
+      "Wording checked before the labels are printed",
+    ],
+  },
+];
+
+const landed = [
+  { name: "The goods", text: "Price from the supplier, in the quantity you order" },
+  { name: "Freight and insurance", text: "Ocean or air, to the US port or airport" },
+  { name: "Import duty", text: "Set by HTS code and country of origin" },
+  { name: "Customs fees", text: "Merchandise processing, plus harbor maintenance for ocean cargo" },
+  { name: "Broker and bond", text: "Entry filing and your customs bond" },
+  { name: "Inland delivery", text: "Port charges and trucking to your door" },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- A shipping label over San Francisco Bay -->
+  <section class="page-hero cat-hero hero-label" aria-labelledby="us-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.usaBay} alt="" sizes="100vw" priority />
+    </div>
+    <div class="ship-label">
+      <p class="ship-label-head">Ship to: USA</p>
+      <dl>
+        {
+          label.map((l) => (
+            <div>
+              <dt>{l.term}</dt>
+              <dd>{l.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <span class="barcode" aria-hidden="true"></span>
+      <p>Four lines are enough to start an enquiry.</p>
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">For Buyers in the United States</span>
+        <h1 id="us-title">Import from India <em>to the United States.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global helps US importers, distributors, retailers and private-label brands buy from Indian suppliers.<span
+            class="lead-more"
+            >&#32;You send the product and the spec. We find suitable suppliers, arrange samples, check the goods and prepare the
+            export papers your customs broker needs.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="#enquiry" class="btn" data-enquire="">Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="#us-rules" class="btn btn-outline">See the US Rules</a>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: a bento of photos and points -->
+  <section class="section" aria-labelledby="us-why-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why US Buyers Work With Us</span>
+        <h2 id="us-why-title" class="h2" data-reveal>Indian suppliers, <em>without the guesswork</em></h2>
+      </div>
+      <div class="bento">
+        <div class="bento-photo bento-tall" data-reveal-img>
+          <Photo image={images.usaLiberty} widths={[480, 640, 960]} sizes="(max-width: 640px) 92vw, 30vw" />
+        </div>
+        <ul class="bento-points swipe-row" data-still>
+          {
+            why.map((w, i) => (
+              <li data-reveal style={delay(i * 0.06)}>
+                <CheckCircle />
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="bento-photo bento-wide" data-reveal-img>
+          <Photo image={images.usaRoad} widths={[640, 960, 1280]} sizes="(max-width: 960px) 92vw, 60vw" />
+        </div>
+      </div>
+      <SectionCta href="#enquiry" label="Tell Us What You Import" enquire="" />
+    </div>
+  </section>
+
+  <!-- How it works: who does what, on two sides of a line -->
+  <section class="section route on-dark" aria-labelledby="us-how-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>How It Works</span>
+        <h2 id="us-how-title" class="h2" data-reveal>Our side, your side, <em>one order</em></h2>
+      </div>
+      <ol class="zig fold-4" id="us-steps">
+        {
+          steps.map(({ who, icon: Icon, title, text }) => (
+            <li class:list={[who === "Milas Global" ? "zig-us" : "zig-you"]} data-reveal>
+              <span class="zig-dot" aria-hidden="true">
+                <Icon />
+              </span>
+              <div>
+                <p class="zig-who">{who}</p>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <MoreArrow of="us-steps" label="steps" />
+      <SectionCta href="#enquiry" label="Start the First Step" enquire="" />
+    </div>
+  </section>
+
+  <!-- Products: photos under arches -->
+  <section class="section" aria-labelledby="us-products-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>What to Import</span>
+          <h2 id="us-products-title" class="h2" data-reveal>Products from India <em>for US shelves and kitchens</em></h2>
+        </div>
+        <p class="lead" data-reveal>Four places to start. We have no fixed catalog, so ask for anything else too.</p>
+      </div>
+      <ul class="arches">
+        {
+          products.map((p, i) => {
+            const Tag = p.href ? "a" : "div";
+            return (
+              <li data-reveal style={delay(i * 0.06)}>
+                <Tag class="arch" href={p.href}>
+                  <span class="arch-photo">
+                    <Photo image={p.image} alt="" widths={[360, 480, 640]} sizes="(max-width: 640px) 45vw, 23vw" />
+                  </span>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </Tag>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <SectionCta href="#enquiry" label="Ask for a Product" enquire="" more={{ href: "/categories", label: "All Product Categories" }} />
+    </div>
+  </section>
+
+  <!-- US rules on three clipboards -->
+  <section id="us-rules" class="section tint" aria-labelledby="us-rules-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>US Import Rules</span>
+          <h2 id="us-rules-title" class="h2" data-reveal>What US Customs <em>and the FDA ask for</em></h2>
+        </div>
+        <p class="lead" data-reveal>The main points, checked on December 25, 2026. Your customs broker has the final word.</p>
+      </div>
+      <div class="clips swipe-row" data-still>
+        {
+          clips.map((c, i) => (
+            <article class="clip" data-reveal style={delay(i * 0.08)}>
+              <h3>{c.title}</h3>
+              <ul>
+                {c.items.map((item) => (
+                  <li>
+                    <CheckCircle />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+      <SectionCta href="#enquiry" label="Plan Your Paperwork" enquire="" more={{ href: "/services/export", label: "Our Export Service" }} />
+    </div>
+  </section>
+
+  <!-- Landed cost, stacked like cargo -->
+  <section class="section" aria-labelledby="us-cost-title">
+    <div class="container landed-grid">
+      <div class="landed-copy">
+        <span class="eyebrow" data-reveal>Landed Cost</span>
+        <h2 id="us-cost-title" class="h2" data-reveal>Six costs behind <em>one price per unit</em></h2>
+        <p class="lead" data-reveal>Compare suppliers on the cost at your own door, not on the price at the factory.</p>
+        <div class="landed-photo" data-reveal-img>
+          <Photo image={images.usaBridge} widths={[480, 640, 960]} sizes="(max-width: 960px) 92vw, 40vw" />
+        </div>
+      </div>
+      <div>
+        <ol class="landed">
+          {
+            landed.map((l) => (
+              <li data-reveal>
+                <h3>{l.name}</h3>
+                <p>{l.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="landed-note" data-reveal>
+          <strong>Duty on Indian goods changed several times in 2025 and 2026.</strong> Ask your broker for the rate that applies
+          to your HTS code on the day your goods will arrive.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions US buyers ask" faqs={usaFaqs} />
+
+  <EnquirySection />
+  <JsonLd graph={serviceGraph(trail, "Sourcing and export from India to the United States", page.description, usaFaqs)} />
+</BaseLayout>

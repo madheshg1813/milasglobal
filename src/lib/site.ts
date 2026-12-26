@@ -70,7 +70,7 @@ export const nav: NavItem[] = [
 
 /** Where "Start an Enquiry" goes: the form on the page itself where there is one, otherwise the homepage's. */
 export function enquiryHref(pathname: string): string {
-  return /^\/(contact|categories|services)(\/|$)/.test(pathname.replace(/\.html$/, "")) ? "#enquiry" : "/#enquiry";
+  return /^\/(contact|categories|services|en-us)(\/|$)/.test(pathname.replace(/\.html$/, "")) ? "#enquiry" : "/#enquiry";
 }
 
 /** Digits only, for tel: and wa.me links. */

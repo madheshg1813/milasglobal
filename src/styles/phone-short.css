@@ -35,6 +35,11 @@
     cursor: pointer;
   }
 
+  .js .on-dark .more-arrow {
+    background: var(--mint);
+    color: var(--forest-ink);
+  }
+
   .more-arrow svg {
     width: 1.4rem;
     height: 1.4rem;

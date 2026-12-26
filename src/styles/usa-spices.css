@@ -1,0 +1,501 @@
+/* ==========================================================================
+   Bulk spices for US buyers (/en-us/spices-herbs): a bag on a scale in the
+   hero, reasons as spice jars, steps with the time each is due, spice tiles,
+   the FDA's levels as large figures and bags drawn to size. Tokens only.
+   ========================================================================== */
+
+:is(.jars, .due, .aisle, .packs) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.jars, .aisle, .packs) h3 {
+  color: var(--forest);
+}
+
+:is(.jars, .aisle, .packs) p {
+  margin-top: 0.4rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------- Hero: the scale ---------- */
+
+.scale {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-scale.hero-scale::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.84) 48%, rgba(7, 31, 23, 0.4) 100%);
+  }
+
+  .hero-scale .cat-hero-copy {
+    max-width: 40rem;
+  }
+
+  .scale {
+    position: absolute;
+    top: calc(50% + var(--header-h) / 2);
+    right: max(var(--gutter), calc((100vw - var(--container)) / 2));
+    z-index: 0;
+    display: grid;
+    justify-items: center;
+    width: min(25rem, calc(100vw - 2 * var(--gutter) - 44rem));
+    transform: translateY(-50%);
+  }
+
+  .scale-bag {
+    position: relative;
+    display: grid;
+    align-items: end;
+    justify-items: center;
+    overflow: hidden;
+    width: 66%;
+    aspect-ratio: 4 / 5;
+    padding-bottom: 1.4rem;
+    border: 0.5rem solid var(--pearl);
+    border-radius: 2.6rem 2.6rem 1.4rem 1.4rem;
+    background: var(--forest);
+    box-shadow: var(--shadow-float);
+  }
+
+  .scale-bag > span {
+    position: relative;
+    padding: 0.35rem 1.1rem;
+    border-radius: 999px;
+    background: var(--pearl);
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--forest);
+  }
+
+  .scale-plate {
+    width: 100%;
+    height: 0.9rem;
+    border-radius: 999px;
+    background: var(--mint);
+  }
+
+  .scale-body {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    width: 82%;
+    padding: 1.25rem 1.5rem 1.35rem;
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--pearl);
+    box-shadow: var(--shadow-float);
+    color: var(--muted);
+  }
+
+  .scale-read {
+    width: 100%;
+    padding: 0.35rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--forest-ink);
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--mint);
+  }
+
+  .scale-read small {
+    font-size: 1.25rem;
+  }
+}
+
+/* ---------- Why: jars standing on the foot of a photo ---------- */
+
+.jars-photo {
+  position: relative;
+  overflow: hidden;
+  height: 24rem;
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--forest);
+}
+
+.jars-photo img {
+  object-position: 50% 45%;
+}
+
+.jars {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: -5rem;
+  padding-inline: clamp(0rem, 3vw, 2.5rem);
+}
+
+.jars li {
+  position: relative;
+  margin-top: 1.4rem;
+  padding: 1.75rem 1.4rem 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 1.6rem;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+/* The lid. */
+.jars li::before {
+  content: "";
+  position: absolute;
+  top: -1.4rem;
+  left: 12%;
+  right: 12%;
+  height: 1.4rem;
+  border-radius: 0.6rem 0.6rem 0 0;
+  background: var(--forest);
+}
+
+/* ---------- How: the time each step is due ---------- */
+
+.due {
+  max-width: 66rem;
+  margin-inline: auto;
+}
+
+.due li {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) 12rem;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line-light);
+}
+
+.due li:last-child {
+  border-bottom: 1px solid var(--line-light);
+}
+
+.due .due-when {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--mint);
+}
+
+.due div p {
+  margin-top: 0.3rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+.due .due-who {
+  text-align: right;
+  font-weight: 600;
+}
+
+/* ---------- The range ---------- */
+
+.aisle {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 1.5rem;
+}
+
+.aisle-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 3;
+  margin-bottom: 1rem;
+  border-radius: var(--radius) var(--radius) var(--radius) 5rem;
+  background: var(--forest);
+}
+
+/* ---------- The FDA's levels ---------- */
+
+.limits-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.limits-copy {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.limits-notes {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.limits-notes li {
+  display: grid;
+  grid-template-columns: 1.3rem minmax(0, 1fr);
+  gap: 0.7rem;
+  line-height: 1.45;
+}
+
+.limits-notes svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.1rem;
+  color: var(--emerald);
+}
+
+.limits-source {
+  font-size: 0.97rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+:is(.limits-source, .lab-note) a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.limits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.limits > div {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.limits dt {
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.limits dd {
+  margin: 0;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.limits strong {
+  display: block;
+  margin: 0.4rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--emerald);
+}
+
+/* ---------- Packing: bags drawn to size ---------- */
+
+.packs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 1.5rem;
+}
+
+.packs li {
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+  text-align: center;
+}
+
+.packs li > div {
+  max-width: 19rem;
+}
+
+.pack {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: 12rem;
+  height: 15rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.1rem 1.1rem 1.8rem 1.8rem;
+  background: var(--mint-soft);
+  color: var(--forest);
+}
+
+/* The stitched top of the bag. */
+.pack::before {
+  content: "";
+  position: absolute;
+  top: 1.1rem;
+  left: 0.8rem;
+  right: 0.8rem;
+  border-top: 2px dashed var(--emerald);
+}
+
+.pack strong {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.pack-md {
+  width: 9.75rem;
+  height: 12rem;
+}
+
+.pack-md strong {
+  font-size: 1.6rem;
+}
+
+.pack-sm {
+  width: 8.5rem;
+  height: 9rem;
+}
+
+.pack-sm strong {
+  font-size: 1.25rem;
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 960px) {
+  .jars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .due li {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0.4rem 1.5rem;
+  }
+
+  .due .due-when {
+    font-size: 1.6rem;
+  }
+
+  .due .due-who {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .aisle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .limits-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .jars-photo {
+    height: 12rem;
+  }
+
+  .jars {
+    margin-top: -3.5rem;
+    padding-inline: var(--gutter);
+  }
+
+  .jars li {
+    padding: 1.35rem 1.15rem 1.2rem;
+  }
+
+  .due li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+    padding: 1rem 0;
+  }
+
+  .due .due-who {
+    grid-column: 1;
+    font-size: 0.97rem;
+    color: var(--mint);
+  }
+
+  .aisle {
+    gap: 1.25rem 0.8rem;
+  }
+
+  .aisle-photo {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 0.7rem;
+    border-bottom-left-radius: 2.5rem;
+  }
+
+  :is(.aisle, .packs) h3 {
+    font-size: 1.12rem;
+  }
+
+  :is(.aisle, .packs) p {
+    margin-top: 0.2rem;
+    font-size: 0.97rem;
+    line-height: 1.4;
+  }
+
+  .limits-grid {
+    gap: 1.25rem;
+  }
+
+  .limits-copy {
+    gap: 0.75rem;
+  }
+
+  .limits {
+    gap: 0.7rem;
+  }
+
+  .limits > div {
+    padding: 1rem;
+  }
+
+  .limits dd {
+    font-size: 0.97rem;
+  }
+
+  .packs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .packs li {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+  }
+
+  .pack {
+    width: 8.25rem;
+    height: 9rem;
+  }
+
+  .pack strong {
+    font-size: 1.4rem;
+  }
+
+  .pack-md {
+    width: 7.25rem;
+    height: 7.75rem;
+  }
+
+  .pack-sm {
+    width: 7rem;
+    height: 6.5rem;
+  }
+
+  .pack-sm strong {
+    font-size: 1.1rem;
+  }
+
+  .pack > span {
+    font-size: 0.9rem;
+  }
+}
