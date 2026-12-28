@@ -96,8 +96,8 @@ const leaves = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
-          <a href="#items" class="btn btn-outline">See Every Item</a>
+          <a href="/contact" data-ask class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See Every Item</button>
         </div>
         <HeroFacts facts={facts} />
       </div>
@@ -126,7 +126,7 @@ const leaves = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Ask for a Sample" enquire={category.title} />
+      <SectionCta label="Ask for a Sample" enquire={category.title} />
     </div>
   </section>
 
@@ -155,7 +155,7 @@ const leaves = [
           ))
         }
       </ol>
-      <SectionCta href="/contact#enquiry" label="Describe Your Coffee or Tea" enquire={category.title} />
+      <SectionCta label="Describe Your Coffee or Tea" enquire={category.title} />
     </div>
   </section>
 
@@ -181,7 +181,7 @@ const leaves = [
         }
       </ul>
       <MoreArrow of="drink-items" label="drinks" />
-      <SectionCta href="/contact#enquiry" label="Send Your Drinks List" enquire={category.title} />
+      <SectionCta label="Send Your Drinks List" enquire={category.title} />
     </div>
   </section>
 
@@ -238,7 +238,7 @@ const leaves = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Ask About a Coffee" enquire="Green coffee beans" more={{ href: "/services/export", label: "How We Export" }} />
+      <SectionCta label="Ask About a Coffee" enquire="Green coffee beans" more={{ href: "/services/export", label: "How We Export" }} />
     </div>
   </section>
 
@@ -294,7 +294,7 @@ const leaves = [
         <p class="leaves-more" data-reveal>
           Green tea, herbal tea and tea bags are on the menu above. For masala tea, see our&#32;<a href="/categories/spices-herbs">whole and ground spices</a>.
         </p>
-        <SectionCta href="/contact#enquiry" label="Ask About Tea" enquire="Indian tea" more={{ href: "/categories/dried-fruits-nuts", label: "Nuts and Dried Fruits" }} align="start" />
+        <SectionCta label="Ask About Tea" enquire="Indian tea" more={{ href: "/categories/dried-fruits-nuts", label: "Nuts and Dried Fruits" }} align="start" />
       </div>
       <div class="leaves-photos">
         <div data-reveal-img><Photo image={images.teaPicker} widths={[480, 640, 960]} sizes="(max-width: 960px) 60vw, 28vw" /></div>

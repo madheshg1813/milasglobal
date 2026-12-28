@@ -104,8 +104,8 @@ const rules = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
-          <a href="#items" class="btn btn-outline">See Every Item</a>
+          <a href="/contact" data-ask class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See Every Item</button>
         </div>
         <HeroFacts facts={facts} />
       </div>
@@ -134,7 +134,7 @@ const rules = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Show Us a Piece" enquire={category.title} />
+      <SectionCta label="Show Us a Piece" enquire={category.title} />
     </div>
   </section>
 
@@ -160,7 +160,7 @@ const rules = [
             ))
           }
         </ol>
-        <SectionCta href="/contact#enquiry" label="Ask for a Sample" enquire={category.title} align="start" />
+        <SectionCta label="Ask for a Sample" enquire={category.title} align="start" />
       </div>
     </div>
   </section>
@@ -194,7 +194,7 @@ const rules = [
           </div>
         ))
       }
-      <SectionCta href="/contact#enquiry" label="Ask for a Home Decor Price" enquire={category.title} />
+      <SectionCta label="Ask for a Home Decor Price" enquire={category.title} />
     </div>
   </section>
 
@@ -244,7 +244,7 @@ const rules = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Plan Your Range" enquire={category.title} more={{ href: "/services/export", label: "How We Export" }} />
+      <SectionCta label="Plan Your Range" enquire={category.title} more={{ href: "/services/export", label: "How We Export" }} />
     </div>
   </section>
 

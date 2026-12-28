@@ -10,11 +10,11 @@ interface Props {
   more?: { href: string; label: string };
   align?: "start" | "center";
 }
-const { label = "Start an Enquiry", href = "/contact#enquiry", enquire, more, align = "center" } = Astro.props;
+const { label = "Start an Enquiry", href, enquire, more, align = "center" } = Astro.props;
 ---
 
 <div class:list={["section-cta", align === "start" && "section-cta-start"]} data-reveal>
-  <a href={href} class="btn" data-enquire={enquire}>
+  <a href={href ?? "/contact"} class="btn" data-ask={href ? undefined : ""} data-enquire={enquire}>
     {label}
     <ArrowRight className="arrow" />
   </a>

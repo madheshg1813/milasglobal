@@ -83,7 +83,7 @@ const facts = [
         </p>
       </div>
       <PhotoCards items={why} />
-      <SectionCta href="/contact#enquiry" enquire={service.label} more={{ href: "/about", label: "About Milas Global" }} />
+      <SectionCta enquire={service.label} more={{ href: "/about", label: "About Milas Global" }} />
     </div>
   </section>
 
@@ -95,7 +95,7 @@ const facts = [
         <h2 id="how-title" class="h2" data-reveal>How we import <em>into India, step by step</em></h2>
       </div>
       <Voyage steps={steps} />
-      <SectionCta href="/contact#enquiry" label="Ask for a Material" enquire="" />
+      <SectionCta label="Ask for a Material" enquire="" />
     </div>
   </section>
 
@@ -114,7 +114,7 @@ const facts = [
               <h3>{c.page ? <a href={c.page}>{c.title}</a> : c.title}</h3>
               <div>
                 <p>{(c.items ?? []).join(", ")}</p>
-                <a href="/contact#enquiry" class="btn btn-outline" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
+                <a href="/contact" data-ask class="btn btn-outline" data-enquire={c.title} aria-label={`Enquire about ${c.title}`}>
                   Enquire <ArrowRight className="arrow" />
                 </a>
               </div>
@@ -124,7 +124,7 @@ const facts = [
       }
     </ul>
     <div class="container">
-      <SectionCta href="/contact#enquiry" enquire="" more={{ href: "/categories", label: "All Product Categories" }} />
+      <SectionCta enquire="" more={{ href: "/categories", label: "All Product Categories" }} />
     </div>
   </section>
 
@@ -153,7 +153,7 @@ const facts = [
       </ul>
     </div>
     <div class="container">
-      <SectionCta href="/contact#enquiry" label="Send Your Material Details" enquire="" />
+      <SectionCta label="Send Your Material Details" enquire="" />
     </div>
   </section>
 
@@ -190,7 +190,7 @@ const facts = [
           ))
         }
       </div>
-      <SectionCta href="/contact#enquiry" label="Ask About Your Material" enquire="" />
+      <SectionCta label="Ask About Your Material" enquire="" />
     </div>
   </section>
 

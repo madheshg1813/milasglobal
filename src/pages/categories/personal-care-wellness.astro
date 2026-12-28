@@ -104,8 +104,8 @@ const rules = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
-          <a href="#items" class="btn btn-outline">See Every Item</a>
+          <a href="/contact" data-ask class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See Every Item</button>
         </div>
         <HeroFacts facts={facts} />
       </div>
@@ -132,7 +132,7 @@ const rules = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Tell Us the Product" enquire={category.title} />
+      <SectionCta label="Tell Us the Product" enquire={category.title} />
     </div>
   </section>
 
@@ -161,7 +161,7 @@ const rules = [
           ))
         }
       </ol>
-      <SectionCta href="/contact#enquiry" label="Ask for a Sample First" enquire={category.title} />
+      <SectionCta label="Ask for a Sample First" enquire={category.title} />
     </div>
   </section>
 
@@ -192,7 +192,7 @@ const rules = [
           </div>
         ))
       }
-      <SectionCta href="/contact#enquiry" label="Send Your Product List" enquire={category.title} />
+      <SectionCta label="Send Your Product List" enquire={category.title} />
     </div>
   </section>
 
@@ -230,7 +230,7 @@ const rules = [
           }
         </dl>
       </div>
-      <SectionCta href="/contact#enquiry" label="Tell Us Which You Need" enquire={category.title} />
+      <SectionCta label="Tell Us Which You Need" enquire={category.title} />
     </div>
   </section>
 
@@ -257,7 +257,7 @@ const rules = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Plan Your Range" enquire={category.title} more={{ href: "/services/export", label: "How We Export" }} />
+      <SectionCta label="Plan Your Range" enquire={category.title} more={{ href: "/services/export", label: "How We Export" }} />
     </div>
   </section>
 

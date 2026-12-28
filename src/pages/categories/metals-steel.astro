@@ -109,8 +109,8 @@ const certificate = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
-          <a href="#items" class="btn btn-outline">See Every Item</a>
+          <a href="/contact" data-ask class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See Every Item</button>
         </div>
         <HeroFacts facts={facts} />
       </div>
@@ -137,7 +137,7 @@ const certificate = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Send Your Steel List" enquire={category.title} />
+      <SectionCta label="Send Your Steel List" enquire={category.title} />
     </div>
   </section>
 
@@ -167,7 +167,7 @@ const certificate = [
           ))
         }
       </ol>
-      <SectionCta href="/contact#enquiry" label="Get Steel Offers" enquire={category.title} />
+      <SectionCta label="Get Steel Offers" enquire={category.title} />
     </div>
   </section>
 
@@ -204,7 +204,7 @@ const certificate = [
         ))
       }
       <p class="rack-note" data-reveal>Need aluminium, copper, brass or a finished metal part? Ask us with the alloy, the size or a drawing.</p>
-      <SectionCta href="/contact#enquiry" label="Ask for a Steel Price" enquire={category.title} />
+      <SectionCta label="Ask for a Steel Price" enquire={category.title} />
     </div>
   </section>
 
@@ -261,7 +261,7 @@ const certificate = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Tell Us the Job" enquire={category.title} more={{ href: "/services/import", label: "How We Import" }} />
+      <SectionCta label="Tell Us the Job" enquire={category.title} more={{ href: "/services/import", label: "How We Import" }} />
     </div>
   </section>
 
