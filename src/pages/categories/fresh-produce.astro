@@ -1,0 +1,290 @@
+---
+/**
+ * Fresh Produce: fruits and vegetables, by season, temperature and destination.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no farm, packhouse,
+ * certificate or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import "@/styles/fresh-produce.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, FileCheck, Globe, Truck } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import MoreArrow from "@/components/MoreArrow.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories } from "@/lib/categories";
+import { images } from "@/lib/images";
+import { fruitItems, produceFaqs, vegetableItems } from "@/lib/ranges/fresh-produce";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.freshProduce;
+const trail = [pages.home, pages.categories, page];
+const category = categories.find((c) => c.slug === "fresh-produce")!;
+
+const facts = [
+  { icon: Truck, top: "Cold chain planned", bottom: "A temperature for each crop" },
+  { icon: FileCheck, top: "Papers named early", bottom: "By crop and by country" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const why = [
+  { title: "Season comes first", text: "We tell you what is being picked and what is not, before you promise it to a customer." },
+  { title: "More than one origin", text: "When the harvest ends in India, we can look at another country for you." },
+  { title: "A written size and colour", text: "Grade, count, ripeness and box are agreed in words and photos, so nobody argues at the door." },
+  { title: "Rules checked by country", text: "Some crops are barred from some markets. We check that before the fruit is packed." },
+];
+
+const steps = [
+  { title: "Crop and weeks", text: "What you need, how much, and when." },
+  { title: "Grower and sample", text: "A packhouse in season, with photos or a trial box." },
+  { title: "Tests and permits", text: "Residue test, plant health check, import permit." },
+  { title: "Pick, sort, cool", text: "Field heat is taken out soon after harvest." },
+  { title: "Load and track", text: "Cold container or air, with a temperature logger." },
+];
+
+const groups = [
+  { id: "fruit", title: "Fruits", items: fruitItems },
+  { id: "vegetables", title: "Vegetables", items: vegetableItems },
+];
+
+/** Storage temperatures in °C (FAO), and how long the crop usually keeps. */
+const temps = [
+  { name: "Onions and garlic, dry", low: 0, high: 0, label: "0°C", keeps: "Months, in dry air" },
+  { name: "Carrots", low: 0, high: 0, label: "0°C", keeps: "7 to 9 months, in humid air" },
+  { name: "Grapes", low: -1, high: -0.5, label: "−1 to −0.5°C", keeps: "1 to 6 months" },
+  { name: "Pomegranates", low: 5, high: 5, label: "5°C", keeps: "2 to 3 months" },
+  { name: "Okra", low: 7, high: 10, label: "7 to 10°C", keeps: "7 to 10 days" },
+  { name: "Limes", low: 9, high: 10, label: "9 to 10°C", keeps: "6 to 8 weeks" },
+  { name: "Mangoes", low: 13, high: 13, label: "13°C", keeps: "2 to 3 weeks" },
+  { name: "Ginger", low: 13, high: 13, label: "13°C", keeps: "About 6 months" },
+];
+const spot = (t: number) => ((t + 2) / 17) * 100;
+
+const buyers = [
+  { image: images.food, title: "Supermarkets and grocers", text: "Even size and colour, a shelf label, and the same box every week." },
+  { image: images.marketStall, title: "Wholesale markets", text: "Full loads, sturdy boxes and a price for each grade." },
+  { image: images.chef, title: "Restaurants and hotels", text: "Mixed lots, with flavour ahead of perfect skin." },
+  { image: images.fruitJuices, title: "Juice and food makers", text: "Ripe fruit with a set sugar level. Shape matters less." },
+];
+
+const checks = [
+  { title: "Plant health", text: "Most fresh produce entering the EU needs a phytosanitary certificate from the country it was grown in." },
+  { title: "Residues", text: "Test before loading. Pesticide residue is a main reason produce is refused in Europe." },
+  { title: "Farm standard", text: "Many European buyers ask growers for GLOBALG.A.P. Say so at the start, because it narrows the choice." },
+  { title: "Labels", text: "Product, origin, class and packer, in a language the country accepts." },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- Five round photos of fruit, clustered like fruit on a branch -->
+  <section class="page-hero cat-hero hero-cluster" aria-labelledby="fp-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.mangoTree} alt="" sizes="100vw" priority />
+    </div>
+    <div class="cluster" aria-hidden="true">
+      {
+        [images.mangoes, images.greenGrapes, images.redOnions, images.limes, images.tomatoes].map((f) => (
+          <span>
+            <Photo image={f} alt="" widths={[360, 480, 640]} sizes="18rem" />
+          </span>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Fresh Produce</span>
+        <h1 id="fp-title">Fresh produce supplier, <em>fruits and vegetables.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global supplies fresh produce to importers, supermarkets, hotels and food makers, from mangoes and grapes to onions
+          and okra.<span class="lead-more"
+            >&#32;Tell us the crop, the weeks and the country. We find a grower in season, agree the size and colour, and plan the
+            temperature and papers for the whole trip.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="/contact" data-ask class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See Every Item</button>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: a tall photo in the middle, two reasons on each side -->
+  <section class="section" aria-labelledby="fp-why-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why Buy Fresh Through Us</span>
+        <h2 id="fp-why-title" class="h2" data-reveal>Fruits and vegetables <em>picked for your market</em></h2>
+      </div>
+      <div class="corners">
+        <div class="corners-photo" data-reveal-img>
+          <Photo image={images.fruitBoxes} widths={[480, 640, 960]} sizes="(max-width: 960px) 92vw, 30vw" />
+        </div>
+        <ul class="swipe-row" data-still>
+          {
+            why.map((w, i) => (
+              <li data-reveal style={delay((i % 2) * 0.06)}>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <SectionCta label="Tell Us the Crop" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- How it works: five links of a chain -->
+  <section class="section route on-dark" aria-labelledby="fp-how-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How a Fresh Order Runs</span>
+          <h2 id="fp-how-title" class="h2" data-reveal>A cold chain <em>with no missing link</em></h2>
+        </div>
+        <p class="lead" data-reveal>Fresh food cannot wait for a missing paper, so each step is ready before the next one starts.</p>
+      </div>
+      <ol class="links">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta label="Plan a Shipment" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Every item, with photos cut like leaves -->
+  <section id="items" class="section tint" aria-labelledby="fp-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>The Full Range</span>
+        <h2 id="fp-items-title" class="h2" data-reveal>Mangoes, grapes, onions, okra <em>and more</em></h2>
+        <p class="lead" data-reveal>Every crop depends on season and on your country’s rules. Under each one is what to tell us.</p>
+      </div>
+      {
+        groups.map((g) => (
+          <div class="market">
+            <h3 data-reveal>{g.title}</h3>
+            <ul id={g.id} class="fold-6">
+              {g.items.map((m, i) => (
+                <li data-reveal style={delay((i % 4) * 0.05)}>
+                  <span class="market-photo">
+                    <Photo image={m.image} widths={[240, 360, 480, 640]} sizes="(max-width: 640px) 44vw, (max-width: 960px) 44vw, 18rem" />
+                  </span>
+                  <h4>{m.name}</h4>
+                  <p>{m.note}</p>
+                </li>
+              ))}
+            </ul>
+            <MoreArrow of={g.id} label={g.title.toLowerCase()} />
+          </div>
+        ))
+      }
+      <SectionCta label="Ask What Is in Season" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Storage temperatures on one scale -->
+  <section id="temperature" class="section" aria-labelledby="fp-temp-title">
+    <div class="container thermo-grid">
+      <div>
+        <span class="eyebrow" data-reveal>Storage and Shipping</span>
+        <h2 id="fp-temp-title" class="h2" data-reveal>Not every crop <em>likes the cold</em></h2>
+        <p class="lead" data-reveal>
+          Grapes travel just below freezing. A mango kept that cold is spoiled before it lands. This is why two crops can rarely share
+          one container.
+        </p>
+        <p class="thermo-note" data-reveal>
+          General guide from the FAO. The variety and the ripeness at picking change the exact setting, so confirm it with the packhouse.
+        </p>
+      </div>
+      <div>
+        <ul id="thermo" class="thermo fold-4">
+          {
+            temps.map((t) => (
+              <li data-reveal>
+                <strong>{t.name}</strong>
+                <span class="thermo-temp">{t.label}</span>
+                <span class="thermo-bar" style={`--from:${spot(t.low)}%;--to:${spot(t.high)}%`} aria-hidden="true"></span>
+                <small>{t.keeps}</small>
+              </li>
+            ))
+          }
+        </ul>
+        <MoreArrow of="thermo" label="crops" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Who buys: one tall photo card and three wide ones -->
+  <section id="buyers" class="section tint" aria-labelledby="fp-buyers-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Who We Supply</span>
+        <h2 id="fp-buyers-title" class="h2" data-reveal>Wholesale produce for <em>shops, kitchens and factories</em></h2>
+      </div>
+      <ul class="basket">
+        {
+          buyers.map((b, i) => (
+            <li data-reveal style={delay(i * 0.05)}>
+              <span class="basket-photo">
+                <Photo image={b.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 44vw, (max-width: 960px) 44vw, 40vw" />
+              </span>
+              <div>
+                <h3>{b.title}</h3>
+                <p>{b.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Tell Us What You Sell" enquire={category.title} more={{ href: "/services/export", label: "How We Export" }} />
+    </div>
+  </section>
+
+  <!-- What the border looks at: four posts on a fence line -->
+  <section class="section" aria-labelledby="fp-border-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>At the Border</span>
+          <h2 id="fp-border-title" class="h2" data-reveal>Four checks <em>to pass on arrival</em></h2>
+        </div>
+        <p class="lead" data-reveal>These are the European Union’s. Other countries keep their own lists, so we start from yours.</p>
+      </div>
+      <ol class="posts swipe-row" data-still>
+        {
+          checks.map((c, i) => (
+            <li data-reveal style={delay(i * 0.05)}>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="posts-note" data-reveal>
+        Need something that keeps for months? See our&#32;<a href="/categories/dried-fruits-nuts">nuts and dried fruits</a>, or&#32;<a
+          href="/categories/agricultural-food">rice, grains and pulses</a
+        >.
+      </p>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying fresh produce" faqs={produceFaqs} />
+  <JsonLd graph={serviceGraph(trail, "Fresh fruit and vegetable sourcing, import and export", page.description, produceFaqs)} />
+</BaseLayout>

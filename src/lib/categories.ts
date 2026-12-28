@@ -110,6 +110,7 @@ export const categories: Category[] = [
     text: "Components, tools, hardware and fabricated products made to drawing or specification.",
     short: "Components and tools",
     image: images.components,
+    page: "/categories/industrial-engineering",
   },
   {
     slug: "fresh-produce",
@@ -117,6 +118,7 @@ export const categories: Category[] = [
     text: "Fruits and vegetables, subject to season and destination rules.",
     short: "Fruits and vegetables",
     image: images.food,
+    page: "/categories/fresh-produce",
   },
   {
     slug: "personal-care-wellness",

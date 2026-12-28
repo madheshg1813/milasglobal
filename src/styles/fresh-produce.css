@@ -1,0 +1,512 @@
+/* ==========================================================================
+   Fresh Produce (/categories/fresh-produce): fruit photos clustered in the
+   hero, reasons around a tall photo, a cold chain of links, leaf-shaped item
+   photos, a temperature scale, a basket of buyers and border posts. Tokens only.
+   ========================================================================== */
+
+:is(.corners, .links, .market, .basket, .posts) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.corners, .market, .basket, .posts) h3 {
+  color: var(--forest);
+}
+
+:is(.corners, .market, .basket, .posts) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Hero: fruit in a cluster ---------- */
+
+.cluster {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-cluster.hero-cluster::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.86) 48%, rgba(7, 31, 23, 0.35) 100%);
+  }
+
+  .cat-hero.hero-cluster h1 {
+    font-size: clamp(2.5rem, min(4.2vw, 7.4vh), 4rem);
+  }
+
+  .hero-cluster .cat-hero-copy {
+    max-width: 38rem;
+  }
+
+  .cluster {
+    --w: min(30rem, calc(100vw - 2 * var(--gutter) - 45rem), 64vh);
+    position: absolute;
+    top: calc(50% + var(--header-h) / 2);
+    right: max(calc(var(--gutter) + 1rem), calc((100vw - var(--container)) / 2 + 1rem));
+    z-index: 0;
+    display: block;
+    width: var(--w);
+    height: calc(var(--w) * 1.12);
+    transform: translateY(-50%);
+  }
+
+  .cluster span {
+    position: absolute;
+    width: var(--s);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 5px solid var(--pearl);
+    border-radius: 999px;
+    box-shadow: var(--shadow-float);
+  }
+
+  .cluster span:nth-child(1) {
+    --s: 58%;
+    top: 0;
+    left: 0;
+  }
+
+  .cluster span:nth-child(2) {
+    --s: 40%;
+    top: 12%;
+    right: 0;
+  }
+
+  .cluster span:nth-child(3) {
+    --s: 50%;
+    right: 2%;
+    bottom: 4%;
+  }
+
+  .cluster span:nth-child(4) {
+    --s: 34%;
+    bottom: 13%;
+    left: 11%;
+  }
+
+  .cluster span:nth-child(5) {
+    --s: 21%;
+    bottom: 0;
+    left: 35%;
+  }
+}
+
+/* ---------- Why: reasons around a tall photo ---------- */
+
+.corners {
+  position: relative;
+}
+
+.corners ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.5rem calc(36% + 5rem);
+  min-height: 29rem;
+  align-items: center;
+}
+
+.corners li {
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--emerald);
+}
+
+.corners h3 {
+  font-size: 1.5rem;
+}
+
+.corners-photo {
+  position: absolute;
+  inset: 0 32%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--forest);
+}
+
+/* ---------- How: a chain of five links ---------- */
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  text-align: center;
+}
+
+.links li > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(100% + 1.4rem);
+  height: 5.5rem;
+  margin: 0 -0.7rem 1.5rem;
+  border: 0.75rem solid var(--emerald);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.links li:nth-child(even) > span {
+  border-color: var(--mint);
+}
+
+.links li > div {
+  padding: 0 0.85rem;
+}
+
+.links p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+/* ---------- The range: leaf-shaped photos ---------- */
+
+.market + .market {
+  margin-top: 3.5rem;
+}
+
+.market > h3 {
+  margin-bottom: 1.25rem;
+  font-size: 1.8rem;
+}
+
+.market ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.market-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 4;
+  margin-bottom: 0.95rem;
+  overflow: hidden;
+  border-radius: 0 6rem;
+  transition: border-radius 0.6s var(--ease);
+}
+
+.market li:nth-child(even) .market-photo {
+  border-radius: 6rem 0;
+}
+
+.market li:hover .market-photo {
+  border-radius: 2rem;
+}
+
+.market h4 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--forest);
+}
+
+.market li p {
+  margin-top: 0.2rem;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+/* ---------- Temperatures on one scale ---------- */
+
+.thermo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.thermo-grid .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.thermo-grid .lead {
+  margin-top: 1.1rem;
+}
+
+.thermo-note {
+  margin-top: 1rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.thermo li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  padding: 0.85rem 0;
+}
+
+.thermo-temp {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.thermo-bar {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 0.7rem;
+  margin: 0.35rem 0 0.2rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--mint-soft), var(--mint) 45%, var(--emerald));
+}
+
+.thermo-bar::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--from) - 0.65rem);
+  width: calc(var(--to) - var(--from) + 1.3rem);
+  height: 1.3rem;
+  border: 4px solid var(--forest);
+  border-radius: 999px;
+  background: var(--white);
+  transform: translateY(-50%);
+}
+
+.thermo small {
+  grid-column: 1 / -1;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* ---------- Who buys: one tall card, three wide ones ---------- */
+
+.basket {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-rows: repeat(3, minmax(11.5rem, auto));
+  gap: 1.25rem;
+}
+
+.basket li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.basket li:first-child {
+  grid-row: span 3;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.basket-photo {
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+  background: var(--forest);
+}
+
+.basket-photo img {
+  transition: transform 0.9s var(--ease);
+}
+
+.basket li:hover img {
+  transform: scale(1.04);
+}
+
+.basket li > div {
+  padding: 1.35rem 1.5rem 1.5rem;
+}
+
+.basket li:first-child h3 {
+  font-size: 1.7rem;
+}
+
+/* ---------- At the border: posts on a line ---------- */
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.posts li {
+  position: relative;
+  padding: 1.75rem 0 0 1.35rem;
+  border-left: 3px solid var(--mint);
+}
+
+.posts li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -0.7rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  background: var(--emerald);
+}
+
+.posts-note {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.posts-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 1099px) {
+  .posts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .corners-photo {
+    position: relative;
+    inset: auto;
+    height: 18rem;
+    margin-bottom: 2rem;
+  }
+
+  .corners ul {
+    gap: 2rem;
+    min-height: 0;
+    align-items: start;
+  }
+
+  .links {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: left;
+  }
+
+  .links li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .links li > span {
+    width: 4.5rem;
+    height: calc(100% + 1rem);
+    min-height: 6.5rem;
+    margin: 0;
+    border-width: 0.6rem;
+  }
+
+  .market ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .thermo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .basket,
+  .basket li:first-child {
+    grid-template-rows: none;
+  }
+
+  .basket {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .basket li:nth-child(n) {
+    grid-row: auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .basket-photo {
+    aspect-ratio: 3 / 2;
+  }
+
+  .basket li:first-child h3 {
+    font-size: 1.35rem;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .corners-photo {
+    height: 9.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .links li > span {
+    width: 3.75rem;
+    min-height: 5.5rem;
+    font-size: 1.3rem;
+  }
+
+  .links li {
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+  }
+
+  .market + .market {
+    margin-top: 2rem;
+  }
+
+  .market > h3 {
+    margin-bottom: 0.9rem;
+    font-size: 1.45rem;
+  }
+
+  .market ul {
+    gap: 1.1rem 0.9rem;
+  }
+
+  .market-photo,
+  .market li:nth-child(even) .market-photo {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 0.6rem;
+  }
+
+  .market-photo {
+    border-radius: 0 3rem;
+  }
+
+  .market li:nth-child(even) .market-photo {
+    border-radius: 3rem 0;
+  }
+
+  .market h4 {
+    font-size: 1.12rem;
+  }
+
+  .market li p {
+    font-size: 0.93rem;
+  }
+
+  .thermo li {
+    padding: 0.6rem 0;
+  }
+
+  .basket {
+    gap: 0.9rem;
+  }
+
+  .basket li > div {
+    padding: 0.8rem 0.85rem 1rem;
+  }
+
+  .basket h3,
+  .basket li:first-child h3 {
+    font-size: 1.1rem;
+  }
+
+  .basket p {
+    font-size: 0.93rem;
+    line-height: 1.4;
+  }
+
+  .posts-note {
+    margin-top: 1.25rem;
+    text-align: left;
+  }
+}

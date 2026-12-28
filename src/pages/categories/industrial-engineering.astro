@@ -1,0 +1,282 @@
+---
+/**
+ * Industrial & Engineering Goods: standard parts, tools, and parts made to a drawing.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no workshop, stock,
+ * certificate or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import "@/styles/engineering.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, FileCheck, Globe, Layers } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import MoreArrow from "@/components/MoreArrow.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories } from "@/lib/categories";
+import { images } from "@/lib/images";
+import { engineeringFaqs, fixingItems, flowItems, madeItems, motionItems, toolItems } from "@/lib/ranges/engineering";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.engineering;
+const trail = [pages.home, pages.categories, page];
+const category = categories.find((c) => c.slug === "industrial-engineering")!;
+
+const facts = [
+  { icon: Layers, top: "Standard or made to order", bottom: "Off the shelf, or to your drawing" },
+  { icon: FileCheck, top: "Inspection agreed first", bottom: "Sizes, papers and photos" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const why = [
+  { image: images.partDrawing, title: "Your drawing leads", text: "We ask about the missing sizes and tolerances before anyone quotes, so every price is for the same part." },
+  { image: images.cncMill, title: "Matched to the machine", text: "We own no workshop. That leaves us free to pick one that already makes parts like yours." },
+  { image: images.caliper, title: "Measured, then packed", text: "The sizes that matter are named in the order and checked before the goods leave." },
+  { image: images.mixedFixings, title: "Long lists welcome", text: "Send forty lines of bolts, bearings and fittings. One person follows them all." },
+];
+
+const steps = [
+  { title: "Send the list", text: "Part numbers, or drawings with quantities." },
+  { title: "Clear the questions", text: "Material, tolerance, finish and standard." },
+  { title: "Compare offers", text: "Price, tooling cost and time, side by side." },
+  { title: "Approve one part", text: "A sample or first piece, measured." },
+  { title: "Make and ship", text: "Final check, rust protection and papers." },
+];
+
+const groups = [
+  { id: "parts-fixings", title: "Fasteners and hardware", text: "Bought by standard, size and strength.", items: fixingItems },
+  { id: "parts-motion", title: "Bearings and moving parts", text: "The number on the old part is often enough.", items: motionItems },
+  { id: "parts-flow", title: "Valves, fittings and pumps", text: "Tell us the pressure and the liquid or gas.", items: flowItems },
+  { id: "parts-tools", title: "Tools", text: "For workshops, sites and distributors.", items: toolItems },
+  { id: "parts-made", title: "Parts made to drawing", text: "One-off, small batch or repeat orders.", items: madeItems },
+];
+
+const ways = [
+  { image: images.foundryLadle, title: "Cast", how: "Metal is melted and poured into a mould.", good: "Housings, covers and hollow shapes", limit: "Small holes inside the metal, unless it is tested", cost: "A pattern or mould first, then low" },
+  { image: images.anvil, title: "Forged", how: "Hot metal is hammered or pressed into shape.", good: "Shafts, axles, hooks and gears under load", limit: "Simple shapes, with no hollow sections", cost: "Dies first, so it suits larger runs" },
+  { image: images.turnedShaft, title: "Machined", how: "A cutter removes metal from a solid piece.", good: "Close fits, threads and prototypes", limit: "More metal wasted on big shapes", cost: "No mould to pay for, but more per piece" },
+];
+
+const block = [
+  { name: "Material", text: "Grade and standard, such as EN8 or SS 316" },
+  { name: "Tolerance", text: "Tight only where parts fit or move" },
+  { name: "Finish", text: "Bare, painted, plated or galvanised" },
+  { name: "Heat treatment", text: "Hardness, and which faces need it" },
+  { name: "Quantity", text: "This order, and the likely yearly need" },
+  { name: "Revision", text: "The latest one, on the drawing and the 3D file" },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- Two photos cut like gears that mesh -->
+  <section class="page-hero cat-hero hero-gears" aria-labelledby="en-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.threadedSleeves} alt="" sizes="100vw" priority />
+    </div>
+    <div class="gears" aria-hidden="true">
+      <span><Photo image={images.hexBolts} alt="" widths={[480, 640, 960]} sizes="24rem" /></span>
+      <span><Photo image={images.turnedShaft} alt="" widths={[360, 480, 640]} sizes="16rem" /></span>
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Industrial &amp; Engineering Goods</span>
+        <h1 id="en-title">Engineering goods supplier, <em>standard or made to drawing.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global supplies engineering goods to factories, contractors and distributors: fasteners, bearings, valves, tools, and
+          parts made to your drawing.<span class="lead-more"
+            >&#32;Send a part number, a sample or a drawing. We find a maker in India or another country, agree how the part is
+            checked, and handle the order until it ships.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="/contact" data-ask class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See Every Item</button>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: four tall photos, every second one set lower -->
+  <section class="section" aria-labelledby="en-why-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Why Buy Parts Through Us</span>
+          <h2 id="en-why-title" class="h2" data-reveal>Industrial parts sourcing <em>that starts with the drawing</em></h2>
+        </div>
+        <p class="lead" data-reveal>A part that is almost right is scrap. We settle the details while they are still cheap to change.</p>
+      </div>
+      <ul class="stagger swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <div class="stagger-photo">
+                <Photo image={w.image} alt="" widths={[360, 480, 640]} sizes="(max-width: 640px) 78vw, (max-width: 960px) 44vw, 22vw" />
+              </div>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Send Your Drawing" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- How it works: five marks on a steel rule -->
+  <section class="section route on-dark" aria-labelledby="en-how-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>How a Parts Order Runs</span>
+        <h2 id="en-how-title" class="h2" data-reveal>Measured at <em>every mark</em></h2>
+      </div>
+      <ol class="ruler">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta label="Start With a Part Number" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Every item, set out like a parts catalogue -->
+  <section id="items" class="section tint" aria-labelledby="en-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>The Full Range</span>
+        <h2 id="en-items-title" class="h2" data-reveal>Fasteners, bearings, valves <em>and machined parts</em></h2>
+        <p class="lead" data-reveal>Under each name is what a maker needs to know before giving a price.</p>
+      </div>
+      {
+        [groups.slice(0, 3), groups.slice(3)].map((part, n) => (
+          <div id={n ? "parts-more" : undefined} class:list={[n && "fold-all"]}>
+            {part.map((g) => (
+              <div class="parts">
+                <div class="parts-head" data-reveal>
+                  <h3>{g.title}</h3>
+                  <p>{g.text}</p>
+                </div>
+                <ul id={g.id}>
+                  {g.items.map((m, i) => (
+                    <li data-reveal style={delay(i * 0.04)}>
+                      <span class="parts-photo">
+                        <Photo image={m.image} widths={[240, 360, 480]} sizes="(max-width: 640px) 44vw, (max-width: 960px) 30vw, 15rem" />
+                      </span>
+                      <h4>{m.name}</h4>
+                      <p>{m.note}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+      <MoreArrow of="parts-more" label="tools and made parts" />
+      <SectionCta label="Send Your Parts List" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Three ways to make a metal part, compared line by line -->
+  <section id="methods" class="section" aria-labelledby="en-ways-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Choosing the Method</span>
+          <h2 id="en-ways-title" class="h2" data-reveal>Cast, forged <em>or machined?</em></h2>
+        </div>
+        <p class="lead" data-reveal>Many parts use two of these: cast or forged close to size, then machined where they must fit.</p>
+      </div>
+      <div class="ways swipe-row" data-still>
+        {
+          ways.map((w, i) => (
+            <article data-reveal style={delay(i * 0.06)}>
+              <div class="ways-photo">
+                <Photo image={w.image} widths={[480, 640, 960]} sizes="(max-width: 640px) 80vw, 33vw" />
+                <h3>{w.title}</h3>
+              </div>
+              <p>{w.how}</p>
+              <dl>
+                <div>
+                  <dt>Good for</dt>
+                  <dd>{w.good}</dd>
+                </div>
+                <div>
+                  <dt>Watch for</dt>
+                  <dd>{w.limit}</dd>
+                </div>
+                <div>
+                  <dt>Cost</dt>
+                  <dd>{w.cost}</dd>
+                </div>
+              </dl>
+            </article>
+          ))
+        }
+      </div>
+      <SectionCta label="Ask Which Suits You" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- The title block of a drawing, over a drawing -->
+  <section class="section tint" aria-labelledby="en-block-title">
+    <div class="container block-grid">
+      <div class="block-photo" data-reveal-img>
+        <Photo image={images.partDrawing} widths={[480, 640, 960, 1280, 1600]} sizes="(max-width: 1240px) 94vw, 1240px" />
+      </div>
+      <div class="block-copy">
+        <span class="eyebrow" data-reveal>Before You Ask for a Price</span>
+        <h2 id="en-block-title" class="h2" data-reveal>Six boxes to fill <em>on your drawing</em></h2>
+        <p class="lead" data-reveal>If one is empty, each workshop guesses, and the prices cannot be compared.</p>
+      </div>
+      <dl id="title-block" class="title-block fold-4">
+        {
+          block.map((b) => (
+            <div data-reveal>
+              <dt>{b.name}</dt>
+              <dd>{b.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <MoreArrow of="title-block" label="boxes" />
+    </div>
+  </section>
+
+  <!-- Rust protection: a round-ended photo beside the words -->
+  <section class="section" aria-labelledby="en-pack-title">
+    <div class="container rust">
+      <div>
+        <span class="eyebrow" data-reveal>Packing for the Sea</span>
+        <h2 id="en-pack-title" class="h2" data-reveal>Bare steel rusts <em>on a long voyage</em></h2>
+        <p class="lead" data-reveal>
+          Weeks in a damp container can mark a finished face. Parts are cleaned and dried, then oiled or wrapped in VCI film, which
+          gives off a vapour that protects the metal.
+        </p>
+        <p data-reveal>
+          Say how long you will store the parts, because that decides how much protection they need. Buying the raw metal instead?
+          See&#32;<a href="/categories/metals-steel">steel plates, bars and pipes</a>. You can also read&#32;<a href="/services/import"
+            >how we import into India</a
+          >.
+        </p>
+      </div>
+      <div class="rust-photo" data-reveal-img>
+        <Photo image={images.ballBearings} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 46vw" />
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying engineering goods" faqs={engineeringFaqs} />
+  <JsonLd graph={serviceGraph(trail, "Industrial and engineering goods sourcing, import and export", page.description, engineeringFaqs)} />
+</BaseLayout>
