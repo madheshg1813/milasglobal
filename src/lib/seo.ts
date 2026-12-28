@@ -136,7 +136,16 @@ export const pages = {
     description:
       "Tea and coffee wholesale from India and other origins. Milas Global sources coffee beans, black, green and herbal teas and cocoa, with samples first.",
     crumb: "Tea, Coffee & Beverages",
-    updated: "2026-12-25",
+    updated: "2026-12-28",
+    priority: 0.8,
+  },
+  coffeeBeans: {
+    path: "/categories/tea-coffee/coffee-beans",
+    title: "Coffee Beans Wholesale, Green & Roasted | Milas Global",
+    description:
+      "Buy coffee beans wholesale, green or roasted: Milas Global finds Arabica and Robusta lots, sends a sample to taste and checks the beans first.",
+    crumb: "Coffee Beans",
+    updated: "2026-12-28",
     priority: 0.8,
   },
   metalsSteel: {
@@ -154,7 +163,16 @@ export const pages = {
     description:
       "Industrial chemicals supplier for microsilica, soda ash, pigments and specialty chemicals, with purity, packing and safety papers agreed before you order.",
     crumb: "Industrial Chemicals & Materials",
-    updated: "2026-12-26",
+    updated: "2026-12-28",
+    priority: 0.8,
+  },
+  microsilica: {
+    path: "/categories/industrial-chemicals/microsilica",
+    title: "Microsilica & Silica Fume Supplier | Milas Global",
+    description:
+      "Microsilica (silica fume) for concrete, shotcrete, mortars and refractories: Milas Global compares producers and checks each batch certificate.",
+    crumb: "Microsilica",
+    updated: "2026-12-28",
     priority: 0.8,
   },
   mineralsOres: {

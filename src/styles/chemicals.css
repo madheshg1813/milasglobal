@@ -218,6 +218,23 @@
   color: var(--forest);
 }
 
+/* An item with its own page: the whole tile is the link. */
+.elements li:has(a) {
+  position: relative;
+}
+
+.elements h4 a {
+  text-decoration: underline;
+  text-decoration-color: var(--emerald);
+  text-underline-offset: 0.2em;
+}
+
+.elements h4 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .elements :is(h4, p) {
   padding-inline: 0.5rem;
 }

@@ -41,7 +41,7 @@ export const driedFruitItems: Item[] = [
 ];
 
 export const drinkItems: Item[] = [
-  { name: "Green coffee beans", image: images.coffeeGreen, note: "Arabica or Robusta, grade and process" },
+  { name: "Green coffee beans", image: images.coffeeGreen, note: "Arabica or Robusta, grade and process", href: "/categories/tea-coffee/coffee-beans" },
   { name: "Roasted coffee beans", image: images.coffeeRoasted, note: "Roast level, blend and roast date" },
   { name: "Ground coffee", image: images.groundCoffee, note: "Grind size, and with or without chicory" },
   { name: "Instant coffee", image: images.instantCoffee, note: "Powder, granules or freeze-dried" },
@@ -80,7 +80,7 @@ export const wireMetalItems: Item[] = [
 
 /** `formula` is the chemical formula, which buyers use to tell similar names apart. */
 export const chemicalItems: (Item & { formula: string })[] = [
-  { formula: "SiO₂", name: "Microsilica (silica fume)", image: images.silicaFume, note: "Silica content, and densified or undensified." },
+  { formula: "SiO₂", name: "Microsilica (silica fume)", image: images.silicaFume, note: "Silica content, and densified or undensified.", href: "/categories/industrial-chemicals/microsilica" },
   { formula: "Na₂CO₃", name: "Soda ash", image: images.chemicals, note: "Light or dense, purity and chloride limit." },
   { formula: "NaOH", name: "Caustic soda", image: images.whiteGranules, note: "Flakes, pearls or solution, and the strength." },
   { formula: "CaCO₃", name: "Calcium carbonate", image: images.whitePowder, note: "Ground or precipitated, particle size, whiteness." },
