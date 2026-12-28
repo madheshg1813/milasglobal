@@ -117,8 +117,11 @@ const data = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
     a.role = "option";
     a.tabIndex = -1;
     a.setAttribute("aria-selected", "false");
-    a.href = url ?? "/contact#enquiry";
-    if (!url) a.dataset.enquire = enquire;
+    a.href = url ?? "/contact";
+    if (!url) {
+      a.dataset.ask = "";
+      a.dataset.enquire = enquire;
+    }
     a.append(Object.assign(document.createElement("strong"), { textContent: title }), Object.assign(document.createElement("span"), { textContent: note }));
     return a;
   };

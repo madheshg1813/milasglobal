@@ -95,8 +95,8 @@ const graph = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="/contact#enquiry" class="btn" data-enquire="">Start an Enquiry <ArrowRight className="arrow" /></a>
-          <a href="#sourcing" class="btn btn-outline">See All Categories</a>
+          <a href="/contact" data-ask class="btn" data-enquire="">Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="sourcing">See All Categories</button>
         </div>
         <HeroFacts facts={facts} />
       </div>
@@ -115,7 +115,7 @@ const graph = [
       Many products, <em>one conversation.</em>
     </Creed>
     <div class="container">
-      <SectionCta href="/contact#enquiry" label="Request a Product" enquire="" more={{ href: "/services", label: "How We Trade" }} />
+      <SectionCta label="Request a Product" enquire="" more={{ href: "/services", label: "How We Trade" }} />
     </div>
   </section>
 
@@ -151,7 +151,7 @@ const graph = [
         <p class="lead" data-reveal>The same four steps apply to a sack of rice, a roll of fabric or a coil of steel.</p>
       </div>
       <Voyage steps={steps} />
-      <SectionCta href="/contact#enquiry" label="Send Your Details" enquire="" />
+      <SectionCta label="Send Your Details" enquire="" />
     </div>
   </section>
 

@@ -31,11 +31,10 @@ export interface SearchEntry {
   also?: string;
 }
 
-/** The items on each category page, and the part of the page that shows them. A new category page adds its own here. */
-const shelves: Record<string, { at: string; items: { name: string; also?: string }[] }[]> = {
+/** The items on each category page. A new category page adds its own here. */
+const shelves: Record<string, { items: { name: string; also?: string }[] }[]> = {
   "agricultural-food": [
     {
-      at: "products",
       items: [
         { name: "Rice", also: "basmati paddy parboiled" },
         { name: "Grains", also: "wheat maize corn millet cereals" },
@@ -46,7 +45,6 @@ const shelves: Record<string, { at: string; items: { name: string; also?: string
   ],
   "spices-herbs": [
     {
-      at: "spices",
       items: [
         { name: "Turmeric", also: "haldi curcumin" },
         { name: "Red chilli", also: "chili chilly pepper flakes powder" },
@@ -64,7 +62,6 @@ const shelves: Record<string, { at: string; items: { name: string; also?: string
   ],
   "textiles-apparel": [
     {
-      at: "range",
       items: [
         { name: "Cotton fabric", also: "cloth poplin voile cambric twill drill canvas sateen sheeting" },
         { name: "Bed linen and towels", also: "sheets home textiles" },
@@ -76,28 +73,28 @@ const shelves: Record<string, { at: string; items: { name: string; also?: string
     },
   ],
   "dried-fruits-nuts": [
-    { at: "nut-items", items: nutItems },
-    { at: "dried-fruit-items", items: driedFruitItems },
+    { items: nutItems },
+    { items: driedFruitItems },
   ],
-  "industrial-engineering": [{ at: "items", items: [...fixingItems, ...motionItems, ...flowItems, ...toolItems, ...madeItems] }],
+  "industrial-engineering": [{ items: [...fixingItems, ...motionItems, ...flowItems, ...toolItems, ...madeItems] }],
   "fresh-produce": [
-    { at: "fruit", items: fruitItems },
-    { at: "vegetables", items: vegetableItems },
+    { items: fruitItems },
+    { items: vegetableItems },
   ],
-  "tea-coffee-beverages": [{ at: "items", items: drinkItems }],
+  "tea-coffee-beverages": [{ items: drinkItems }],
   "metals-steel": [
-    { at: "rack-flat", items: flatMetalItems },
-    { at: "rack-long", items: longMetalItems },
-    { at: "rack-wire", items: wireMetalItems },
+    { items: flatMetalItems },
+    { items: longMetalItems },
+    { items: wireMetalItems },
   ],
-  "industrial-chemicals": [{ at: "items", items: [...chemicalItems, ...chemicalUseItems] }],
-  "minerals-ores": [{ at: "items", items: [...oreItems, ...glassMineralItems, ...stoneItems] }],
-  "home-decor-handicrafts": [{ at: "items", items: [...clayItems, ...metalwareItems, ...woodItems, ...wovenItems] }],
+  "industrial-chemicals": [{ items: [...chemicalItems, ...chemicalUseItems] }],
+  "minerals-ores": [{ items: [...oreItems, ...glassMineralItems, ...stoneItems] }],
+  "home-decor-handicrafts": [{ items: [...clayItems, ...metalwareItems, ...woodItems, ...wovenItems] }],
 };
 
 export const searchEntries: SearchEntry[] = categories.flatMap((c) => {
   const items = c.page
-    ? (shelves[c.slug] ?? []).flatMap((s) => s.items.map(({ name, also }) => ({ name, also, category: c.title, url: `${c.page}#${s.at}` })))
+    ? (shelves[c.slug] ?? []).flatMap((s) => s.items.map(({ name, also }) => ({ name, also, category: c.title, url: c.page })))
     : (c.items ?? []).filter((name) => !name.startsWith("Other")).map((name) => ({ name, category: c.title }));
   return [{ name: c.title, url: c.page, also: c.text }, ...items];
 });
