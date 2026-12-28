@@ -1,0 +1,534 @@
+/* ==========================================================================
+   Industrial & Engineering Goods (/categories/industrial-engineering): gear
+   photos in the hero, staggered photos, a steel rule, a parts catalogue, three
+   methods compared, a drawing's title block and rust protection. Tokens only.
+   ========================================================================== */
+
+:is(.stagger, .ruler, .parts, .ways) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.stagger, .parts) h3 {
+  color: var(--forest);
+}
+
+:is(.stagger, .parts) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Hero: two gears ---------- */
+
+.gears {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-gears.hero-gears::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.88) 48%, rgba(7, 31, 23, 0.55) 100%);
+  }
+
+  .cat-hero.hero-gears h1 {
+    font-size: clamp(2.5rem, min(4.2vw, 7.4vh), 4rem);
+  }
+
+  .hero-gears .cat-hero-copy {
+    max-width: 38rem;
+  }
+
+  .gears {
+    --d: min(25rem, calc((100vw - 2 * var(--gutter) - 44rem) * 0.8), 52vh);
+    position: absolute;
+    top: calc(50% + var(--header-h) / 2);
+    right: max(calc(var(--gutter) + 1rem), calc((100vw - var(--container)) / 2 + 1rem));
+    z-index: 0;
+    display: block;
+    width: calc(var(--d) * 1.24);
+    height: calc(var(--d) * 1.42);
+    transform: translateY(-50%);
+  }
+
+  /* A round photo with teeth: the disc and the ring of teeth are two masks. */
+  .gears span {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--d);
+    height: var(--d);
+    overflow: hidden;
+    border-radius: 999px;
+    mask:
+      radial-gradient(closest-side, transparent 21%, #000 21.5% 87%, transparent 87.5%),
+      radial-gradient(closest-side, transparent 86%, #000 86.5%) intersect,
+      repeating-conic-gradient(from -5deg, #000 0 10deg, transparent 10deg 20deg);
+  }
+
+  .gears span:last-child {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 0;
+    width: calc(var(--d) * 0.62);
+    height: calc(var(--d) * 0.62);
+  }
+}
+
+@media (min-width: 1180px) and (prefers-reduced-motion: no-preference) {
+  .gears span {
+    animation: gear-turn 90s linear infinite;
+  }
+
+  .gears span:last-child {
+    animation-duration: 56s;
+    animation-direction: reverse;
+  }
+}
+
+@keyframes gear-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ---------- Why: staggered photos ---------- */
+
+.stagger {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.stagger li:nth-child(even) {
+  margin-top: 3.5rem;
+}
+
+.stagger-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1.15rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 4px) calc(var(--radius) + 4px) 5rem;
+  background: var(--forest);
+}
+
+.stagger-photo img,
+.parts-photo img {
+  transition: transform 0.9s var(--ease);
+}
+
+.stagger li:hover img,
+.parts li:hover img {
+  transform: scale(1.05);
+}
+
+/* ---------- How: a steel rule ---------- */
+
+.ruler {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 1.5rem;
+  padding-top: 5.75rem;
+}
+
+.ruler::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4rem;
+  border-radius: var(--radius-sm);
+  background:
+    repeating-linear-gradient(90deg, var(--forest-ink) 0 2px, transparent 2px 10%) 0 100% / 100% 60% no-repeat,
+    repeating-linear-gradient(90deg, var(--forest-ink) 0 1px, transparent 1px 1%) 0 100% / 100% 32% no-repeat,
+    linear-gradient(180deg, var(--pearl), var(--mint-soft) 55%, var(--mint));
+  box-shadow: var(--shadow-float);
+}
+
+.ruler li {
+  position: relative;
+  padding-left: 1rem;
+  border-left: 2px solid var(--mint);
+}
+
+.ruler li > span {
+  position: absolute;
+  top: -5.35rem;
+  left: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--forest-ink);
+}
+
+.ruler p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+/* ---------- The range: a parts catalogue ---------- */
+
+.parts {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.parts-head h3 {
+  font-size: 1.6rem;
+}
+
+.parts ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.parts-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  margin-bottom: 0.85rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--forest);
+}
+
+.parts h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--charcoal);
+}
+
+.parts li p {
+  font-size: 0.97rem;
+  line-height: 1.4;
+}
+
+/* ---------- Three methods, line by line ---------- */
+
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1.5rem;
+}
+
+.ways article {
+  display: flex;
+  flex-direction: column;
+}
+
+.ways-photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--forest);
+}
+
+.ways-photo::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(to top, rgba(7, 31, 23, 0.9), rgba(7, 31, 23, 0));
+}
+
+.ways-photo h3 {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 1.25rem;
+  z-index: 1;
+  font-size: 1.9rem;
+  color: var(--pearl);
+}
+
+.ways article > p {
+  min-height: 3em;
+  margin: 1.1rem 0 0.9rem;
+  line-height: 1.5;
+}
+
+.ways dl > div {
+  min-height: 5.4rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.ways dt {
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+.ways dd {
+  margin: 0.1rem 0 0;
+  line-height: 1.45;
+}
+
+/* ---------- The title block ---------- */
+
+.block-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: end;
+  gap: 2.5rem;
+}
+
+.block-photo {
+  position: relative;
+  grid-column: 1 / -1;
+  height: clamp(15rem, 30vw, 24rem);
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+  background: var(--forest);
+}
+
+.block-copy {
+  align-self: start;
+}
+
+.block-copy .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.block-copy .lead {
+  margin-top: 1rem;
+}
+
+.title-block {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: -9rem 2.5rem 0 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-float);
+}
+
+.title-block > div {
+  padding: 1.2rem 1.4rem 1.3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.title-block > div:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+
+.title-block > div:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.title-block dt {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--forest);
+}
+
+.title-block dd {
+  margin: 0.15rem 0 0;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------- Rust protection ---------- */
+
+.rust {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.rust .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.rust .lead {
+  margin: 1.1rem 0;
+}
+
+.rust a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.rust-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 999px 0 0 999px;
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 1099px) {
+  .parts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .stagger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ruler {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 0 0 0 5.25rem;
+  }
+
+  .ruler::before {
+    inset: 0 auto 0 0;
+    width: 3.5rem;
+    height: auto;
+    background:
+      repeating-linear-gradient(180deg, var(--forest-ink) 0 2px, transparent 2px 10%) 100% 0 / 60% 100% no-repeat,
+      repeating-linear-gradient(180deg, var(--forest-ink) 0 1px, transparent 1px 2%) 100% 0 / 32% 100% no-repeat,
+      linear-gradient(90deg, var(--pearl), var(--mint-soft) 55%, var(--mint));
+  }
+
+  .ruler li {
+    padding: 0.5rem 0 0;
+    border-top: 2px solid var(--mint);
+    border-left: 0;
+  }
+
+  .ruler li > span {
+    top: 0.5rem;
+    left: -4.85rem;
+    font-size: 1.35rem;
+  }
+
+  .block-grid,
+  .rust {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .title-block {
+    order: 1;
+    margin: -5rem 1.25rem 0;
+  }
+
+  .block-copy {
+    order: 2;
+  }
+
+  .rust-photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .stagger.swipe-row li:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .stagger-photo {
+    aspect-ratio: 3 / 2;
+    border-radius: var(--radius) var(--radius) 3rem;
+  }
+
+  .ruler {
+    gap: 1.1rem;
+    padding-left: 4.5rem;
+  }
+
+  .ruler::before {
+    width: 3rem;
+  }
+
+  .ruler li > span {
+    left: -4.15rem;
+  }
+
+  .parts {
+    gap: 0.9rem;
+    padding: 1.35rem 0;
+  }
+
+  .parts-head h3 {
+    font-size: 1.35rem;
+  }
+
+  .parts ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.9rem;
+  }
+
+  .parts-photo {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 0.6rem;
+  }
+
+  .parts li p {
+    margin-top: 0.15rem;
+    font-size: 0.93rem;
+  }
+
+  .parts li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .parts li:last-child:nth-child(odd) .parts-photo {
+    aspect-ratio: 5 / 2;
+  }
+
+  .ways article > p,
+  .ways dl > div {
+    min-height: 0;
+  }
+
+  .ways dl > div {
+    padding: 0.6rem 0;
+  }
+
+  .block-grid {
+    gap: 1.25rem;
+  }
+
+  .block-photo {
+    height: 11rem;
+  }
+
+  .title-block {
+    margin: -3.5rem 0.75rem 0;
+  }
+
+  .title-block > div {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .title-block dt {
+    font-size: 1.1rem;
+  }
+
+  .title-block dd {
+    font-size: 0.93rem;
+  }
+
+  .block-grid .more-arrow {
+    order: 1;
+    margin-top: 0;
+  }
+
+  .rust-photo {
+    order: -1;
+    aspect-ratio: 2 / 1;
+  }
+}

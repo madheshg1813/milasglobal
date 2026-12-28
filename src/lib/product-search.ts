@@ -16,6 +16,8 @@ import {
   woodItems,
   wovenItems,
 } from "./items";
+import { fixingItems, flowItems, madeItems, motionItems, toolItems } from "./ranges/engineering";
+import { fruitItems, vegetableItems } from "./ranges/fresh-produce";
 
 /**
  * Everything the homepage search finds (src/components/ProductSearch.astro): the categories and the items on their
@@ -76,6 +78,11 @@ const shelves: Record<string, { at: string; items: { name: string; also?: string
   "dried-fruits-nuts": [
     { at: "nut-items", items: nutItems },
     { at: "dried-fruit-items", items: driedFruitItems },
+  ],
+  "industrial-engineering": [{ at: "items", items: [...fixingItems, ...motionItems, ...flowItems, ...toolItems, ...madeItems] }],
+  "fresh-produce": [
+    { at: "fruit", items: fruitItems },
+    { at: "vegetables", items: vegetableItems },
   ],
   "tea-coffee-beverages": [{ at: "items", items: drinkItems }],
   "metals-steel": [

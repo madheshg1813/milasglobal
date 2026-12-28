@@ -26,6 +26,27 @@ Global. Target searches come from the owner's 15-day plan sheet. Apify was not u
 **For the owner:** India's Spices Board says a [Certificate of Registration as Exporter of Spices](https://indianspices.com/box3_faq.html)
 is mandatory for exporting spices. The page does not say whether Milas Global holds one. Confirm before it goes live.
 
+## Industrial & Engineering Goods (`/categories/industrial-engineering`), checked 28 December 2026
+
+The owner named components, tools, hardware and fabricated products made to drawing. The other items are the usual range and
+still need Milas Global's confirmation. The keyword tool gave no volumes.
+
+| Fact on the page | Source |
+| --- | --- |
+| Cast, forged and machined: strength, shapes, tooling, volume; cast or forged first, then machined | [Zetwerk](https://www.zetwerk.com/blog/processes-materials/forged-vs-cast-vs-machined-components/) |
+| VCI packing gives off a vapour that protects metal; parts must be clean and dry, and wrapped soon after making | [GWP](https://www.gwp.co.uk/guides/what-is-vci/) |
+
+## Fresh Produce (`/categories/fresh-produce`), checked 28 December 2026
+
+The owner named fruits and vegetables, subject to season and destination rules. The item list needs Milas Global's
+confirmation. The keyword tool gave no volumes. No harvest calendar is shown, because no strong source was found.
+
+| Fact on the page | Source |
+| --- | --- |
+| Storage temperatures and how long each crop keeps | [FAO](https://www.fao.org/4/x5403e/x5403e09.htm) |
+| Most fresh produce needs a phytosanitary certificate for the EU; pineapples, coconuts, durians, bananas and dates are exempt | [European Commission](https://food.ec.europa.eu/plants/plant-health-and-biosecurity/trade-plants-plant-products-non-eu-countries_en) |
+| Residues as a main cause of refusal, the 0.01 mg/kg default, GLOBALG.A.P., temperature loggers, labels | [CBI](https://www.cbi.eu/node/15628) |
+
 ## Tea, Coffee & Beverages (`/categories/tea-coffee`), checked 25 December 2026
 
 | Fact on the page | Source |

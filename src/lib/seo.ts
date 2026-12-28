@@ -91,7 +91,25 @@ export const pages = {
     description:
       "Milas Global sources rice, grains, pulses and processed foods from India and worldwide for importers and distributors, to your grade and packing needs.",
     crumb: "Agricultural & Food Products",
-    updated: "2026-12-23",
+    updated: "2026-12-28",
+    priority: 0.8,
+  },
+  engineering: {
+    path: "/categories/industrial-engineering",
+    title: "Engineering Goods Supplier & Exporter | Milas Global",
+    description:
+      "Buy fasteners, bearings, valves, tools and parts made to your drawing: Milas Global finds the workshop, agrees the inspection and ships the order.",
+    crumb: "Industrial & Engineering Goods",
+    updated: "2026-12-28",
+    priority: 0.8,
+  },
+  freshProduce: {
+    path: "/categories/fresh-produce",
+    title: "Fresh Produce Exporter & Importer | Milas Global",
+    description:
+      "Order fresh fruits and vegetables by variety, size and season: Milas Global finds the grower, plans the cold chain and lists the papers you need.",
+    crumb: "Fresh Produce",
+    updated: "2026-12-28",
     priority: 0.8,
   },
   spicesHerbs: {
@@ -118,7 +136,7 @@ export const pages = {
     description:
       "Metals and steel supplier for import and export: billets, coils, stainless, bars, beams and pipes, with the grade and mill certificate agreed first.",
     crumb: "Metals & Steel",
-    updated: "2026-12-26",
+    updated: "2026-12-28",
     priority: 0.8,
   },
   industrialChemicals: {
