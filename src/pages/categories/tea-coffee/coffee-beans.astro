@@ -101,8 +101,8 @@ const sample = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="/contact#enquiry" class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
-          <a href="#items" class="btn btn-outline">See the Beans</a>
+          <a href="/contact" data-ask class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See the Beans</button>
         </div>
         <HeroFacts facts={facts} />
       </div>
@@ -131,7 +131,7 @@ const sample = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Describe Your Coffee" enquire={product} />
+      <SectionCta label="Describe Your Coffee" enquire={product} />
     </div>
   </section>
 
@@ -159,7 +159,7 @@ const sample = [
           ))
         }
       </ol>
-      <SectionCta href="/contact#enquiry" label="Ask for a Coffee Sample" enquire={product} />
+      <SectionCta label="Ask for a Coffee Sample" enquire={product} />
     </div>
   </section>
 
@@ -184,7 +184,7 @@ const sample = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Ask for a Coffee Price" enquire={product} more={{ href: "/categories/tea-coffee", label: "Tea, Cocoa and Other Drinks" }} />
+      <SectionCta label="Ask for a Coffee Price" enquire={product} more={{ href: "/categories/tea-coffee", label: "Tea, Cocoa and Other Drinks" }} />
     </div>
   </section>
 
@@ -241,7 +241,7 @@ const sample = [
         }
       </dl>
       <p class="roast-note" data-reveal>Typical figures. Your roaster, the bean and its moisture move them a little.</p>
-      <SectionCta href="/contact#enquiry" label="Work Out My Order" enquire={product} />
+      <SectionCta label="Work Out My Order" enquire={product} />
     </div>
   </section>
 

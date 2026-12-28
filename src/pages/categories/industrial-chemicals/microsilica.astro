@@ -92,8 +92,8 @@ const dose = 8;
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="/contact#enquiry" class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
-          <a href="#items" class="btn btn-outline">See the Grades</a>
+          <a href="/contact" data-ask class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See the Grades</button>
         </div>
         <HeroFacts facts={facts} />
       </div>
@@ -123,7 +123,7 @@ const dose = 8;
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Send Your Specification" enquire={product} />
+      <SectionCta label="Send Your Specification" enquire={product} />
     </div>
   </section>
 
@@ -134,7 +134,7 @@ const dose = 8;
         <span class="eyebrow" data-reveal>How a Microsilica Order Runs</span>
         <h2 id="ms-how-title" class="h2" data-reveal>Tested in your mix <em>before you commit</em></h2>
         <p class="lead" data-reveal>A trial batch costs little. A wrong delivery can stop a site.</p>
-        <SectionCta href="/contact#enquiry" label="Ask for a Trial Sample" enquire={product} align="start" />
+        <SectionCta label="Ask for a Trial Sample" enquire={product} align="start" />
       </div>
       <ol class="floors">
         {
@@ -172,7 +172,7 @@ const dose = 8;
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Ask for a Microsilica Price" enquire={product} more={{ href: "/categories/industrial-chemicals", label: "All Industrial Chemicals" }} />
+      <SectionCta label="Ask for a Microsilica Price" enquire={product} more={{ href: "/categories/industrial-chemicals", label: "All Industrial Chemicals" }} />
     </div>
   </section>
 
@@ -255,7 +255,7 @@ const dose = 8;
           <strong data-total>{(cement * dose) / 100} kg</strong> for each cubic metre of concrete
         </p>
         <p class="dose-note">A guide for ordering only. High-performance mixes typically use 4 to 15%, and your engineer sets the figure.</p>
-        <SectionCta href="/contact#enquiry" label="Ask for This Quantity" enquire={product} align="start" />
+        <SectionCta label="Ask for This Quantity" enquire={product} align="start" />
       </div>
     </div>
   </section>
