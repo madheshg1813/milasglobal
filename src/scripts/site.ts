@@ -30,7 +30,7 @@ function revealOnScroll() {
 }
 
 /**
- * Every link to the enquiry form opens it as a popup on the page the visitor is on (src/components/EnquiryDialog.astro).
+ * Every link marked `data-ask` opens the enquiry form as a popup on the page the visitor is on (src/components/EnquiryDialog.astro).
  * `data-enquire` also fills in the form's "Product Required" field.
  */
 function enquiryPopup() {
@@ -50,7 +50,7 @@ function enquiryPopup() {
 
   document.addEventListener("click", (e) => {
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const link = (e.target as Element).closest<HTMLAnchorElement>("a[href$='#enquiry']");
+    const link = (e.target as Element).closest<HTMLAnchorElement>("a[data-ask]");
     if (!link) return;
     e.preventDefault();
     open(link.dataset.enquire || undefined);
@@ -71,23 +71,8 @@ function enquiryPopup() {
   if (window.milasEarlyPress) open(window.milasEarlyPress.dataset.enquire || undefined);
 }
 
-/**
- * Links to a section of the same page scroll there without leaving a # in the address
- * bar, so the address people copy and share is always the page's own. Arriving from another page works the same.
- */
+/** Old links with a # in them still reach their section; the # then leaves the address bar, so nobody copies it. */
 function cleanAddresses() {
-  document.addEventListener("click", (e) => {
-    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const link = (e.target as Element).closest<HTMLAnchorElement>("a[href*='#']");
-    if (!link || link.target || link.origin !== location.origin || link.pathname !== location.pathname) return;
-    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-    if (!target) return;
-    e.preventDefault();
-    target.scrollIntoView();
-    // Keyboard and screen-reader users continue from the section, as they would after an ordinary # link.
-    if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
-    target.focus({ preventScroll: true });
-  });
   const strip = () => location.hash && history.replaceState(history.state, "", location.pathname + location.search);
   if (document.readyState === "complete") strip();
   else window.addEventListener("load", () => requestAnimationFrame(strip));

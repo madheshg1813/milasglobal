@@ -91,8 +91,8 @@ const spec = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="/contact#enquiry" class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
-          <a href="#items" class="btn btn-outline">See the Grades</a>
+          <a href="/contact" data-ask class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See the Grades</button>
         </div>
         <HeroFacts facts={facts} />
       </div>
@@ -119,7 +119,7 @@ const spec = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Tell Us Your Grade" enquire={product} />
+      <SectionCta label="Tell Us Your Grade" enquire={product} />
     </div>
   </section>
 
@@ -143,7 +143,7 @@ const spec = [
           ))
         }
       </ol>
-      <SectionCta href="/contact#enquiry" label="Ask for a Cashew Sample" enquire={product} />
+      <SectionCta label="Ask for a Cashew Sample" enquire={product} />
     </div>
   </section>
 
@@ -170,7 +170,7 @@ const spec = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Ask for a Cashew Price" enquire={product} />
+      <SectionCta label="Ask for a Cashew Price" enquire={product} />
     </div>
   </section>
 
@@ -196,7 +196,7 @@ const spec = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Match a Size to My Use" enquire={product} />
+      <SectionCta label="Match a Size to My Use" enquire={product} />
     </div>
   </section>
 
@@ -223,7 +223,7 @@ const spec = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" label="Tell Us the Recipe" enquire={product} more={{ href: "/categories/dried-fruits-nuts", label: "All Nuts and Dried Fruits" }} />
+      <SectionCta label="Tell Us the Recipe" enquire={product} more={{ href: "/categories/dried-fruits-nuts", label: "All Nuts and Dried Fruits" }} />
     </div>
   </section>
 
