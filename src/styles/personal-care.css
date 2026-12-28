@@ -1,0 +1,539 @@
+/* ==========================================================================
+   Personal Care & Wellness (/categories/personal-care-wellness): arched photos
+   in the hero, photos with a bottle label, five drops, items under arches,
+   bulk and finished side by side, panels that widen, and a rule book. Tokens only.
+   ========================================================================== */
+
+:is(.labels, .droplets, .alcoves, .mirror, .panels, .rulebook) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.labels, .alcoves, .rulebook) h3 {
+  color: var(--forest);
+}
+
+:is(.labels, .alcoves) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Hero: three arches ---------- */
+
+.arches {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-arches.hero-arches::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.86) 48%, rgba(7, 31, 23, 0.45) 100%);
+  }
+
+  .cat-hero.hero-arches h1 {
+    font-size: clamp(2.5rem, min(4.2vw, 7.4vh), 4rem);
+  }
+
+  .hero-arches .cat-hero-copy {
+    max-width: 38rem;
+  }
+
+  .arches {
+    position: absolute;
+    top: calc(var(--header-h) + 4rem);
+    right: max(calc(var(--gutter) + 1rem), calc((100vw - var(--container)) / 2 + 1rem));
+    bottom: 0;
+    z-index: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    width: min(31rem, calc(100vw - 2 * var(--gutter) - 44rem));
+  }
+
+  .arches span {
+    position: relative;
+    flex: 1;
+    height: 66%;
+    overflow: hidden;
+    border-radius: 999px 999px 0 0;
+    box-shadow: var(--shadow-float);
+  }
+
+  .arches span:nth-child(2) {
+    flex: 1.35;
+    height: 100%;
+  }
+
+  .arches span:nth-child(1) img {
+    object-position: 70% 50%;
+  }
+
+  .arches span:nth-child(2) img {
+    object-position: 66% 50%;
+  }
+
+  .arches span:nth-child(3) {
+    height: 78%;
+  }
+}
+
+/* ---------- Why: a label on each photo ---------- */
+
+.labels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.labels li {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 28rem;
+  padding: 0 1rem 1.5rem;
+  overflow: hidden;
+  border-radius: 3rem 3rem var(--radius) var(--radius);
+  background: var(--forest);
+}
+
+.labels img,
+.alcove-photo img {
+  transition: transform 0.9s var(--ease);
+}
+
+.labels li:hover img,
+.alcoves li:hover img {
+  transform: scale(1.05);
+}
+
+.labels li > div {
+  position: relative;
+  width: 100%;
+  min-height: 12.75rem;
+  padding: 1.2rem 1.1rem 1.25rem;
+  border-radius: 4px;
+  outline: 1px solid var(--line-strong);
+  outline-offset: -0.45rem;
+  background: var(--white);
+  text-align: center;
+}
+
+.labels p {
+  font-size: 0.99rem;
+}
+
+/* ---------- How: five drops ---------- */
+
+.droplets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.droplets li > span {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 1.1rem auto 1.9rem;
+  border-radius: 0 999px 999px;
+  background: radial-gradient(circle at 66% 66%, var(--mint), var(--mint-soft) 80%);
+  box-shadow: var(--shadow-float);
+  transform: rotate(45deg);
+}
+
+.droplets b {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--forest-ink);
+  transform: rotate(-45deg);
+}
+
+.droplets p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+/* ---------- The range: arched photos ---------- */
+
+.alcoves + .alcoves {
+  margin-top: 3.25rem;
+}
+
+.alcoves > h3 {
+  margin-bottom: 1.25rem;
+  font-size: 1.7rem;
+}
+
+.alcoves ul {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.alcove-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 0.8rem;
+  overflow: hidden;
+  border-radius: 999px 999px var(--radius-sm) var(--radius-sm);
+}
+
+.alcoves h4 {
+  font-family: var(--font-display);
+  font-size: 1.03rem;
+  line-height: 1.3;
+  color: var(--charcoal);
+}
+
+.alcoves li p {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* ---------- Bulk or finished ---------- */
+
+.mirror {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 0.4rem;
+}
+
+.mirror-photo {
+  position: relative;
+  height: 17rem;
+  overflow: hidden;
+  border-radius: 6rem 0 0;
+  background: var(--forest);
+}
+
+.mirror-photo + .mirror-photo {
+  border-radius: 0 6rem 0 0;
+}
+
+.mirror-photo h3 {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  padding: 0.35rem 1.3rem 0.45rem;
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 1.3rem;
+  white-space: nowrap;
+  color: var(--forest);
+  transform: translateX(-50%);
+}
+
+.mirror dl {
+  grid-column: 1 / -1;
+}
+
+.mirror dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.15rem 1.5rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.mirror dt {
+  grid-area: 1 / 2;
+  font-weight: 600;
+  text-align: center;
+  color: var(--emerald);
+}
+
+.mirror dd {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.mirror dd:nth-of-type(1) {
+  grid-area: 1 / 1;
+  text-align: right;
+}
+
+.mirror dd:nth-of-type(2) {
+  grid-area: 1 / 3;
+}
+
+/* ---------- Who buys: panels that widen ---------- */
+
+.panels {
+  display: flex;
+  gap: 1rem;
+}
+
+.panels li {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  min-height: 27rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+  background: var(--forest);
+  color: var(--pearl);
+  transition: flex-grow 0.7s var(--ease);
+}
+
+.panels li::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(to top, rgba(7, 31, 23, 0.95) 12%, rgba(7, 31, 23, 0.7) 45%, rgba(7, 31, 23, 0));
+}
+
+.panels li > div {
+  position: relative;
+  z-index: 1;
+  max-width: 24rem;
+  padding: 1.6rem;
+}
+
+.panels h3 {
+  font-size: 1.6rem;
+}
+
+.panels p {
+  margin-top: 0.3rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 961px) and (hover: hover) {
+  .panels li:hover {
+    flex-grow: 1.7;
+  }
+}
+
+/* ---------- Market rules: an open book ---------- */
+
+.rulebook {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.rulebook .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.rulebook-copy .lead {
+  margin: 1.1rem 0 1rem;
+}
+
+.rulebook a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.rulebook-pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-float);
+}
+
+.rulebook-pages > div {
+  padding: 2rem 1.75rem 2.1rem;
+}
+
+/* The fold in the middle of the book. */
+.rulebook-pages > div:first-child {
+  background: linear-gradient(90deg, transparent 82%, rgba(16, 61, 45, 0.09));
+}
+
+.rulebook-pages > div:last-child {
+  background: linear-gradient(270deg, transparent 82%, rgba(16, 61, 45, 0.09));
+}
+
+.rulebook-pages h3 {
+  font-size: 1.5rem;
+}
+
+.rulebook-pages ol {
+  display: grid;
+  margin-top: 0.75rem;
+}
+
+.rulebook-pages li {
+  padding: 0.75rem 0;
+  border-top: 1px dashed var(--line-strong);
+  line-height: 1.45;
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 1099px) {
+  .labels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .labels li > div {
+    min-height: 0;
+  }
+
+  .alcoves ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .rulebook {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .droplets {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    text-align: left;
+  }
+
+  .droplets li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .droplets li > span {
+    width: 3.75rem;
+    height: 3.75rem;
+    margin: 0.5rem auto;
+  }
+
+  .droplets b {
+    font-size: 1.25rem;
+  }
+
+  .mirror dl > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 1.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  .mirror dt {
+    grid-area: 1 / 1 / auto / -1;
+  }
+
+  .mirror dd:nth-of-type(1) {
+    grid-area: 2 / 1;
+  }
+
+  .mirror dd:nth-of-type(2) {
+    grid-area: 2 / 2;
+  }
+
+  .panels li {
+    min-height: 21rem;
+  }
+
+  .panels li > div {
+    padding: 1.1rem;
+  }
+
+  .panels h3 {
+    font-size: 1.3rem;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .labels li {
+    min-height: 20rem;
+    padding: 0 0.85rem 1rem;
+    border-radius: 2.25rem 2.25rem var(--radius) var(--radius);
+  }
+
+  .alcoves + .alcoves {
+    margin-top: 2rem;
+  }
+
+  .alcoves > h3 {
+    margin-bottom: 0.9rem;
+    font-size: 1.4rem;
+  }
+
+  .alcoves ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 0.9rem;
+  }
+
+  .alcove-photo {
+    aspect-ratio: 1;
+    margin-bottom: 0.6rem;
+  }
+
+  .alcoves li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .alcoves li:last-child:nth-child(odd) .alcove-photo {
+    aspect-ratio: 2 / 1;
+  }
+
+  .alcoves li p {
+    font-size: 0.93rem;
+  }
+
+  .mirror-photo,
+  .mirror-photo + .mirror-photo {
+    height: 9rem;
+  }
+
+  .mirror-photo {
+    border-radius: 3rem 0 0;
+  }
+
+  .mirror-photo + .mirror-photo {
+    border-radius: 0 3rem 0 0;
+  }
+
+  .mirror-photo h3 {
+    bottom: 0.7rem;
+    padding: 0.25rem 1rem 0.35rem;
+    font-size: 1.1rem;
+  }
+
+  .mirror dl > div {
+    gap: 0.25rem 1.1rem;
+    padding: 0.8rem 0;
+  }
+
+  .mirror dd {
+    font-size: 0.97rem;
+    line-height: 1.4;
+  }
+
+  .panels.swipe-row li {
+    flex: 0 0 80%;
+    min-height: 17rem;
+  }
+
+  .rulebook {
+    gap: 1.25rem;
+  }
+
+  .rulebook-pages > div {
+    padding: 1.1rem 0.95rem 1.2rem;
+  }
+
+  .rulebook-pages h3 {
+    font-size: 1.2rem;
+  }
+
+  .rulebook-pages li {
+    padding: 0.6rem 0;
+    font-size: 0.95rem;
+  }
+}

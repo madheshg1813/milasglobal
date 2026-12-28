@@ -121,6 +121,15 @@ export const pages = {
     updated: "2026-12-26",
     priority: 0.8,
   },
+  cashewNuts: {
+    path: "/categories/dried-fruits-nuts/cashew-nuts",
+    title: "Bulk Cashews: Cashew Nuts Wholesale | Milas Global",
+    description:
+      "Buy bulk cashews by grade, from white wholes to splits and pieces: Milas Global agrees size, moisture and packing, then ships to your port.",
+    crumb: "Cashew Nuts",
+    updated: "2026-12-28",
+    priority: 0.8,
+  },
   teaCoffee: {
     path: "/categories/tea-coffee",
     title: "Tea & Coffee Wholesale Supplier, India | Milas Global",
@@ -157,13 +166,22 @@ export const pages = {
     updated: "2026-12-26",
     priority: 0.8,
   },
+  personalCare: {
+    path: "/categories/personal-care-wellness",
+    title: "Personal Care Products Supplier | Milas Global",
+    description:
+      "Source natural oils, herbal powders, soap and skincare in bulk or under your own label: Milas Global finds the maker and collects the papers.",
+    crumb: "Personal Care & Wellness",
+    updated: "2026-12-28",
+    priority: 0.8,
+  },
   homeDecor: {
     path: "/categories/home-decor-handicrafts",
     title: "Handicrafts & Home Decor Exporter, India | Milas Global",
     description:
       "Handicrafts and home decor wholesale from India and other origins: ceramics, brassware, woodwork, baskets and rugs, made to a sample you approve first.",
     crumb: "Home Décor & Handicrafts",
-    updated: "2026-12-26",
+    updated: "2026-12-28",
     priority: 0.8,
   },
   driedFruitsNuts: {
@@ -172,7 +190,7 @@ export const pages = {
     description:
       "Dried fruits and nuts wholesale: cashews, almonds, makhana, dates, raisins and more. Milas Global agrees the size and tests, then checks the lot.",
     crumb: "Dried Fruits & Nuts",
-    updated: "2026-12-25",
+    updated: "2026-12-28",
     priority: 0.8,
   },
   textilesApparel: {

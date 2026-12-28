@@ -18,6 +18,7 @@ import {
 } from "./items";
 import { fixingItems, flowItems, madeItems, motionItems, toolItems } from "./ranges/engineering";
 import { fruitItems, vegetableItems } from "./ranges/fresh-produce";
+import { careItems, ingredientItems } from "./ranges/personal-care";
 
 /**
  * Everything the homepage search finds (src/components/ProductSearch.astro): the categories and the items on their
@@ -32,7 +33,7 @@ export interface SearchEntry {
 }
 
 /** The items on each category page, and the part of the page that shows them. A new category page adds its own here. */
-const shelves: Record<string, { at: string; items: { name: string; also?: string }[] }[]> = {
+const shelves: Record<string, { at: string; items: { name: string; also?: string; href?: string }[] }[]> = {
   "agricultural-food": [
     {
       at: "products",
@@ -85,6 +86,10 @@ const shelves: Record<string, { at: string; items: { name: string; also?: string
     { at: "vegetables", items: vegetableItems },
   ],
   "tea-coffee-beverages": [{ at: "items", items: drinkItems }],
+  "personal-care-wellness": [
+    { at: "ingredients", items: ingredientItems },
+    { at: "finished", items: careItems },
+  ],
   "metals-steel": [
     { at: "rack-flat", items: flatMetalItems },
     { at: "rack-long", items: longMetalItems },
@@ -97,7 +102,9 @@ const shelves: Record<string, { at: string; items: { name: string; also?: string
 
 export const searchEntries: SearchEntry[] = categories.flatMap((c) => {
   const items = c.page
-    ? (shelves[c.slug] ?? []).flatMap((s) => s.items.map(({ name, also }) => ({ name, also, category: c.title, url: `${c.page}#${s.at}` })))
+    ? (shelves[c.slug] ?? []).flatMap((s) =>
+        s.items.map(({ name, also, href }) => ({ name, also, category: c.title, url: href ?? `${c.page}#${s.at}` })),
+      )
     : (c.items ?? []).filter((name) => !name.startsWith("Other")).map((name) => ({ name, category: c.title }));
   return [{ name: c.title, url: c.page, also: c.text }, ...items];
 });

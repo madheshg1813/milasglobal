@@ -1,0 +1,531 @@
+/* ==========================================================================
+   Cashew Nuts (/categories/dried-fruits-nuts/cashew-nuts): bowls from above in
+   the hero, notes hanging from a photo, steps above and below a line, grade
+   photos, sizes in scale, notched use photos and a waybill. Tokens only.
+   ========================================================================== */
+
+:is(.hang, .seesaw, .kernels, .sizes, .notch) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.hang, .kernels, .sizes, .notch) h3 {
+  color: var(--forest);
+}
+
+:is(.hang, .kernels, .sizes, .notch) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Hero: two bowls from above ---------- */
+
+.bowl {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-bowl.hero-bowl::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.88) 48%, rgba(7, 31, 23, 0.6) 100%);
+  }
+
+  .cat-hero.hero-bowl h1 {
+    font-size: clamp(2.5rem, min(4.4vw, 7.6vh), 4.2rem);
+  }
+
+  .hero-bowl .cat-hero-copy {
+    max-width: 38rem;
+  }
+
+  .bowl {
+    --d: min(29rem, calc(100vw - 2 * var(--gutter) - 45rem), 60vh);
+    position: absolute;
+    top: calc(50% + var(--header-h) / 2);
+    right: max(calc(var(--gutter) + 1rem), calc((100vw - var(--container)) / 2 + 1rem));
+    z-index: 0;
+    display: block;
+    width: var(--d);
+    height: var(--d);
+    transform: translateY(-50%);
+  }
+
+  .bowl-photo {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border: 1.1rem solid var(--pearl);
+    border-radius: 999px;
+    box-shadow: var(--shadow-float);
+  }
+
+  .bowl-photo:last-child {
+    inset: auto auto -9% -11%;
+    width: 44%;
+    height: 44%;
+    border-width: 0.7rem;
+  }
+}
+
+/* ---------- Why: notes hanging from a photo ---------- */
+
+.hang-photo {
+  position: relative;
+  height: clamp(12rem, 24vw, 19rem);
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+  background: var(--forest);
+}
+
+.hang {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
+  padding: 0 1.5rem;
+}
+
+.hang li {
+  position: relative;
+  margin-top: 2.25rem;
+  padding: 1.4rem 1.35rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.hang li:nth-child(even) {
+  margin-top: 4.5rem;
+}
+
+.hang li::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 2px;
+  height: 2.25rem;
+  background: var(--emerald);
+}
+
+.hang li:nth-child(even)::before {
+  height: 4.5rem;
+}
+
+/* ---------- How: above and below one line ---------- */
+
+.seesaw {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 1.25rem;
+}
+
+.seesaw::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--mint) 12% 88%, transparent);
+}
+
+.seesaw li {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(8.5rem, 1fr) 3.5rem minmax(8.5rem, 1fr);
+  justify-items: center;
+  text-align: center;
+}
+
+.seesaw li > span {
+  grid-row: 2;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background: var(--mint);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--forest-ink);
+}
+
+.seesaw li > div {
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: 1.1rem;
+}
+
+.seesaw li:nth-child(even) > div {
+  grid-row: 3;
+  align-self: start;
+  padding: 1.1rem 0 0;
+}
+
+.seesaw p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+/* ---------- The grades: two wide, three below ---------- */
+
+.kernels {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
+}
+
+.kernels li {
+  grid-column: span 2;
+}
+
+.kernels li:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.kernels-photo {
+  position: relative;
+  display: block;
+  height: 15rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: 50% 50% var(--radius) var(--radius) / 22% 22% var(--radius) var(--radius);
+}
+
+.kernels li:nth-child(-n + 2) .kernels-photo {
+  height: 19rem;
+}
+
+.kernels img,
+.notch img {
+  transition: transform 0.9s var(--ease);
+}
+
+.kernels li:hover img,
+.notch li:hover img {
+  transform: scale(1.04);
+}
+
+/* ---------- Sizes in scale ---------- */
+
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.sizes-photo {
+  display: grid;
+  place-items: end center;
+  height: 12.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.sizes-photo > span {
+  position: relative;
+  width: calc(min(12.5rem, 100%) * var(--scale));
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-card);
+}
+
+.sizes-photo img {
+  transform: scale(1.6);
+}
+
+.sizes h3 {
+  font-size: 1.7rem;
+}
+
+.sizes strong {
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+/* ---------- Uses: words in a cut corner ---------- */
+
+.notch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.notch li {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 22rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 6px) calc(var(--radius) + 6px) calc(var(--radius) + 6px) 0;
+}
+
+.notch li:nth-child(even) {
+  justify-content: flex-end;
+  border-radius: calc(var(--radius) + 6px) calc(var(--radius) + 6px) 0 calc(var(--radius) + 6px);
+}
+
+.notch li > div {
+  position: relative;
+  width: min(100%, 21rem);
+  min-height: 8.75rem;
+  padding: 1.25rem 1.5rem 0.4rem 0.2rem;
+  border-radius: 0 2rem 0 0;
+  background: var(--ivory);
+}
+
+.notch li:nth-child(even) > div {
+  padding: 1.25rem 0.2rem 0.4rem 1.5rem;
+  border-radius: 2rem 0 0;
+}
+
+/* ---------- Packing: a waybill ---------- */
+
+.waybill-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.waybill-photo {
+  position: relative;
+  min-height: 34rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+  background: var(--forest);
+}
+
+.waybill {
+  position: relative;
+  z-index: 1;
+  margin-left: -5rem;
+  padding: 2.5rem 2.75rem;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--white);
+  box-shadow: var(--shadow-float);
+}
+
+.waybill .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.waybill dl {
+  margin: 1.5rem 0 1.25rem;
+}
+
+.waybill dl > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.waybill dt {
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+.waybill dd {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.waybill a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 960px) {
+  .hang {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: 1.25rem 0 0;
+  }
+
+  .hang li:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .hang li:nth-child(n)::before {
+    display: none;
+  }
+
+  .seesaw {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .seesaw::before {
+    top: 1rem;
+    bottom: 1rem;
+    left: 1.7rem;
+    width: 2px;
+    height: auto;
+    background: var(--mint);
+  }
+
+  .seesaw li {
+    grid-template-rows: none;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 1.1rem;
+    text-align: left;
+  }
+
+  .seesaw li > span,
+  .seesaw li:nth-child(n) > div {
+    grid-row: 1;
+    align-self: center;
+    padding: 0;
+  }
+
+  .sizes {
+    gap: 0.75rem;
+  }
+
+  .sizes-photo {
+    height: 9rem;
+  }
+
+  .sizes-photo > span {
+    width: calc(min(9rem, 100%) * var(--scale));
+  }
+
+  .notch li {
+    min-height: 20rem;
+  }
+
+  .notch li > div {
+    min-height: 0;
+  }
+
+  .waybill-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .waybill-photo {
+    min-height: 17rem;
+  }
+
+  .waybill {
+    margin: -3.5rem 1.25rem 0;
+    padding: 1.75rem;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .hang-photo {
+    height: 9rem;
+  }
+
+  .hang {
+    padding-top: 0.9rem;
+  }
+
+  .kernels {
+    gap: 1.1rem 0.9rem;
+  }
+
+  .kernels li:nth-child(n) {
+    grid-column: span 3;
+  }
+
+  .kernels li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .kernels li:nth-child(n) .kernels-photo {
+    height: 8rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .kernels h3 {
+    font-size: 1.12rem;
+  }
+
+  .kernels p {
+    font-size: 0.93rem;
+    line-height: 1.4;
+  }
+
+  /* One size to a row: the circle beside its words. */
+  .sizes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+    text-align: left;
+  }
+
+  .sizes li {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
+  }
+
+  .sizes-photo {
+    grid-row: 1 / span 3;
+    place-items: center;
+    height: 5rem;
+    margin: 0;
+  }
+
+  .sizes-photo > span {
+    width: calc(5rem * var(--scale));
+  }
+
+  .sizes h3 {
+    font-size: 1.25rem;
+  }
+
+  .sizes p {
+    margin: 0;
+  }
+
+  .notch li {
+    min-height: 18rem;
+  }
+
+  .notch li > div,
+  .notch li:nth-child(even) > div {
+    width: 92%;
+    padding: 0.9rem 1rem 0.3rem 0.1rem;
+  }
+
+  .notch li:nth-child(even) > div {
+    padding: 0.9rem 0.1rem 0.3rem 1rem;
+  }
+
+  .waybill-photo {
+    min-height: 11rem;
+  }
+
+  .waybill {
+    margin: -2.5rem 0.6rem 0;
+    padding: 1.25rem;
+  }
+
+  .waybill dl {
+    margin: 1rem 0 0.9rem;
+  }
+
+  .waybill dl > div {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+  }
+}

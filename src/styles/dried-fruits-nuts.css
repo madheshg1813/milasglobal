@@ -241,6 +241,33 @@
   color: var(--muted);
 }
 
+/* An item with its own page: the whole bin is the link. */
+.bin-tag h4 a {
+  text-decoration: underline;
+  text-decoration-color: var(--emerald);
+  text-underline-offset: 0.2em;
+}
+
+.bin-tag h4 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.bins li:has(a) .bin-tag {
+  position: static;
+  padding-left: 0.95rem;
+}
+
+.bins li:has(a) .bin-tag::before {
+  display: none;
+}
+
+.bins-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* ---------- Moisture and checks ---------- */
 
 .gauges-grid {

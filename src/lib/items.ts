@@ -15,7 +15,7 @@ export interface Item {
 }
 
 export const nutItems: Item[] = [
-  { name: "Cashew nuts", image: images.cashews, note: "Whole, split or pieces, and the kernel size." },
+  { name: "Cashew nuts", image: images.cashews, note: "Whole, split or pieces, and the kernel size.", href: "/categories/dried-fruits-nuts/cashew-nuts" },
   { name: "Almonds", image: images.almonds, note: "In shell or shelled, with the size." },
   { name: "Makhana (fox nuts)", image: images.makhana, note: "Raw or roasted. Pop size, and plain or flavoured." },
   { name: "Pistachios", image: images.pistachios, note: "In shell or kernels, and the share split open." },
