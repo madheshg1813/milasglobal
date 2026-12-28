@@ -112,8 +112,8 @@ const graph = [
           >
         </p>
         <div class="cat-hero-actions">
-          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
-          <a href="#products" class="btn btn-outline">See Product Groups</a>
+          <a href="/contact" data-ask class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="products">See Product Groups</button>
         </div>
         <HeroFacts facts={facts} />
       </div>
@@ -132,7 +132,7 @@ const graph = [
       Food buying, <em>without the surprises.</em>
     </Creed>
     <div class="container">
-      <SectionCta href="/contact#enquiry" enquire={category.title} more={{ href: "/about", label: "About Milas Global" }} />
+      <SectionCta enquire={category.title} more={{ href: "/about", label: "About Milas Global" }} />
     </div>
   </section>
 
@@ -147,7 +147,7 @@ const graph = [
         <p class="lead" data-reveal>Fresh and seasonal goods can need extra steps, which are explained before you confirm.</p>
       </div>
       <Voyage steps={steps} />
-      <SectionCta href="/contact#enquiry" label="Send Your Grade" enquire={category.title} />
+      <SectionCta label="Send Your Grade" enquire={category.title} />
     </div>
   </section>
 
@@ -191,7 +191,7 @@ const graph = [
         }
       </div>
 
-      <SectionCta href="/contact#enquiry" enquire={category.title} more={{ href: "/categories", label: "All Product Categories" }} />
+      <SectionCta enquire={category.title} more={{ href: "/categories", label: "All Product Categories" }} />
     </div>
   </section>
 
@@ -229,7 +229,7 @@ const graph = [
           }
         </ul>
         <div class="svc-actions">
-          <a href="/contact#enquiry" class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <a href="/contact" data-ask class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
           <a href="/services/export" class="link-arrow">See how we export <ArrowRight /></a>
         </div>
       </div>

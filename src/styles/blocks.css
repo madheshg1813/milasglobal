@@ -168,7 +168,7 @@
   scroll-margin-top: calc(var(--header-h) + 1.5rem);
 }
 
-.category-card > a {
+.category-card > :is(a, .category-plain) {
   display: flex;
   flex-direction: column;
   height: 100%;

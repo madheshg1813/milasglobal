@@ -124,7 +124,7 @@ function organizationGraph() {
       // instead of leaving the page. If the popup never loads, the button's own link is followed.
       if (window.HTMLDialogElement) {
         document.addEventListener("click", (e) => {
-          const link = !window.milasPopupReady && e.target.closest?.("a[href$='#enquiry']");
+          const link = !window.milasPopupReady && e.target.closest?.("a[data-ask]");
           if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           e.preventDefault();
           window.milasEarlyPress = link;
@@ -133,6 +133,19 @@ function organizationGraph() {
           if (!window.milasPopupReady && window.milasEarlyPress) location.href = window.milasEarlyPress.href;
         });
       }
+    </script>
+    <script is:inline>
+      // Buttons that move down the page: [data-to] holds the id of the section. No link on the site has a # in it (owner,
+      // 28 December 2026). Set here so a press works while the page is still loading.
+      document.addEventListener("click", (e) => {
+        const button = e.target.closest?.("button[data-to]");
+        const target = button && document.getElementById(button.dataset.to);
+        if (!target) return;
+        target.scrollIntoView();
+        // Keyboard and screen-reader users continue from the section.
+        if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      });
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -164,7 +177,7 @@ function organizationGraph() {
     <meta name="twitter:image:alt" content={shareImage.alt} />
   </head>
   <body>
-    <a href="#main" class="skip-link">Skip to content</a>
+    <button type="button" class="skip-link" data-to="main">Skip to content</button>
     <Header overHero={overHero} />
     <main id="main">
       <slot />

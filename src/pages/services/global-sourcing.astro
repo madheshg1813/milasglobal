@@ -87,7 +87,7 @@ const routes = [
           ))
         }
       </div>
-      <SectionCta href="/contact#enquiry" enquire="" />
+      <SectionCta enquire="" />
     </div>
   </section>
 
@@ -114,7 +114,7 @@ const routes = [
           ))
         }
       </ol>
-      <SectionCta href="/contact#enquiry" label="Tell Us the Product" enquire="" />
+      <SectionCta label="Tell Us the Product" enquire="" />
     </div>
   </section>
 
@@ -154,7 +154,7 @@ const routes = [
           ))
         }
       </div>
-      <SectionCta href="/contact#enquiry" label="Ask About an Origin" enquire="" />
+      <SectionCta label="Ask About an Origin" enquire="" />
     </div>
   </section>
 
@@ -169,7 +169,7 @@ const routes = [
         {
           routes.map((r) => (
             <li data-reveal>
-              <a class="on-dark" href={r.href ?? "/contact#enquiry"} data-enquire={r.href ? undefined : ""}>
+              <a class="on-dark" href={r.href ?? "/contact"} data-ask={r.href ? undefined : ""} data-enquire={r.href ? undefined : ""}>
                 <Photo image={r.image} alt="" widths={[480, 640, 960]} sizes="(max-width: 760px) 92vw, 32vw" />
                 <h3>
                   {r.from} <ArrowRight /> <span class="sr-only">to</span> {r.to}
@@ -183,7 +183,7 @@ const routes = [
           ))
         }
       </ul>
-      <SectionCta href="/contact#enquiry" enquire="" more={{ href: "/services", label: "All Services" }} />
+      <SectionCta enquire="" more={{ href: "/services", label: "All Services" }} />
     </div>
   </section>
 

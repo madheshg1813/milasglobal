@@ -1,7 +1,7 @@
 ---
 /**
- * One product category: its name on the photo, what is in it below. The whole card is the link, to the category's
- * own page or to the enquiry form with the category filled in.
+ * One product category: its name on the photo, what is in it below. The whole card links to the category's own page.
+ * Without a page yet, it is a plain card with no link.
  */
 import type { Category } from "@/lib/categories";
 import { delay } from "@/lib/style";
@@ -19,14 +19,11 @@ interface Props {
   title?: string;
 }
 const { category: c, index, id, title = Astro.props.category.title, sizes = "(max-width: 960px) 46vw, 23vw" } = Astro.props;
+const Card = c.page ? "a" : "div";
 ---
 
 <article id={id} class={`category-card cat-${c.slug}`} data-reveal style={delay((index % 4) * 0.06)}>
-  <a
-    href={c.page ?? "/contact#enquiry"}
-    data-enquire={c.page ? undefined : c.title}
-    aria-label={c.page ? `View ${title}` : `Enquire about ${c.title}`}
-  >
+  <Card href={c.page} class:list={[!c.page && "category-plain"]} aria-label={c.page && `View ${title}`}>
     <div class="category-photo">
       <Photo image={c.image} widths={[360, 480, 640, 960, 1280]} sizes={sizes} />
       <h3>{title}</h3>
@@ -34,7 +31,7 @@ const { category: c, index, id, title = Astro.props.category.title, sizes = "(ma
     <div class="category-text">
       <p class="category-long">{c.text}</p>
       <p class="category-short">{c.short}</p>
-      <span class="category-go">{c.page ? "View details" : "Enquire"} <ArrowRight /></span>
+      {c.page && <span class="category-go">View details <ArrowRight /></span>}
     </div>
-  </a>
+  </Card>
 </article>

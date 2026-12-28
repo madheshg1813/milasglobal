@@ -104,7 +104,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
             ))
           }
         </ul>
-        <SectionCta href="/contact#enquiry" enquire={service.label} align="start" />
+        <SectionCta enquire={service.label} align="start" />
       </div>
     </div>
   </section>
@@ -132,7 +132,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
           ))
         }
       </ol>
-      <SectionCta href="/contact#enquiry" label="Share Your Requirement" enquire={service.label} />
+      <SectionCta label="Share Your Requirement" enquire={service.label} />
     </div>
   </section>
 
@@ -152,7 +152,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
         {sourcedCategories.map((c, i) => <CategoryCard category={c} index={i} sizes="(max-width: 960px) 46vw, (max-width: 1400px) 48vw, 620px" />)}
       </div>
       <MoreArrow of="category-list" label="products" />
-      <SectionCta href="/contact#enquiry" label="Request a Product" enquire="" more={{ href: "/services/global-sourcing", label: "Not Made in India?" }} />
+      <SectionCta label="Request a Product" enquire="" more={{ href: "/services/global-sourcing", label: "Not Made in India?" }} />
     </div>
   </section>
 
@@ -165,7 +165,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
         <p class="lead" data-reveal>
           Vague specifications cause most trouble later. Six details are enough to start, and you can send what you have.
         </p>
-        <SectionCta href="/contact#enquiry" label="Send These Details" enquire={service.label} align="start" />
+        <SectionCta label="Send These Details" enquire={service.label} align="start" />
       </div>
       <div class="sheet-scene">
       <div class="sheet-photo" data-reveal-img>
@@ -228,7 +228,7 @@ const buyers = ["Importers", "Distributors", "Wholesalers", "Retail chains", "Pr
       </table>
       </div>
       <MoreArrow of="papers-list" label="documents" />
-      <SectionCta href="/contact#enquiry" label="Ask About Documents" enquire={service.label} />
+      <SectionCta label="Ask About Documents" enquire={service.label} />
     </div>
   </section>
 

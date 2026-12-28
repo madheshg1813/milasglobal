@@ -210,7 +210,7 @@
   }
 
   .mosaic .category-card,
-  .mosaic .category-card > a {
+  .mosaic .category-card > :is(a, .category-plain) {
     position: relative;
     display: block;
     overflow: hidden;
