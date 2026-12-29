@@ -126,6 +126,7 @@ export const categories: Category[] = [
     text: "Natural, herbal and personal care products.",
     short: "Natural and herbal care",
     image: images.wellness,
+    page: "/categories/personal-care-wellness",
   },
 ];
 

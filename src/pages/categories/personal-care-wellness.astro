@@ -1,0 +1,298 @@
+---
+/**
+ * Personal Care & Wellness: natural ingredients in bulk, and finished care products under the buyer's label.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no laboratory, brand,
+ * certificate, health benefit or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import "@/styles/personal-care.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, FileCheck, Globe, Layers } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import MoreArrow from "@/components/MoreArrow.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { categories } from "@/lib/categories";
+import { images } from "@/lib/images";
+import { careFaqs, careItems, ingredientItems } from "@/lib/ranges/personal-care";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.personalCare;
+const trail = [pages.home, pages.categories, page];
+const category = categories.find((c) => c.slug === "personal-care-wellness")!;
+
+const facts = [
+  { icon: Layers, top: "Bulk or finished", bottom: "Raw oils, or packed for the shelf" },
+  { icon: FileCheck, top: "Papers before payment", bottom: "Batch reports and safety sheets" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const why = [
+  { image: images.lavenderField, title: "Plant names, not nicknames", text: "Lavender can mean several oils. We order by botanical name, so the drum holds what you tested." },
+  { image: images.petriDish, title: "Batch papers checked", text: "The numbers on the report and on the container are compared before the goods leave." },
+  { image: images.whitePump, title: "Your label or none", text: "Buy plain bulk to fill yourself, or finished goods packed with your artwork." },
+  { image: images.soapBars, title: "Small makers, one contact", text: "Soap, oils and brushes come from different workshops. You speak to one person." },
+];
+
+const steps = [
+  { title: "Name the product", text: "Ingredient or finished item, and the market." },
+  { title: "Choose a maker", text: "One who can show the papers you need." },
+  { title: "Try the sample", text: "Scent, feel, colour, and how it keeps." },
+  { title: "Approve the label", text: "Ingredients, claims, language and batch code." },
+  { title: "Fill, check, ship", text: "Leaks, weights and seals looked at first." },
+];
+
+const groups = [
+  { id: "ingredients", title: "Natural ingredients in bulk", items: ingredientItems },
+  { id: "finished", title: "Finished care products", items: careItems },
+];
+
+const compare = [
+  { topic: "What you get", raw: "Drums, cans or sacks to use in your own recipe", done: "Filled and labelled units, ready for the shelf" },
+  { topic: "Who sets the formula", raw: "You do", done: "The maker’s, or yours made by them" },
+  { topic: "Papers to ask for", raw: "Certificate of analysis, safety data sheet", done: "Ingredient list, safety report, stability test" },
+  { topic: "What takes time", raw: "Matching the scent and colour of your last batch", done: "Label approval and packaging" },
+];
+
+const buyers = [
+  { image: images.wellness, title: "Beauty brands", text: "Products made and packed under your name." },
+  { image: images.spaTowel, title: "Spas and hotels", text: "Oils, salts and pump bottles in refill sizes." },
+  { image: images.salonBasin, title: "Salons", text: "Shampoo, hair oil and henna in large packs." },
+];
+
+const rules = [
+  {
+    place: "European Union",
+    lines: ["A responsible person based in the EU", "A safety report and a product file", "Notice on the CPNP portal before the first sale", "Claims you can prove"],
+  },
+  {
+    place: "United States",
+    lines: ["The factory registered with the FDA", "Each product listed, and updated every year", "A company named on the label to answer for it", "Henna sold as a hair dye only"],
+  },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- Three arched photos, like a bathroom window -->
+  <section class="page-hero cat-hero hero-arches" aria-labelledby="pc-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.neemLeaves} alt="" sizes="100vw" priority />
+    </div>
+    <div class="arches" aria-hidden="true">
+      {
+        [images.soapBars, images.dropperBottle, images.aloeVera].map((a) => (
+          <span>
+            <Photo image={a} alt="" widths={[480, 640, 960]} sizes="16rem" />
+          </span>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Personal Care &amp; Wellness</span>
+        <h1 id="pc-title">Personal care products, <em>natural and in bulk.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global supplies personal care products to beauty brands, spas, hotels and distributors, from essential oils and
+          herbal powders to soap and skincare.<span class="lead-more"
+            >&#32;Buy the ingredient in bulk, or the finished product with your label. We find the maker, collect the papers and
+            send you a sample before the full order.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="/contact" data-ask class="btn" data-enquire={category.title}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See Every Item</button>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: tall photos, each with a white label like a bottle -->
+  <section class="section" aria-labelledby="pc-why-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why Source Care Through Us</span>
+        <h2 id="pc-why-title" class="h2" data-reveal>Natural products, <em>honestly labelled</em></h2>
+      </div>
+      <ul class="labels swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <Photo image={w.image} alt="" widths={[360, 480, 640]} sizes="(max-width: 640px) 78vw, (max-width: 960px) 44vw, 22vw" />
+              <div>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Tell Us the Product" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- How it works: five drops -->
+  <section class="section route on-dark" aria-labelledby="pc-how-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How a Care Order Runs</span>
+          <h2 id="pc-how-title" class="h2" data-reveal>Drop by drop, <em>nothing rushed</em></h2>
+        </div>
+        <p class="lead" data-reveal>People put these products on their skin, so the sample and the label are settled before the filling starts.</p>
+      </div>
+      <ol class="droplets">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span aria-hidden="true">
+                <b>{i + 1}</b>
+              </span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta label="Ask for a Sample First" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Every item under an arched photo -->
+  <section id="items" class="section tint" aria-labelledby="pc-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>The Full Range</span>
+        <h2 id="pc-items-title" class="h2" data-reveal>Essential oils, henna, soap <em>and skincare</em></h2>
+        <p class="lead" data-reveal>Under each one is what a maker will ask you first.</p>
+      </div>
+      {
+        groups.map((g) => (
+          <div class="alcoves">
+            <h3 data-reveal>{g.title}</h3>
+            <ul id={g.id} class="fold-6">
+              {g.items.map((m, i) => (
+                <li data-reveal style={delay((i % 7) * 0.04)}>
+                  <span class="alcove-photo">
+                    <Photo image={m.image} widths={[240, 360, 480]} sizes="(max-width: 640px) 44vw, (max-width: 1099px) 24vw, 13vw" />
+                  </span>
+                  <h4>{m.name}</h4>
+                  <p>{m.note}</p>
+                </li>
+              ))}
+            </ul>
+            <MoreArrow of={g.id} label={g.title.toLowerCase()} />
+          </div>
+        ))
+      }
+      <SectionCta label="Send Your Product List" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Bulk or finished: the topic in the middle, an answer on each side -->
+  <section id="bulk-or-finished" class="section" aria-labelledby="pc-compare-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Two Ways to Buy</span>
+        <h2 id="pc-compare-title" class="h2" data-reveal>Bulk ingredient <em>or finished product?</em></h2>
+      </div>
+      <div class="mirror">
+        <div class="mirror-photo" data-reveal-img>
+          <Photo image={images.coconutOil} widths={[480, 640, 960]} sizes="(max-width: 640px) 46vw, 40vw" />
+          <h3>In bulk</h3>
+        </div>
+        <div class="mirror-photo" data-reveal-img>
+          <Photo image={images.creamJar} widths={[480, 640, 960]} sizes="(max-width: 640px) 46vw, 40vw" />
+          <h3>Finished</h3>
+        </div>
+        <dl>
+          {
+            compare.map((c) => (
+              <div data-reveal>
+                <dt>{c.topic}</dt>
+                <dd>
+                  <span class="sr-only">In bulk:&#32;</span>
+                  {c.raw}
+                </dd>
+                <dd>
+                  <span class="sr-only">Finished:&#32;</span>
+                  {c.done}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <SectionCta label="Tell Us Which You Need" enquire={category.title} />
+    </div>
+  </section>
+
+  <!-- Who buys: three panels that open wider under the pointer -->
+  <section id="buyers" class="section tint" aria-labelledby="pc-buyers-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Who We Supply</span>
+          <h2 id="pc-buyers-title" class="h2" data-reveal>Wholesale care products for <em>brands, spas and salons</em></h2>
+        </div>
+        <p class="lead" data-reveal>The same oil can go out in a drum or in a small bottle with a dropper. Tell us who will use it.</p>
+      </div>
+      <ul class="panels swipe-row">
+        {
+          buyers.map((b, i) => (
+            <li data-reveal style={delay(i * 0.05)}>
+              <Photo image={b.image} widths={[480, 640, 960, 1280]} sizes="(max-width: 640px) 80vw, 50vw" />
+              <div>
+                <h3>{b.title}</h3>
+                <p>{b.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Plan Your Range" enquire={category.title} more={{ href: "/services/export", label: "How We Export" }} />
+    </div>
+  </section>
+
+  <!-- Market rules: two pages of a rule book beside a laboratory photo -->
+  <section class="section" aria-labelledby="pc-rules-title">
+    <div class="container rulebook">
+      <div class="rulebook-copy">
+        <span class="eyebrow" data-reveal>Before You Sell</span>
+        <h2 id="pc-rules-title" class="h2" data-reveal>Cosmetic rules <em>follow the buyer’s country</em></h2>
+        <p class="lead" data-reveal>
+          The company that sells the product usually carries the duty. Tell us the market early, so we ask the maker for the right
+          papers.
+        </p>
+        <p data-reveal>
+          Rules change, so confirm them with an adviser in your market. Looking for gifts and ceramics to sell beside them?
+          See&#32;<a href="/categories/home-decor-handicrafts">home décor and handicrafts</a>.
+        </p>
+      </div>
+      <div class="rulebook-pages">
+        {
+          rules.map((r, i) => (
+            <div data-reveal style={delay(i * 0.08)}>
+              <h3>{r.place}</h3>
+              <ol>
+                {r.lines.map((l) => (
+                  <li>{l}</li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying personal care products" faqs={careFaqs} />
+  <JsonLd graph={serviceGraph(trail, "Personal care and wellness product sourcing, import and export", page.description, careFaqs)} />
+</BaseLayout>

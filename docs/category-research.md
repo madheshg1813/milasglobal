@@ -64,6 +64,15 @@ confirmation. The keyword tool gave no volumes. No harvest calendar is shown, be
 | Almond moisture 6% or less; sizes in mm or kernels per ounce | [CBI, almonds](https://www.cbi.eu/node/5271) |
 | Raisin moisture 18% for seedless; ochratoxin A below 10 micrograms per kg in the EU; sulphur dioxide declared; cartons of 5 to 15 kg | [CBI, dried grapes](https://www.cbi.eu/node/5310) |
 
+## Cashew Nuts (`/categories/dried-fruits-nuts/cashew-nuts`), checked 28 December 2026
+
+A product page: "bulk cashews" and "cashew nuts wholesale" come from the page plan. Milas Global still has to confirm the forms.
+
+| Fact on the page | Source |
+| --- | --- |
+| Colour classes, kernels per pound, 5% moisture, vacuum, CO2 or nitrogen packs, 700 to 750 cartons of 25 kg in a container, allergen label | [CBI](https://www.cbi.eu/node/5661) |
+| Grams in one kernel | Worked out: 453.6 g divided by the count |
+
 ## Metals & Steel (`/categories/metals-steel`), checked 26 December 2026
 
 The owner named iron, steel billets, steel coils, stainless steel and metal products. The other items are the usual range and
@@ -121,6 +130,17 @@ Global's confirmation.
 | Sheesham items under 10 kg of timber each ship without a CITES permit, in any number | [Government of India, PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=1877691) |
 | US: ornamental ceramics that look usable for food are marked "Not for Food Use" (21 CFR 109.16) | [GovInfo](https://www.govinfo.gov/content/pkg/CFR-2012-title21-vol2/pdf/CFR-2012-title21-vol2-sec109-15.pdf) |
 | ISPM 15: 56°C for 30 minutes and the stamp; plywood and wood of 6 mm or less exempt | [GOV.UK](https://www.gov.uk/guidance/wood-packaging-material-for-import-and-export) |
+
+## Personal Care & Wellness (`/categories/personal-care-wellness`), checked 28 December 2026
+
+The owner named natural, herbal and personal care products. The item list needs Milas Global's confirmation. The keyword tool
+gave no volumes. No health benefit is claimed for any item.
+
+| Fact on the page | Source |
+| --- | --- |
+| EU: responsible person, safety report, product file, CPNP notice, claims rules | [European Commission](https://single-market-economy.ec.europa.eu/sectors/cosmetics/legislation_en), [trade.gov](https://www.trade.gov/index.php/eu-cosmetics) |
+| US MoCRA: factory registration renewed every two years, product listing updated yearly, small business exemptions | [FDA](https://www.fda.gov/cosmetics/registration-listing-cosmetic-product-facilities-and-products) |
+| US: henna approved only as a hair dye; natural colours; PPD in black henna | [FDA](https://www.fda.gov/cosmetics/products/temporary-tattoos-hennamehndi-and-black-henna-fact-sheet) |
 
 ## Main headings
 

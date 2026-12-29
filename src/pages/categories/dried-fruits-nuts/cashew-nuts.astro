@@ -1,0 +1,260 @@
+---
+/**
+ * Cashew Nuts: the first product page under Dried Fruits & Nuts. Grades, sizes, packing and questions.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no processing plant,
+ * stock, price or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import "@/styles/cashew.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, Boxes, FileCheck, Globe } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { cashewFaqs, cashewItems } from "@/lib/ranges/cashew";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.cashewNuts;
+const trail = [pages.home, pages.categories, pages.driedFruitsNuts, page];
+const product = "Cashew nuts";
+
+const facts = [
+  { icon: FileCheck, top: "Graded in writing", bottom: "Colour, size and broken share" },
+  { icon: Boxes, top: "Bulk or shop packs", bottom: "Air removed or gas flushed" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const why = [
+  { title: "The grade in numbers", text: "Count per pound, share of broken kernels and moisture go into the order. The word “premium” does not." },
+  { title: "A sample from the lot", text: "You approve kernels from the batch that will ship, not a hand-picked jar." },
+  { title: "Two origins to compare", text: "We can price Indian kernels beside another origin, so you see what the difference buys." },
+  { title: "No plant of our own", text: "So we have no stock to clear. If your use does not need W240, we say so." },
+];
+
+const steps = [
+  { title: "Pick a grade", text: "By number, or by what you make." },
+  { title: "Taste and count", text: "A sample, weighed and counted." },
+  { title: "Fix the limits", text: "Moisture, broken, pack and month." },
+  { title: "Test the lot", text: "Aflatoxin and any test you name." },
+  { title: "Seal and load", text: "Vacuum bags in cartons, then the ship." },
+];
+
+/** Kernels in a pound, and the weight of one kernel worked out from it (453.6 g to the pound). */
+const sizes = [
+  { grade: "W180", count: 180, use: "Gift boxes and top shelves" },
+  { grade: "W210", count: 210, use: "Large snack nuts" },
+  { grade: "W240", count: 240, use: "Retail packs and hotels" },
+  { grade: "W320", count: 320, use: "Everyday snacks and cooking" },
+  { grade: "W450", count: 450, use: "Mixes, coating and grinding" },
+].map((s) => ({ ...s, grams: (453.6 / s.count).toFixed(1), scale: Math.cbrt(180 / s.count) }));
+
+const uses = [
+  { image: images.snackMix, title: "Snack and trail mixes", text: "W320 or W450 wholes. Even size keeps each packet fair." },
+  { image: images.cashewSweets, title: "Indian sweets", text: "Pieces for the paste, and a few white wholes for the top." },
+  { image: images.cashewCurry, title: "Sauces and ready meals", text: "Splits and pieces. They grind smooth, and colour hardly shows." },
+  { image: images.cashewCoffee, title: "Cafés and plant drinks", text: "Pieces for cashew milk, roasted wholes for the counter." },
+];
+
+const spec = [
+  { name: "Moisture", value: "5% at most is the usual limit" },
+  { name: "Pack", value: "Bags of 10 to 25 kg, inside cartons" },
+  { name: "Air", value: "Vacuum, or carbon dioxide or nitrogen" },
+  { name: "One container", value: "About 700 to 750 cartons of 25 kg" },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- A big bowl and a small one, seen from above -->
+  <section class="page-hero cat-hero hero-bowl" aria-labelledby="cn-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.cashewPile} alt="" sizes="100vw" priority />
+    </div>
+    <div class="bowl" aria-hidden="true">
+      <span class="bowl-photo"><Photo image={images.cashews} alt="" widths={[480, 640, 960]} sizes="28rem" /></span>
+      <span class="bowl-photo"><Photo image={images.cashewRoasted} alt="" widths={[360, 480, 640]} sizes="14rem" /></span>
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Cashew Nuts</span>
+        <h1 id="cn-title">Bulk cashews, <em>bought by the grade.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global supplies cashew nuts wholesale to food makers, packers, retailers and importers, as whole kernels, splits,
+          pieces or roasted nuts.<span class="lead-more"
+            >&#32;Tell us the grade or what you make with them. We compare processors in India and other cashew countries, agree
+            size and moisture, and ship in sealed cartons.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="/contact" data-ask class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See the Grades</button>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: four notes hanging from a wide photo -->
+  <section class="section" aria-labelledby="cn-why-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why Buy Cashews Through Us</span>
+        <h2 id="cn-why-title" class="h2" data-reveal>A cashew supplier <em>who counts the kernels</em></h2>
+      </div>
+      <div class="hang-photo" data-reveal-img>
+        <Photo image={images.cashewSplits} widths={[480, 640, 960, 1280, 1600]} sizes="(max-width: 1240px) 94vw, 1240px" />
+      </div>
+      <ul class="hang swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Tell Us Your Grade" enquire={product} />
+    </div>
+  </section>
+
+  <!-- How it works: steps above and below one line -->
+  <section class="section route on-dark" aria-labelledby="cn-how-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>How a Cashew Order Runs</span>
+        <h2 id="cn-how-title" class="h2" data-reveal>From sample bag <em>to sealed carton</em></h2>
+      </div>
+      <ol class="seesaw">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta label="Ask for a Cashew Sample" enquire={product} />
+    </div>
+  </section>
+
+  <!-- The forms: two wide photos above three -->
+  <section id="items" class="section tint" aria-labelledby="cn-items-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>What You Can Order</span>
+          <h2 id="cn-items-title" class="h2" data-reveal>Cashew grades, <em>whole to pieces</em></h2>
+        </div>
+        <p class="lead" data-reveal>Traders sort kernels by colour, by shape and by size. Broken ones cost less and taste the same.</p>
+      </div>
+      <ul class="kernels">
+        {
+          cashewItems.map((m, i) => (
+            <li data-reveal style={delay((i % 3) * 0.05)}>
+              <span class="kernels-photo">
+                <Photo image={m.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 44vw, (max-width: 960px) 46vw, 40vw" />
+              </span>
+              <h3>{m.name}</h3>
+              <p>{m.note}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Ask for a Cashew Price" enquire={product} />
+    </div>
+  </section>
+
+  <!-- Sizes: the same photo in five true-to-scale circles -->
+  <section id="sizes" class="section" aria-labelledby="cn-sizes-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Cashew Size Chart</span>
+        <h2 id="cn-sizes-title" class="h2" data-reveal>A smaller number <em>is a bigger nut</em></h2>
+        <p class="lead" data-reveal>The number after the W is how many kernels make one pound. The circles show the difference in size.</p>
+      </div>
+      <ul class="sizes">
+        {
+          sizes.map((s, i) => (
+            <li data-reveal style={`--scale:${s.scale.toFixed(3)};${delay(i * 0.05)}`}>
+              <span class="sizes-photo" aria-hidden="true">
+                <span><Photo image={images.cashewDish} alt="" widths={[240, 360, 480]} sizes="13rem" /></span>
+              </span>
+              <h3>{s.grade}</h3>
+              <strong>About {s.grams} g each</strong>
+              <p>{s.use}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Match a Size to My Use" enquire={product} />
+    </div>
+  </section>
+
+  <!-- Who uses them: photos with the words set into a cut corner -->
+  <section id="uses" class="section tint" aria-labelledby="cn-uses-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Choose by What You Make</span>
+          <h2 id="cn-uses-title" class="h2" data-reveal>Cashew kernels for <em>snacks, sweets and sauces</em></h2>
+        </div>
+        <p class="lead" data-reveal>Paying for large white wholes makes sense only when your customer sees them.</p>
+      </div>
+      <ul class="notch swipe-row">
+        {
+          uses.map((u, i) => (
+            <li data-reveal style={delay((i % 2) * 0.06)}>
+              <Photo image={u.image} widths={[480, 640, 960, 1280]} sizes="(max-width: 640px) 80vw, 46vw" />
+              <div>
+                <h3>{u.title}</h3>
+                <p>{u.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Tell Us the Recipe" enquire={product} more={{ href: "/categories/dried-fruits-nuts", label: "All Nuts and Dried Fruits" }} />
+    </div>
+  </section>
+
+  <!-- Packing and freight: a delivery note beside the containers -->
+  <section class="section" aria-labelledby="cn-pack-title">
+    <div class="container waybill-grid">
+      <div class="waybill-photo" data-reveal-img>
+        <Photo image={images.containers} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 50vw" />
+      </div>
+      <div class="waybill">
+        <span class="eyebrow" data-reveal>Packing and Freight</span>
+        <h2 id="cn-pack-title" class="h2" data-reveal>Kept dry, dark <em>and free of air</em></h2>
+        <dl>
+          {
+            spec.map((s) => (
+              <div data-reveal>
+                <dt>{s.name}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p data-reveal>
+          Usual figures in the trade. Yours go into the order. Bringing cashews into India? Read&#32;<a href="/services/import"
+            >how our import service works</a
+          >.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying cashews in bulk" faqs={cashewFaqs} />
+  <JsonLd graph={serviceGraph(trail, "Cashew nut sourcing and wholesale supply", page.description, cashewFaqs)} />
+</BaseLayout>

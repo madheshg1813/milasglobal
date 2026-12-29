@@ -1,4 +1,5 @@
 import { categories } from "./categories";
+import { careItems, ingredientItems } from "./ranges/personal-care";
 import {
   chemicalItems,
   chemicalUseItems,
@@ -32,7 +33,7 @@ export interface SearchEntry {
 }
 
 /** The items on each category page. A new category page adds its own here. */
-const shelves: Record<string, { items: { name: string; also?: string }[] }[]> = {
+const shelves: Record<string, { items: { name: string; also?: string; href?: string }[] }[]> = {
   "agricultural-food": [
     {
       items: [
@@ -82,6 +83,10 @@ const shelves: Record<string, { items: { name: string; also?: string }[] }[]> = 
     { items: vegetableItems },
   ],
   "tea-coffee-beverages": [{ items: drinkItems }],
+  "personal-care-wellness": [
+    { items: ingredientItems },
+    { items: careItems },
+  ],
   "metals-steel": [
     { items: flatMetalItems },
     { items: longMetalItems },
@@ -94,7 +99,9 @@ const shelves: Record<string, { items: { name: string; also?: string }[] }[]> = 
 
 export const searchEntries: SearchEntry[] = categories.flatMap((c) => {
   const items = c.page
-    ? (shelves[c.slug] ?? []).flatMap((s) => s.items.map(({ name, also }) => ({ name, also, category: c.title, url: c.page })))
+    ? (shelves[c.slug] ?? []).flatMap((s) =>
+        s.items.map(({ name, also, href }) => ({ name, also, category: c.title, url: href ?? c.page })),
+      )
     : (c.items ?? []).filter((name) => !name.startsWith("Other")).map((name) => ({ name, category: c.title }));
   return [{ name: c.title, url: c.page, also: c.text }, ...items];
 });
