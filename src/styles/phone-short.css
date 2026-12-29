@@ -540,9 +540,20 @@
     gap: 0.35rem;
   }
 
+  /* The copy buttons stand in one column. */
+  .footer-contact .copyable {
+    justify-content: space-between;
+    width: min(100%, 17rem);
+  }
+
   .footer-bottom {
+    flex-direction: column;
     gap: 0.35rem;
     padding-block: 0.9rem;
+  }
+
+  .footer-bottom > span {
+    text-wrap: balance;
   }
 }
 

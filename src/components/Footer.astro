@@ -5,23 +5,11 @@ import CopyButton from "./CopyButton.astro";
 import { ArrowRight, Mail, Phone, Pin } from "./Icons";
 import Logo from "./Logo.astro";
 
-/** Each link goes to a page of its own (never a # section, never a page that is not built). */
+/** Each link goes to a page of its own (never a # section, never a page that is not built). The categories page
+    lists every category, and the Contact column stands in for a contact link. */
 const company = [
   { label: "About Us", href: "/about" },
   { label: "Product Categories", href: "/categories" },
-  { label: "Agricultural & Food Products", href: "/categories/agricultural-food" },
-  { label: "Fresh Produce", href: "/categories/fresh-produce" },
-  { label: "Spices & Herbs", href: "/categories/spices-herbs" },
-  { label: "Tea, Coffee & Beverages", href: "/categories/tea-coffee" },
-  { label: "Dried Fruits & Nuts", href: "/categories/dried-fruits-nuts" },
-  { label: "Metals & Steel", href: "/categories/metals-steel" },
-  { label: "Industrial & Engineering Goods", href: "/categories/industrial-engineering" },
-  { label: "Industrial Chemicals", href: "/categories/industrial-chemicals" },
-  { label: "Minerals & Ores", href: "/categories/minerals-ores" },
-  { label: "Home Décor & Handicrafts", href: "/categories/home-decor-handicrafts" },
-  { label: "Personal Care & Wellness", href: "/categories/personal-care-wellness" },
-  { label: "Textiles & Apparel", href: "/categories/textiles-apparel" },
-  { label: "Contact Us", href: "/contact" },
 ];
 
 const { email, address } = site.contact;
