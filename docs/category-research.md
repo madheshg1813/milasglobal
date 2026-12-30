@@ -103,6 +103,30 @@ range and still need Milas Global's confirmation.
 | Activated carbon: powder or granules, iodine number | [Wikipedia](https://en.wikipedia.org/wiki/Activated_carbon) |
 | REACH registration from one tonne a year | [HSA Ireland](https://hsa.ie/eng/Publications_and_Forms/Publications/Chemical_and_Hazardous_Substances/chemical_importers_info_sheet.pdf) |
 
+## Coffee Beans (`/categories/tea-coffee/coffee-beans`), checked 28 December 2026
+
+A product page: "coffee beans wholesale" comes from the page plan. Milas Global still has to confirm the forms.
+
+| Fact on the page | Source |
+| --- | --- |
+| Weight lost in roasting: about 10 to 12% light, 15% medium, 20% dark, up to 25% very dark | [Royal Coffee](https://royalcoffee.com/understanding-roast-yield-and-loss/) |
+| Specialty sample: 300 g, 5 full defects at most, no quakers, 9 to 13% moisture | [FAO](https://www.fao.org/4/x6939e/X6939e13.htm) |
+| 275 to 320 bags of 60 kg in a 20 ft container | [specialtycoffee.id](https://specialtycoffee.id/?p=13967) |
+| Bean shape, height, caffeine and taste of Arabica and Robusta | [NCA](https://www.aboutcoffee.org/?p=171) |
+| Lined bags keep damp out, and need dry coffee | [Perfect Daily Grind](https://perfectdailygrind.com/2018/05/how-to-ensure-green-coffee-quality-in-transit-storage/) |
+
+## Microsilica (`/categories/industrial-chemicals/microsilica`), checked 28 December 2026
+
+A product page: "microsilica" and "silica fume" come from the page plan. Milas Global still has to confirm the grades.
+
+| Fact on the page | Source |
+| --- | --- |
+| Particles of about 0.15 microns, a hundred times smaller than cement; about 130 and 600 kg per cubic metre; less bleeding and chloride entry | [Wikipedia](https://en.wikipedia.org/wiki/Silica_fume) |
+| 4 to 15% of cement; which form suits which product; longer mixing; slump 40 to 50 mm higher | [Silica Fume User's Manual](https://www.slideshare.net/slideshow/silicafume-usersmanual-235469115/235469115) |
+| Less rebound in shotcrete | [Shotcrete paper](https://www.engr.psu.edu/ce/courses/ce584/shotcrete/silicafume.pdf) |
+| Dense refractory castables | [AZoM](https://www.azom.com/article.aspx?ArticleID=1572) |
+| Volume of one tonne | Worked out: 1,000 kg divided by the weight of a cubic metre |
+
 ## Minerals & Ores (`/categories/minerals-ores`), checked 26 December 2026
 
 The owner named iron ore, bauxite, quartz, silica sand and other mineral resources. The other items are the usual range and

@@ -1,0 +1,277 @@
+---
+/**
+ * Coffee Beans: the first product page under Tea, Coffee & Beverages. Green and roasted beans, roast loss and sampling.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no estate, roastery,
+ * registration, stock, price or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import "@/styles/coffee-beans.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, Globe, Layers, PackageCheck } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { coffeeFaqs, coffeeItems } from "@/lib/ranges/coffee";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.coffeeBeans;
+const trail = [pages.home, pages.categories, pages.teaCoffee, page];
+const product = "Coffee beans";
+
+const facts = [
+  { icon: Layers, top: "Green or roasted", bottom: "Arabica and Robusta" },
+  { icon: PackageCheck, top: "Cup it first", bottom: "A sample before the order" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const why = [
+  { image: images.cuppingTable, title: "You taste, then decide", text: "The sample you approve becomes the reference for the whole lot." },
+  { image: images.coffeePicking, title: "The farm side explained", text: "You learn where it grew, how it was dried and which crop it is." },
+  { image: images.coffeeRoaster, title: "Matched to your roaster", text: "Tell us the drum, the drink and the blend. We look for beans that behave." },
+  { image: images.sackStack, title: "Packed for the voyage", text: "Sack, liner and marks are agreed, so damp and smells stay outside." },
+];
+
+const steps = [
+  { image: images.espresso, title: "Describe the cup", text: "Filter, espresso, instant or milk coffee." },
+  { image: images.coffeeGreen, title: "See the offers", text: "Lots with grade, crop year and price." },
+  { image: images.coffeeSpoon, title: "Cup the sample", text: "Roast and taste it your own way." },
+  { image: images.roasterDrum, title: "Test a small roast", text: "Look for pale beans and even colour." },
+  { image: images.containers, title: "Ship the lot", text: "Checked, bagged and sent with papers." },
+];
+
+const species = [
+  {
+    image: images.coffeeCherries,
+    name: "Arabica",
+    points: ["Flatter, longer beans", "Milder, with more aroma", "Grown high, at about 600 to 1,800 metres", "Filter coffee and single origins"],
+  },
+  {
+    image: images.coffeePicking,
+    name: "Robusta",
+    points: ["Smaller, rounder beans", "Stronger and more bitter", "About 50 to 60% more caffeine", "Espresso blends and instant coffee"],
+  },
+];
+
+/** What 100 kg of green coffee weighs after roasting. */
+const roasts = [
+  { name: "Light", kg: 89, tone: 1.45 },
+  { name: "Medium", kg: 85, tone: 1.15 },
+  { name: "Dark", kg: 80, tone: 0.85 },
+  { name: "Very dark", kg: 75, tone: 0.6 },
+];
+
+const sample = [
+  { value: "300 g", text: "Green coffee in the sample" },
+  { value: "5", text: "Full defects allowed, at most" },
+  { value: "0", text: "Quakers, the pale unripe beans" },
+  { value: "9 to 13%", text: "Moisture range" },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- Three slanted strips: the plant, the green bean, the roast -->
+  <section class="page-hero cat-hero hero-slants" aria-labelledby="cb-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.roasterDrum} alt="" sizes="100vw" priority />
+    </div>
+    <div class="slants" aria-hidden="true">
+      {
+        [images.cherryHand, images.coffeeGreen, images.coffeeRoasted].map((image) => (
+          <span>
+            <Photo image={image} alt="" widths={[480, 640, 960]} sizes="20rem" />
+          </span>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Coffee Beans</span>
+        <h1 id="cb-title">Coffee beans wholesale, <em>green or roasted.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global supplies coffee beans wholesale to roasters, cafés, packers and importers, from washed Arabica to Robusta for
+          espresso.<span class="lead-more"
+            >&#32;Tell us the cup you want to serve. We find lots in India or other coffee countries, send a sample to taste, and
+            check the beans before they ship.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="/contact" data-ask class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See the Beans</button>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: one joined block, photos and words swapping places -->
+  <section class="section" aria-labelledby="cb-why-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why Buy Coffee Through Us</span>
+        <h2 id="cb-why-title" class="h2" data-reveal>A coffee bean supplier <em>who starts with the cup</em></h2>
+      </div>
+      <ul class="slats swipe-row" data-still>
+        {
+          why.map((w) => (
+            <li>
+              <span class="slats-photo">
+                <Photo image={w.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 80vw, (max-width: 960px) 46vw, 24vw" />
+              </span>
+              <div>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Describe Your Coffee" enquire={product} />
+    </div>
+  </section>
+
+  <!-- How it works: photos that climb like a hillside -->
+  <section class="section route on-dark" aria-labelledby="cb-how-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How a Coffee Bean Order Runs</span>
+          <h2 id="cb-how-title" class="h2" data-reveal>From a sample cup <em>to a full lot</em></h2>
+        </div>
+        <p class="lead" data-reveal>You can stop at any step before the order. Nobody should buy coffee unseen.</p>
+      </div>
+      <ol class="terraces swipe-row" data-still>
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={`--i:${i};${delay(i * 0.06)}`}>
+              <span class="terraces-photo">
+                <Photo image={s.image} alt="" widths={[360, 480, 640]} sizes="(max-width: 640px) 80vw, 19vw" />
+                <span aria-hidden="true">{i + 1}</span>
+              </span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta label="Ask for a Coffee Sample" enquire={product} />
+    </div>
+  </section>
+
+  <!-- The beans: photos with the name on a band, like the print on a sack -->
+  <section id="items" class="section tint" aria-labelledby="cb-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>What You Can Order</span>
+        <h2 id="cb-items-title" class="h2" data-reveal>Green coffee beans <em>and roasted ones</em></h2>
+        <p class="lead" data-reveal>“Washed” and “natural” say how the fruit came off. It changes the taste as much as the plant does.</p>
+      </div>
+      <ul class="sackband">
+        {
+          coffeeItems.map((m, i) => (
+            <li data-reveal style={delay((i % 3) * 0.05)}>
+              <span class="sackband-photo">
+                <Photo image={m.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 44vw, (max-width: 960px) 46vw, 30vw" />
+              </span>
+              <h3>{m.name}</h3>
+              <p>{m.note}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Ask for a Coffee Price" enquire={product} more={{ href: "/categories/tea-coffee", label: "Tea, Cocoa and Other Drinks" }} />
+    </div>
+  </section>
+
+  <!-- The two species: photos meeting on a slant -->
+  <section id="species" class="section" aria-labelledby="cb-species-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Know the Plant</span>
+        <h2 id="cb-species-title" class="h2" data-reveal>Arabica or Robusta, <em>or some of each</em></h2>
+      </div>
+      <div class="diagonal">
+        {
+          species.map((s) => (
+            <article data-reveal>
+              <span class="diagonal-photo">
+                <Photo image={s.image} widths={[480, 640, 960, 1280]} sizes="(max-width: 640px) 50vw, 48vw" />
+              </span>
+              <h3>{s.name}</h3>
+              <ul>
+                {s.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Roast loss: bars of beans, shorter and darker -->
+  <section id="roast" class="section tint" aria-labelledby="cb-roast-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>For Roasters</span>
+          <h2 id="cb-roast-title" class="h2" data-reveal>Roasting takes weight <em>out of every bag</em></h2>
+        </div>
+        <p class="lead" data-reveal>Start with 100 kg of green coffee and this is roughly what you have left to sell.</p>
+      </div>
+      <dl class="roast-bars">
+        {
+          roasts.map((r) => (
+            <div data-reveal>
+              <dt>{r.name}</dt>
+              <dd>
+                <span class="roast-bar" style={`--kg:${r.kg};--tone:${r.tone}`} aria-hidden="true">
+                  <Photo image={images.coffeeRoasted} alt="" widths={[640, 960, 1280]} sizes="(max-width: 640px) 60vw, 70vw" />
+                </span>
+                <strong>{r.kg} kg</strong>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="roast-note" data-reveal>Typical figures. Your roaster, the bean and its moisture move them a little.</p>
+      <SectionCta label="Work Out My Order" enquire={product} />
+    </div>
+  </section>
+
+  <!-- Grading a sample: four round plates over a wide photo -->
+  <section class="section" aria-labelledby="cb-sample-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Checking the Beans</span>
+        <h2 id="cb-sample-title" class="h2" data-reveal>What “specialty grade” <em>means on the tray</em></h2>
+        <p class="lead" data-reveal>These are the figures used in specialty grading. Ordinary commercial lots allow more defects, and cost less.</p>
+      </div>
+      <div class="saucers-scene">
+        <Photo image={images.coffeeSack} widths={[640, 960, 1280, 1600]} sizes="(max-width: 1240px) 94vw, 1240px" />
+        <dl class="saucers">
+          {
+            sample.map((s, i) => (
+              <div data-reveal style={delay(i * 0.06)}>
+                <dt>{s.text}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <p class="saucers-note" data-reveal>
+        Shipping abroad? Read&#32;<a href="/services/export">how we handle an export order</a>&#32;from the sample to the port.
+      </p>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying coffee beans" faqs={coffeeFaqs} />
+  <JsonLd graph={serviceGraph(trail, "Coffee bean sourcing and wholesale supply", page.description, coffeeFaqs)} />
+</BaseLayout>

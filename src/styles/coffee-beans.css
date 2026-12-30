@@ -1,0 +1,515 @@
+/* ==========================================================================
+   Coffee Beans (/categories/tea-coffee/coffee-beans): slanted strips in the
+   hero, a joined photo block, climbing step photos, names printed on a band,
+   two species on a slant, roast bars and round plates. Tokens only.
+   ========================================================================== */
+
+:is(.slats, .terraces, .sackband, .diagonal) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.slats, .sackband) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Hero: three slanted strips ---------- */
+
+.slants {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-slants.hero-slants::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.88) 48%, rgba(7, 31, 23, 0.6) 100%);
+  }
+
+  .cat-hero.hero-slants h1 {
+    font-size: clamp(2.5rem, min(4.4vw, 7.6vh), 4.2rem);
+  }
+
+  .hero-slants .cat-hero-copy {
+    max-width: 38rem;
+  }
+
+  .slants {
+    position: absolute;
+    top: var(--header-h);
+    right: max(var(--gutter), calc((100vw - var(--container)) / 2));
+    bottom: 0;
+    z-index: 0;
+    display: flex;
+    width: min(40rem, calc(100vw - 2 * var(--gutter) - 41rem));
+  }
+
+  .slants span {
+    position: relative;
+    flex: 1;
+    margin-left: -3.2rem;
+    clip-path: polygon(34% 0, 100% 0, 66% 100%, 0 100%);
+  }
+
+  .slants span:first-child {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Why: one joined block ---------- */
+
+.slats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.slats li {
+  display: flex;
+  flex-direction: column;
+}
+
+.slats li:nth-child(even) {
+  flex-direction: column-reverse;
+}
+
+.slats-photo {
+  position: relative;
+  flex: none;
+  height: 17rem;
+  overflow: hidden;
+}
+
+.slats li > div {
+  flex: 1;
+  padding: 1.6rem 1.5rem 1.75rem;
+}
+
+.slats h3 {
+  color: var(--forest);
+}
+
+.slats img,
+.terraces img,
+.sackband img {
+  transition: transform 0.9s var(--ease);
+}
+
+:is(.slats, .terraces, .sackband) li:hover img {
+  transform: scale(1.04);
+}
+
+/* ---------- How: photos that climb ---------- */
+
+.terraces {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: 1.25rem;
+}
+
+.terraces li {
+  display: grid;
+  grid-template-rows: auto auto minmax(3.2rem, auto);
+}
+
+.terraces-photo {
+  position: relative;
+  height: calc(9rem + var(--i) * 2.6rem);
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.terraces-photo > span:last-child {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  background: var(--mint);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--forest-ink);
+}
+
+.terraces p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+/* ---------- The beans: the name on a band ---------- */
+
+.sackband {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 1.25rem;
+}
+
+.sackband li {
+  display: grid;
+  grid-template-rows: 17rem auto;
+  row-gap: 1rem;
+}
+
+.sackband-photo {
+  position: relative;
+  grid-area: 1 / 1;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 4px);
+}
+
+.sackband h3 {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: center;
+  padding: 0.85rem 1rem;
+  background: rgba(250, 250, 247, 0.95);
+  text-align: center;
+  color: var(--forest);
+}
+
+.sackband p {
+  margin: 0;
+}
+
+/* ---------- Arabica and Robusta: a slant between them ---------- */
+
+.diagonal {
+  --cut: 7rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.diagonal article {
+  display: flow-root;
+}
+
+.diagonal-photo {
+  position: relative;
+  display: block;
+  height: 24rem;
+  margin-right: calc(var(--cut) / -2 + 0.35rem);
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px) 0 0 calc(var(--radius) + 8px);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+}
+
+.diagonal article:last-child .diagonal-photo {
+  margin: 0 0 0 calc(var(--cut) / -2 + 0.35rem);
+  border-radius: 0 calc(var(--radius) + 8px) calc(var(--radius) + 8px) 0;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.diagonal h3 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.9rem;
+  color: var(--forest);
+}
+
+.diagonal article:last-child :is(h3, ul) {
+  margin-left: 1.5rem;
+}
+
+.diagonal article > ul {
+  max-width: 30rem;
+}
+
+.diagonal li {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.45;
+}
+
+/* ---------- Roast loss: bars of beans ---------- */
+
+.roast-bars {
+  display: grid;
+  gap: 1rem;
+}
+
+.roast-bars > div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.roast-bars dt {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.roast-bars dd {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.roast-bar {
+  position: relative;
+  width: calc((100% - 7rem) * var(--kg) / 100);
+  height: 5rem;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.roast-bar img {
+  /* Zoomed past the sack in the corner, so only beans show. */
+  transform: scale(1.7);
+  transform-origin: 8% 45%;
+  filter: brightness(var(--tone));
+}
+
+.roast-bars strong {
+  flex: none;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--emerald);
+}
+
+.roast-note,
+.saucers-note {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.saucers-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- The sample: round plates on the beans ---------- */
+
+.saucers-scene {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 25rem;
+  padding: 2.5rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+}
+
+.saucers {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.saucers > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  aspect-ratio: 1;
+  padding: 1.5rem;
+  border-radius: 999px;
+  background: rgba(250, 250, 247, 0.96);
+  box-shadow: var(--shadow-float);
+  text-align: center;
+}
+
+.saucers dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--forest);
+}
+
+.saucers dt {
+  max-width: 10rem;
+  font-size: 0.97rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 960px) {
+  .slats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .slats li:nth-child(even) {
+    flex-direction: column;
+  }
+
+  .slats-photo {
+    height: 14rem;
+  }
+
+  .terraces:not(.swipe-row),
+  .sackband {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .diagonal {
+    --cut: 4rem;
+  }
+
+  .diagonal-photo {
+    height: 17rem;
+  }
+
+  .saucers {
+    grid-template-columns: repeat(2, minmax(0, 13rem));
+    justify-content: center;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  .terraces {
+    gap: 0.75rem;
+  }
+
+  .terraces h3 {
+    font-size: 1.1rem;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .slats.swipe-row {
+    overflow-y: hidden;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .slats li {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .slats-photo {
+    height: 10rem;
+  }
+
+  .slats li > div {
+    padding: 1.1rem 1.15rem 1.25rem;
+  }
+
+  .terraces li {
+    align-self: start;
+  }
+
+  .terraces-photo {
+    height: 11rem;
+  }
+
+  .sackband {
+    gap: 1.25rem 0.9rem;
+  }
+
+  .sackband li {
+    grid-template-rows: 9rem auto;
+    row-gap: 0.6rem;
+  }
+
+  .sackband h3 {
+    padding: 0.5rem 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  .sackband p {
+    font-size: 0.93rem;
+    line-height: 1.4;
+  }
+
+  .diagonal {
+    --cut: 2.5rem;
+  }
+
+  .diagonal-photo {
+    height: 10rem;
+  }
+
+  .diagonal h3 {
+    margin: 1rem 0 0.4rem;
+    font-size: 1.4rem;
+  }
+
+  .diagonal article:first-child ul {
+    padding-right: 0.75rem;
+  }
+
+  .diagonal article:last-child :is(h3, ul) {
+    margin-left: 0.5rem;
+  }
+
+  .diagonal li {
+    font-size: 0.95rem;
+  }
+
+  .roast-bars {
+    gap: 0.9rem;
+  }
+
+  .roast-bars > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .roast-bars dt {
+    font-size: 1.1rem;
+  }
+
+  .roast-bars dd {
+    gap: 0.75rem;
+  }
+
+  .roast-bar {
+    height: 3rem;
+    width: calc((100% - 4.5rem) * var(--kg) / 100);
+  }
+
+  .roast-bars strong {
+    font-size: 1.25rem;
+  }
+
+  .saucers-scene {
+    min-height: 0;
+    padding: 1.25rem 0.9rem;
+  }
+
+  .saucers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .saucers > div {
+    padding: 0.75rem;
+  }
+
+  .saucers dd {
+    font-size: 1.6rem;
+  }
+
+  .saucers dt {
+    max-width: 7.5rem;
+    font-size: 0.86rem;
+  }
+}

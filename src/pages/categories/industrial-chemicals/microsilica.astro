@@ -1,0 +1,282 @@
+---
+/**
+ * Microsilica (silica fume): the first product page under Industrial Chemicals & Materials. Grades, dose, volume and questions.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no plant, approval, stock,
+ * price or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import "@/styles/microsilica.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, Boxes, FileCheck, Globe } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { microsilicaFaqs, microsilicaItems } from "@/lib/ranges/microsilica";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.microsilica;
+const trail = [pages.home, pages.categories, pages.industrialChemicals, page];
+const product = "Microsilica (silica fume)";
+
+const facts = [
+  { icon: Boxes, top: "Densified or loose", bottom: "Small bags or big bags" },
+  { icon: FileCheck, top: "Certificate first", bottom: "Matched to your batch" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const why = [
+  { image: images.concreteWorker, title: "We ask about the pour", text: "A bridge, a floor and a furnace lining need different grades. The use comes first." },
+  { image: images.labGlass, title: "Numbers before price", text: "Silica content, moisture, carbon and fineness are written into the order." },
+  { image: images.bulkBags, title: "Bags your site can lift", text: "Big bags for a batching plant, small ones for a mixer on site." },
+  { image: images.containers, title: "Freight worked out early", text: "This powder is light. We count containers by volume, not only by weight." },
+];
+
+const steps = [
+  { title: "Send the specification", text: "Or tell us what you are building." },
+  { title: "Compare the grades", text: "Data sheets from producers that fit." },
+  { title: "Try it in a mix", text: "A sample for your own trial batch." },
+  { title: "Fix the limits", text: "Test values, bags, tonnage and port." },
+  { title: "Check and ship", text: "The batch certificate is read before loading." },
+];
+
+/** One tonne at two bulk densities: the volume, and the side of a cube that holds it. */
+const forms = [
+  { name: "Undensified", density: 130 },
+  { name: "Densified", density: 600 },
+].map((f) => {
+  const volume = 1000 / f.density;
+  return { ...f, volume: volume.toFixed(1), scale: Math.cbrt(volume / (1000 / 130)) };
+});
+
+const builds = [
+  { image: images.pierBelow, title: "Piers and sea walls", text: "Tighter concrete slows the salt on its way to the steel." },
+  { image: images.damWall, title: "Dams and water tanks", text: "Fewer open pores, so less water finds a path through." },
+  { image: images.roadTunnel, title: "Tunnels and linings", text: "Sprayed layers hold better on rock and overhead." },
+  { image: images.concreteFloor, title: "Hard-working floors", text: "A dense surface stands up to wheels and wear." },
+];
+
+const cement = 400;
+const dose = 8;
+---
+
+<BaseLayout page={page}>
+  <!-- Three columns rising from the ground, each a photo of the work -->
+  <section class="page-hero cat-hero hero-columns" aria-labelledby="ms-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.bridgePiers} alt="" sizes="100vw" priority />
+    </div>
+    <div class="columns" aria-hidden="true">
+      {
+        [images.towerSite, images.pierBelow, images.concretePour].map((image) => (
+          <span>
+            <Photo image={image} alt="" widths={[480, 640, 960]} sizes="16rem" />
+          </span>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Microsilica</span>
+        <h1 id="ms-title">Microsilica for concrete, <em>chosen by its use.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global supplies microsilica, also called silica fume, to concrete producers, contractors, mortar makers and refractory
+          plants.<span class="lead-more"
+            >&#32;Send the project specification, or just tell us what you are building. We compare producers in India and abroad, and
+            check the certificate before your batch is loaded.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="/contact" data-ask class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See the Grades</button>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: photos with cut corners, like a formwork panel -->
+  <section class="section" aria-labelledby="ms-why-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Why Buy Microsilica Through Us</span>
+          <h2 id="ms-why-title" class="h2" data-reveal>A silica fume supplier <em>who reads the specification</em></h2>
+        </div>
+        <p class="lead" data-reveal>The powder all looks grey. The difference is in the data sheet, so that is where we begin.</p>
+      </div>
+      <ul class="chamfer swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span class="chamfer-photo">
+                <Photo image={w.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 80vw, (max-width: 960px) 46vw, 24vw" />
+              </span>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Send Your Specification" enquire={product} />
+    </div>
+  </section>
+
+  <!-- How it works: five floors of one building -->
+  <section class="section route on-dark" aria-labelledby="ms-how-title">
+    <div class="container floors-grid">
+      <div>
+        <span class="eyebrow" data-reveal>How a Microsilica Order Runs</span>
+        <h2 id="ms-how-title" class="h2" data-reveal>Tested in your mix <em>before you commit</em></h2>
+        <p class="lead" data-reveal>A trial batch costs little. A wrong delivery can stop a site.</p>
+        <SectionCta label="Ask for a Trial Sample" enquire={product} align="start" />
+      </div>
+      <ol class="floors">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={`--i:${i};${delay(i * 0.06)}`}>
+              <span aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- The grades: half photo, half words -->
+  <section id="items" class="section tint" aria-labelledby="ms-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>What You Can Order</span>
+        <h2 id="ms-items-title" class="h2" data-reveal>Silica fume grades <em>and where each one goes</em></h2>
+      </div>
+      <ul class="halves">
+        {
+          microsilicaItems.map((m, i) => (
+            <li data-reveal style={delay((i % 2) * 0.06)}>
+              <span class="halves-photo">
+                <Photo image={m.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 24vw" />
+              </span>
+              <div>
+                <h3>{m.name}</h3>
+                <p>{m.note}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Ask for a Microsilica Price" enquire={product} more={{ href: "/categories/industrial-chemicals", label: "All Industrial Chemicals" }} />
+    </div>
+  </section>
+
+  <!-- One tonne in two forms: photo squares drawn to scale -->
+  <section id="volume" class="section" aria-labelledby="ms-volume-title">
+    <div class="container cubes-grid">
+      <div>
+        <span class="eyebrow" data-reveal>Densified or Undensified</span>
+        <h2 id="ms-volume-title" class="h2" data-reveal>One tonne, <em>two very different loads</em></h2>
+        <p class="lead" data-reveal>
+          The loose powder is mostly air. Densifying it packs the same tonne into about a fifth of the space, so more fits in each
+          container.
+        </p>
+        <p class="cubes-note" data-reveal>
+          The dense form needs longer mixing to break its grains apart. If you buy from abroad, see&#32;<a href="/services/import"
+            >how our import service works</a
+          >.
+        </p>
+      </div>
+      <ul class="cubes" data-reveal>
+        {
+          forms.map((f) => (
+            <li>
+              <span class="cubes-photo" style={`--scale:${f.scale.toFixed(3)}`} aria-hidden="true">
+                <span>
+                  <Photo image={images.silicaFume} alt="" widths={[360, 480, 640]} sizes="18rem" />
+                </span>
+              </span>
+              <h3>{f.name}</h3>
+              <strong>About {f.volume} m³</strong>
+              <p>at {f.density} kg per m³</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- What it builds: tall photo, two stacked, tall photo -->
+  <section id="uses" class="section tint" aria-labelledby="ms-uses-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Where It Is Used</span>
+        <h2 id="ms-uses-title" class="h2" data-reveal>High-performance concrete <em>for hard places</em></h2>
+        <p class="lead" data-reveal>The fine particles fill the gaps between cement grains, so the hardened concrete is denser.</p>
+      </div>
+      <ul class="triptych">
+        {
+          builds.map((b, i) => (
+            <li data-reveal style={delay(i * 0.05)}>
+              <Photo image={b.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 46vw, 32vw" />
+              <div>
+                <h3>{b.title}</h3>
+                <p>{b.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="triptych-note" data-reveal>
+        Reinforced work needs steel too. See&#32;<a href="/categories/metals-steel">bars, mesh and beams</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- A small sum: how much powder one cubic metre takes -->
+  <section class="section" aria-labelledby="ms-dose-title">
+    <div class="container dose-grid">
+      <div class="dose-photo" data-reveal-img>
+        <Photo image={images.concreteSite} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 46vw" />
+      </div>
+      <div class="dose" data-dose>
+        <span class="eyebrow">Microsilica Dosage</span>
+        <h2 id="ms-dose-title" class="h2">How much <em>will your job need?</em></h2>
+        <label for="dose-cement">Cement in one cubic metre <output for="dose-cement" data-cement>{cement} kg</output></label>
+        <input id="dose-cement" type="range" min="250" max="600" step="10" value={cement} />
+        <label for="dose-share">Microsilica, by weight of cement <output for="dose-share" data-share>{dose}%</output></label>
+        <input id="dose-share" type="range" min="4" max="15" step="1" value={dose} />
+        <p class="dose-total" aria-live="polite">
+          <strong data-total>{(cement * dose) / 100} kg</strong> for each cubic metre of concrete
+        </p>
+        <p class="dose-note">A guide for ordering only. High-performance mixes typically use 4 to 15%, and your engineer sets the figure.</p>
+        <SectionCta label="Ask for This Quantity" enquire={product} align="start" />
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying microsilica" faqs={microsilicaFaqs} />
+  <JsonLd graph={serviceGraph(trail, "Microsilica and silica fume sourcing and supply", page.description, microsilicaFaqs)} />
+</BaseLayout>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-dose]");
+  if (box) {
+    const [cement, share] = box.querySelectorAll<HTMLInputElement>("input");
+    const show = (part: string, text: string) => {
+      box.querySelector(`[data-${part}]`)!.textContent = text;
+    };
+    const update = () => {
+      show("cement", `${cement.value} kg`);
+      show("share", `${share.value}%`);
+      show("total", `${Math.round((Number(cement.value) * Number(share.value)) / 100)} kg`);
+    };
+    box.addEventListener("input", update);
+    update();
+  }
+</script>

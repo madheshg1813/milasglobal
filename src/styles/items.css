@@ -15,6 +15,24 @@
   color: var(--forest);
 }
 
+/* An item with its own page: the whole row is the link. */
+.drink-menu li:has(a) {
+  position: relative;
+}
+
+.drink-menu h3 a,
+.names-card p a {
+  text-decoration: underline;
+  text-decoration-color: var(--emerald);
+  text-underline-offset: 0.2em;
+}
+
+.drink-menu h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .drink-menu p {
   margin-top: 0.2rem;
   font-size: 0.97rem;

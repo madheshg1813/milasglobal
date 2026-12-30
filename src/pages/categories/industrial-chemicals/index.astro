@@ -186,7 +186,7 @@ const sections = [
                 <Photo image={c.image} widths={[240, 360, 480, 640]} sizes="(max-width: 640px) 44vw, (max-width: 960px) 44vw, 22vw" />
                 <span class="element-formula">{c.formula}</span>
               </span>
-              <h4>{c.name}</h4>
+              <h4>{c.href ? <a href={c.href}>{c.name}</a> : c.name}</h4>
               <p>{c.note}</p>
             </li>
           ))
@@ -299,7 +299,9 @@ const sections = [
       </ol>
       <p class="sixteen-note" data-reveal>
         Section 14 gives the UN number and hazard class, if there is one. Your forwarder needs both before booking a ship. Building with
-        concrete? See&#32;<a href="/categories/metals-steel">steel bars, mesh and beams</a>.
+        concrete? See&#32;<a href="/categories/industrial-chemicals/microsilica">microsilica</a>&#32;and&#32;<a
+          href="/categories/metals-steel">steel bars, mesh and beams</a
+        >.
       </p>
     </div>
   </section>
