@@ -236,6 +236,24 @@
   color: var(--forest);
 }
 
+/* An item with its own page: the whole card is the link. */
+.rack-items li:has(a) {
+  position: relative;
+}
+
+.rack-items h4 a,
+.rack-note a {
+  text-decoration: underline;
+  text-decoration-color: var(--emerald);
+  text-underline-offset: 0.2em;
+}
+
+.rack-items h4 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .rack-items p {
   margin-top: 0.25rem;
   font-size: 0.97rem;

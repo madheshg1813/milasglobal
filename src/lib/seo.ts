@@ -109,7 +109,7 @@ export const pages = {
     description:
       "Order fresh fruits and vegetables by variety, size and season: Milas Global finds the grower, plans the cold chain and lists the papers you need.",
     crumb: "Fresh Produce",
-    updated: "2026-12-28",
+    updated: "2026-12-31",
     priority: 0.8,
   },
   spicesHerbs: {
@@ -128,6 +128,15 @@ export const pages = {
       "Buy bulk cashews by grade, from white wholes to splits and pieces: Milas Global agrees size, moisture and packing, then ships to your port.",
     crumb: "Cashew Nuts",
     updated: "2026-12-28",
+    priority: 0.8,
+  },
+  raisins: {
+    path: "/categories/dried-fruits-nuts/raisins",
+    title: "Raisins Wholesale: Bulk Raisins Supplier | Milas Global",
+    description:
+      "Raisins wholesale and in bulk: golden, brown, black and seeded. Milas Global agrees colour, size and sulphur with a sample, then checks the lot.",
+    crumb: "Raisins",
+    updated: "2026-12-31",
     priority: 0.8,
   },
   teaCoffee: {
@@ -154,7 +163,16 @@ export const pages = {
     description:
       "Metals and steel supplier for import and export: billets, coils, stainless, bars, beams and pipes, with the grade and mill certificate agreed first.",
     crumb: "Metals & Steel",
-    updated: "2026-12-28",
+    updated: "2026-12-31",
+    priority: 0.8,
+  },
+  steelBillets: {
+    path: "/categories/metals-steel/steel-billets",
+    title: "Steel Billets Supplier, Import & Export | Milas Global",
+    description:
+      "Steel billets for rolling mills and forges: Milas Global compares plants, fixes grade, section and length, and checks each cast number before loading.",
+    crumb: "Steel Billets",
+    updated: "2026-12-31",
     priority: 0.8,
   },
   industrialChemicals: {
@@ -181,7 +199,7 @@ export const pages = {
     description:
       "Minerals and ores supplier for iron ore, bauxite, quartz, silica sand, feldspar and stone, with the assay, size and moisture limit agreed before loading.",
     crumb: "Minerals & Ores",
-    updated: "2026-12-26",
+    updated: "2026-12-31",
     priority: 0.8,
   },
   personalCare: {
@@ -208,7 +226,7 @@ export const pages = {
     description:
       "Dried fruits and nuts wholesale: cashews, almonds, makhana, dates, raisins and more. Milas Global agrees the size and tests, then checks the lot.",
     crumb: "Dried Fruits & Nuts",
-    updated: "2026-12-28",
+    updated: "2026-12-31",
     priority: 0.8,
   },
   textilesApparel: {

@@ -193,7 +193,7 @@ const certificate = [
                     <span class="rack-photo">
                       <Photo image={m.image} widths={[240, 360, 480, 640]} sizes="(max-width: 640px) 44vw, (max-width: 1099px) 30vw, 19rem" />
                     </span>
-                    <h4>{m.name}</h4>
+                    <h4>{m.href ? <a href={m.href}>{m.name}</a> : m.name}</h4>
                     <p>{m.note}</p>
                   </li>
                 ))}
@@ -203,7 +203,10 @@ const certificate = [
           </div>
         ))
       }
-      <p class="rack-note" data-reveal>Need aluminium, copper, brass or a finished metal part? Ask us with the alloy, the size or a drawing.</p>
+      <p class="rack-note" data-reveal>
+        Rolling your own bars? See sizes, weights and grades for&#32;<a href="/categories/metals-steel/steel-billets">steel billets</a>. Need
+        aluminium, copper, brass or a finished metal part? Ask us with the alloy, the size or a drawing.
+      </p>
       <SectionCta label="Ask for a Steel Price" enquire={category.title} />
     </div>
   </section>

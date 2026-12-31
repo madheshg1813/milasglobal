@@ -1,0 +1,487 @@
+/* ==========================================================================
+   Raisins (/categories/dried-fruits-nuts/raisins): four petals in the hero,
+   pennant photos, tall photo strips for the steps, round photos on cards, a
+   grade table, wide rounded use photos and packing figures. Tokens only.
+   ========================================================================== */
+
+:is(.pennant, .strips, .cameo, .pills) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.pennant, .cameo, .pills) h3 {
+  color: var(--forest);
+}
+
+:is(.pennant, .cameo, .pills) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+:is(.pills-note, .tally-note) {
+  max-width: 48rem;
+  margin: 1.75rem auto 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+:is(.pills-note, .tally-note) a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Hero: four petals ---------- */
+
+.petals {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-petals.hero-petals::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.88) 48%, rgba(7, 31, 23, 0.62) 100%);
+  }
+
+  .cat-hero.hero-petals h1 {
+    font-size: clamp(2.5rem, min(4.4vw, 7.6vh), 4.2rem);
+  }
+
+  .hero-petals .cat-hero-copy {
+    max-width: 38rem;
+  }
+
+  .petals {
+    --d: min(33rem, calc(100vw - 2 * var(--gutter) - 43rem), 66vh);
+    position: absolute;
+    top: calc(50% + var(--header-h) / 2);
+    right: max(var(--gutter), calc((100vw - var(--container)) / 2));
+    z-index: 0;
+    display: grid;
+    grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    width: var(--d);
+    height: var(--d);
+    transform: translateY(-50%);
+  }
+
+  .petals span {
+    position: relative;
+    overflow: hidden;
+    border-radius: 58% 12% 0 12%;
+    box-shadow: var(--shadow-float);
+  }
+
+  .petals span:nth-child(2) {
+    border-radius: 12% 58% 12% 0;
+  }
+
+  .petals span:nth-child(3) {
+    border-radius: 12% 0 12% 58%;
+  }
+
+  .petals span:nth-child(4) {
+    border-radius: 0 12% 58% 12%;
+  }
+}
+
+/* ---------- Why: pennants ---------- */
+
+.pennant {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.pennant-photo {
+  position: relative;
+  display: block;
+  height: 19rem;
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%);
+}
+
+.pennant li {
+  text-align: center;
+}
+
+:is(.pennant, .cameo, .pills) img {
+  transition: transform 0.9s var(--ease);
+}
+
+:is(.pennant, .cameo, .pills) li:hover img {
+  transform: scale(1.04);
+}
+
+/* ---------- How: tall photo strips ---------- */
+
+.strips {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.strips li {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 25rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.strips li > div {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 6rem 1.15rem 1.25rem;
+  background: linear-gradient(0deg, rgba(7, 31, 23, 0.96) 0%, rgba(7, 31, 23, 0.84) 55%, transparent 100%);
+}
+
+.strips li > div > span {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--mint);
+}
+
+.strips p {
+  margin-top: 0.25rem;
+  line-height: 1.45;
+  color: rgba(250, 250, 247, 0.9);
+}
+
+/* ---------- The kinds: a round photo on each card ---------- */
+
+.cameo {
+  --r: 11rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--r) / 2 + 1.5rem) 1.5rem;
+  padding-top: calc(var(--r) / 2);
+}
+
+.cameo li {
+  padding: 0 1.6rem 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.cameo-photo {
+  position: relative;
+  display: block;
+  width: var(--r);
+  height: var(--r);
+  margin: calc(var(--r) / -2) auto 1.1rem;
+  overflow: hidden;
+  border: 0.45rem solid var(--white);
+  border-radius: 999px;
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Grades: a table beside a photo ---------- */
+
+.grades-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.grades-grid .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.grades-grid .lead {
+  margin-top: 1.1rem;
+}
+
+.grades-photo {
+  position: relative;
+  align-self: stretch;
+  min-height: 30rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+}
+
+.grade-table {
+  width: 100%;
+  margin-top: 1.75rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.grade-table caption {
+  padding-bottom: 0.6rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.grade-table :is(th, td) {
+  padding: 0.8rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.grade-table :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.grade-table thead th {
+  border-color: var(--line-strong);
+  color: var(--emerald);
+}
+
+.grade-table tbody th {
+  font-weight: 500;
+}
+
+.grade-table td {
+  font-weight: 700;
+  color: var(--forest);
+}
+
+/* ---------- Uses: wide rounded photos ---------- */
+
+.pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3rem;
+}
+
+.pills li {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.pills-photo {
+  position: relative;
+  height: 10rem;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+/* ---------- Packing: four figures ---------- */
+
+.tally {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.tally > div {
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.tally dt {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tally dd {
+  margin: 0;
+}
+
+.tally strong {
+  display: block;
+  margin-block: 0.4rem 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  color: var(--emerald);
+}
+
+.tally dd span {
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 1100px) {
+  .pills li {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+
+  .pills-photo {
+    height: 8rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .pennant,
+  .cameo,
+  .tally {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .strips {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .strips li {
+    grid-column: span 2;
+    height: 19rem;
+  }
+
+  .strips li:nth-child(n + 4) {
+    grid-column: span 3;
+    height: 15rem;
+  }
+
+  .grades-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .grades-photo {
+    min-height: 17rem;
+  }
+
+  .pills {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .pennant-photo {
+    height: 12rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .strips {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .strips li:nth-child(n) {
+    grid-column: auto;
+    height: auto;
+    min-height: 5.4rem;
+  }
+
+  .strips li > div {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    align-self: stretch;
+    align-content: center;
+    column-gap: 0.6rem;
+    padding: 0.8rem 6.5rem 0.8rem 1rem;
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.97) 0%, rgba(7, 31, 23, 0.9) 68%, rgba(7, 31, 23, 0.25) 100%);
+  }
+
+  .strips li > div > span {
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+    font-size: 1.7rem;
+  }
+
+  .strips h3 {
+    font-size: 1.15rem;
+  }
+
+  .strips p {
+    margin-top: 0.1rem;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .cameo {
+    --r: 6.5rem;
+    gap: calc(var(--r) / 2 + 0.75rem) 0.75rem;
+  }
+
+  .cameo li {
+    padding: 0 0.8rem 1rem;
+  }
+
+  .cameo-photo {
+    margin-bottom: 0.7rem;
+    border-width: 0.3rem;
+  }
+
+  .cameo h3 {
+    font-size: 1.08rem;
+  }
+
+  .cameo p {
+    font-size: 0.9rem;
+    line-height: 1.38;
+  }
+
+  .grades-grid {
+    gap: 1.4rem;
+  }
+
+  .grades-photo {
+    min-height: 10rem;
+  }
+
+  .grade-table {
+    margin-top: 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  .grade-table :is(th, td) {
+    padding: 0.6rem 0.25rem;
+  }
+
+  .pills {
+    gap: 1rem;
+  }
+
+  .pills li {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .pills-photo {
+    height: 5.5rem;
+  }
+
+  .pills h3 {
+    font-size: 1.12rem;
+  }
+
+  .pills p {
+    font-size: 0.93rem;
+    line-height: 1.38;
+  }
+
+  .tally {
+    gap: 0.75rem;
+  }
+
+  .tally > div {
+    padding: 1rem;
+  }
+
+  .tally strong {
+    font-size: 1.3rem;
+  }
+
+  .tally dd span {
+    font-size: 0.9rem;
+    line-height: 1.38;
+  }
+}

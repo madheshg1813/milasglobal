@@ -1,0 +1,318 @@
+---
+/**
+ * Steel Billets: the first product page under Metals & Steel. Grades, weight, tolerances and questions.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no steel plant, stock,
+ * certificate, price or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import "@/styles/steel-billets.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, FileCheck, Globe, Layers } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { billetFaqs, billetItems } from "@/lib/ranges/billets";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.steelBillets;
+const trail = [pages.home, pages.categories, pages.metalsSteel, page];
+const product = "Steel billets";
+
+const facts = [
+  { icon: Layers, top: "Your section and length", bottom: "Fitted to your furnace" },
+  { icon: FileCheck, top: "Chemistry in writing", bottom: "Read against the certificate" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const why = [
+  { title: "We start at your rolls", text: "What you roll decides the carbon, the section and the length. We ask that before we ask for a price." },
+  { title: "Several plants, one table", text: "Offers from different makers are set side by side, with origin, chemistry and freight in the same columns." },
+  { title: "Heats kept apart", text: "Each cast is listed with its own number and tonnage, so a mixed pile shows up on paper before it reaches your furnace." },
+  { title: "Limits both sides sign", text: "Size, bend, twist and end condition are agreed in millimetres, not in words such as “good quality”." },
+];
+
+const steps = [
+  { title: "Tell us the product", text: "Bar, rod or section, and the mill it runs on." },
+  { title: "Set the chemistry", text: "Carbon, manganese, sulphur and phosphorus limits." },
+  { title: "Compare plants", text: "Price, origin, casting date and port." },
+  { title: "Match cast numbers", text: "Steel against certificate, piece by piece." },
+  { title: "Load and lash", text: "Bundled by cast, secured in the hold." },
+];
+
+const grades = [
+  { name: "3SP", also: "Mild steel", carbon: "0.14 to 0.22%", manganese: "0.40 to 0.65%", use: "Bends and welds easily. For plain rod, squares, flats and light sections." },
+  { name: "5SP", also: "Harder steel", carbon: "0.28 to 0.37%", manganese: "0.50 to 0.80%", use: "Stronger, less soft. Widely bought for rolling into reinforcing bar." },
+];
+
+/** Published limits for a 140 mm billet (docs/category-research.md). */
+const limits = [
+  { value: "−3 / +5 mm", name: "On each side", text: "Too big and it jams in the first stand. Too small and the bar comes out thin." },
+  { value: "10 mm", name: "Between diagonals", text: "A billet leaning into a diamond shape can turn over in the rolls." },
+  { value: "10 mm per metre", name: "Bend", text: "A bent piece catches on the furnace door and the roller table." },
+  { value: "3°", name: "Twist, end to end", text: "Twist carries on into the finished bar." },
+];
+
+const sections = [100, 110, 120, 125, 130, 140, 150, 160, 180];
+const start = { side: 130, length: 12, tonnes: 500 };
+/** Side squared, times the length, times 7,850 kg for a cubic metre of steel. */
+const pieceKg = Math.round((start.side / 1000) ** 2 * start.length * 7850);
+---
+
+<BaseLayout page={page}>
+  <!-- A stack of long photo bars, each pushed a little further out -->
+  <section class="page-hero cat-hero hero-strands" aria-labelledby="sb-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.billetLine} alt="" sizes="100vw" priority />
+    </div>
+    <div class="strands" aria-hidden="true">
+      {
+        [images.moltenFlow, images.billetLine, images.barShelves, images.rebar].map((image) => (
+          <span>
+            <Photo image={image} alt="" widths={[640, 960, 1280]} sizes="36rem" />
+          </span>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Steel Billets</span>
+        <h1 id="sb-title">Steel billets, <em>matched to your mill.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global sources steel billets for rolling mills, forges and traders, in mild steel, rebar, wire rod and alloy
+          grades.<span class="lead-more"
+            >&#32;Tell us what you roll and the section your first stand takes. We compare steel plants in India and abroad, fix the
+            chemistry with you and check every cast number before loading.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="/contact" data-ask class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See the Grades</button>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: a tall photo with four cards stepping over its edge -->
+  <section class="section" aria-labelledby="sb-why-title">
+    <div class="container ingot-grid">
+      <div class="ingot-photo" data-reveal-img>
+        <Photo image={images.ladleGlow} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 46vw" />
+      </div>
+      <div class="ingot-copy">
+        <span class="eyebrow" data-reveal>Why Buy Billets Through Us</span>
+        <h2 id="sb-why-title" class="h2" data-reveal>A steel billet supplier <em>who thinks like a roller</em></h2>
+        <ul class="ingot swipe-row" data-still>
+          {
+            why.map((w, i) => (
+              <li data-reveal style={delay((i % 2) * 0.06)}>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <SectionCta label="Tell Us What You Roll" enquire={product} align="start" />
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works: one hot bar travelling over five rollers -->
+  <section class="section route on-dark" aria-labelledby="sb-how-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How a Billet Order Runs</span>
+          <h2 id="sb-how-title" class="h2" data-reveal>From your grade <em>to the ship’s hold</em></h2>
+        </div>
+        <p class="lead" data-reveal>Five stages in a fixed order. Nothing is loaded until the numbers on the steel match the paper.</p>
+      </div>
+      <div class="conveyor-bar" aria-hidden="true">
+        <Photo image={images.moltenFlow} alt="" widths={[640, 960, 1280]} sizes="(max-width: 1240px) 94vw, 1240px" />
+      </div>
+      <ol class="conveyor">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta label="Get Billet Offers" enquire={product} />
+    </div>
+  </section>
+
+  <!-- The kinds: a white label lapping over each photo -->
+  <section id="items" class="section tint" aria-labelledby="sb-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>What You Can Order</span>
+        <h2 id="sb-items-title" class="h2" data-reveal>MS billets, rebar grades and more, <em>by what they become</em></h2>
+        <p class="lead" data-reveal>A billet is only the start. Each photo shows the product at the other end of the mill.</p>
+      </div>
+      <ul class="lap">
+        {
+          billetItems.map((m, i) => (
+            <li data-reveal style={delay((i % 3) * 0.05)}>
+              <span class="lap-photo">
+                <Photo image={m.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 46vw, (max-width: 960px) 46vw, 30vw" />
+              </span>
+              <div>
+                <h3>{m.name}</h3>
+                <p>{m.note}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Ask for a Billet Price" enquire={product} more={{ href: "/categories/metals-steel", label: "All Metals and Steel" }} />
+    </div>
+  </section>
+
+  <!-- A weight sum: section, length and tonnes give pieces -->
+  <section id="weight" class="section" aria-labelledby="sb-weight-title">
+    <div class="container weigh-grid">
+      <div class="weigh" data-weigh>
+        <span class="eyebrow">Billet Weight Calculator</span>
+        <h2 id="sb-weight-title" class="h2">How many pieces <em>make your tonnage?</em></h2>
+        <label for="weigh-side">Section</label>
+        <select id="weigh-side">
+          {sections.map((s) => <option value={s} selected={s === start.side}>{s} × {s} mm</option>)}
+        </select>
+        <label for="weigh-length">Length <output for="weigh-length" data-length>{start.length} m</output></label>
+        <input id="weigh-length" type="range" min="4" max="14" step="0.5" value={start.length} />
+        <label for="weigh-tonnes">Order <output for="weigh-tonnes" data-tonnes>{start.tonnes} tonnes</output></label>
+        <input id="weigh-tonnes" type="range" min="25" max="3000" step="25" value={start.tonnes} />
+        <dl class="weigh-total" aria-live="polite">
+          <div>
+            <dt>One billet</dt>
+            <dd data-piece>{pieceKg.toLocaleString("en-IN")} kg</dd>
+          </div>
+          <div>
+            <dt>Pieces</dt>
+            <dd data-count>{Math.round((start.tonnes * 1000) / pieceKg).toLocaleString("en-IN")}</dd>
+          </div>
+        </dl>
+        <p class="weigh-note">
+          Worked out at 7,850 kg per cubic metre with square corners. Real billets have rounded corners and weigh slightly less, so
+          the bill is settled on the weighed tonnes.
+        </p>
+      </div>
+      <div class="weigh-photo" data-reveal-img>
+        <Photo image={images.billetLine} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 46vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Two common grades facing each other -->
+  <section id="grades" class="section tint" aria-labelledby="sb-grades-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Billet Chemistry</span>
+          <h2 id="sb-grades-title" class="h2" data-reveal>3SP or 5SP: <em>carbon makes the choice</em></h2>
+        </div>
+        <p class="lead" data-reveal>
+          These two carbon steels are often quoted in world trade. Mills in India also order to IS 2830 and IS 2831.
+        </p>
+      </div>
+      <ul class="duel">
+        {
+          grades.map((g, i) => (
+            <li data-reveal style={delay(i * 0.08)}>
+              <h3>
+                {g.name} <span>{g.also}</span>
+              </h3>
+              <dl>
+                <div>
+                  <dt>Carbon</dt>
+                  <dd>{g.carbon}</dd>
+                </div>
+                <div>
+                  <dt>Manganese</dt>
+                  <dd>{g.manganese}</dd>
+                </div>
+              </dl>
+              <p>{g.use}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="duel-note" data-reveal>
+        Ranges used in price assessments. Your order carries its own limits. Need the raw material before the steel? See&#32;<a
+          href="/categories/minerals-ores">iron ore and other minerals</a
+        >.
+      </p>
+      <SectionCta label="Send Your Chemistry" enquire={product} />
+    </div>
+  </section>
+
+  <!-- What to measure: four figures under a wide photo -->
+  <section class="section" aria-labelledby="sb-limits-title">
+    <div class="container">
+      <div class="figures-top">
+        <div class="figures-photo" data-reveal-img>
+          <Photo image={images.shipAtQuay} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 52vw" />
+        </div>
+        <div>
+          <span class="eyebrow" data-reveal>Billet Tolerances</span>
+          <h2 id="sb-limits-title" class="h2" data-reveal>Measured on the quay, <em>not in your furnace</em></h2>
+          <p class="lead" data-reveal>
+            These are the limits one large maker publishes for a 140 mm billet. We use figures like them as a starting point, then
+            tighten what your mill needs.
+          </p>
+          <p class="figures-more" data-reveal>
+            Bringing steel into India? Read&#32;<a href="/services/import">how our import service works</a>.
+          </p>
+        </div>
+      </div>
+      <dl class="figures">
+        {
+          limits.map((l, i) => (
+            <div data-reveal style={delay(i * 0.05)}>
+              <dt>{l.name}</dt>
+              <dd>
+                <strong>{l.value}</strong>
+                <span>{l.text}</span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying steel billets" faqs={billetFaqs} />
+  <JsonLd graph={serviceGraph(trail, "Steel billet sourcing, import and export", page.description, billetFaqs)} />
+</BaseLayout>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-weigh]");
+  if (box) {
+    const side = box.querySelector("select")!;
+    const [length, tonnes] = box.querySelectorAll<HTMLInputElement>("input");
+    const show = (part: string, text: string) => {
+      box.querySelector(`[data-${part}]`)!.textContent = text;
+    };
+    const update = () => {
+      const piece = Math.round((Number(side.value) / 1000) ** 2 * Number(length.value) * 7850);
+      show("length", `${length.value} m`);
+      show("tonnes", `${Number(tonnes.value).toLocaleString("en-IN")} tonnes`);
+      show("piece", `${piece.toLocaleString("en-IN")} kg`);
+      show("count", Math.round((Number(tonnes.value) * 1000) / piece).toLocaleString("en-IN"));
+    };
+    box.addEventListener("input", update);
+    update();
+  }
+</script>

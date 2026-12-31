@@ -1,0 +1,598 @@
+/* ==========================================================================
+   Steel Billets (/categories/metals-steel/steel-billets): stacked photo bars in
+   the hero, cards stepping over a tall photo, a hot bar on rollers, labels over
+   photos, a weight sum, two facing grades and four limits. Tokens only.
+   ========================================================================== */
+
+:is(.ingot, .conveyor, .lap) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.ingot, .lap) h3 {
+  color: var(--forest);
+}
+
+:is(.ingot, .lap, .duel) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+:is(.duel-note, .figures-more) a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Hero: a stack of long bars ---------- */
+
+.strands {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-strands.hero-strands::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.88) 48%, rgba(7, 31, 23, 0.62) 100%);
+  }
+
+  .cat-hero.hero-strands h1 {
+    font-size: clamp(2.5rem, min(4.4vw, 7.6vh), 4.2rem);
+  }
+
+  .hero-strands .cat-hero-copy {
+    max-width: 38rem;
+  }
+
+  .strands {
+    position: absolute;
+    top: calc(var(--header-h) + 3rem);
+    right: 0;
+    bottom: 3rem;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    width: calc(50vw - 4.5rem);
+  }
+
+  .strands span {
+    position: relative;
+    flex: 1;
+    max-height: 9.5rem;
+    margin-left: 5rem;
+    overflow: hidden;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    box-shadow: var(--shadow-float);
+  }
+
+  .strands span:nth-child(2) {
+    margin-left: 0;
+  }
+
+  .strands span:nth-child(3) {
+    margin-left: 7.5rem;
+  }
+
+  .strands span:nth-child(4) {
+    margin-left: 2.5rem;
+  }
+}
+
+/* ---------- Why: cards over the edge of a tall photo ---------- */
+
+.ingot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  align-items: stretch;
+}
+
+.ingot-photo {
+  position: relative;
+  min-height: 34rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+}
+
+.ingot-copy {
+  align-self: center;
+  padding: 1.5rem 0 1.5rem 3.5rem;
+}
+
+.ingot-copy .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.ingot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0 -8rem;
+}
+
+.ingot li {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.ingot-copy .section-cta {
+  margin-top: 2rem;
+}
+
+/* ---------- How: a hot bar over five rollers ---------- */
+
+.conveyor-bar {
+  position: relative;
+  height: 6.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.conveyor-bar img {
+  object-position: 50% 38%;
+}
+
+.conveyor {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.conveyor li > span {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: -0.6rem auto 1.1rem;
+  position: relative;
+  border: 0.45rem solid var(--forest);
+  border-radius: 999px;
+  background: var(--mint);
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--forest);
+}
+
+.conveyor li {
+  text-align: center;
+}
+
+.conveyor p {
+  margin-top: 0.3rem;
+  line-height: 1.45;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+/* ---------- The kinds: a label lapping over the photo ---------- */
+
+.lap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.lap li {
+  display: flex;
+  flex-direction: column;
+}
+
+.lap-photo {
+  position: relative;
+  height: 14rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 4px);
+}
+
+.lap-photo img {
+  transition: transform 0.9s var(--ease);
+}
+
+.lap li:hover img {
+  transform: scale(1.04);
+}
+
+.lap li > div {
+  position: relative;
+  flex: 1;
+  margin: -3rem 0 0 1.75rem;
+  padding: 1.25rem 1.4rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- The weight sum ---------- */
+
+.weigh-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.weigh-photo {
+  position: relative;
+  align-self: stretch;
+  min-height: 30rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+}
+
+.weigh .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.weigh label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.4rem;
+  font-weight: 600;
+}
+
+.weigh output {
+  flex: none;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--forest);
+}
+
+.weigh :is(select, input) {
+  width: 100%;
+  height: 2.9rem;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+
+.weigh select {
+  margin-top: 0.5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font: inherit;
+  color: var(--forest);
+}
+
+.weigh-total {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 1.1rem 0;
+  border-block: 1px solid var(--line-strong);
+}
+
+.weigh-total dt {
+  color: var(--muted);
+}
+
+.weigh-total dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--emerald);
+}
+
+.weigh-note {
+  margin-top: 0.9rem;
+  font-size: 0.97rem;
+  color: var(--muted);
+}
+
+/* ---------- Two grades, facing ---------- */
+
+.duel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.duel li {
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.duel li:first-child {
+  text-align: right;
+}
+
+.duel h3 {
+  font-family: var(--font-serif);
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--forest);
+}
+
+.duel h3 span {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--emerald);
+}
+
+.duel dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.25rem 1rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.duel dt {
+  font-size: 0.97rem;
+  color: var(--muted);
+}
+
+.duel dd {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.duel-note {
+  max-width: 48rem;
+  margin: 1.5rem auto 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Four limits ---------- */
+
+.figures-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.figures-photo {
+  position: relative;
+  height: 22rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+}
+
+.figures-top .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.figures-top :is(.lead, .figures-more) {
+  margin-top: 1.1rem;
+}
+
+.figures-more {
+  color: var(--muted);
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.figures > div {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.figures dt {
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.figures dd {
+  margin: 0;
+}
+
+.figures strong {
+  display: block;
+  margin-block: 0.35rem 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  line-height: 1.15;
+  color: var(--emerald);
+}
+
+.figures dd span {
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 1100px) {
+  .ingot {
+    margin-left: 0;
+  }
+
+  .ingot-copy {
+    padding-left: 2rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .ingot-grid,
+  .weigh-grid,
+  .figures-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .ingot-photo,
+  .weigh-photo {
+    min-height: 17rem;
+  }
+
+  .ingot-copy {
+    padding: 0;
+  }
+
+  .conveyor {
+    gap: 1rem;
+  }
+
+  .lap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figures-photo {
+    height: 17rem;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .ingot-grid,
+  .weigh-grid,
+  .figures-top {
+    gap: 1.4rem;
+  }
+
+  .ingot-photo,
+  .weigh-photo {
+    min-height: 11rem;
+  }
+
+  .ingot {
+    margin-top: 1.25rem;
+    margin-left: calc(var(--gutter) * -1);
+  }
+
+  .ingot li {
+    padding: 1.15rem;
+  }
+
+  .conveyor-bar {
+    display: none;
+  }
+
+  .conveyor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .conveyor li {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.9rem;
+    text-align: left;
+  }
+
+  .conveyor li > span {
+    width: 2.6rem;
+    height: 2.6rem;
+    margin: 0;
+    border-width: 0;
+    font-size: 1.2rem;
+  }
+
+  .conveyor h3 {
+    font-size: 1.15rem;
+  }
+
+  .conveyor p {
+    margin-top: 0.1rem;
+  }
+
+  .lap {
+    gap: 1rem 0.75rem;
+  }
+
+  .lap-photo {
+    height: 7.5rem;
+  }
+
+  .lap li > div {
+    margin: -1.75rem 0 0 0.5rem;
+    padding: 0.8rem 0.85rem 0.9rem;
+  }
+
+  .lap h3 {
+    font-size: 1.05rem;
+  }
+
+  .lap p {
+    font-size: 0.9rem;
+    line-height: 1.38;
+  }
+
+  .weigh-total dd {
+    font-size: 1.7rem;
+  }
+
+  .duel {
+    gap: 0.75rem;
+  }
+
+  .duel li {
+    padding: 1.1rem 1rem;
+  }
+
+  .duel li:first-child {
+    text-align: left;
+  }
+
+  .duel h3 {
+    font-size: 2.3rem;
+  }
+
+  .duel dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+    margin-block: 0.8rem;
+    padding-block: 0.7rem;
+  }
+
+  .duel p {
+    font-size: 0.93rem;
+    line-height: 1.4;
+  }
+
+  .figures-photo {
+    height: 11rem;
+  }
+
+  .figures {
+    gap: 1.1rem 0.9rem;
+    margin-top: 1.4rem;
+  }
+
+  .figures strong {
+    font-size: 1.35rem;
+  }
+
+  .figures dd span {
+    font-size: 0.93rem;
+    line-height: 1.4;
+  }
+}

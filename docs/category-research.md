@@ -62,7 +62,7 @@ confirmation. The keyword tool gave no volumes. No harvest calendar is shown, be
 | --- | --- |
 | Whole cashews graded by kernels per pound, 150 to 500; moisture 5% at most; bulk packs of 10 to 25 kg, vacuum or gas filled; EU aflatoxin limits 5 (B1) and 10 (total) micrograms per kg | [CBI, cashew nuts](https://www.cbi.eu/node/5661) |
 | Almond moisture 6% or less; sizes in mm or kernels per ounce | [CBI, almonds](https://www.cbi.eu/node/5271) |
-| Raisin moisture 18% for seedless; ochratoxin A below 10 micrograms per kg in the EU; sulphur dioxide declared; cartons of 5 to 15 kg | [CBI, dried grapes](https://www.cbi.eu/node/5310) |
+| Raisin moisture 18% for seedless; ochratoxin A limited in the EU (8 micrograms per kg since 2023, see Raisins); sulphur dioxide declared; cartons of 5 to 15 kg | [CBI, dried grapes](https://www.cbi.eu/node/5310) |
 
 ## Cashew Nuts (`/categories/dried-fruits-nuts/cashew-nuts`), checked 28 December 2026
 
@@ -165,6 +165,31 @@ gave no volumes. No health benefit is claimed for any item.
 | EU: responsible person, safety report, product file, CPNP notice, claims rules | [European Commission](https://single-market-economy.ec.europa.eu/sectors/cosmetics/legislation_en), [trade.gov](https://www.trade.gov/index.php/eu-cosmetics) |
 | US MoCRA: factory registration renewed every two years, product listing updated yearly, small business exemptions | [FDA](https://www.fda.gov/cosmetics/registration-listing-cosmetic-product-facilities-and-products) |
 | US: henna approved only as a hair dye; natural colours; PPD in black henna | [FDA](https://www.fda.gov/cosmetics/products/temporary-tattoos-hennamehndi-and-black-henna-fact-sheet) |
+
+## Steel Billets (`/categories/metals-steel/steel-billets`), checked 31 December 2026
+
+A product page: "steel billets" comes from the page plan (1,300 searches a month in the US, November 2026). Milas Global still
+has to confirm the grades.
+
+| Fact on the page | Source |
+| --- | --- |
+| 140 mm billet: side -3/+5 mm, diagonals 10 mm, bend 10 mm per metre, twist 3 degrees; cast number stamped on each | [British Steel, July 2026](https://www.britishsteel.co.uk/wp-content/uploads/2026/07/Billet-brochure-09.07.2026.pdf) |
+| 3SP: 0.14 to 0.22% carbon, 0.40 to 0.65% manganese; 5SP: 0.28 to 0.37% and 0.50 to 0.80%; GOST 380 | [SMM](https://www.metal.com/methodology/ferrous-metals/smm_ferrous-metals_price/sb3) |
+| A billet is under 230 square cm in section; it becomes bar and wire | [Wikipedia](https://en.wikipedia.org/wiki/Semi-finished_casting_products) |
+| IS 2830 and IS 2831 are on the BIS list for steel quality control orders | [BIS](https://www.bis.gov.in/?p=1697) |
+| Weight of a billet | Worked out: side squared, times length, times 7,850 kg per cubic metre |
+
+## Raisins (`/categories/dried-fruits-nuts/raisins`), checked 31 December 2026
+
+A product page: "raisins bulk" comes from the page plan (320 searches a month in the US, November 2026). Milas Global still has
+to confirm the kinds.
+
+| Fact on the page | Source |
+| --- | --- |
+| US grades A, B and C: stems, cap stems, sugared, mouldy; 18% moisture | [USDA](https://www.ams.usda.gov/sites/default/files/media/Raisin_Standard.pdf) |
+| Names, treated and untreated, cartons of 5 to 15 kg, cartons in a 20 ft container, 12 months at 4 to 20 degrees and 60 to 65% humidity | [CBI, dried grapes](https://www.cbi.eu/node/5310) |
+| EU ochratoxin A limit of 8 micrograms per kg for dried vine fruit since 2023 (CBI still says 10) | [Food Safety Magazine](https://www.food-safety.com/articles/8065-new-eu-maximum-levels-for-mycotoxin-ochratoxin-a) |
+| Growing districts in Maharashtra and Karnataka, 25% recovery, 10 to 14 days of drying, 2,000 ppm sulphur dioxide | [ICAR, National Research Centre for Grapes](https://nrcgrapes.icar.gov.in/sites/default/files/publications/NRCG-QualityandSafeDriedGrapes.pdf) |
 
 ## Main headings
 

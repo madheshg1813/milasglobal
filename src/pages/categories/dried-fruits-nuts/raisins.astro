@@ -1,0 +1,284 @@
+---
+/**
+ * Raisins: a product page under Dried Fruits & Nuts. Kinds, grades, uses, packing and questions.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no vineyard, plant,
+ * stock, price or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import "@/styles/raisins.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, Boxes, FileCheck, Globe } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { raisinFaqs, raisinItems } from "@/lib/ranges/raisins";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.raisins;
+const trail = [pages.home, pages.categories, pages.driedFruitsNuts, page];
+const product = "Raisins";
+
+const facts = [
+  { icon: FileCheck, top: "Colour and size agreed", bottom: "From a sample you keep" },
+  { icon: Boxes, top: "Lined bulk cartons", bottom: "Or packs for the shop" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const why = [
+  { image: images.goldenRaisins, title: "Colour you can point to", text: "“Golden” means something different to every seller. We fix it with a sealed sample that both sides hold." },
+  { image: images.vineRaisins, title: "The crop explained", text: "You hear which harvest the lot is from, and how it was dried, before you decide." },
+  { image: images.raisinsAlmonds, title: "Treated or untreated", text: "Sulphur keeps raisins light, and some buyers cannot use it. We ask first and write it down." },
+  { image: images.labGlass, title: "Tests for your market", text: "Pesticide and mould toxin limits differ by country. The lab report is matched to yours." },
+];
+
+const steps = [
+  { image: images.greenGrapes, title: "Say what it is for", text: "Baking, snacking, gifting or resale." },
+  { image: images.vineRaisins, title: "Choose the crop", text: "Origin, colour and drying method." },
+  { image: images.raisinBowl, title: "Taste the sample", text: "Keep half as your reference." },
+  { image: images.labFlasks, title: "Test the lot", text: "Moisture, residues and toxins." },
+  { image: images.plainCarton, title: "Seal the cartons", text: "Lined, labelled and loaded." },
+];
+
+/** United States grades for seedless raisins (docs/category-research.md). */
+const gradeRows = [
+  { name: "Stem pieces in 2.7 kg", values: ["1", "2", "4"] },
+  { name: "Cap stems in 454 g", values: ["10", "15", "20"] },
+  { name: "Sugared berries", values: ["5%", "10%", "15%"] },
+  { name: "Mouldy berries", values: ["2%", "3%", "4%"] },
+  { name: "Moisture", values: ["18%", "18%", "18%"] },
+];
+
+const uses = [
+  { image: images.raisinBread, title: "Bread and buns", text: "Firm brown raisins that hold their shape when the dough is mixed." },
+  { image: images.raisinCookies, title: "Biscuits and cakes", text: "Small berries, so that every piece gets a fair share." },
+  { image: images.raisinYoghurt, title: "Cereal and yoghurt", text: "Dry enough to stay loose in the bag and not wet the flakes." },
+  { image: images.sweetTopping, title: "Puddings and sweets", text: "Golden or black raisins, chosen for how they look on top." },
+];
+
+const packing = [
+  { value: "5 to 15 kg", name: "Bulk carton", text: "Cardboard with a plastic liner inside." },
+  { value: "About 20 tonnes", name: "One 20 ft container", text: "1,600 cartons of 12.5 kg, or 2,000 of 10 kg." },
+  { value: "4 to 20°C", name: "Store and ship", text: "At 60 to 65% humidity, away from strong smells." },
+  { value: "12 months", name: "Usual shelf life", text: "From packing, when they are kept like that." },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- Four photo petals around one centre -->
+  <section class="page-hero cat-hero hero-petals" aria-labelledby="rs-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.redRaisins} alt="" sizes="100vw" priority />
+    </div>
+    <div class="petals" aria-hidden="true">
+      {
+        [images.greenGrapes, images.raisins, images.raisinBowl, images.vineRaisins].map((image) => (
+          <span>
+            <Photo image={image} alt="" widths={[360, 480, 640]} sizes="16rem" />
+          </span>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Raisins</span>
+        <h1 id="rs-title">Raisins wholesale, <em>by colour and size.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global supplies raisins in bulk to bakeries, cereal makers, packers and importers: golden, brown, black, sultanas
+          and seeded.<span class="lead-more"
+            >&#32;Tell us the colour, the berry size and whether you accept sulphur. We find a packer in India or another raisin
+            country, send a sample and check the lot before it ships.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="/contact" data-ask class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See the Kinds</button>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: photos hanging like pennants -->
+  <section class="section" aria-labelledby="rs-why-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why Buy Raisins Through Us</span>
+        <h2 id="rs-why-title" class="h2" data-reveal>A raisin supplier <em>who settles the details first</em></h2>
+      </div>
+      <ul class="pennant swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span class="pennant-photo">
+                <Photo image={w.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 80vw, (max-width: 960px) 46vw, 24vw" />
+              </span>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Tell Us Your Colour" enquire={product} />
+    </div>
+  </section>
+
+  <!-- How it works: five tall photo strips, grape to carton -->
+  <section class="section route on-dark" aria-labelledby="rs-how-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How a Raisin Order Runs</span>
+          <h2 id="rs-how-title" class="h2" data-reveal>From the vine <em>to a sealed carton</em></h2>
+        </div>
+        <p class="lead" data-reveal>Drying takes a week or two. Choosing the right lot is the part that needs care.</p>
+      </div>
+      <ol class="strips">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <Photo image={s.image} alt="" widths={[360, 480, 640]} sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 20vw" />
+              <div>
+                <span aria-hidden="true">{i + 1}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta label="Ask for a Raisin Sample" enquire={product} />
+    </div>
+  </section>
+
+  <!-- The kinds: a round photo rising out of each card -->
+  <section id="items" class="section tint" aria-labelledby="rs-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>What You Can Order</span>
+        <h2 id="rs-items-title" class="h2" data-reveal>Golden, brown and black raisins, <em>seedless or seeded</em></h2>
+        <p class="lead" data-reveal>The grape sets the size. The drying sets the colour.</p>
+      </div>
+      <ul class="cameo">
+        {
+          raisinItems.map((m, i) => (
+            <li data-reveal style={delay((i % 3) * 0.05)}>
+              <span class="cameo-photo">
+                <Photo image={m.image} widths={[240, 360, 480]} sizes="(max-width: 640px) 28vw, 12rem" />
+              </span>
+              <h3>{m.name}</h3>
+              <p>{m.note}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Ask for a Raisin Price" enquire={product} more={{ href: "/categories/dried-fruits-nuts", label: "All Dried Fruits and Nuts" }} />
+    </div>
+  </section>
+
+  <!-- Grades: a table beside a photo -->
+  <section id="grades" class="section" aria-labelledby="rs-grades-title">
+    <div class="container grades-grid">
+      <div>
+        <span class="eyebrow" data-reveal>Raisin Grades</span>
+        <h2 id="rs-grades-title" class="h2" data-reveal>What grade A <em>really allows</em></h2>
+        <p class="lead" data-reveal>
+          The United States grades put numbers on it: how many stems, how much sugar on the skin, how much mould. They work well as
+          a checklist, whichever country you buy from.
+        </p>
+        <table class="grade-table" data-reveal>
+          <caption>Most allowed in seedless raisins</caption>
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col">Grade A</th>
+              <th scope="col">Grade B</th>
+              <th scope="col">Grade C</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              gradeRows.map((r) => (
+                <tr>
+                  <th scope="row">{r.name}</th>
+                  {r.values.map((v) => <td>{v}</td>)}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="grades-photo" data-reveal-img>
+        <Photo image={images.redRaisins} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 40vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Uses: wide rounded photos with words beside them -->
+  <section id="uses" class="section tint" aria-labelledby="rs-uses-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Choose by What You Make</span>
+          <h2 id="rs-uses-title" class="h2" data-reveal>Bulk raisins for bakeries, <em>cereals and sweets</em></h2>
+        </div>
+        <p class="lead" data-reveal>A raisin that looks best in a gift box is often the wrong one for a dough mixer.</p>
+      </div>
+      <ul class="pills">
+        {
+          uses.map((u, i) => (
+            <li data-reveal style={delay((i % 2) * 0.06)}>
+              <span class="pills-photo">
+                <Photo image={u.image} widths={[360, 480, 640]} sizes="(max-width: 640px) 40vw, 18rem" />
+              </span>
+              <div>
+                <h3>{u.title}</h3>
+                <p>{u.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="pills-note" data-reveal>
+        Making a trail mix as well? See&#32;<a href="/categories/dried-fruits-nuts/cashew-nuts">bulk cashews by grade</a>.
+      </p>
+      <SectionCta label="Tell Us Your Recipe" enquire={product} />
+    </div>
+  </section>
+
+  <!-- Packing: four figures in one row of white cards -->
+  <section class="section" aria-labelledby="rs-pack-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Packing and Storage</span>
+        <h2 id="rs-pack-title" class="h2" data-reveal>Raisins by the carton <em>and by the container</em></h2>
+      </div>
+      <dl class="tally">
+        {
+          packing.map((p, i) => (
+            <div data-reveal style={delay(i * 0.05)}>
+              <dt>{p.name}</dt>
+              <dd>
+                <strong>{p.value}</strong>
+                <span>{p.text}</span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="tally-note" data-reveal>
+        Typical figures for the European trade. Sending raisins abroad from India? Read&#32;<a href="/services/export"
+          >how our export service works</a
+        >.
+      </p>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying raisins in bulk" faqs={raisinFaqs} />
+  <JsonLd graph={serviceGraph(trail, "Raisin sourcing and wholesale supply", page.description, raisinFaqs)} />
+</BaseLayout>

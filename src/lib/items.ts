@@ -28,7 +28,7 @@ export const nutItems: Item[] = [
 ];
 
 export const driedFruitItems: Item[] = [
-  { name: "Raisins", image: images.raisins, note: "Golden or brown, berry size, seedless or not." },
+  { name: "Raisins", image: images.raisins, note: "Golden or brown, berry size, seedless or not.", href: "/categories/dried-fruits-nuts/raisins" },
   { name: "Black raisins", image: images.blackRaisins, note: "With or without seeds, oiled or dry." },
   { name: "Dates", image: images.dates, note: "Variety, soft or dry, stones in or out." },
   { name: "Dried figs", image: images.driedFigs, note: "Loose or strung, size and colour." },
@@ -56,7 +56,7 @@ export const drinkItems: Item[] = [
 /** Steel is asked for by shape first, so the metals page sorts its items that way. */
 export const flatMetalItems: Item[] = [
   { name: "Pig iron and cast iron", image: images.steelPour, note: "Carbon, silicon and phosphorus limits, and the piece weight." },
-  { name: "Steel billets", image: images.steelBillet, note: "Cast from molten steel. Grade, section, length and heat analysis." },
+  { name: "Steel billets", image: images.billetLine, note: "Cast from molten steel. Grade, section, length and heat analysis.", href: "/categories/metals-steel/steel-billets" },
   { name: "Steel coils", image: images.steelCoils, note: "Hot or cold rolled, thickness, width and coil weight." },
   { name: "Stainless steel sheet", image: images.stainlessSheet, note: "Grade such as 304 or 316, thickness and surface finish." },
   { name: "Galvanised steel sheet", image: images.galvanisedSheet, note: "Flat or corrugated, thickness and zinc coating." },
