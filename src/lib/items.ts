@@ -128,7 +128,7 @@ export const clayItems: Item[] = [
 ];
 
 export const metalwareItems: Item[] = [
-  { name: "Brassware", image: images.brassware, note: "Solid or plated, polish or antique finish." },
+  { name: "Brassware", image: images.brassware, note: "Solid or plated, polish or antique finish.", href: "/categories/home-decor-handicrafts/brass-decor" },
   { name: "Copperware", image: images.copperware, note: "Gauge, lining, and plain or hammered." },
   { name: "Lanterns and candle holders", image: images.lanterns, note: "Metal, glass type, height and finish." },
   { name: "Marble inlay pieces", image: images.marbleInlay, note: "Plates, boxes or table tops, and pattern." },

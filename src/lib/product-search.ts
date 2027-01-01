@@ -64,7 +64,7 @@ const shelves: Record<string, { items: { name: string; also?: string; href?: str
   "textiles-apparel": [
     {
       items: [
-        { name: "Cotton fabric", also: "cloth poplin voile cambric twill drill canvas sateen sheeting" },
+        { name: "Cotton fabric", also: "cloth poplin voile cambric twill drill canvas sateen sheeting denim wholesale", href: "/categories/textiles-apparel/cotton-fabric" },
         { name: "Bed linen and towels", also: "sheets home textiles" },
         { name: "Table and kitchen linen", also: "home textiles" },
         { name: "Curtains and cushion covers", also: "home textiles" },
@@ -94,7 +94,14 @@ const shelves: Record<string, { items: { name: string; also?: string; href?: str
   ],
   "industrial-chemicals": [{ items: [...chemicalItems, ...chemicalUseItems] }],
   "minerals-ores": [{ items: [...oreItems, ...glassMineralItems, ...stoneItems] }],
-  "home-decor-handicrafts": [{ items: [...clayItems, ...metalwareItems, ...woodItems, ...wovenItems] }],
+  "home-decor-handicrafts": [
+    { items: [...clayItems, ...metalwareItems, ...woodItems, ...wovenItems] },
+    {
+      items: [
+        { name: "Brass decor", also: "vases candle holders diya oil lamp statue figurine urli knocker", href: "/categories/home-decor-handicrafts/brass-decor" },
+      ],
+    },
+  ],
 };
 
 export const searchEntries: SearchEntry[] = categories.flatMap((c) => {

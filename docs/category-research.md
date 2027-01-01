@@ -191,6 +191,32 @@ to confirm the kinds.
 | EU ochratoxin A limit of 8 micrograms per kg for dried vine fruit since 2023 (CBI still says 10) | [Food Safety Magazine](https://www.food-safety.com/articles/8065-new-eu-maximum-levels-for-mycotoxin-ochratoxin-a) |
 | Growing districts in Maharashtra and Karnataka, 25% recovery, 10 to 14 days of drying, 2,000 ppm sulphur dioxide | [ICAR, National Research Centre for Grapes](https://nrcgrapes.icar.gov.in/sites/default/files/publications/NRCG-QualityandSafeDriedGrapes.pdf) |
 
+## Brass Decor (`/categories/home-decor-handicrafts/brass-decor`), checked 1 January 2027
+
+A product page: "brass decor" comes from the page plan (1,000 searches a month in the US, 170 in the UK, November 2026). Milas
+Global still has to confirm the pieces and finishes.
+
+| Fact on the page | Source |
+| --- | --- |
+| Copper and zinc, yellow brass 67/33, density 8.4 to 8.73, not magnetic, lead added for cutting, bronze uses tin | [Wikipedia, brass](https://en.wikipedia.org/wiki/Brass) |
+| Patterns, sand casting, lathe, hand engraving, polishing, coloured lac and enamel; Moradabad | [Handicrafts India](https://handicrafts.nic.in/crafts/All_Crafts/Craft_Categories/Metal/Other_Metal/Moradabad_Metal_Craft/MoradabadMetalWebPage.html), [YourStory](https://yourstory.com/2026/03/moradabad-brass-metal-craft-engraving-handicraft-industry) |
+| Magnet and scratch checks, soap and water, polish on solid brass only, lacquer wears off | [This Old House](https://www.thisoldhouse.com/cleaning/how-to-clean-brass) |
+| EU lead: 0.05% by weight in parts a child can mouth, under 5 cm, and 0.5% for brass alloys | [Regulation (EU) 2015/628](https://www.legislation.gov.uk/eur/2015/628/data.html) |
+
+## Cotton Fabric (`/categories/textiles-apparel/cotton-fabric`), checked 1 January 2027
+
+A product page: "cotton fabric wholesale" comes from the page plan (260 searches a month in the US, 30 in the UK, November 2026).
+It moved here from Textiles & Apparel, which now uses "textiles wholesale". Milas Global still has to confirm the cloths.
+
+| Fact on the page | Source |
+| --- | --- |
+| Greige, singeing, scouring, bleaching, mercerising | [National Cotton Council](https://www.cotton.org/pubs/cottoncounts/fieldtofabric/fabrics.cfm) |
+| Four-point system: fault lengths and the limit of four points a metre | [Cotton Incorporated](https://www.cottoninc.com/wp-content/uploads/2017/11/defect-classifications.pdf) |
+| Untreated cotton can shrink 10%; sanforizing shrinks it before it is cut | [Heddels](https://www.heddels.com/2012/08/what-is-sanforization-and-why-does-it-matter/), [Wikipedia](https://en.wikipedia.org/wiki/Sanforization) |
+| Azo dyes: 30 mg per kg of listed aromatic amines, skin contact textiles | [Compliance Gate](https://www.compliancegate.com/azo-dye-regulations-european-union/) |
+| Reading a construction: yarn counts, then threads per inch | [Online Clothing Study](https://onlineclothingstudy.com/2020/10/what-is-fabric-count-and-construction.html) |
+| Kilograms and metres | Worked out: metres, times width, times GSM |
+
 ## Main headings
 
 The H1, title and description of a category page use the phrase for the whole category ("Dried fruits and nuts wholesale"),

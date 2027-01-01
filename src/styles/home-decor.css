@@ -291,6 +291,23 @@
   transform: scale(1.05);
 }
 
+/* An item with its own page: the whole card is the link. */
+.shelf li:has(h4 a) {
+  position: relative;
+}
+
+.shelf li h4 a {
+  text-decoration: underline;
+  text-decoration-color: var(--emerald);
+  text-underline-offset: 0.2em;
+}
+
+.shelf li h4 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .shelf h4 {
   font-family: var(--font-serif);
   font-size: 1.2rem;

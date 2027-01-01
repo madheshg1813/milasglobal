@@ -285,6 +285,23 @@
   }
 }
 
+/* An item with its own page: the whole card is the link. */
+.cloth-card:has(h3 a) {
+  position: relative;
+}
+
+.cloth-card h3 a {
+  text-decoration: underline;
+  text-decoration-color: var(--emerald);
+  text-underline-offset: 0.2em;
+}
+
+.cloth-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .cloth-note {
   margin-top: 1.75rem;
   text-align: center;

@@ -1,0 +1,310 @@
+---
+/**
+ * Cotton Fabric: a product page under Textiles & Apparel. Cloths, stages, roll weight, faults and questions.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no mill, stock,
+ * price or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import "@/styles/cotton.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, FileCheck, Globe, Layers } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { cottonFaqs, cottonItems } from "@/lib/ranges/cotton";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.cottonFabric;
+const trail = [pages.home, pages.categories, pages.textilesApparel, page];
+const product = "Cotton fabric";
+
+const facts = [
+  { icon: Layers, top: "Greige to printed", bottom: "Bought at any stage" },
+  { icon: FileCheck, top: "Shade and width agreed", bottom: "From a piece you sign" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const patches = [
+  images.cottonColours,
+  images.creamCloth,
+  images.denimCloth,
+  images.loomColours,
+  images.cottonStack,
+  images.checkedCloth,
+  images.greyTwill,
+  images.printedCloth,
+  images.rawCotton,
+];
+
+const why = [
+  { image: images.clothInHands, title: "We ask what you will sew", text: "The same GSM can suit a shirt or ruin it. The end use comes first, and then the cloth." },
+  { image: images.cottonColours, title: "One shade, held", text: "Your signed piece stays with the order. Each dye lot is compared with it before packing." },
+  { image: images.tapeOnCloth, title: "Usable width, measured", text: "You cut from the width between the selvedges, so that is the width we write down and check." },
+  { image: images.fabricRolls, title: "Rolls you can trace", text: "Lot number, metres and shade are marked on each roll, so your cutting room can sort them." },
+];
+
+const steps = [
+  { image: images.cottonField, title: "Name the use", text: "Garment, bedding, bag or resale." },
+  { image: images.yarnSpools, title: "Fix the cloth", text: "Yarn count, threads, GSM and width." },
+  { image: images.clothInHands, title: "Sign a sample", text: "Feel, shade and shrinkage." },
+  { image: images.weavingShed, title: "Weave and finish", text: "The mill works from your piece." },
+  { image: images.fabricRolls, title: "Inspect and ship", text: "Rolls are checked, marked and loaded." },
+];
+
+const stages = [
+  { image: images.rawCotton, title: "Greige", done: "Straight from the loom.", buyer: "For dye houses and printers who finish it themselves." },
+  { image: images.creamCloth, title: "Bleached", done: "Singed, scoured and whitened.", buyer: "For white goods, or as a base for print." },
+  { image: images.cottonColours, title: "Dyed", done: "Coloured in the piece, lot by lot.", buyer: "For garment makers who need one solid shade." },
+  { image: images.printedCloth, title: "Printed", done: "Your pattern on finished cloth.", buyer: "For fashion, quilting and home brands." },
+];
+
+/** Points for one fault by its length (docs/category-research.md). */
+const faults = [
+  { points: 1, length: "Up to 75 mm", share: 25 },
+  { points: 2, length: "75 to 150 mm", share: 50 },
+  { points: 3, length: "150 to 230 mm", share: 75 },
+  { points: 4, length: "230 mm or longer", share: 100 },
+];
+
+const weights = [60, 80, 100, 120, 150, 180, 200, 250, 300, 350, 400];
+const widths = [112, 120, 137, 150, 160, 180, 240, 280];
+const start = { metres: 5000, width: 150, gsm: 120 };
+const rollKg = (start.metres * start.width * start.gsm) / 100000;
+---
+
+<BaseLayout page={page}>
+  <!-- Nine squares of cloth sewn into a patchwork -->
+  <section class="page-hero cat-hero hero-patch" aria-labelledby="cf-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.cottonField} alt="" sizes="100vw" priority />
+    </div>
+    <div class="patchwork" aria-hidden="true">
+      {
+        patches.map((image) => (
+          <span>
+            <Photo image={image} alt="" widths={[240, 360, 480]} sizes="12rem" />
+          </span>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Cotton Fabric</span>
+        <h1 id="cf-title">Cotton fabric wholesale, <em>by the roll.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global supplies cotton fabric wholesale to garment makers, bedding brands, printers and importers: poplin, sheeting,
+          twill, denim and canvas.<span class="lead-more"
+            >&#32;Tell us the weave, weight, width and colour, or send a cutting. We find a mill in India or another country, get a
+            sample approved and check the rolls.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="/contact" data-ask class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See the Cloths</button>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: photos with a zigzag edge, as if cut with pinking shears -->
+  <section class="section" aria-labelledby="cf-why-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Why Buy Cotton Through Us</span>
+          <h2 id="cf-why-title" class="h2" data-reveal>A cotton fabric supplier <em>who thinks about your cutting table</em></h2>
+        </div>
+        <p class="lead" data-reveal>A fault in the cloth costs most after it has been cut. So we look for it while it is still on the roll.</p>
+      </div>
+      <ul class="pinked swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay((i % 2) * 0.06)}>
+              <span class="pinked-photo">
+                <Photo image={w.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 80vw, 24rem" />
+              </span>
+              <div>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Tell Us What You Sew" enquire={product} />
+    </div>
+  </section>
+
+  <!-- How it works: five capsule photos, like bobbins on a rack -->
+  <section class="section route on-dark" aria-labelledby="cf-how-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>How a Fabric Order Runs</span>
+        <h2 id="cf-how-title" class="h2" data-reveal>From cotton boll <em>to marked roll</em></h2>
+      </div>
+      <ol class="bobbins">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span class="bobbins-photo">
+                <Photo image={s.image} alt="" widths={[240, 360, 480]} sizes="(max-width: 640px) 20vw, 12rem" />
+              </span>
+              <h3><span aria-hidden="true">{i + 1}.</span> {s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta label="Ask for a Fabric Sample" enquire={product} />
+    </div>
+  </section>
+
+  <!-- The cloths: two columns of ruled rows, each with a square of the cloth -->
+  <section id="items" class="section tint" aria-labelledby="cf-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>What You Can Order</span>
+        <h2 id="cf-items-title" class="h2" data-reveal>Poplin, twill, denim, canvas <em>and more cotton cloth</em></h2>
+        <p class="lead" data-reveal>Each can be 100% cotton or a blend. Name the blend, because it changes the feel, the price and the label.</p>
+      </div>
+      <ul class="lengths">
+        {
+          cottonItems.map((m, i) => (
+            <li data-reveal style={delay((i % 2) * 0.05)}>
+              <span class="lengths-photo">
+                <Photo image={m.image} widths={[240, 360, 480]} sizes="(max-width: 640px) 44vw, 11rem" />
+              </span>
+              <div>
+                <h3>{m.name}</h3>
+                <p class="lengths-use">{m.use}</p>
+                <p>{m.note}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Ask for a Fabric Price" enquire={product} more={{ href: "/categories/textiles-apparel", label: "All Textiles" }} />
+    </div>
+  </section>
+
+  <!-- Stages: four tall photos with a paper label, high and low in turn -->
+  <section id="stages" class="section" aria-labelledby="cf-stages-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Greige to Printed</span>
+          <h2 id="cf-stages-title" class="h2" data-reveal>Buy the cloth <em>at the stage you need</em></h2>
+        </div>
+        <p class="lead" data-reveal>The further a mill takes the cloth, the less work is left for you, and the harder it is to change your mind.</p>
+      </div>
+      <ol class="stages">
+        {
+          stages.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <Photo image={s.image} widths={[360, 480, 640]} sizes="(max-width: 960px) 46vw, 24vw" />
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.done}</p>
+                <p>{s.buyer}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Weight: one sentence with the numbers left open -->
+  <section id="weight" class="section tint" aria-labelledby="cf-sum-title">
+    <div class="container sum" data-sum>
+      <span class="eyebrow">Fabric Weight Calculator</span>
+      <h2 id="cf-sum-title" class="h2">What will your metres weigh? <em>Work out the kilograms</em></h2>
+      <p class="sum-line">
+        <label><span class="sr-only">Metres</span><input type="number" inputmode="numeric" min="1" max="1000000" step="1" value={start.metres} data-in="metres" /></label>
+        &#32;metres of cotton,&#32;
+        <label
+          ><span class="sr-only">Width in centimetres</span><select data-in="width"
+            >{widths.map((w) => <option value={w} selected={w === start.width}>{w} cm</option>)}</select
+          ></label
+        >
+        &#32;wide, at&#32;
+        <label
+          ><span class="sr-only">Weight in GSM</span><select data-in="gsm"
+            >{weights.map((w) => <option value={w} selected={w === start.gsm}>{w} GSM</option>)}</select
+          ></label
+        >
+        &#32;weighs about&#32;
+        <output aria-live="polite" data-out="kg">{rollKg.toLocaleString("en-IN")} kg</output>
+      </p>
+      <p class="sum-note">
+        That is <span data-out="rate">{(100000 / (start.width * start.gsm)).toFixed(1)}</span> metres in each kilogram. Cloth only: tubes, wrapping
+        and pallets come on top.
+      </p>
+    </div>
+  </section>
+
+  <!-- Faults: four measured bars beside a photo -->
+  <section id="inspection" class="section" aria-labelledby="cf-faults-title">
+    <div class="container faults-grid">
+      <div class="faults-photo" data-reveal-img>
+        <Photo image={images.darkCloth} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 42vw" />
+      </div>
+      <div>
+        <span class="eyebrow" data-reveal>Fabric Inspection</span>
+        <h2 id="cf-faults-title" class="h2" data-reveal>How a fault <em>gets its points</em></h2>
+        <p class="lead" data-reveal>
+          In the four-point system the length of a fault sets the score. One metre never scores more than four, however many faults
+          it has.
+        </p>
+        <ol class="faults">
+          {
+            faults.map((f) => (
+              <li data-reveal>
+                <strong>
+                  {f.points} {f.points === 1 ? "point" : "points"}
+                </strong>
+                <span>{f.length}</span>
+                <span class="faults-bar" aria-hidden="true" style={`--w: ${f.share}%`} />
+              </li>
+            ))
+          }
+        </ol>
+        <p class="faults-note">
+          Write your limit per 100 square yards into the order. Selling cotton goods abroad? See&#32;<a href="/services/export"
+            >how our export service works</a
+          >. Furnishing a shop? Add&#32;<a
+            href="/categories/home-decor-handicrafts/brass-decor">brass decor</a
+          >&#32;or&#32;<a href="/categories/home-decor-handicrafts">rugs and cushions</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying cotton fabric by the roll" faqs={cottonFaqs} />
+  <JsonLd graph={serviceGraph(trail, "Cotton fabric sourcing and wholesale supply", page.description, cottonFaqs)} />
+</BaseLayout>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-sum]");
+  if (box) {
+    const read = (name: string) => Number(box.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-in="${name}"]`)!.value);
+    const show = (name: string, text: string) => {
+      box.querySelector(`[data-out="${name}"]`)!.textContent = text;
+    };
+    const update = () => {
+      const perMetre = (read("width") * read("gsm")) / 100000;
+      const kg = Math.max(0, read("metres")) * perMetre;
+      show("kg", `${kg.toLocaleString("en-IN", { maximumFractionDigits: kg < 100 ? 1 : 0 })} kg`);
+      show("rate", (1 / perMetre).toFixed(1));
+    };
+    box.addEventListener("input", update);
+    update();
+  }
+</script>
