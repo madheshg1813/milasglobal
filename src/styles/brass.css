@@ -1,0 +1,482 @@
+/* ==========================================================================
+   Brass Decor (/categories/home-decor-handicrafts/brass-decor): a vase through a
+   keyhole, oval frames, a craftsman beside ruled steps, photos of two heights,
+   three checks, a joined frieze and lead limits on ruled lines. Tokens only.
+   ========================================================================== */
+
+:is(.ovals, .bench, .gallery, .trial, .frieze) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.ovals, .gallery, .trial, .frieze) h3 {
+  color: var(--forest);
+}
+
+:is(.ovals, .gallery, .frieze) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+:is(.ovals, .gallery, .frieze) img {
+  transition: transform 0.9s var(--ease);
+}
+
+:is(.ovals, .gallery, .frieze) li:hover img {
+  transform: scale(1.04);
+}
+
+:is(.frieze-note, .ledger-note) {
+  margin-top: 1.75rem;
+  color: var(--muted);
+}
+
+:is(.frieze-note, .ledger-note) a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Hero: a vase through a keyhole ---------- */
+
+.keyhole {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-keyhole.hero-keyhole::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.88) 48%, rgba(7, 31, 23, 0.62) 100%);
+  }
+
+  .cat-hero.hero-keyhole h1 {
+    font-size: clamp(2.5rem, min(4.4vw, 7.6vh), 4.2rem);
+  }
+
+  .hero-keyhole .cat-hero-copy {
+    max-width: 38rem;
+  }
+
+  /* The flowers fill the round part, the vase stands in the slot. */
+  .keyhole {
+    --w: min(25rem, calc(100vw - 2 * var(--gutter) - 44rem), 50vh);
+    position: absolute;
+    top: calc(50% + var(--header-h) / 2);
+    right: max(calc(var(--gutter) + 2rem), calc((100vw - var(--container)) / 2 + 2rem));
+    z-index: 0;
+    display: block;
+    width: var(--w);
+    aspect-ratio: 2 / 3;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 1.5rem 2.5rem rgba(0, 0, 0, 0.45));
+  }
+
+  .keyhole span {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300' preserveAspectRatio='none'%3E%3Cpath d='M100 0a100 100 0 0 1 52 185L176 288q2 12-10 12H34q-12 0-10-12L48 185A100 100 0 0 1 100 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+}
+
+/* ---------- Why: oval frames ---------- */
+
+.ovals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.ovals li {
+  text-align: center;
+}
+
+.ovals-photo {
+  position: relative;
+  display: block;
+  width: min(100%, 14rem);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 1.4rem;
+  overflow: hidden;
+  border-radius: 50%;
+  outline: 1px solid var(--line-strong);
+  outline-offset: 0.55rem;
+}
+
+/* The candlestick stands to the right in its photo. */
+.ovals li:first-child img {
+  object-position: 74% 50%;
+}
+
+/* ---------- How: a craftsman beside five ruled lines ---------- */
+
+.bench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: stretch;
+  gap: 4.5rem;
+}
+
+.bench-photo {
+  position: relative;
+  min-height: 36rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+}
+
+.bench-photo img {
+  object-position: 50% 40%;
+}
+
+.bench-grid .eyebrow,
+.ledger-grid .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.bench {
+  margin-top: 1.75rem;
+}
+
+.bench li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid rgba(250, 250, 247, 0.18);
+}
+
+.bench li > span {
+  grid-row: span 2;
+  align-self: center;
+  font-family: var(--font-serif);
+  font-size: 2.9rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--mint);
+}
+
+.bench p {
+  margin-top: 0.2rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+.bench-grid .section-cta {
+  margin-top: 2rem;
+}
+
+/* ---------- The pieces: photos of two heights ---------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.25rem 1.5rem;
+}
+
+.gallery li {
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-photo {
+  position: relative;
+  display: block;
+  height: 20rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 961px) {
+  .gallery li:nth-child(even) {
+    margin-top: 3.5rem;
+  }
+
+  .gallery li:nth-child(even) .gallery-photo {
+    height: 16.5rem;
+  }
+}
+
+/* ---------- Solid or plated: three checks ---------- */
+
+.trial {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.trial li {
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.trial dl {
+  margin: 1rem 0 0;
+}
+
+.trial dl > div {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.trial dl > div + div {
+  margin-top: 0.85rem;
+}
+
+.trial dt {
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.trial dl > div + div dt {
+  color: var(--muted);
+}
+
+.trial dd {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ---------- Finishes: one joined frieze ---------- */
+
+.frieze {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.frieze-photo {
+  position: relative;
+  display: block;
+  height: 24rem;
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+}
+
+.frieze li:first-child .frieze-photo {
+  border-radius: calc(var(--radius) + 8px) 0 0 calc(var(--radius) + 8px);
+}
+
+.frieze li:last-child .frieze-photo {
+  border-radius: 0 calc(var(--radius) + 8px) calc(var(--radius) + 8px) 0;
+}
+
+.frieze p {
+  padding-right: 1.5rem;
+}
+
+.frieze-note {
+  text-align: center;
+}
+
+/* ---------- Lead: three numbers on ruled lines ---------- */
+
+.ledger-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 4rem;
+}
+
+.ledger-grid .lead {
+  margin-top: 1.1rem;
+}
+
+.ledger-photo {
+  position: relative;
+  min-height: 28rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 8px);
+}
+
+.ledger {
+  margin: 1.5rem 0 0;
+}
+
+.ledger > div {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 1.5rem;
+  padding-block: 1.05rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.ledger dt {
+  grid-column: 2;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.ledger dd {
+  display: contents;
+}
+
+.ledger strong {
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: center;
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--emerald);
+}
+
+.ledger dd span {
+  grid-column: 2;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 960px) {
+  .ovals,
+  .gallery,
+  .frieze {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bench-grid,
+  .ledger-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .bench-photo,
+  .ledger-photo {
+    min-height: 20rem;
+  }
+
+  .trial {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .frieze {
+    row-gap: 1.75rem;
+  }
+
+  .frieze-photo {
+    height: 15rem;
+  }
+
+  .frieze li:nth-child(n) .frieze-photo {
+    border-radius: calc(var(--radius) + 4px) 0 0 calc(var(--radius) + 4px);
+  }
+
+  .frieze li:nth-child(even) .frieze-photo {
+    border-radius: 0 calc(var(--radius) + 4px) calc(var(--radius) + 4px) 0;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .ovals-photo {
+    width: 9.5rem;
+    margin-top: 0.7rem;
+  }
+
+  .bench-photo {
+    min-height: 13rem;
+  }
+
+  .bench-photo img {
+    object-position: 50% 38%;
+  }
+
+  .bench {
+    margin-top: 1rem;
+  }
+
+  .bench li {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    padding-block: 0.7rem;
+  }
+
+  .bench li > span {
+    font-size: 2rem;
+  }
+
+  .bench h3 {
+    font-size: 1.15rem;
+  }
+
+  .bench p {
+    font-size: 0.95rem;
+    line-height: 1.38;
+  }
+
+  .gallery {
+    gap: 1.25rem 0.85rem;
+  }
+
+  .gallery-photo {
+    height: 9.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  :is(.gallery, .frieze) h3 {
+    font-size: 1.1rem;
+  }
+
+  :is(.gallery, .frieze) p {
+    font-size: 0.92rem;
+    line-height: 1.38;
+  }
+
+  .trial {
+    gap: 0.75rem;
+  }
+
+  .trial li {
+    padding: 1.1rem 1.15rem;
+  }
+
+  .trial dl {
+    margin-top: 0.65rem;
+  }
+
+  .trial dl > div {
+    padding-top: 0.55rem;
+  }
+
+  .trial dl > div + div {
+    margin-top: 0.55rem;
+  }
+
+  .frieze {
+    row-gap: 1.1rem;
+  }
+
+  .frieze-photo {
+    height: 9rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .frieze p {
+    padding-right: 0.75rem;
+  }
+
+  .ledger-photo {
+    min-height: 11rem;
+  }
+
+  .ledger > div {
+    grid-template-columns: 5.75rem minmax(0, 1fr);
+    gap: 0 0.9rem;
+    padding-block: 0.8rem;
+  }
+
+  .ledger strong {
+    font-size: 1.75rem;
+  }
+}

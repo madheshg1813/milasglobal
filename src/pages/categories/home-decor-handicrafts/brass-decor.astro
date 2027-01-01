@@ -1,0 +1,270 @@
+---
+/**
+ * Brass Decor: a product page under Home Décor & Handicrafts. Pieces, solid or plated, finishes, lead and questions.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no foundry, stock,
+ * price or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import "@/styles/brass.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, FileCheck, Globe, PackageSearch } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { brassFaqs, brassItems } from "@/lib/ranges/brass";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.brassDecor;
+const trail = [pages.home, pages.categories, pages.homeDecor, page];
+const product = "Brass decor";
+
+const facts = [
+  { icon: PackageSearch, top: "Sample piece first", bottom: "Approve it by hand" },
+  { icon: FileCheck, top: "Solid or plated", bottom: "Stated on the order" },
+  { icon: Globe, top: "Import and export", bottom: "From India and other origins" },
+];
+
+const why = [
+  { image: images.brassCandlestick, title: "Weight in writing", text: "A thinner wall makes a cheaper piece. We write the weight on the order, so the bulk matches the sample." },
+  { image: images.brassStall, title: "The right workshop", text: "Casting a statue and spinning a bowl are different trades. We go to the one your piece needs." },
+  { image: images.antiqueStatue, title: "Finish by sample", text: "“Antique” can mean ten shades of brown. You sign one piece, and the rest are held against it." },
+  { image: images.fragileBox, title: "Packed for its shape", text: "Thin necks and handles bend in transit. Each design gets its own packing before it goes in a carton." },
+];
+
+const steps = [
+  { title: "Share the design", text: "A photo or drawing, with height, width and target weight." },
+  { title: "Approve the first cast", text: "The maker prepares a pattern and pours one piece for you to hold." },
+  { title: "Shape and engrave", text: "Castings are cleaned on a lathe. Patterns are cut in by hand tools." },
+  { title: "Polish and coat", text: "Bright, dark or enamelled, then lacquered if you want the shine kept." },
+  { title: "Count, wrap and ship", text: "Pieces are weighed, compared with your sample and boxed by design." },
+];
+
+const trials = [
+  { name: "Hold a magnet to it", solid: "No pull at all.", plated: "Pulls, if there is steel or iron inside." },
+  { name: "Scratch a hidden spot", solid: "Bright yellow underneath.", plated: "A grey or white metal shows through." },
+  { name: "Feel the weight", solid: "Heavy: about 8.4 to 8.7 grams in each cubic centimetre.", plated: "Often lighter than it looks." },
+];
+
+const finishes = [
+  { image: images.brassRingPull, title: "Polished", text: "Mirror bright. Shows every fingerprint, so many buyers add lacquer." },
+  { image: images.brassLock, title: "Left to age", text: "No coating. The metal darkens with air and handling." },
+  { image: images.antiqueStatue, title: "Antique", text: "Darkened on purpose, with the high points rubbed bright." },
+  { image: images.engravedPot, title: "Engraved", text: "A pattern cut into the metal, sometimes filled with coloured lac or enamel." },
+];
+
+/** European Union limits for lead in consumer goods (docs/category-research.md). */
+const leadRows = [
+  { value: "0.05%", name: "Lead by weight", text: "The general limit for parts a child could put in the mouth." },
+  { value: "0.5%", name: "Allowed in brass alloy", text: "Brass has its own, higher limit under the same rule." },
+  { value: "5 cm", name: "The size that counts", text: "A part narrower than this is treated as one a child can mouth." },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- A tall vase seen through a keyhole -->
+  <section class="page-hero cat-hero hero-keyhole" aria-labelledby="bd-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.brassStall} alt="" sizes="100vw" priority />
+    </div>
+    <div class="keyhole" aria-hidden="true">
+      <span>
+        <Photo image={images.tulipVase} alt="" widths={[480, 640, 960]} sizes="28rem" />
+      </span>
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Brass Decor</span>
+        <h1 id="bd-title">Brass decor wholesale, <em>cast, engraved and polished.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global supplies brass decor in bulk to shops, hotels, decorators and importers: vases, candle holders, lamps, statues,
+          bowls and door hardware.<span class="lead-more"
+            >&#32;Send a photo with the size and finish. We find a workshop in India or another country, show you a sample and check
+            the order before it ships.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="/contact" data-ask class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See the Pieces</button>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: four tall oval frames -->
+  <section class="section" aria-labelledby="bd-why-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why Buy Brass Through Us</span>
+        <h2 id="bd-why-title" class="h2" data-reveal>A brass decor supplier <em>who puts the weight in writing</em></h2>
+      </div>
+      <ul class="ovals swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span class="ovals-photo">
+                <Photo image={w.image} widths={[360, 480, 640]} sizes="(max-width: 640px) 60vw, 16rem" />
+              </span>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Send a Photo of Your Piece" enquire={product} />
+    </div>
+  </section>
+
+  <!-- How it works: a craftsman at the side, five ruled lines beside him -->
+  <section class="section route on-dark" aria-labelledby="bd-how-title">
+    <div class="container bench-grid">
+      <div class="bench-photo" data-reveal-img>
+        <Photo image={images.bellMaker} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 38vw" />
+      </div>
+      <div>
+        <span class="eyebrow" data-reveal>How a Brass Order Runs</span>
+        <h2 id="bd-how-title" class="h2" data-reveal>From your photo <em>to a finished piece</em></h2>
+        <ol class="bench">
+          {
+            steps.map((s, i) => (
+              <li data-reveal style={delay(i * 0.05)}>
+                <span aria-hidden="true">{i + 1}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <SectionCta label="Ask for a Brass Sample" enquire={product} align="start" />
+      </div>
+    </div>
+  </section>
+
+  <!-- The pieces: photos of two heights in four columns -->
+  <section id="items" class="section tint" aria-labelledby="bd-items-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>What You Can Order</span>
+          <h2 id="bd-items-title" class="h2" data-reveal>Brass vases, lamps, statues <em>and door hardware</em></h2>
+        </div>
+        <p class="lead" data-reveal>Examples of what we can look for. Under each is what the workshop will ask you first.</p>
+      </div>
+      <ul class="gallery">
+        {
+          brassItems.map((m, i) => (
+            <li data-reveal style={delay((i % 4) * 0.05)}>
+              <span class="gallery-photo">
+                <Photo image={m.image} widths={[240, 360, 480, 640]} sizes="(max-width: 960px) 44vw, 20rem" />
+              </span>
+              <h3>{m.name}</h3>
+              <p>{m.note}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Ask for a Brass Price" enquire={product} more={{ href: "/categories/home-decor-handicrafts", label: "All Home Decor" }} />
+    </div>
+  </section>
+
+  <!-- Solid or plated: three checks, each with both answers -->
+  <section id="solid-or-plated" class="section" aria-labelledby="bd-trial-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Solid or Plated</span>
+        <h2 id="bd-trial-title" class="h2" data-reveal>Three checks for <em>solid brass decor</em></h2>
+        <p class="lead" data-reveal>Plated pieces cost less and have their place. What matters is knowing which one you are paying for.</p>
+      </div>
+      <ol class="trial">
+        {
+          trials.map((t, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <h3>{t.name}</h3>
+              <dl>
+                <div>
+                  <dt>Solid</dt>
+                  <dd>{t.solid}</dd>
+                </div>
+                <div>
+                  <dt>Plated</dt>
+                  <dd>{t.plated}</dd>
+                </div>
+              </dl>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Finishes: four photos joined in one long frieze -->
+  <section id="finishes" class="section tint" aria-labelledby="bd-finish-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Brass Finishes</span>
+          <h2 id="bd-finish-title" class="h2" data-reveal>Bright, aged or <em>antique brass</em></h2>
+        </div>
+        <p class="lead" data-reveal>The same casting can look new or a hundred years old. The finish decides, and so does the care it needs.</p>
+      </div>
+      <ul class="frieze">
+        {
+          finishes.map((f) => (
+            <li>
+              <span class="frieze-photo">
+                <Photo image={f.image} widths={[360, 480, 640, 960]} sizes="(max-width: 960px) 46vw, 24vw" />
+              </span>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="frieze-note" data-reveal>
+        Need brass fittings and not ornaments? See our&#32;<a href="/categories/industrial-engineering">engineering goods and hardware</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Lead: three numbers on ruled lines beside a photo -->
+  <section class="section" aria-labelledby="bd-lead-title">
+    <div class="container ledger-grid">
+      <div>
+        <span class="eyebrow" data-reveal>Before You Import</span>
+        <h2 id="bd-lead-title" class="h2" data-reveal>Lead in brassware: <em>know the European limits</em></h2>
+        <p class="lead" data-reveal>
+          Foundries often add a little lead because it makes brass easier to cut. If you sell in the European Union, settle the alloy
+          before casting, not after.
+        </p>
+        <dl class="ledger">
+          {
+            leadRows.map((r) => (
+              <div data-reveal>
+                <dt>{r.name}</dt>
+                <dd>
+                  <strong>{r.value}</strong>
+                  <span>{r.text}</span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="ledger-note">
+          Other countries set their own limits. Shipping from India? Read&#32;<a href="/services/export">how we export</a>.
+        </p>
+      </div>
+      <div class="ledger-photo" data-reveal-img>
+        <Photo image={images.brassDish} widths={[480, 640, 960, 1280]} sizes="(max-width: 960px) 92vw, 44vw" />
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying brass decor in bulk" faqs={brassFaqs} />
+  <JsonLd graph={serviceGraph(trail, "Brass decor sourcing and wholesale supply", page.description, brassFaqs)} />
+</BaseLayout>

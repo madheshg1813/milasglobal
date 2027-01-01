@@ -51,6 +51,7 @@ const steps = [
 const ranges = [
   {
     title: "Cotton fabric",
+    href: "/categories/textiles-apparel/cotton-fabric",
     image: images.rawCotton,
     text: "Greige, bleached, dyed or printed cloth by the roll, for garment makers, converters and fabric wholesalers.",
     items: ["Poplin, voile and cambric", "Twill, drill and canvas", "Sateen and sheeting", "Dyed, printed or yarn-dyed"],
@@ -109,7 +110,7 @@ const details = [
       <div class="cat-hero-copy">
         <Breadcrumbs trail={trail} />
         <span class="eyebrow light">Textiles &amp; Apparel</span>
-        <h1 id="tx-title">Cotton fabric wholesale, <em>from India and beyond.</em></h1>
+        <h1 id="tx-title">Textiles wholesale, <em>from India and beyond.</em></h1>
         <p class="cat-hero-lead">
           Milas Global sources cotton fabric, home textiles and made-ups for importers, wholesalers, retail chains and
           private-label brands.<span class="lead-more">&#32;Send the weave, weight, width and quantity. We find a suitable
@@ -205,7 +206,7 @@ const details = [
                 <Photo image={r.image} widths={[480, 640, 960, 1280]} sizes={i ? "(max-width: 960px) 80vw, 22vw" : "(max-width: 960px) 80vw, 44vw"} />
               </div>
               <div class="cloth-body">
-                <h3>{r.title}</h3>
+                <h3>{r.href ? <a href={r.href}>{r.title}</a> : r.title}</h3>
                 <p>{r.text}</p>
                 <ul>
                   {r.items.map((item) => (
@@ -221,7 +222,7 @@ const details = [
         }
       </div>
       <p class="cloth-note" data-reveal>
-        Buying from abroad? See how our <a href="/services/export">export services from India</a> take an order from the
+        Cloth only? See&#32;<a href="/categories/textiles-apparel/cotton-fabric">cotton fabric by the roll</a>. Buying from abroad? See how our <a href="/services/export">export services from India</a> take an order from the
         supplier to your port. For cushions, rugs and wall hangings, see our&#32;<a href="/categories/home-decor-handicrafts"
           >handmade home décor</a
         >.
@@ -271,7 +272,7 @@ const details = [
     <div class="container tag-grid">
       <div class="tag-copy">
         <span class="eyebrow" data-reveal>Your Quotation</span>
-        <h2 id="tx-quote-title" class="h2" data-reveal>Eight details for <em>a bulk cotton quote</em></h2>
+        <h2 id="tx-quote-title" class="h2" data-reveal>Eight details for <em>a bulk textile quote</em></h2>
         <p class="lead" data-reveal>
           Two mills can only be compared if both price the same cloth. Fill in what you know, and we will ask about the
           rest.

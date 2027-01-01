@@ -186,7 +186,7 @@ const rules = [
                   <span class="shelf-photo">
                     <Photo image={m.image} widths={[240, 360, 480, 640]} sizes="(max-width: 960px) 44vw, 18rem" />
                   </span>
-                  <h4>{m.name}</h4>
+                  <h4>{m.href ? <a href={m.href}>{m.name}</a> : m.name}</h4>
                   <p>{m.note}</p>
                 </li>
               ))}
@@ -270,8 +270,10 @@ const rules = [
           }
         </ol>
         <p class="parcel-box">
-          Looking for bed linen, towels or table cloth? They are on our&#32;<a href="/categories/textiles-apparel">textiles and home
-          linen page</a>. For soap, bath salts and incense, see&#32;<a href="/categories/personal-care-wellness">personal care</a>.
+          Metal pieces only? See&#32;<a href="/categories/home-decor-handicrafts/brass-decor">brass decor wholesale</a>. For bed linen and
+          towels, see&#32;<a href="/categories/textiles-apparel">textiles and home linen</a>, and for plain cloth&#32;<a
+            href="/categories/textiles-apparel/cotton-fabric">cotton fabric</a
+          >. For soap, bath salts and incense, see&#32;<a href="/categories/personal-care-wellness">personal care</a>.
         </p>
       </div>
     </div>

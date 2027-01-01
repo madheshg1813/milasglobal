@@ -217,7 +217,16 @@ export const pages = {
     description:
       "Handicrafts and home decor wholesale from India and other origins: ceramics, brassware, woodwork, baskets and rugs, made to a sample you approve first.",
     crumb: "Home Décor & Handicrafts",
-    updated: "2026-12-28",
+    updated: "2027-01-01",
+    priority: 0.8,
+  },
+  brassDecor: {
+    path: "/categories/home-decor-handicrafts/brass-decor",
+    title: "Brass Decor Wholesale & Bulk Supplier | Milas Global",
+    description:
+      "Brass decor wholesale for shops and hotels: vases, candle holders, lamps and statues. Milas Global fixes weight, finish and sample before the bulk order.",
+    crumb: "Brass Decor",
+    updated: "2027-01-01",
     priority: 0.8,
   },
   driedFruitsNuts: {
@@ -231,11 +240,20 @@ export const pages = {
   },
   textilesApparel: {
     path: "/categories/textiles-apparel",
-    title: "Cotton Fabric Wholesale & Home Textiles | Milas Global",
+    title: "Textiles Wholesale: Fabric & Home Linen | Milas Global",
     description:
-      "Cotton fabric wholesale, home textiles and made-ups from India and beyond. Milas Global finds the mill, arranges samples and checks the goods to your spec.",
+      "Textiles wholesale from India and beyond: fabric, home textiles and made-ups. Milas Global finds the mill, arranges samples and checks goods to your spec.",
     crumb: "Textiles & Apparel",
-    updated: "2026-12-24",
+    updated: "2027-01-01",
+    priority: 0.8,
+  },
+  cottonFabric: {
+    path: "/categories/textiles-apparel/cotton-fabric",
+    title: "Cotton Fabric Wholesale by the Roll | Milas Global",
+    description:
+      "Cotton fabric wholesale by the roll: poplin, sheeting, twill, denim and canvas. Milas Global agrees shade, GSM and width, then inspects before loading.",
+    crumb: "Cotton Fabric",
+    updated: "2027-01-01",
     priority: 0.8,
   },
   contact: {
