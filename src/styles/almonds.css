@@ -1,0 +1,702 @@
+/* ==========================================================================
+   Almonds (/categories/dried-fruits-nuts/almonds): almond-shaped photos, prints
+   on white card, steps on a stem over an orchard, tickets, one large kernel with
+   counts, twin columns for each grade and photos with a sash. Tokens only.
+   ========================================================================== */
+
+:is(.snaps, .bough, .stubs, .towers, .sash) h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+:is(.snaps, .stubs, .towers, .sash) h3 {
+  color: var(--forest);
+}
+
+:is(.snaps, .stubs, .sash) p {
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+:is(.towers-note, .sash-note) {
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+:is(.towers-note, .sash-note) a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Hero: three almond-shaped photos ---------- */
+
+.almond-trio {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .cat-hero.hero-kernels.hero-kernels::after {
+    background: linear-gradient(90deg, rgba(7, 31, 23, 0.95) 0%, rgba(7, 31, 23, 0.88) 48%, rgba(7, 31, 23, 0.66) 100%);
+  }
+
+  .cat-hero.hero-kernels h1 {
+    font-size: clamp(2.5rem, min(4.4vw, 7.6vh), 4.2rem);
+  }
+
+  .hero-kernels .cat-hero-copy {
+    max-width: 38rem;
+  }
+
+  .almond-trio {
+    --w: min(13.5rem, calc((100vw - 2 * var(--gutter) - 42rem) / 2.3), 27vh);
+    position: absolute;
+    top: calc(50% + var(--header-h) / 2);
+    right: max(var(--gutter), calc((100vw - var(--container)) / 2));
+    z-index: 0;
+    display: block;
+    width: calc(var(--w) * 2.35);
+    height: calc(var(--w) * 2.2);
+    transform: translateY(-50%);
+    filter: drop-shadow(0 1.5rem 2.5rem rgba(0, 0, 0, 0.45));
+  }
+
+  .almond-trio span {
+    position: absolute;
+    top: 22%;
+    width: var(--w);
+    aspect-ratio: 5 / 8;
+    overflow: hidden;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 160' preserveAspectRatio='none'%3E%3Cpath d='M50 0C62 22 100 58 100 104C100 138 78 160 50 160S0 138 0 104C0 58 38 22 50 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+
+  .almond-trio span:nth-child(1) {
+    left: 0;
+    transform: rotate(-18deg);
+  }
+
+  .almond-trio span:nth-child(2) {
+    top: 2%;
+    left: calc(var(--w) * 0.675);
+    z-index: 1;
+    width: calc(var(--w) * 1.05);
+  }
+
+  .almond-trio span:nth-child(3) {
+    right: 0;
+    transform: rotate(18deg);
+  }
+
+  .almond-trio span:nth-child(2) img {
+    object-position: 46% 50%;
+  }
+}
+
+/* ---------- Why: prints on white card ---------- */
+
+.snaps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.snaps li > div {
+  height: 100%;
+  padding: 0.85rem 0.85rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+  transform: rotate(-1.4deg);
+  transition: transform 0.6s var(--ease);
+}
+
+.snaps li:nth-child(even) > div {
+  transform: translateY(1rem) rotate(1.2deg);
+}
+
+.snaps li:hover > div {
+  transform: none;
+}
+
+.snaps-photo {
+  position: relative;
+  display: block;
+  height: 15rem;
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.snaps :is(h3, p) {
+  padding-inline: 0.35rem;
+}
+
+/* ---------- How: steps on a stem over an orchard ---------- */
+
+.bough-scene {
+  position: relative;
+  isolation: isolate;
+}
+
+.bough-scene > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bough-scene.bough-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(7, 31, 23, 0.84);
+}
+
+.bough {
+  position: relative;
+  max-width: 62rem;
+  margin-inline: auto;
+}
+
+.bough::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(var(--mint), rgba(159, 216, 185, 0.25));
+}
+
+.bough li {
+  position: relative;
+  width: 50%;
+  padding-right: 4rem;
+  text-align: right;
+}
+
+.bough li + li {
+  margin-top: -1rem;
+}
+
+.bough li:nth-child(even) {
+  margin-left: 50%;
+  padding-right: 0;
+  padding-left: 4rem;
+  text-align: left;
+}
+
+.bough li > span {
+  position: absolute;
+  top: 50%;
+  right: -1.5rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--mint);
+  border-radius: 50%;
+  background: var(--forest-ink);
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--mint);
+  transform: translateY(-50%);
+}
+
+.bough li:nth-child(even) > span {
+  right: auto;
+  left: -1.5rem;
+}
+
+.bough li > div {
+  padding: 1.15rem 1.4rem;
+  border: 1px solid rgba(250, 250, 247, 0.16);
+  border-radius: var(--radius);
+  background: rgba(10, 42, 31, 0.82);
+}
+
+.bough p {
+  margin-top: 0.25rem;
+  line-height: 1.5;
+  color: rgba(250, 250, 247, 0.88);
+}
+
+/* ---------- The forms: tickets ---------- */
+
+.stubs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.stubs li {
+  --notch: 0.8rem;
+  --at: 15rem;
+  display: grid;
+  grid-template-columns: var(--at) minmax(0, 1fr);
+  min-height: 11.5rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--white);
+  mask:
+    radial-gradient(circle var(--notch) at var(--at) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--at) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+.stubs-photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.stubs li > div {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-block: 1.1rem;
+  padding: 0 1.5rem 0 1.75rem;
+  border-left: 2px dashed var(--line-strong);
+}
+
+.stubs img,
+.sash img {
+  transition: transform 0.9s var(--ease);
+}
+
+.stubs li:hover img,
+.sash li:hover img {
+  transform: scale(1.04);
+}
+
+/* The open shell lies low in its photo. */
+.stubs li:first-child img {
+  object-position: 50% 82%;
+}
+
+/* ---------- Sizes: one large kernel ---------- */
+
+.countline {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  min-height: 42rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 10px);
+  background: var(--forest-ink);
+}
+
+.countline-photo {
+  position: absolute;
+  inset: 0 auto 0 -3%;
+  width: 58%;
+  height: 100%;
+}
+
+.countline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent 46%, var(--forest-ink) 55%);
+}
+
+.countline-copy {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  width: 46%;
+  padding: 3.5rem 3.5rem 3.5rem 1rem;
+  color: var(--pearl);
+}
+
+.countline .countline-copy.on-dark {
+  background: none;
+}
+
+.countline-copy .h2 {
+  margin-top: 0.9rem;
+}
+
+.countline-copy > p {
+  margin-top: 1rem;
+  line-height: 1.55;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+.countline dl {
+  margin: 1.5rem 0 0;
+}
+
+.countline dl > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.95rem;
+  border-top: 1px solid rgba(250, 250, 247, 0.18);
+}
+
+.countline dt {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--mint);
+}
+
+.countline dd {
+  margin: 0;
+}
+
+.countline dd strong,
+.countline dd span {
+  display: block;
+}
+
+.countline dd span {
+  margin-top: 0.15rem;
+  color: rgba(250, 250, 247, 0.8);
+}
+
+/* ---------- Grades: twin columns ---------- */
+
+.towers-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 4rem;
+}
+
+.towers-grid .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.towers-grid .lead {
+  margin-top: 1.1rem;
+}
+
+.towers {
+  padding: 1.75rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 8px);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.towers-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.75rem;
+  font-weight: 600;
+}
+
+.towers-key span::before {
+  content: "";
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-right: 0.5rem;
+  border-radius: 3px;
+  background: var(--forest);
+}
+
+.towers-key span + span::before,
+.towers-bars span + span {
+  background: var(--mint);
+}
+
+.towers ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.towers-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 17rem;
+  border-bottom: 2px solid var(--line-strong);
+}
+
+.towers-bars span {
+  position: relative;
+  width: 2.3rem;
+  height: calc(var(--v) / 40 * 100%);
+  border-radius: 6px 6px 0 0;
+  background: var(--forest);
+}
+
+.towers-bars b {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  left: 50%;
+  font-size: 0.92rem;
+  color: var(--charcoal);
+  transform: translateX(-50%);
+}
+
+.towers h3 {
+  margin-top: 0.7rem;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.towers-foot {
+  margin-top: 1.1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* ---------- Types: photos with a sash ---------- */
+
+.sash {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.sash-photo {
+  position: relative;
+  display: block;
+  height: 21rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 4px);
+}
+
+.sash li > div {
+  position: relative;
+  padding: 0 0.25rem;
+}
+
+.sash h3 {
+  position: relative;
+  width: fit-content;
+  margin: -1.6rem 0 1.1rem 1.5rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 999px;
+  background: var(--forest);
+  font-size: 1.45rem;
+  color: var(--pearl);
+}
+
+.sash .sash-look {
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.sash-note {
+  text-align: center;
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 960px) {
+  .snaps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  .stubs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .countline {
+    display: block;
+    min-height: 0;
+  }
+
+  .countline-photo {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 19rem;
+  }
+
+  .countline::before {
+    display: none;
+  }
+
+  .countline-copy {
+    width: auto;
+    padding: 2rem;
+  }
+
+  .towers-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .sash {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .snaps {
+    padding-block: 0.75rem 1.25rem;
+  }
+
+  .snaps li:nth-child(even) > div {
+    transform: rotate(1.2deg);
+  }
+
+  .snaps-photo {
+    height: 11rem;
+  }
+
+  .bough::before {
+    left: 1.15rem;
+  }
+
+  .bough li:nth-child(n) {
+    width: auto;
+    margin: 0;
+    padding: 0 0 0 3.1rem;
+    text-align: left;
+  }
+
+  .bough li + li:nth-child(n) {
+    margin-top: 0.7rem;
+  }
+
+  .bough li:nth-child(n) > span {
+    right: auto;
+    left: 0;
+    width: 2.3rem;
+    height: 2.3rem;
+    font-size: 1.05rem;
+  }
+
+  .bough li > div {
+    padding: 0.75rem 1rem;
+  }
+
+  .bough h3 {
+    font-size: 1.15rem;
+  }
+
+  .bough p {
+    font-size: 0.95rem;
+    line-height: 1.38;
+  }
+
+  .stubs {
+    gap: 0.75rem;
+  }
+
+  .stubs li {
+    --notch: 0.5rem;
+    --at: 7.25rem;
+    min-height: 6.75rem;
+  }
+
+  .stubs li > div {
+    margin-block: 0.7rem;
+    padding: 0 0.9rem 0 1rem;
+  }
+
+  .stubs h3 {
+    font-size: 1.12rem;
+  }
+
+  .stubs p {
+    font-size: 0.92rem;
+    line-height: 1.36;
+  }
+
+  .countline-photo {
+    height: 11.5rem;
+  }
+
+  .countline-copy {
+    padding: 1.4rem 1.25rem;
+  }
+
+  .countline dl {
+    margin-top: 1rem;
+  }
+
+  .countline dl > div {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 0.7rem;
+  }
+
+  .countline dt {
+    font-size: 1.5rem;
+  }
+
+  .countline dd {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .towers {
+    padding: 1.1rem 0.85rem;
+  }
+
+  .towers ul {
+    gap: 0.35rem;
+  }
+
+  .towers-bars {
+    gap: 0.15rem;
+    height: 10rem;
+  }
+
+  .towers-bars span {
+    width: 1.55rem;
+  }
+
+  .towers-bars b {
+    font-size: 0.75rem;
+  }
+
+  .towers h3 {
+    font-size: 0.8rem;
+  }
+
+  .sash {
+    gap: 1.25rem;
+  }
+
+  .sash li {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .sash-photo {
+    height: 100%;
+    min-height: 11rem;
+  }
+
+  .sash li > div {
+    align-self: center;
+    padding: 0;
+  }
+
+  .sash h3 {
+    margin: 0 0 0.6rem -1.5rem;
+    padding: 0.4rem 1.1rem;
+    font-size: 1.15rem;
+  }
+
+  .sash li > div p {
+    padding-left: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+}

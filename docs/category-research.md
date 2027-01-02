@@ -217,6 +217,34 @@ It moved here from Textiles & Apparel, which now uses "textiles wholesale". Mila
 | Reading a construction: yarn counts, then threads per inch | [Online Clothing Study](https://onlineclothingstudy.com/2020/10/what-is-fabric-count-and-construction.html) |
 | Kilograms and metres | Worked out: metres, times width, times GSM |
 
+## Almonds (`/categories/dried-fruits-nuts/almonds`), checked 2 January 2027
+
+A product page: "almonds wholesale" comes from the page plan (170 searches a month in the US, 50 in the UK, November 2026). Milas
+Global still has to confirm the types and forms.
+
+| Fact on the page | Source |
+| --- | --- |
+| US grades: doubles 3, 5, 15, 15 and 25%; chipped and scratched 5, 5, 10, 20 and 35%; sizes in kernels per ounce | [USDA standard](https://www.ams.usda.gov/sites/default/files/media/Shelled_Almond_Standard%5B1%5D.pdf) |
+| Nonpareil, California and Mission types, and what each form is used for | [Almond Board of California](https://in.almonds.org/almond-industry/processors-and-suppliers/varieties-and-forms) |
+| Storage below 10°C and 65% humidity, more than two years | [Almond Board of California](https://in.almonds.org/tools-and-resources/food-safety-and-quality/shelf-stability-and-shelf-life) |
+| EU aflatoxin limits 8 and 10 µg/kg ready to eat, 12 and 15 before sorting | [Regulation (EU) 2023/915](https://eur-lex.europa.eu/eli/reg/2023/915) |
+| Main origins: California, Spain, Australia | [CBI](https://www.cbi.eu/market-information/processed-fruit-vegetables-edible-nuts/almonds-0/market-entry) |
+| Kernels in a kilogram, grams each | Worked out: 1 ounce is 28.35 g |
+
+## Turmeric Powder (`/categories/spices-herbs/turmeric-powder`), checked 2 January 2027
+
+A product page: "turmeric powder bulk" comes from the page plan (50 searches a month in the US, 10 in the UK, November 2026). Milas
+Global still has to confirm the forms. No health claims on this page.
+
+| Fact on the page | Source |
+| --- | --- |
+| Curcumin: Alleppey 4 to 7%, Madras about 2% | [FAO](https://www.fao.org/3/ax446e/ax446e.pdf), [INFLIBNET](https://ebooks.inflibnet.ac.in/ftp07/chapter/298/) |
+| Boiling, sun drying, polishing, dry yield of 20 to 25%; trade names and markets | [INFLIBNET](https://ebooks.inflibnet.ac.in/ftp07/chapter/298/), [TNAU](https://agritech.tnau.ac.in/banking/pdf/Tumeric.pdf) |
+| Curcumin at least 2%, all through a 300 micron sieve | [IS 3576:2010](https://law.resource.org/pub/in/bis/S06/is.3576.2010.pdf) |
+| Agmark powder: moisture 10%, ash 7%, lead chromate negative | [TNAU](https://agritech.tnau.ac.in/banking/pdf/Tumeric.pdf) |
+| EU lead 1.5 mg/kg, aflatoxin B1 5 and total 10 µg/kg | [Regulation (EU) 2023/915](https://eur-lex.europa.eu/eli/reg/2023/915) |
+| Lead chromate as a colour adulterant | [Public Health Reports 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5415259) |
+
 ## Main headings
 
 The H1, title and description of a category page use the phrase for the whole category ("Dried fruits and nuts wholesale"),

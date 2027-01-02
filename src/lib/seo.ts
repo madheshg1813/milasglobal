@@ -118,7 +118,7 @@ export const pages = {
     description:
       "Wholesale turmeric, red chilli, cumin and other spices from India and other origins. Milas Global sources whole, ground and blended spices to your spec.",
     crumb: "Spices & Herbs",
-    updated: "2026-12-26",
+    updated: "2027-01-02",
     priority: 0.8,
   },
   cashewNuts: {
@@ -137,6 +137,24 @@ export const pages = {
       "Raisins wholesale and in bulk: golden, brown, black and seeded. Milas Global agrees colour, size and sulphur with a sample, then checks the lot.",
     crumb: "Raisins",
     updated: "2026-12-31",
+    priority: 0.8,
+  },
+  almonds: {
+    path: "/categories/dried-fruits-nuts/almonds",
+    title: "Almonds Wholesale: Bulk Almond Supplier | Milas Global",
+    description:
+      "Almonds wholesale and in bulk: in shell, whole, blanched, sliced, diced and ground. Milas Global agrees the size and grade, then checks the lot.",
+    crumb: "Almonds",
+    updated: "2027-01-02",
+    priority: 0.8,
+  },
+  turmericPowder: {
+    path: "/categories/spices-herbs/turmeric-powder",
+    title: "Turmeric Powder Bulk Supplier, Exporter | Milas Global",
+    description:
+      "Turmeric powder in bulk, with fingers and bulbs. Milas Global agrees curcumin, mesh size and lead tests with you, then checks the lot before it ships.",
+    crumb: "Turmeric Powder",
+    updated: "2027-01-02",
     priority: 0.8,
   },
   teaCoffee: {
@@ -235,7 +253,7 @@ export const pages = {
     description:
       "Dried fruits and nuts wholesale: cashews, almonds, makhana, dates, raisins and more. Milas Global agrees the size and tests, then checks the lot.",
     crumb: "Dried Fruits & Nuts",
-    updated: "2026-12-31",
+    updated: "2027-01-02",
     priority: 0.8,
   },
   textilesApparel: {

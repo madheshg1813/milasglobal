@@ -49,7 +49,7 @@ const steps = [
 ];
 
 const main = [
-  { title: "Turmeric", image: images.turmeric, text: "Dried fingers or fine powder, for food makers, packers and wholesalers.", specs: ["Fingers or powder", "Curcumin level", "Moisture limit", "Mesh size, if ground"] },
+  { title: "Turmeric", href: "/categories/spices-herbs/turmeric-powder", image: images.turmeric, text: "Dried fingers or fine powder, for food makers, packers and wholesalers.", specs: ["Fingers or powder", "Curcumin level", "Moisture limit", "Mesh size, if ground"] },
   { title: "Red chilli", image: images.chillies, text: "Some varieties are bought for heat and others for a deep red colour.", specs: ["Whole, flakes or powder", "Heat in Scoville units", "Colour in ASTA units", "With or without stems"] },
   { title: "Cumin", image: images.cumin, text: "Seeds or powder. Cleaning makes the biggest difference between lots.", specs: ["Seeds or powder", "Purity after cleaning", "Volatile oil", "Moisture limit"] },
 ];
@@ -177,7 +177,7 @@ const tests = [
             <article class="poster" data-reveal style={delay(i * 0.08)}>
               <Photo image={m.image} widths={[480, 640, 960]} sizes="(max-width: 960px) 80vw, 30vw" />
               <div class="poster-body">
-                <h3>{m.title}</h3>
+                <h3>{m.href ? <a href={m.href}>{m.title}</a> : m.title}</h3>
                 <p>{m.text}</p>
                 <ul>
                   {m.specs.map((s) => (
@@ -198,6 +198,9 @@ const tests = [
           {also.map((a) => <li>{a}</li>)}
         </ul>
       </div>
+      <p class="poster-note" data-reveal>
+        Buying one spice only? See the page for&#32;<a href="/categories/spices-herbs/turmeric-powder">turmeric powder in bulk</a>.
+      </p>
       <SectionCta enquire={category.title} more={{ href: "/categories/agricultural-food", label: "Rice, Grains and Pulses" }} />
     </div>
   </section>

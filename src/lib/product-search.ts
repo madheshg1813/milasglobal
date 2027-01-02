@@ -47,7 +47,7 @@ const shelves: Record<string, { items: { name: string; also?: string; href?: str
   "spices-herbs": [
     {
       items: [
-        { name: "Turmeric", also: "haldi curcumin" },
+        { name: "Turmeric powder", also: "haldi curcumin fingers bulbs root bulk", href: "/categories/spices-herbs/turmeric-powder" },
         { name: "Red chilli", also: "chili chilly pepper flakes powder" },
         { name: "Cumin", also: "jeera seeds" },
         { name: "Black pepper", also: "peppercorn" },
