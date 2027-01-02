@@ -1,0 +1,309 @@
+---
+/**
+ * Turmeric powder: a product page under Spices & Herbs. Forms, stages, curcumin, tests, uses and questions.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no mill, stock,
+ * price, minimum order or health effect. Section layouts are listed in docs/section-variants.md.
+ */
+import "@/styles/turmeric.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, FileCheck, Globe, Layers } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { turmericFaqs, turmericItems } from "@/lib/ranges/turmeric";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.turmericPowder;
+const trail = [pages.home, pages.categories, pages.spicesHerbs, page];
+const product = "Turmeric Powder";
+
+const facts = [
+  { icon: FileCheck, top: "Curcumin stated", bottom: "As a percentage" },
+  { icon: Layers, top: "Powder or fingers", bottom: "Ground to your mesh" },
+  { icon: Globe, top: "Import and export", bottom: "India and other origins" },
+];
+
+const why = [
+  { image: images.labGlass, title: "Lead is asked about first", text: "Bright colour can be faked with a toxic pigment. We ask for that test before we talk about price." },
+  { image: images.turmericSpoon, title: "Strength as a number", text: "“High curcumin” means little. Your order says what percentage, and how it was measured." },
+  { image: images.turmericFingers, title: "Roots you can see", text: "Want proof of what was ground? Ask for fingers from the same lot beside the powder." },
+  { image: images.turmericPlant, title: "More than one market", text: "Erode, Sangli and Nizamabad do not sell the same root. We compare them for your use." },
+];
+
+const steps = [
+  { title: "Set the strength", text: "Curcumin, mesh and the use." },
+  { title: "Name your country", text: "Its limits decide the tests." },
+  { title: "Try the powder", text: "Cook with it, and test it." },
+  { title: "Grind and pack", text: "To the sample you approved." },
+  { title: "Check and ship", text: "Reports matched to the lot." },
+];
+
+const stages = [
+  { title: "Fresh root", text: "Dug up, washed and boiled for 45 to 60 minutes, within two or three days of the harvest." },
+  { title: "Dried pieces", text: "Ten to fifteen days in the sun, then polished in a drum. Four to five kilos have become one." },
+  { title: "Ground powder", text: "Milled and sieved to the fineness you ask for, at no more than 10 percent moisture." },
+];
+
+/** Curcumin by weight (docs/category-research.md). Each round photo is filled up to its share of 8 percent. */
+const strengths = [
+  { figure: "2%", v: 2, title: "Madras type", text: "Also the least that the Indian Standard accepts. For curry powders and everyday cooking." },
+  { figure: "3%", v: 3, title: "A common powder offer", text: "Often quoted for export. A middle choice for packers and food factories." },
+  { figure: "4 to 7%", v: 7, title: "Alleppey type", text: "Deep orange-yellow and higher in oil. For buyers who need strong colour from less powder." },
+];
+
+const tests = [
+  { name: "Moisture", limit: "10% at most", text: "Agmark figure for powder. Damp powder cakes and can grow mould." },
+  { name: "Total ash", limit: "7% at most", text: "Agmark again. A high figure points to soil or added chalk." },
+  { name: "Lead chromate", limit: "None", text: "The yellow pigment. An Agmark powder must test negative." },
+  { name: "Lead", limit: "1.5 mg per kg", text: "European Union limit for dried roots and rhizomes." },
+  { name: "Aflatoxin", limit: "10 µg per kg", text: "European Union total, with no more than 5 of type B1." },
+];
+
+const uses = [
+  { image: images.yellowDal, title: "Spice brands", text: "Retail packs for home kitchens" },
+  { image: images.curryRice, title: "Ready meals", text: "Sauces, curries and soups" },
+  { image: images.turmericSprinkle, title: "Blends and batters", text: "Curry powder, coatings and dry mixes" },
+  { image: images.mangoPickle, title: "Pickles", text: "Coarse powder in oil and brine" },
+  { image: images.turmericMilk, title: "Drinks", text: "Golden milk and latte mixes" },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- Root, finger and powder: three photos that overlap and come forward -->
+  <section class="page-hero cat-hero hero-unearth" aria-labelledby="tu-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.turmericTexture} alt="" sizes="100vw" priority />
+    </div>
+    <div class="unearth" aria-hidden="true">
+      {
+        [images.turmericFresh, images.turmericSticks, images.turmericBowl].map((image) => (
+          <span>
+            <Photo image={image} alt="" widths={[360, 480, 640]} sizes="19rem" />
+          </span>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Turmeric Powder</span>
+        <h1 id="tu-title">Turmeric powder in bulk, <em>to your curcumin level.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global supplies turmeric powder in bulk, with fingers and bulbs, to spice brands, food factories and importers.<span
+            class="lead-more"
+            >&#32;Tell us the curcumin percentage, the mesh size and the country you sell in. We find a grinder, send a sample and have
+            the lot tested before it ships.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="/contact" data-ask class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See the Forms</button>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: photos with a wavy foot, like a heap of powder -->
+  <section class="section" aria-labelledby="tu-why-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>Why Buy Turmeric Through Us</span>
+          <h2 id="tu-why-title" class="h2" data-reveal>A turmeric supplier <em>who asks for the lab report</em></h2>
+        </div>
+        <p class="lead" data-reveal>Turmeric is one of the spices most often tampered with. We buy it with that in mind.</p>
+      </div>
+      <ul class="dunes swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span class="dunes-photo">
+                <Photo image={w.image} widths={[360, 480, 640]} sizes="(max-width: 640px) 76vw, (max-width: 960px) 45vw, 19rem" />
+              </span>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Send Your Turmeric Spec" enquire={product} />
+    </div>
+  </section>
+
+  <!-- How it works: five steps on a cord that hangs from both ends -->
+  <section class="section route on-dark cord-scene" aria-labelledby="tu-how-title">
+    <Photo image={images.turmericPlant} alt="" sizes="100vw" />
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>How a Turmeric Order Runs</span>
+        <h2 id="tu-how-title" class="h2" data-reveal>From the field <em>to your packing line</em></h2>
+      </div>
+      <div class="cord">
+        <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 2C250 155 750 155 1000 2" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+        </svg>
+        <ol>
+          {
+            steps.map((s, i) => (
+              <li data-reveal style={delay(i * 0.05)}>
+                <span aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <SectionCta label="Ask for a Turmeric Sample" enquire={product} />
+    </div>
+  </section>
+
+  <!-- The forms: photos with a round foot, like a scoop -->
+  <section id="items" class="section tint" aria-labelledby="tu-items-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>What You Can Order</span>
+        <h2 id="tu-items-title" class="h2" data-reveal>Bulk turmeric powder, <em>fingers and bulbs</em></h2>
+        <p class="lead" data-reveal>Buy it ground, or buy the root and grind it yourself. Examples, not a stock list.</p>
+      </div>
+      <ul class="scoops">
+        {
+          turmericItems.map((m, i) => (
+            <li data-reveal style={delay((i % 3) * 0.05)}>
+              <span class="scoops-photo">
+                <Photo image={m.image} widths={[360, 480, 640]} sizes="(max-width: 960px) 46vw, 25rem" />
+              </span>
+              <h3>{m.name}</h3>
+              <p>{m.note}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Ask for a Turmeric Price" enquire={product} more={{ href: "/categories/spices-herbs", label: "All Spices and Herbs" }} />
+    </div>
+  </section>
+
+  <!-- Root to powder: one wide photo with a note under each thing in it -->
+  <section id="stages" class="section" aria-labelledby="tu-stages-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>How It Is Made</span>
+          <h2 id="tu-stages-title" class="h2" data-reveal>From turmeric root <em>to fine powder</em></h2>
+        </div>
+        <p class="lead" data-reveal>Most of the quality is decided before grinding, in the boiling and the drying.</p>
+      </div>
+      <div class="threefold">
+        <div class="threefold-photo" data-reveal-img>
+          <Photo image={images.turmericStages} sizes="(max-width: 1320px) 94vw, 1240px" />
+        </div>
+        <ol>
+          {
+            stages.map((s, i) => (
+              <li data-reveal style={delay(i * 0.06)}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curcumin: round photos of powder, each filled up to its share -->
+  <section id="curcumin" class="section tint" aria-labelledby="tu-curcumin-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Choose the Strength</span>
+        <h2 id="tu-curcumin-title" class="h2" data-reveal>How much curcumin <em>do you need?</em></h2>
+        <p class="lead" data-reveal>Curcumin is the yellow in turmeric. More of it costs more, so pay only for what your product shows.</p>
+      </div>
+      <ul class="dials">
+        {
+          strengths.map((s, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <div class="dial" style={`--v:${s.v}`}>
+                <span>
+                  <Photo image={images.turmericTexture} alt="" widths={[240, 360, 480]} sizes="14rem" />
+                </span>
+                <strong>{s.figure}</strong>
+              </div>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="dials-note" data-reveal>Results change with the crop and the test method, so the figure for your lot comes from its own report.</p>
+    </div>
+  </section>
+
+  <!-- Tests: a list on a dark ground with the laboratory beside it -->
+  <section id="tests" class="section route on-dark" aria-labelledby="tu-tests-title">
+    <div class="container purity">
+      <div class="purity-side">
+        <span class="eyebrow light" data-reveal>Purity and Safety</span>
+        <h2 id="tu-tests-title" class="h2" data-reveal>Turmeric powder specification: <em>what to test</em></h2>
+        <div class="purity-photo" data-reveal-img>
+          <Photo image={images.labFlasks} widths={[480, 640, 960]} sizes="(max-width: 960px) 92vw, 36vw" />
+        </div>
+      </div>
+      <dl class="purity-list">
+        {
+          tests.map((t) => (
+            <div data-reveal>
+              <dt>{t.name}</dt>
+              <dd>
+                <strong>{t.limit}</strong>
+                <span>{t.text}</span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Uses: one tall photo in the middle, two on each side -->
+  <section id="uses" class="section" aria-labelledby="tu-uses-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Who Buys It</span>
+        <h2 id="tu-uses-title" class="h2" data-reveal>Where bulk turmeric <em>ends up</em></h2>
+      </div>
+      <ul class="platter swipe-row">
+        {
+          uses.map((u, i) => (
+            <li data-reveal style={delay(i * 0.05)}>
+              <Photo image={u.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 70vw, 33vw" />
+              <div>
+                <h3>{u.title}</h3>
+                <p>{u.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="dials-note" data-reveal>
+        Selling abroad? Read about our&#32;<a href="/services/export">export service from India</a>. Need the jars and labels too? See&#32;<a
+          href="/services/global-sourcing">product sourcing</a
+        >.
+      </p>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying turmeric powder" faqs={turmericFaqs} />
+  <JsonLd graph={serviceGraph(trail, "Turmeric powder sourcing and wholesale supply", page.description, turmericFaqs)} />
+</BaseLayout>

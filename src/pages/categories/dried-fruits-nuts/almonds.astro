@@ -1,0 +1,288 @@
+---
+/**
+ * Almonds: a product page under Dried Fruits & Nuts. Forms, sizes, grades, types and questions.
+ * Company facts from docs/BRAND.md, product facts from docs/category-research.md. The page claims no orchard, plant,
+ * stock, price or minimum order. Section layouts are listed in docs/section-variants.md.
+ */
+import "@/styles/almonds.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Faq from "@/components/Faq.astro";
+import HeroFacts from "@/components/HeroFacts.astro";
+import { ArrowRight, FileCheck, Globe, Layers } from "@/components/Icons";
+import JsonLd from "@/components/JsonLd.astro";
+import Photo from "@/components/Photo.astro";
+import SectionCta from "@/components/SectionCta.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { images } from "@/lib/images";
+import { almondFaqs, almondItems } from "@/lib/ranges/almonds";
+import { pages } from "@/lib/seo";
+import { serviceGraph } from "@/lib/service-graph";
+import { delay } from "@/lib/style";
+
+const page = pages.almonds;
+const trail = [pages.home, pages.categories, pages.driedFruitsNuts, page];
+const product = "Almonds";
+
+const facts = [
+  { icon: FileCheck, top: "Size by count", bottom: "Kernels in an ounce" },
+  { icon: Layers, top: "Whole, cut or ground", bottom: "In the form you use" },
+  { icon: Globe, top: "Import and export", bottom: "From several origins" },
+];
+
+const why = [
+  { image: images.almondBowl, title: "Counted, not guessed", text: "“Large” is not a size. We order by kernels per ounce and count the sample." },
+  { image: images.almondBlossom, title: "Two harvests a year", text: "California picks in August, Australia in February. We can ask on both sides of the world." },
+  { image: images.almondJar, title: "The crop year stated", text: "Old almonds look fine and taste flat. You are told which harvest a lot is from." },
+  { image: images.almondMilk, title: "Right for the recipe", text: "A kernel for milk need not be pretty. We do not sell you looks that you will grind up." },
+];
+
+const steps = [
+  { title: "Tell us the product", text: "Snack, chocolate, bakery, drink or resale." },
+  { title: "Pick type and count", text: "We suggest a type, a size and a grade that fit." },
+  { title: "Open the sample", text: "Count it, cut it and taste it." },
+  { title: "Agree the tests", text: "Aflatoxin, moisture and how it was pasteurised." },
+  { title: "Load the cartons", text: "Checked against the sample, then shipped with its papers." },
+];
+
+/** Kernels per ounce turned into kernels per kilogram and grams each: 1 ounce is 28.35 g. */
+const counts = [
+  { name: "18/20", perKg: "635 to 705", each: "about 1.5 g", use: "Gift boxes and premium snacks" },
+  { name: "23/25", perKg: "811 to 882", each: "about 1.2 g", use: "Everyday snacks and retail packs" },
+  { name: "27/30", perKg: "952 to 1,058", each: "about 1 g", use: "Roasting, coating and bars" },
+  { name: "34/40", perKg: "1,199 to 1,411", each: "about 0.8 g", use: "Chocolate, and for cutting" },
+];
+
+/** Most allowed by weight, United States grades for shelled almonds (docs/category-research.md). */
+const grades = [
+  { name: "US Fancy", doubles: 3, chipped: 5 },
+  { name: "US Extra No. 1", doubles: 5, chipped: 5 },
+  { name: "US No. 1", doubles: 15, chipped: 10 },
+  { name: "Select Sheller Run", doubles: 15, chipped: 20 },
+  { name: "Standard Sheller Run", doubles: 25, chipped: 35 },
+];
+
+const types = [
+  { image: images.almondPastry, title: "Nonpareil", look: "Smooth, flat and light in colour", text: "The skin slips off easily, so it slices and blanches cleanly. Choose it when the almond is seen." },
+  { image: images.almondChocolate, title: "California", look: "Many shapes and shades", text: "A family of varieties, such as Carmel and Monterey. Good for factories that blanch, cut or coat." },
+  { image: images.almondBasket, title: "Mission", look: "Small, plump and dark", text: "The wrinkled skin holds salt and seasoning. Butte and Padre are sold for roasting and for chocolate." },
+];
+---
+
+<BaseLayout page={page}>
+  <!-- Three photos cut in the shape of an almond -->
+  <section class="page-hero cat-hero hero-kernels" aria-labelledby="al-title">
+    <div class="cat-hero-bg">
+      <Photo image={images.almondPile} alt="" sizes="100vw" priority />
+    </div>
+    <div class="almond-trio" aria-hidden="true">
+      {
+        [images.almondBranch, images.almondBowl, images.almondCroissants].map((image) => (
+          <span>
+            <Photo image={image} alt="" widths={[360, 480, 640]} sizes="18rem" />
+          </span>
+        ))
+      }
+    </div>
+    <div class="container cat-hero-inner">
+      <div class="cat-hero-copy">
+        <Breadcrumbs trail={trail} />
+        <span class="eyebrow light">Almonds</span>
+        <h1 id="al-title">Almonds wholesale, <em>by count and grade.</em></h1>
+        <p class="cat-hero-lead">
+          Milas Global supplies almonds in bulk to snack brands, bakeries, chocolate makers and importers: in shell, whole, blanched,
+          sliced, diced and ground.<span class="lead-more"
+            >&#32;Tell us what you make. We match the type, size and grade, send a sample and check the lot before it ships.</span
+          >
+        </p>
+        <div class="cat-hero-actions">
+          <a href="/contact" data-ask class="btn" data-enquire={product}>Start an Enquiry <ArrowRight className="arrow" /></a>
+          <button type="button" class="btn btn-outline" data-to="items">See the Forms</button>
+        </div>
+        <HeroFacts facts={facts} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us: printed photos on white card, each at a slight angle -->
+  <section class="section" aria-labelledby="al-why-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Why Buy Almonds Through Us</span>
+        <h2 id="al-why-title" class="h2" data-reveal>An almond supplier <em>who counts the kernels</em></h2>
+      </div>
+      <ul class="snaps swipe-row" data-still>
+        {
+          why.map((w, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <div>
+                <span class="snaps-photo">
+                  <Photo image={w.image} widths={[360, 480, 640]} sizes="(max-width: 640px) 76vw, (max-width: 960px) 42vw, 18rem" />
+                </span>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Tell Us What You Make" enquire={product} />
+    </div>
+  </section>
+
+  <!-- How it works: steps left and right of a stem, over an orchard -->
+  <section class="section route on-dark bough-scene" aria-labelledby="al-how-title">
+    <Photo image={images.almondBlossom} alt="" sizes="100vw" />
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>How an Almond Order Runs</span>
+        <h2 id="al-how-title" class="h2" data-reveal>From the orchard <em>to your roasting room</em></h2>
+      </div>
+      <ol class="bough">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={delay(i * 0.05)}>
+              <span aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <SectionCta label="Ask for an Almond Sample" enquire={product} />
+    </div>
+  </section>
+
+  <!-- The forms: tickets with a torn-off photo -->
+  <section id="items" class="section tint" aria-labelledby="al-items-title">
+    <div class="container">
+      <div class="section-head split">
+        <div>
+          <span class="eyebrow" data-reveal>What You Can Order</span>
+          <h2 id="al-items-title" class="h2" data-reveal>Bulk almonds: whole, blanched, <em>sliced and ground</em></h2>
+        </div>
+        <p class="lead" data-reveal>The same nut, taken a step further each time. Buy it at the stage where your own work begins.</p>
+      </div>
+      <ul class="stubs">
+        {
+          almondItems.map((m, i) => (
+            <li data-reveal style={delay((i % 2) * 0.05)}>
+              <span class="stubs-photo">
+                <Photo image={m.image} widths={[240, 360, 480, 640]} sizes="(max-width: 640px) 34vw, 15rem" />
+              </span>
+              <div>
+                <h3>{m.name}</h3>
+                <p>{m.note}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <SectionCta label="Ask for an Almond Price" enquire={product} more={{ href: "/categories/dried-fruits-nuts", label: "All Nuts and Dried Fruits" }} />
+    </div>
+  </section>
+
+  <!-- Sizes: one kernel, very large, with four counts beside it -->
+  <section id="sizes" class="section" aria-labelledby="al-sizes-title">
+    <div class="container">
+      <div class="countline">
+        <div class="countline-photo">
+          <Photo image={images.almondKernel} sizes="(max-width: 1320px) 94vw, 1240px" />
+        </div>
+        <div class="countline-copy on-dark">
+          <span class="eyebrow light">Almond Sizes</span>
+          <h2 id="al-sizes-title" class="h2">How big is <em>a 23/25 almond?</em></h2>
+          <p>The two numbers say how many kernels make one ounce. The lower they are, the larger the nut.</p>
+          <dl>
+            {
+              counts.map((c) => (
+                <div>
+                  <dt>{c.name}</dt>
+                  <dd>
+                    <strong>{c.perKg} in a kilogram</strong>
+                    <span>
+                      Each {c.each}. {c.use}.
+                    </span>
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grades: two columns side by side for each grade, as tall as the fault allowed -->
+  <section id="grades" class="section tint" aria-labelledby="al-grades-title">
+    <div class="container towers-grid">
+      <div>
+        <span class="eyebrow" data-reveal>Almond Grades</span>
+        <h2 id="al-grades-title" class="h2" data-reveal>A lower grade <em>is not a worse taste</em></h2>
+        <p class="lead" data-reveal>
+          US grades mostly limit how almonds look. If yours will be chopped or ground, a lower grade can do the same job for less.
+        </p>
+        <p class="towers-note" data-reveal>
+          Selling whole nuts in a mix? See&#32;<a href="/categories/dried-fruits-nuts/cashew-nuts">cashew grades</a>&#32;and&#32;<a
+            href="/categories/dried-fruits-nuts/raisins">raisins by colour</a
+          >&#32;too.
+        </p>
+      </div>
+      <div class="towers" data-reveal>
+        <p class="towers-key"><span>Doubles</span><span>Chipped or scratched</span></p>
+        <ul>
+          {
+            grades.map((g) => (
+              <li>
+                <div class="towers-bars">
+                  <span style={`--v:${g.doubles}`}>
+                    <b>{g.doubles}%</b>
+                  </span>
+                  <span style={`--v:${g.chipped}`}>
+                    <b>{g.chipped}%</b>
+                  </span>
+                </div>
+                <h3>{g.name}</h3>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="towers-foot">Most allowed, by weight. In Standard Sheller Run the 35% also covers split and broken kernels.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Types: tall photos with a sash across -->
+  <section id="types" class="section" aria-labelledby="al-types-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Choose by What You Make</span>
+        <h2 id="al-types-title" class="h2" data-reveal>Nonpareil, California <em>or Mission almonds</em></h2>
+        <p class="lead" data-reveal>American growers sort their varieties into three types. Other countries have their own names.</p>
+      </div>
+      <ul class="sash">
+        {
+          types.map((t, i) => (
+            <li data-reveal style={delay(i * 0.06)}>
+              <span class="sash-photo">
+                <Photo image={t.image} widths={[360, 480, 640, 960]} sizes="(max-width: 640px) 40vw, (max-width: 960px) 92vw, 30vw" />
+              </span>
+              <div>
+                <h3>{t.title}</h3>
+                <p class="sash-look">{t.look}</p>
+                <p>{t.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="sash-note" data-reveal>
+        Bringing almonds into India? Read&#32;<a href="/services/import">how our import service works</a>.
+      </p>
+    </div>
+  </section>
+
+  <Faq title="Questions about buying almonds in bulk" faqs={almondFaqs} />
+  <JsonLd graph={serviceGraph(trail, "Almond sourcing and wholesale supply", page.description, almondFaqs)} />
+</BaseLayout>

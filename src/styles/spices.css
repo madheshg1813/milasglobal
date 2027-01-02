@@ -198,6 +198,28 @@
   font-size: 2rem;
 }
 
+.poster h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.poster h3 a {
+  text-decoration: underline;
+  text-decoration-color: var(--mint);
+  text-underline-offset: 0.2em;
+}
+
+.poster-note {
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.poster-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .poster p {
   margin-top: 0.35rem;
   line-height: 1.5;
